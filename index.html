@@ -169,7 +169,8 @@ section{padding-block:clamp(48px,7vw,88px)}
 
 /* 1.x grid */
 .xgrid{display:grid;gap:34px 40px}
-@media (min-width:760px){.xgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:640px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1060px){.xgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .xgrid article{display:grid;gap:8px;align-content:start;border-top:1px solid var(--line);padding-top:16px}
 .xgrid h3{font-size:1.7rem}
 .xgrid p{color:var(--muted)}
@@ -308,35 +309,35 @@ const P1=[
   {v:"0.2.0",theme:"Presence",status:"released",date:"2026-11-19",items:["The aura round","Poses that survive animation mods","Concealment and the name tag toggle","Fortitude: casting on the move, more wheel slots","The Mana Sight entity filter","Fragile blocks shatter under pressure, and the pressure heartbeat","Bosses hold their mana aura in"]},
   {v:"0.3.0",theme:"Journal",status:"released",date:"2026-11-22",items:["Journal pages that grow with discovery, each with a Wiki side","Thoughts that feel oddly familiar","The Mastery page in full","Bind and Link, with the 3D shape workshop","Mark all read"]},
   {v:"0.4.0",theme:"Breath",status:"released",date:"2026-11-26",items:["Breathing methods","Circulation patterns, preview, failure and lap time","Sitting down, and the inner world's star sky","Mana deviation, and seeing circulated mana","Breathing methods found in villages","The action menu: the throw's flight path, holding your breath","Sense's own actions: Analyze, passive warnings, mana trails","Picking several parts, share codes and Blockbench both ways"]},
-  {v:"0.5.0",theme:"Magic Reborn",status:"built",items:["Casting by hand: every spell is one sentence of signs, all known from the start","It takes the place of today's spell creator","Circles drawn by hand in a book you carry, read and answered","Ready-made circles on scrolls and floors","The dead mage's cave, with the first clues","Chants of whole sentences, paid in part by the land"],note:"One big update that remakes how magic works."},
-  {v:"0.5.5",theme:"Patch",ring:"patch",patch:true,status:"planned",items:["Breathing methods re-visited"]},
-  {v:"0.6.0",theme:"Elements",status:"planned",items:["Fire, Water, Air and Earth spells","An element given to a spell once you see the colors","Element infusion and element circles","The inner world's look by affinity","Dual casting","The Disperse mist and the Beam addon","Spell temperature, capped by element mastery","Each element's sheet, with its emotion"],note:"Planned before Magic Reborn, so the details may change to fit the new way of casting."},
-  {v:"0.7.0",theme:"Mana places",status:"planned",items:["Hidden density pockets, and each biome's own mana","Temperature survival: burning in heat, freezing in cold","Four Grand Magic Regions, each dense in one element, needing mana skin","Building a mana place","The ring forest, 25,000 blocks from spawn"]},
-  {v:"0.8.0",theme:"Physique",status:"planned",items:["Body stats: health, toughness, speed, attack, a stamina bar, healing","Body skills, the dash and the flash step first","Exercises and their mini-games","Fatigue and rest, protein food, body weight","Staying awake weighs on Fortitude"]},
+  {v:"0.5.0",theme:"Magic Reborn",status:"built",items:["Casting by hand: every spell is one sentence of signs, all known from the start","It takes the place of today's spell creator","Circles drawn by hand in a grimoire you carry, read and answered","Ready-made circles on scrolls and floors, standing circles on walls and in stone","Chants of whole sentences, paid in part by the land","The dead mage's cave with the first clues; written chants and old circles to find in villages, ruined portals and ancient cities","The grimoire gets its own Curios slot, so Curios becomes a required mod","The Codex: everything you know by heart","Ten trained stats shown as ranks, Will among them","Casting together, and great spells that turn the land grey","A new Rendered look for mana: a swirl that shows how steadily it is held"],note:"One big update that remakes how magic works."},
+  {v:"0.5.5",theme:"Breathing re-work",patch:true,status:"planned",items:["Breathing methods re-visited"],note:"A patch after Magic Reborn."},
+  {v:"0.5.6",theme:"QoL magic",patch:true,status:"planned",items:["A drill or hammer that mines 3×3","A saw that fells a tree in one go","A summoned shovel for whatever a shovel digs, or tools appearing at a target","A farm circle that ripens crops sooner","A porch light that wakes at dusk"],note:"A patch: magic for ordinary play."},
+  {v:"0.6.0",theme:"Elements",status:"planned",items:["Fire, Water, Air and Earth spells","An element given to a spell once you see the colors","Element infusion and element circles","The inner world's look by affinity","Element mastery and affinity, trained by use","Dual casting that joins two elements","The Disperse mist and Beam, a continuous beam","Spell temperature, capped by element mastery","Each element's sheet, with its emotion"],note:"Planned before Magic Reborn, so the details may change to fit the new way of casting."},
+  {v:"0.7.0",theme:"Mana places",status:"planned",items:["Hidden density pockets, and each biome's own mana","Temperature survival: burning in heat, freezing in cold","Four Grand Magic Regions, each dense in one element, needing mana skin","Building a mana place","The ring forest, 25,000 blocks from spawn","Crystals graded by their ore, and crystal dust that makes standing circles last longer"]},
+  {v:"0.8.0",theme:"Physique",status:"planned",items:["Body stats: health, toughness, speed, attack, a stamina bar, healing","Body skills, the dash and the flash step first","Exercises and their mini-games","Fatigue and rest, protein food, body weight","Staying awake too long weighs on Will"]},
   {v:"0.9.0",theme:"Origins",status:"planned",items:["The character creator","A true name, chosen once and kept secret","A race: five so far, each paying for its edge","1 to 3 traits at spawn","A starting age from 12, and the age clock"]},
   {v:"1.0.0",theme:"The complete mana system",ring:"",final:true,status:"planned",items:["Polish, and what the mana system still lacks","The Story ribbon","The mod leaves alpha"]}
 ];
 const P1X=[
-  {v:"1.1.0",theme:"Runes",text:"Imbuing items and the rune formula for forming a ring. Most of Runes went into Magic Reborn."},
+  {v:"1.1.0",theme:"Runes",text:"Imbuing items, the rune formula for forming a ring, and crystals put to use for the first time. Much of Runes went into Magic Reborn."},
   {v:"1.2.0",theme:"Body",text:"Restoration, healing by element. Reinforcement: coating weapons and armor, buffs on allies."},
-  {v:"1.3.0",theme:"Aura",text:"Will, and Aura, the fighters' power with its own bar. Weight training, the Condition tab, and age's effects on the body and Will."},
-  {v:"1.4.0",theme:"Together",text:"Playing together and teaching, force awakening by pressure, spells in books, the counter flow, draining the mana of the unaware."},
+  {v:"1.3.0",theme:"Aura",text:"Aura, the fighters' power with its own bar. Weight training, and age's effects on the body and Will."},
+  {v:"1.4.0",theme:"Together",text:"Playing together and teaching, force awakening by pressure, sharing spells copied from your grimoire onto parchment, the counter flow, draining the mana of the unaware."},
   {v:"1.5.0",theme:"Shaping",text:"Conjuration beyond Materialize: walls, bridges, a chain round a target, a beam made real. Alteration: telekinesis, flight, reshaping terrain."},
   {v:"1.6.0",theme:"Wild",text:"Mobs gather mana and evolve, the ring forest's beasts among them. Active pressure from strong mobs. The vanilla bosses' second stage."},
   {v:"1.7.0",theme:"Mind and Illusion",text:"Decoys, invisibility and a faked aura color. Telepathy, charm and fear, the inner-world invasion."},
-  {v:"1.8.0",theme:"Hexes and Wards",text:"Hexes and lasting curses, some needing a target's true name. Dispelling, absorbing mana, wards and marks."},
-  {v:"1.9.0",theme:"Space and Time",text:"Teleporting, the orb blink first. Time's early uses: a faster furnace, crops, brewing."}
+  {v:"1.8.0",theme:"Hexes and Wards",text:"Hexes and lasting curses, some needing a target's true name. Dispelling, absorbing mana, wards and marks. Arcana's teleport, the orb blink first."}
 ];
 const WHY=[
   ["Magic Reborn before Elements","Elements are words in the new sentence. Building them on the old spell creator first would mean building them twice."],
   ["Big changes before 1.0.0","After 1.0.0, old worlds must keep working. A race picked at the start, rewritten body stats and newly generated places would leave older worlds behind, so they come first. Until then, an update may break old worlds."],
   ["Physique before Origins","Traits and races are designed after the stats, and a race pays for its edge in them. The stats are also too big to share an update."],
-  ["Each theme after what it needs","Dual casting joins two elements. Restoration heals by element. Mind is resisted by Fortitude and Will. A curse can need a true name."],
+  ["Each theme after what it needs","Dual casting joins two elements. Restoration heals by element. Mind is resisted by Will. A curse can need a true name."],
   ["The Journal came early","From 0.3.0 on, every theme writes its own journal pages and thoughts."],
   ["Sharing shapes came early","Share codes let players post their designs and build interest well before 1.0.0."]
 ];
-const ECHOES=["Spirits and pacts, with the Summoning school","Sanity","Divination","Necromancy","Dragon tongue","Talking to the ender dragon, and your standing with it","The land beyond the forest ring","Ruins, structures and dungeons","Mana crystals as world content: wand, measuring device, potions, elixirs"];
-const BEYOND=["Compound and Cosmic tier elements","The schools' cosmic peaks","Divinity","Reincarnation, old age and dying of it","Using Aura and mana together","Seeing others' rings, and talent's names","Circle tier 9 without a cap","Magic Reborn's highest spells: gates, grey land, circles made of circles"];
+const ECHOES=["Spirits and pacts, with the Summoning school","Familiars","Sanity","Divination","Necromancy","Dragon tongue","Talking to the ender dragon, and your standing with it","The land beyond the forest ring","Ruins, structures and dungeons","Mana crystals as world content: wand, measuring device, potions, elixirs"];
+const BEYOND=["Compound and Cosmic tier elements","Space, Time and gravity, with the Cosmic tier","The schools' cosmic peaks","Divinity","Reincarnation, old age and dying of it","Using Aura and mana together","Seeing others' rings, and talent's names","Circle tier 9 without a cap","Magic Reborn's highest spells: gates, circles made of circles"];
 
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt=d=>{const [y,m,dd]=d.split("-").map(Number);return dd+" "+MONTHS[m-1]+" "+y;};
