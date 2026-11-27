@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aevum Changelog</title>
+<meta name="description" content="What changed in every released version of Aevum, a magic mod for Minecraft, newest first.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0b28">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aevum-eras.com/changelog/">
+<meta property="og:title" content="Aevum Changelog">
+<meta property="og:description" content="What changed in every released version of the Minecraft magic mod Aevum.">
+<meta property="og:image" content="https://aevum-eras.com/aevum-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Changelog page. Layout: the releases newest first in one reading column, each a header
+   (version, theme, date) over its groups of changes; a sticky list of versions beside it on wide
+   screens, a scrolling row of them on narrow ones; a find box filters the changes. Built by
+   tools/build_changelog.py from this template: edit the template, never changelog/index.html. */
+.top{padding-block:clamp(28px,5vw,60px) 8px;display:grid;gap:14px}
+.top h1{font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.01em}
+.top h1 em{font-style:italic;color:var(--star)}
+.lede{color:var(--muted);max-width:62ch;font-size:1.05rem}
+
+.cl{display:grid;gap:28px;padding-block:28px 72px}
+.cl>*{min-width:0}
+@media (min-width:960px){.cl{grid-template-columns:220px minmax(0,1fr);gap:56px}}
+
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.toc a{flex:none;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:2px 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--muted)}
+.toc .v{font:400 11px/1.6 var(--f-pixel);letter-spacing:.05em;color:var(--silver)}
+.toc .t{font:italic 500 1.15rem/1.15 var(--f-display);color:var(--text)}
+.toc .d{grid-column:1 / -1;font-size:.78rem}
+.toc a:hover{border-color:var(--faint)}
+.toc a.on{border-color:var(--star)}
+.toc a.on .v{color:var(--star)}
+@media (min-width:960px){
+  .toc{position:sticky;top:24px;align-self:start;display:grid;gap:2px;overflow:visible;padding:0}
+  .toc a{border-color:transparent;grid-template-columns:44px minmax(0,1fr)}
+  .toc .d{grid-column:2}
+  .toc a:hover{background:var(--deep);border-color:transparent}
+  .toc a.on{background:var(--deep);border-color:transparent;box-shadow:inset 2px 0 0 var(--star)}
+}
+
+.find{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.find label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#q{flex:1 1 260px;min-width:0;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--text)}
+#q::placeholder{color:var(--faint)}
+#q:focus-visible{outline:2px solid var(--star);outline-offset:1px}
+.count{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.none{color:var(--muted);padding-block:24px}
+
+.rel{padding-block:8px 44px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.rel:first-of-type{border-top:0}
+.rel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-top:28px}
+.rel-v{font:400 14px/1 var(--f-pixel);letter-spacing:.05em;color:var(--silver);flex-basis:100%}
+.rel-t{font-size:clamp(2.3rem,4.6vw,3.3rem)}
+.rel-d{color:var(--muted);font-size:.92rem}
+.latest{font-size:.75rem;font-weight:700;color:var(--star);border:1px solid rgb(169 213 255 / .45);border-radius:999px;padding:2px 10px}
+.anchor{color:var(--faint);text-decoration:none;font-weight:700;opacity:0;transition:opacity .15s}
+.rel-head:hover .anchor,.anchor:focus-visible{opacity:1}
+.rel-intro{margin-top:16px;max-width:72ch;color:var(--muted);border-left:2px solid var(--faint);padding-left:14px;display:grid;gap:4px}
+.grp{margin-top:30px}
+.grp h3{font:400 12px/1.4 var(--f-pixel);letter-spacing:.08em;text-transform:uppercase;color:var(--star);display:flex;gap:10px;align-items:baseline}
+.grp h3 span{color:var(--faint)}
+.grp-note{margin-top:10px;color:var(--muted);max-width:72ch}
+.changes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;max-width:76ch}
+.changes li{position:relative;padding-left:22px;color:var(--muted)}
+.changes li::before{content:"";position:absolute;left:4px;top:.7em;width:6px;height:6px;background:var(--faint);transform:rotate(45deg)}
+.changes strong{color:var(--text);font-weight:600}
+.changes em{color:var(--text)}
+code{font-family:var(--f-mono);font-size:.86em;color:var(--text);background:var(--deep);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+
+@media (prefers-reduced-motion:reduce){.anchor{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav class="wrap bar" aria-label="Aevum">
+  <a class="brand" href="../"><img src="../favicon.png" alt="" width="34" height="34">Aevum</a>
+  <div class="nav">
+    <a href="../">Roadmap</a>
+    <a href="./" aria-current="page">Changelog</a>
+  </div>
+  <div class="links">
+    <a class="cta ghost" href="https://discord.gg/jzTcpjGDZt">Discord</a>
+    <a class="cta" href="https://www.curseforge.com/minecraft/mc-mods/aevum">Download<span class="long"> on CurseForge</span></a>
+  </div>
+</nav>
+
+<main>
+  <header class="wrap top">
+    <p class="eyebrow">Changelog · newest {{LATEST}}</p>
+    <h1>What changed, <em>version by version</em></h1>
+    <p class="lede">Every released version of Aevum, newest first, in the words the update notes use. {{COUNT}} releases and {{TOTAL}} changes so far. What comes next is on the <a href="../">roadmap</a>.</p>
+  </header>
+
+  <div class="wrap cl">
+    <nav class="toc" id="toc" aria-label="Versions">
+{{INDEX}}
+    </nav>
+
+    <div>
+      <div class="find">
+        <label for="q">Find a change</label>
+        <input id="q" type="search" placeholder="Find a change, such as Mana Sight or circulation" autocomplete="off">
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <p class="none" id="none" hidden>No change mentions that. Try a shorter word.</p>
+
+{{RELEASES}}
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Aevum is a magic mod for Minecraft: Java Edition on NeoForge 26.1.2. <a href="https://www.curseforge.com/minecraft/mc-mods/aevum">Download it on CurseForge</a> and <a href="https://discord.gg/jzTcpjGDZt">join the Discord</a>.</p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+
+<script>
+/* Find box: hides the changes that do not mention the words, and any group or release left empty. */
+(function(){
+  const q=document.getElementById("q"),count=document.getElementById("count"),none=document.getElementById("none");
+  const rels=[...document.querySelectorAll(".rel")],total=document.querySelectorAll(".changes li").length;
+  function run(){
+    const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown=0;
+    rels.forEach(rel=>{
+      let inRel=0;
+      rel.querySelectorAll(".grp").forEach(g=>{
+        let inGrp=0;
+        g.querySelectorAll("li").forEach(li=>{
+          const hit=words.every(w=>li.textContent.toLowerCase().includes(w));
+          li.hidden=!hit;if(hit)inGrp++;
+        });
+        g.hidden=inGrp===0;inRel+=inGrp;
+      });
+      const intro=rel.querySelector(".rel-intro");if(intro)intro.hidden=words.length>0;
+      rel.hidden=inRel===0;shown+=inRel;
+    });
+    count.textContent=words.length?shown+" of "+total+" changes":"";
+    none.hidden=shown>0;
+  }
+  q.addEventListener("input",run);
+
+  /* The version list marks the release being read. */
+  const links=new Map([...document.querySelectorAll("#toc a")].map(a=>[a.getAttribute("href").slice(1),a]));
+  if("IntersectionObserver" in window){
+    const seen=new Set();
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id));
+      const first=rels.find(r=>seen.has(r.id))||(window.scrollY<200?rels.find(r=>!r.hidden):null);
+      links.forEach((a,id)=>a.classList.toggle("on",!!first&&id===first.id));
+    },{rootMargin:"-10% 0px -60% 0px"});
+    rels.forEach(r=>io.observe(r));
+  }
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

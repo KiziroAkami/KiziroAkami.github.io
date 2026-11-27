@@ -18,48 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-:root{
-  /* Layout: the Aevum logo's ring is the roadmap. The star sits in the ring's gap at the version coming next; a reading panel beside it; then the full list, the 1.x grid, Phase 2 and what lies further out. Single dark theme by choice: the logo's night sky. */
-  color-scheme:dark;
-  --night:#0d0b28;
-  --abyss:#08071c;
-  --deep:#15133a;
-  --line:#2c2a62;
-  --faint:#4f4d8a;
-  --silver:#cfd1dc;
-  --text:#eeedf8;
-  --muted:#a7a5ca;
-  --star:#a9d5ff;
-  --f-display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
-  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-pixel:"Silkscreen",ui-monospace,"SF Mono",Menlo,monospace;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{background:var(--night)}
-body{margin:0;background:var(--night);color:var(--text);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
-img{max-width:100%}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main,.bar,footer{position:relative;z-index:1}
-.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
-p{margin:0}
-.eyebrow{font:400 12px/1.4 var(--f-pixel);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
-a{color:var(--star)}
-button{font:inherit}
-:focus-visible{outline:2px solid var(--star);outline-offset:3px}
-
-/* Top bar */
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-block:18px}
-.links{display:flex;gap:10px}
-.brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:600 1.6rem/1 var(--f-display);letter-spacing:.02em}
-.brand img{width:34px;height:34px;border-radius:50%}
-.cta{display:inline-flex;align-items:center;gap:8px;color:var(--night);background:var(--silver);border:1px solid transparent;text-decoration:none;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:10px;white-space:nowrap}
-.cta:hover{background:var(--star)}
-.cta.ghost{color:var(--text);background:transparent;border-color:var(--line)}
-.cta.ghost:hover{color:var(--star);border-color:var(--star);background:transparent}
-@media (max-width:520px){.cta .long{display:none}}
+/* Roadmap page. Layout: the Aevum logo's ring is the roadmap. The star sits in the ring's gap at the version coming next; a reading panel beside it; then the full list, the 1.x grid, Phase 2 and what lies further out. Colours, fonts, the top bar and the footer are in assets/site.css. */
 
 /* Header */
 .top{padding-block:clamp(28px,5vw,60px) 8px;display:grid;gap:14px}
@@ -132,6 +93,7 @@ button{font:inherit}
 .p-nav button:hover:not(:disabled){border-color:var(--star);color:var(--star)}
 .p-nav button:disabled{opacity:.35;cursor:default}
 .p-link{font-size:.88rem}
+.panel .p-link+.p-link{margin-top:-8px}
 
 /* Sections */
 section{padding-block:clamp(48px,7vw,88px)}
@@ -154,6 +116,7 @@ section{padding-block:clamp(48px,7vw,88px)}
 .tl-item.built .ver{color:var(--star)}
 .st{font-size:.85rem;color:var(--muted)}
 .tl-item.built .st{color:var(--star)}
+a.st{color:var(--star);width:max-content}
 .tl-c{display:grid;gap:14px;min-width:0}
 .tl-c h3{font-size:clamp(1.7rem,3vw,2.2rem)}
 @media (min-width:900px){.tl-c .bul{display:block;column-count:2;column-gap:36px}.tl-c .bul li{break-inside:avoid;margin-bottom:7px}}
@@ -184,7 +147,6 @@ section{padding-block:clamp(48px,7vw,88px)}
 .chips.dim li{color:var(--muted);background:transparent}
 .open-line{margin-top:24px;color:var(--muted);font-size:.92rem}
 
-footer{padding-block:40px 64px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:grid;gap:8px}
 
 @media (prefers-reduced-motion:reduce){.glow{animation:none}.node .halo{transition:none}}
 </style>
@@ -194,6 +156,10 @@ footer{padding-block:40px 64px;border-top:1px solid var(--line);color:var(--mute
 
 <nav class="wrap bar" aria-label="Aevum">
   <a class="brand" href="./"><img src="favicon.png" alt="" width="34" height="34">Aevum</a>
+  <div class="nav">
+    <a href="./" aria-current="page">Roadmap</a>
+    <a href="changelog/">Changelog</a>
+  </div>
   <div class="links">
     <a class="cta ghost" href="https://discord.gg/jzTcpjGDZt">Discord</a>
     <a class="cta" href="https://www.curseforge.com/minecraft/mc-mods/aevum">Download<span class="long"> on CurseForge</span></a>
@@ -235,6 +201,7 @@ footer{padding-block:40px 64px;border-top:1px solid var(--line);color:var(--mute
       <ul class="bul" id="pItems"></ul>
       <p class="note" id="pNote" hidden></p>
       <a class="p-link" id="pLink" href="#v-0-5-0">Find it in the full list</a>
+      <a class="p-link" id="pLog" href="changelog/" hidden>Read its changelog</a>
       <div class="p-nav">
         <button type="button" id="prev"></button>
         <button type="button" id="next"></button>
@@ -421,6 +388,7 @@ function select(i,focus){
   $("pItems").innerHTML=p.items.map(t=>"<li>"+esc(t)+"</li>").join("");
   const note=$("pNote");note.hidden=!p.note;note.textContent=p.note||"";
   $("pLink").href="#"+vid(p.v);
+  const log=$("pLog");log.hidden=p.status!=="released";log.href="changelog/#"+vid(p.v);
   const prev=$("prev"),next=$("next");
   prev.disabled=i===0;next.disabled=i===N-1;
   prev.textContent=i>0?"← "+P1[i-1].v:"← start";
@@ -434,7 +402,7 @@ select(sel);
 $("tl").innerHTML=P1.map(p=>
   '<li class="tl-item '+p.status+'" id="'+vid(p.v)+'">'+
   '<i class="'+mkClass(p)+'" aria-hidden="true"></i>'+
-  '<div class="tl-v"><span class="ver">'+esc(p.v)+'</span><span class="st">'+esc(statusText(p))+'</span></div>'+
+  '<div class="tl-v"><span class="ver">'+esc(p.v)+'</span><span class="st">'+esc(statusText(p))+'</span>'+(p.status==="released"?'<a class="st" href="changelog/#'+vid(p.v)+'">Changelog</a>':'')+'</div>'+
   '<div class="tl-c"><h3>'+esc(p.theme)+'</h3>'+
   '<ul class="bul">'+p.items.map(t=>"<li>"+esc(t)+"</li>").join("")+'</ul>'+
   (p.note?'<p class="note">'+esc(p.note)+'</p>':'')+'</div></li>'
@@ -456,21 +424,7 @@ if(!reduce&&cometCore.animate){
   run.finished.then(()=>{if(glowEl&&glowEl.animate)glowEl.animate([{transform:"scale(1)"},{transform:"scale(1.45)"},{transform:"scale(1)"}],{duration:900,easing:"ease-out"});}).catch(()=>{});
 }
 
-/* A still, faint star field behind everything */
-const sky=$("sky"),ctx=sky.getContext("2d");
-function drawSky(){
-  const dpr=Math.min(window.devicePixelRatio||1,2),w=window.innerWidth,h=window.innerHeight;
-  sky.width=w*dpr;sky.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-  let seed=27112026;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-  const n=Math.round(w*h/7000);
-  for(let k=0;k<n;k++){
-    const x=rnd()*w,y=rnd()*h,r=.35+rnd()*rnd()*1.3,a=.12+rnd()*.45,blue=rnd()<.3;
-    ctx.fillStyle=blue?"rgba(169,213,255,"+a+")":"rgba(236,236,255,"+a+")";
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
-  }
-}
-drawSky();
-let skyT;window.addEventListener("resize",()=>{clearTimeout(skyT);skyT=setTimeout(drawSky,150);});
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>
