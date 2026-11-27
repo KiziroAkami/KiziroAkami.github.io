@@ -8,7 +8,7 @@ The public site for the Minecraft mod Aevum, served at https://aevum-eras.com by
 
 | Address | File | How it is updated |
 |---|---|---|
-| `/` | `index.html` | The roadmap. Edit the lists `P1`, `P1X`, `WHY`, `ECHOES` and `BEYOND` near the bottom of the file when the vault's `wiki/state/roadmap.md` changes. |
+| `/` | `index.html` | The roadmap. Edit the lists `P1`, `P1X`, `ECHOES` and `BEYOND` near the bottom of the file when the vault's `wiki/state/roadmap.md` changes. |
 | `/changelog/` | `changelog/index.html` (built, never edited by hand) | After a release, run `python3 -I tools/build_changelog.py` from this folder. It reads `../magic-mod-code/CHANGELOG.md`, keeps only released versions and fills `tools/changelog-template.html`. Change the page's look in the template, then rebuild. |
 
 ## Shared files

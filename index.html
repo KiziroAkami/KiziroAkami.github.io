@@ -123,12 +123,6 @@ a.st{color:var(--star);width:max-content}
 @media (max-width:700px){.tl-item{grid-template-columns:28px minmax(0,1fr);gap:8px 16px}.tl-v,.tl-c{grid-column:2}.tl-item>.mk{grid-row:1}}
 
 /* Reasons */
-.why{display:grid;gap:30px 40px}
-@media (min-width:620px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:960px){.why{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.why div{display:grid;gap:8px;align-content:start;border-top:1px solid var(--line);padding-top:16px}
-.why h3{font-size:1.55rem}
-.why p{color:var(--muted)}
 
 /* 1.x grid */
 .xgrid{display:grid;gap:34px 40px}
@@ -171,6 +165,7 @@ a.st{color:var(--star);width:max-content}
     <p class="eyebrow">Roadmap · Updated 27 Nov 2026</p>
     <h1>The ring closes at <em>1.0.0</em></h1>
     <p class="lede">Aevum is a magic mod for Minecraft. Awaken a sense for mana, move it through your body, form circles in your inner world and shape your own spells. This is every version on the way to 1.0.0, in the order it ships. Pick a point on the ring to read what it adds.</p>
+    <p class="note">Phases are subject to change at any point.</p>
   </header>
 
   <div class="wrap hero">
@@ -217,16 +212,6 @@ a.st{color:var(--star);width:max-content}
         <p>Nine themes lead to 1.0.0, the complete mana system with the four Primal elements and the waking-up story. Theme names are working names, and plans can change along the way.</p>
       </div>
       <ol class="tl" id="tl"></ol>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">The reasoning</p>
-        <h2>Why this order</h2>
-      </div>
-      <div class="why" id="why"></div>
     </div>
   </section>
 
@@ -294,14 +279,6 @@ const P1X=[
   {v:"1.7.0",theme:"Wild",text:"Mobs gather mana and evolve, the ring forest's beasts among them. Active pressure from strong mobs. The vanilla bosses' second stage."},
   {v:"1.8.0",theme:"Mind and Illusion",text:"Decoys, invisibility and a faked aura color. Telepathy, charm and fear, the inner-world invasion."},
   {v:"1.9.0",theme:"Hexes and Wards",text:"Hexes and lasting curses, some needing a target's true name. Dispelling, absorbing mana, wards and marks. Arcana's teleport, the orb blink first."}
-];
-const WHY=[
-  ["Magic Reborn before Elements","Elements are words in the new sentence. Building them on the old spell creator first would mean building them twice."],
-  ["Big changes before 1.0.0","After 1.0.0, old worlds must keep working. A race picked at the start, rewritten body stats and newly generated places would leave older worlds behind, so they come first. Until then, an update may break old worlds."],
-  ["Physique before Origins","Traits and races are designed after the stats, and a race pays for its edge in them. The stats are also too big to share an update."],
-  ["Each theme after what it needs","Dual casting joins two elements. Restoration heals by element. Mind is resisted by Will. A curse can need a true name."],
-  ["The Journal came early","From 0.3.0 on, every theme writes its own journal pages and thoughts."],
-  ["Sharing shapes came early","Share codes let players post their designs and build interest well before 1.0.0."]
 ];
 const ECHOES=["Spirits and pacts, with the Summoning school","Familiars","Sanity","Divination","Necromancy","Dragon tongue","Talking to the ender dragon, and your standing with it","The land beyond the forest ring","Ruins, structures and dungeons","Beings that slip into the world, rare at first and more often the older a world grows","Mana crystals as world content: wand, measuring device, potions, elixirs"];
 const BEYOND=["Compound and Cosmic tier elements","Space, Time and gravity, with the Cosmic tier","The schools' cosmic peaks","Divinity","Reincarnation, old age and dying of it","Using Aura and mana together","Seeing others' rings, and talent's names","Circle tier 9 without a cap","Magic Reborn's highest spells: gates, circles made of circles"];
@@ -408,7 +385,6 @@ $("tl").innerHTML=P1.map(p=>
   (p.note?'<p class="note">'+esc(p.note)+'</p>':'')+'</div></li>'
 ).join("");
 
-$("why").innerHTML=WHY.map(([h,t])=>"<div><h3>"+esc(h)+"</h3><p>"+esc(t)+"</p></div>").join("");
 $("xgrid").innerHTML=P1X.map(x=>'<article><span class="ver">'+esc(x.v)+'</span><h3>'+esc(x.theme)+'</h3><p>'+esc(x.text)+'</p></article>').join("");
 $("chips").innerHTML=ECHOES.map(t=>"<li>"+esc(t)+"</li>").join("");
 $("beyond").innerHTML=BEYOND.map(t=>"<li>"+esc(t)+"</li>").join("");
