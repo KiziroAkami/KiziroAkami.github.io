@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aevum Roadmap</title>
+<meta name="description" content="Aevum is a magic mod for Minecraft. Awaken a sense for mana, move it through your body, form circles in your inner world and shape your own spells. Every version on the way to 1.0.0.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0b28">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aevum-eras.com/">
+<meta property="og:title" content="Aevum Roadmap">
+<meta property="og:description" content="Every version of the Minecraft magic mod Aevum on the way to 1.0.0.">
+<meta property="og:image" content="https://aevum-eras.com/aevum-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+:root{
+  /* Layout: the Aevum logo's ring is the roadmap. The star sits in the ring's gap at the version coming next; a reading panel beside it; then the full list, the 1.x grid, Phase 2 and what lies further out. Single dark theme by choice: the logo's night sky. */
+  color-scheme:dark;
+  --night:#0d0b28;
+  --abyss:#08071c;
+  --deep:#15133a;
+  --line:#2c2a62;
+  --faint:#4f4d8a;
+  --silver:#cfd1dc;
+  --text:#eeedf8;
+  --muted:#a7a5ca;
+  --star:#a9d5ff;
+  --f-display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-pixel:"Silkscreen",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--text);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,.bar,footer{position:relative;z-index:1}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+.eyebrow{font:400 12px/1.4 var(--f-pixel);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+a{color:var(--star)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--star);outline-offset:3px}
+
+/* Top bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-block:18px}
+.links{display:flex;gap:10px}
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:600 1.6rem/1 var(--f-display);letter-spacing:.02em}
+.brand img{width:34px;height:34px;border-radius:50%}
+.cta{display:inline-flex;align-items:center;gap:8px;color:var(--night);background:var(--silver);border:1px solid transparent;text-decoration:none;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:10px;white-space:nowrap}
+.cta:hover{background:var(--star)}
+.cta.ghost{color:var(--text);background:transparent;border-color:var(--line)}
+.cta.ghost:hover{color:var(--star);border-color:var(--star);background:transparent}
+@media (max-width:520px){.cta .long{display:none}}
+
+/* Header */
+.top{padding-block:clamp(28px,5vw,60px) 8px;display:grid;gap:14px}
+.top h1{font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.01em}
+.top h1 em{font-style:italic;color:var(--star)}
+.lede{color:var(--muted);max-width:62ch;font-size:1.05rem}
+
+/* Hero: ring and panel */
+.hero{display:grid;gap:clamp(24px,4vw,56px);align-items:center;padding-block:12px 40px}
+.hero>*{min-width:0}
+@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}}
+.ring-wrap{position:relative;width:min(100%,660px);aspect-ratio:1;margin-inline:auto;container-type:inline-size}
+#ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arc-done{fill:none;stroke:var(--silver);stroke-width:7;stroke-linecap:round}
+.arc-next{fill:none;stroke:var(--faint);stroke-width:2.5;stroke-dasharray:1 11;stroke-linecap:round}
+.comet{fill:none;stroke:var(--star);stroke-linecap:round}
+.comet.glowline{stroke-width:14;opacity:.22}
+.comet.coreline{stroke-width:4}
+.node{cursor:pointer;outline:none}
+.node .hit{fill:transparent}
+.node .halo{fill:none;stroke:var(--star);stroke-width:1.6;opacity:0;transition:opacity .2s}
+.node.sel .halo,.node:focus-visible .halo{opacity:1}
+.node:hover .halo{opacity:.55}
+.node.released .dot{fill:var(--silver);stroke:var(--night);stroke-width:2.5}
+.node.planned .dot{fill:var(--night);stroke:var(--faint);stroke-width:2.2}
+.node.planned:hover .dot,.node.planned.sel .dot{stroke:var(--star)}
+.node .outer{fill:none;stroke:var(--faint);stroke-width:1.4}
+.node .star-core{fill:#fff}
+.glow{transform-box:fill-box;transform-origin:center;animation:twinkle 5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.82;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+.lbl{cursor:pointer}
+.lv{font-family:var(--f-pixel);font-size:16px;fill:var(--muted);letter-spacing:.04em}
+.lt{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:23px;fill:var(--muted)}
+.lbl.released .lv{fill:var(--silver)}
+.lbl.released .lt{fill:var(--text)}
+.lbl.built .lv,.lbl.built .lt{fill:var(--star)}
+.lbl.sel .lv,.lbl.sel .lt{fill:var(--star)}
+@media (max-width:640px){.lt{display:none}.lv{font-size:25px}}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;text-align:center;pointer-events:none;display:grid;gap:.5cqw}
+.core .eyebrow{font-size:max(9px,2cqw)}
+.core-big{font:500 max(30px,11.5cqw)/1 var(--f-display);color:var(--text)}
+.core-big i{font-style:italic;color:var(--muted);font-size:.55em;padding-inline:.15em}
+.core-sub{font-size:max(11px,2.4cqw);line-height:1.35;color:var(--muted)}
+.core-now{margin-top:1.4cqw;font-size:max(11px,2.4cqw);line-height:1.3;font-weight:600;color:var(--star)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:14px;color:var(--muted);font-size:.85rem}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+
+/* Status markers, shared by legend, panel and list */
+.mk{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.mk.released{background:var(--silver)}
+.mk.built{background:#fff;box-shadow:0 0 8px 3px rgb(169 213 255 / .75)}
+.mk.planned{background:var(--night);border:2px solid var(--faint)}
+.mk.patch{width:8px;height:8px}
+.mk.final{box-shadow:0 0 0 3px var(--night),0 0 0 4.5px var(--faint)}
+
+/* Panel */
+.panel{background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,30px);display:grid;gap:16px}
+.p-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.p-ver{font:400 15px/1 var(--f-pixel);color:var(--silver);letter-spacing:.05em}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.released{color:var(--silver)}
+.chip.built{color:var(--star);border-color:rgb(169 213 255 / .45)}
+.p-theme{font-size:clamp(2.2rem,4vw,3rem)}
+.bul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.bul li{position:relative;padding-left:20px}
+.bul li::before{content:"";position:absolute;left:3px;top:.68em;width:6px;height:6px;background:var(--faint);transform:rotate(45deg)}
+.note{color:var(--muted);font-size:.92rem;border-left:2px solid var(--line);padding-left:12px}
+.p-nav{display:flex;justify-content:space-between;gap:12px;padding-top:6px}
+.p-nav button{color:var(--text);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font:400 13px/1 var(--f-pixel);letter-spacing:.04em}
+.p-nav button:hover:not(:disabled){border-color:var(--star);color:var(--star)}
+.p-nav button:disabled{opacity:.35;cursor:default}
+.p-link{font-size:.88rem}
+
+/* Sections */
+section{padding-block:clamp(48px,7vw,88px)}
+.sec-head{display:grid;gap:10px;margin-bottom:32px;max-width:70ch}
+.sec-head h2{font-size:clamp(2.1rem,4.5vw,3.2rem)}
+.sec-head p{color:var(--muted)}
+
+/* Timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl-item{position:relative;display:grid;grid-template-columns:28px 170px minmax(0,1fr);gap:6px 22px;padding-block:26px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.tl-item::before{content:"";position:absolute;left:13px;top:0;bottom:0;border-left:2px solid var(--silver)}
+.tl-item.planned::before{border-left:2px dashed var(--faint)}
+.tl-item.built::before{border-left-color:var(--star)}
+.tl-item:first-child::before{top:34px}
+.tl-item:last-child::before{bottom:auto;height:34px}
+.tl-item>.mk{position:relative;justify-self:center;margin-top:9px}
+.tl-v{display:grid;gap:6px;align-content:start}
+.ver{font:400 15px/1.2 var(--f-pixel);letter-spacing:.05em;color:var(--silver)}
+.tl-item.planned .ver{color:var(--muted)}
+.tl-item.built .ver{color:var(--star)}
+.st{font-size:.85rem;color:var(--muted)}
+.tl-item.built .st{color:var(--star)}
+.tl-c{display:grid;gap:14px;min-width:0}
+.tl-c h3{font-size:clamp(1.7rem,3vw,2.2rem)}
+@media (min-width:900px){.tl-c .bul{display:block;column-count:2;column-gap:36px}.tl-c .bul li{break-inside:avoid;margin-bottom:7px}}
+@media (max-width:700px){.tl-item{grid-template-columns:28px minmax(0,1fr);gap:8px 16px}.tl-v,.tl-c{grid-column:2}.tl-item>.mk{grid-row:1}}
+
+/* Reasons */
+.why{display:grid;gap:30px 40px}
+@media (min-width:620px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.why{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.why div{display:grid;gap:8px;align-content:start;border-top:1px solid var(--line);padding-top:16px}
+.why h3{font-size:1.55rem}
+.why p{color:var(--muted)}
+
+/* 1.x grid */
+.xgrid{display:grid;gap:34px 40px}
+@media (min-width:760px){.xgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.xgrid article{display:grid;gap:8px;align-content:start;border-top:1px solid var(--line);padding-top:16px}
+.xgrid h3{font-size:1.7rem}
+.xgrid p{color:var(--muted)}
+.xgrid .ver{color:var(--muted)}
+
+/* Echoes and further out */
+.echoes{background:linear-gradient(180deg,var(--night),var(--abyss) 18%,var(--abyss) 82%,var(--night))}
+.echo-title{font:italic 500 clamp(3.6rem,11vw,7.5rem)/.95 var(--f-display);color:var(--text);text-shadow:.3em 0 0 rgb(169 213 255 / .13),.6em 0 0 rgb(169 213 255 / .06);margin:6px 0 18px}
+.echoes .lede{margin-bottom:28px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.93rem;background:rgb(21 19 58 / .55)}
+.chips.dim li{color:var(--muted);background:transparent}
+.open-line{margin-top:24px;color:var(--muted);font-size:.92rem}
+
+footer{padding-block:40px 64px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:grid;gap:8px}
+
+@media (prefers-reduced-motion:reduce){.glow{animation:none}.node .halo{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav class="wrap bar" aria-label="Aevum">
+  <a class="brand" href="./"><img src="favicon.png" alt="" width="34" height="34">Aevum</a>
+  <div class="links">
+    <a class="cta ghost" href="https://discord.gg/jzTcpjGDZt">Discord</a>
+    <a class="cta" href="https://www.curseforge.com/minecraft/mc-mods/aevum">Download<span class="long"> on CurseForge</span></a>
+  </div>
+</nav>
+
+<main>
+  <header class="wrap top">
+    <p class="eyebrow">Roadmap · Updated 27 Nov 2026</p>
+    <h1>The ring closes at <em>1.0.0</em></h1>
+    <p class="lede">Aevum is a magic mod for Minecraft. Awaken a sense for mana, move it through your body, form circles in your inner world and shape your own spells. This is every version on the way to 1.0.0, in the order it ships. Pick a point on the ring to read what it adds.</p>
+  </header>
+
+  <div class="wrap hero">
+    <div>
+      <div class="ring-wrap">
+        <svg id="ring" viewBox="0 0 820 820" role="group" aria-label="The roadmap to 1.0.0 as a ring. Use the arrow keys to move between versions."></svg>
+        <div class="core" aria-hidden="true">
+          <p class="eyebrow">Phase 1 · Awakening</p>
+          <div class="core-big"><span id="nOut">6</span><i>of</i><span id="nAll">13</span></div>
+          <p class="core-sub">versions out on the way to 1.0.0</p>
+          <p class="core-now" id="coreNow">✦ Magic Reborn is next</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="mk released"></i>Released</span>
+        <span><i class="mk built"></i>Coming next</span>
+        <span><i class="mk planned"></i>Planned</span>
+        <span><i class="mk planned patch"></i>Patch</span>
+      </div>
+    </div>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="p-top">
+        <span class="p-ver" id="pVer"></span>
+        <span class="chip" id="pChip"></span>
+      </div>
+      <h2 class="p-theme" id="pTheme"></h2>
+      <ul class="bul" id="pItems"></ul>
+      <p class="note" id="pNote" hidden></p>
+      <a class="p-link" id="pLink" href="#v-0-5-0">Find it in the full list</a>
+      <div class="p-nav">
+        <button type="button" id="prev"></button>
+        <button type="button" id="next"></button>
+      </div>
+    </aside>
+  </div>
+
+  <section id="list">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Phase 1 · Awakening</p>
+        <h2>Up to 1.0.0</h2>
+        <p>Nine themes lead to 1.0.0, the complete mana system with the four Primal elements and the waking-up story. Theme names are working names, and plans can change along the way.</p>
+      </div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The reasoning</p>
+        <h2>Why this order</h2>
+      </div>
+      <div class="why" id="why"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Still Phase 1 · order may change</p>
+        <h2>After 1.0.0</h2>
+        <p>Each school brings its early effects only. Its later steps and its cosmic peak, entered at circle tier 4 to 5, come in later phases.</p>
+      </div>
+      <div class="xgrid" id="xgrid"></div>
+    </div>
+  </section>
+
+  <section class="echoes">
+    <div class="wrap">
+      <p class="eyebrow">Phase 2</p>
+      <p class="echo-title">Echoes</p>
+      <p class="lede">After Phase 1's oddly familiar hints, the world's past starts to answer back. From Phase 2 on, updates are built ahead and released on a schedule.</p>
+      <ul class="chips" id="chips"></ul>
+      <p class="open-line">Which version number starts Phase 2 is not set yet.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Past Phase 1 · beyond circle tier 3</p>
+        <h2>Further out</h2>
+      </div>
+      <ul class="chips dim" id="beyond"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Aevum is a magic mod for Minecraft: Java Edition on NeoForge 26.1.2. <a href="https://www.curseforge.com/minecraft/mc-mods/aevum">Download it on CurseForge</a> and <a href="https://discord.gg/jzTcpjGDZt">join the Discord</a>.</p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+
+<script>
+const P1=[
+  {v:"0.0.1",theme:"Awakening",status:"released",date:"2026-11-12",items:["The mana pool, and learning to use it","Sense and Mana Sight","Crystal lodes","Pressure and circulation","Orbs and the first spell creator","The visual styles"]},
+  {v:"0.0.2",theme:"Awakening",status:"released",date:"2026-11-16",items:["The spell wheel","The menu hub and the HUD","The Ring and talent","The inner world and circles","The baseline's numbers","Casting beyond your mana"]},
+  {v:"0.1.0",theme:"Shapes",status:"released",date:"2026-11-18",items:["The re-designed spell creator","Five more basic shapes, and how each hits","The addons Physical, Spin and Explode","The shape workshop with composites and recipes","Materialize and made things","Shader packs (Iris)"]},
+  {v:"0.2.0",theme:"Presence",status:"released",date:"2026-11-19",items:["The aura round","Poses that survive animation mods","Concealment and the name tag toggle","Fortitude: casting on the move, more wheel slots","The Mana Sight entity filter","Fragile blocks shatter under pressure, and the pressure heartbeat","Bosses hold their mana aura in"]},
+  {v:"0.3.0",theme:"Journal",status:"released",date:"2026-11-22",items:["Journal pages that grow with discovery, each with a Wiki side","Thoughts that feel oddly familiar","The Mastery page in full","Bind and Link, with the 3D shape workshop","Mark all read"]},
+  {v:"0.4.0",theme:"Breath",status:"released",date:"2026-11-26",items:["Breathing methods","Circulation patterns, preview, failure and lap time","Sitting down, and the inner world's star sky","Mana deviation, and seeing circulated mana","Breathing methods found in villages","The action menu: the throw's flight path, holding your breath","Sense's own actions: Analyze, passive warnings, mana trails","Picking several parts, share codes and Blockbench both ways"]},
+  {v:"0.5.0",theme:"Magic Reborn",status:"built",items:["Casting by hand: every spell is one sentence of signs, all known from the start","It takes the place of today's spell creator","Circles drawn by hand in a book you carry, read and answered","Ready-made circles on scrolls and floors","The dead mage's cave, with the first clues","Chants of whole sentences, paid in part by the land"],note:"One big update that remakes how magic works."},
+  {v:"0.5.5",theme:"Patch",ring:"patch",patch:true,status:"planned",items:["Breathing methods re-visited"]},
+  {v:"0.6.0",theme:"Elements",status:"planned",items:["Fire, Water, Air and Earth spells","An element given to a spell once you see the colors","Element infusion and element circles","The inner world's look by affinity","Dual casting","The Disperse mist and the Beam addon","Spell temperature, capped by element mastery","Each element's sheet, with its emotion"],note:"Planned before Magic Reborn, so the details may change to fit the new way of casting."},
+  {v:"0.7.0",theme:"Mana places",status:"planned",items:["Hidden density pockets, and each biome's own mana","Temperature survival: burning in heat, freezing in cold","Four Grand Magic Regions, each dense in one element, needing mana skin","Building a mana place","The ring forest, 25,000 blocks from spawn"]},
+  {v:"0.8.0",theme:"Physique",status:"planned",items:["Body stats: health, toughness, speed, attack, a stamina bar, healing","Body skills, the dash and the flash step first","Exercises and their mini-games","Fatigue and rest, protein food, body weight","Staying awake weighs on Fortitude"]},
+  {v:"0.9.0",theme:"Origins",status:"planned",items:["The character creator","A true name, chosen once and kept secret","A race: five so far, each paying for its edge","1 to 3 traits at spawn","A starting age from 12, and the age clock"]},
+  {v:"1.0.0",theme:"The complete mana system",ring:"",final:true,status:"planned",items:["Polish, and what the mana system still lacks","The Story ribbon","The mod leaves alpha"]}
+];
+const P1X=[
+  {v:"1.1.0",theme:"Runes",text:"Imbuing items and the rune formula for forming a ring. Most of Runes went into Magic Reborn."},
+  {v:"1.2.0",theme:"Body",text:"Restoration, healing by element. Reinforcement: coating weapons and armor, buffs on allies."},
+  {v:"1.3.0",theme:"Aura",text:"Will, and Aura, the fighters' power with its own bar. Weight training, the Condition tab, and age's effects on the body and Will."},
+  {v:"1.4.0",theme:"Together",text:"Playing together and teaching, force awakening by pressure, spells in books, the counter flow, draining the mana of the unaware."},
+  {v:"1.5.0",theme:"Shaping",text:"Conjuration beyond Materialize: walls, bridges, a chain round a target, a beam made real. Alteration: telekinesis, flight, reshaping terrain."},
+  {v:"1.6.0",theme:"Wild",text:"Mobs gather mana and evolve, the ring forest's beasts among them. Active pressure from strong mobs. The vanilla bosses' second stage."},
+  {v:"1.7.0",theme:"Mind and Illusion",text:"Decoys, invisibility and a faked aura color. Telepathy, charm and fear, the inner-world invasion."},
+  {v:"1.8.0",theme:"Hexes and Wards",text:"Hexes and lasting curses, some needing a target's true name. Dispelling, absorbing mana, wards and marks."},
+  {v:"1.9.0",theme:"Space and Time",text:"Teleporting, the orb blink first. Time's early uses: a faster furnace, crops, brewing."}
+];
+const WHY=[
+  ["Magic Reborn before Elements","Elements are words in the new sentence. Building them on the old spell creator first would mean building them twice."],
+  ["Big changes before 1.0.0","After 1.0.0, old worlds must keep working. A race picked at the start, rewritten body stats and newly generated places would leave older worlds behind, so they come first. Until then, an update may break old worlds."],
+  ["Physique before Origins","Traits and races are designed after the stats, and a race pays for its edge in them. The stats are also too big to share an update."],
+  ["Each theme after what it needs","Dual casting joins two elements. Restoration heals by element. Mind is resisted by Fortitude and Will. A curse can need a true name."],
+  ["The Journal came early","From 0.3.0 on, every theme writes its own journal pages and thoughts."],
+  ["Sharing shapes came early","Share codes let players post their designs and build interest well before 1.0.0."]
+];
+const ECHOES=["Spirits and pacts, with the Summoning school","Sanity","Divination","Necromancy","Dragon tongue","Talking to the ender dragon, and your standing with it","The land beyond the forest ring","Ruins, structures and dungeons","Mana crystals as world content: wand, measuring device, potions, elixirs"];
+const BEYOND=["Compound and Cosmic tier elements","The schools' cosmic peaks","Divinity","Reincarnation, old age and dying of it","Using Aura and mana together","Seeing others' rings, and talent's names","Circle tier 9 without a cap","Magic Reborn's highest spells: gates, grey land, circles made of circles"];
+
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=d=>{const [y,m,dd]=d.split("-").map(Number);return dd+" "+MONTHS[m-1]+" "+y;};
+const statusText=p=>p.status==="released"?"Released "+fmt(p.date):p.status==="built"?"Coming next":"Planned";
+const vid=v=>"v-"+v.replace(/\./g,"-");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mkClass=p=>"mk "+p.status+(p.patch?" patch":"")+(p.final?" final":"");
+
+/* Counts in the ring's centre */
+const nOut=P1.filter(p=>p.status==="released").length;
+$("nOut").textContent=nOut;$("nAll").textContent=P1.length;
+const nextOne=P1.find(p=>p.status==="built");
+$("coreNow").textContent=nextOne?"✦ "+nextOne.theme+" is next":"";
+
+/* The ring */
+const NS="http://www.w3.org/2000/svg";
+const svg=$("ring");
+const make=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+const C=410,R=250,N=P1.length,STEP=360/N,GAP=10;
+let starIdx=P1.findIndex(p=>p.status==="built");
+if(starIdx<0)starIdx=P1.findIndex(p=>p.status==="planned");
+const STAR_ANG=-50;
+const ang=i=>STAR_ANG+(i-starIdx)*STEP;
+const pt=(a,r)=>{const t=a*Math.PI/180;return [C+r*Math.cos(t),C+r*Math.sin(t)];};
+const arcD=(a0,a1,r)=>{const [x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return "M"+x0.toFixed(1)+" "+y0.toFixed(1)+"A"+r+" "+r+" 0 "+((a1-a0)>180?1:0)+" 1 "+x1.toFixed(1)+" "+y1.toFixed(1);};
+
+const defs=make("defs",{},svg);
+const rg=make("radialGradient",{id:"glowGrad"},defs);
+[["0%","#ffffff",1],["16%","#d9ecff",.95],["40%","#8fc2ff",.32],["100%","#6aa6ff",0]].forEach(([o,c,a])=>make("stop",{offset:o,"stop-color":c,"stop-opacity":a},rg));
+
+const doneD=arcD(ang(0),STAR_ANG-GAP,R);
+make("path",{d:arcD(STAR_ANG+GAP,ang(0)+360,R),class:"arc-next"},svg);
+make("path",{d:doneD,class:"arc-done"},svg);
+const cometGlow=make("path",{d:doneD,class:"comet glowline"},svg);
+const cometCore=make("path",{d:doneD,class:"comet coreline"},svg);
+
+const labelsG=make("g",{},svg);
+const nodesG=make("g",{},svg);
+const nodes=[],labels=[];
+let glowEl=null;
+
+P1.forEach((p,i)=>{
+  const a=ang(i),[x,y]=pt(a,R),star=i===starIdx&&p.status==="built";
+  const g=make("g",{class:"node "+p.status,tabindex:0,role:"button","aria-label":p.v+" "+p.theme+", "+statusText(p),transform:"translate("+x.toFixed(1)+" "+y.toFixed(1)+")"},nodesG);
+  make("circle",{r:24,class:"hit"},g);
+  make("circle",{r:star?18:16,class:"halo"},g);
+  if(star){glowEl=make("circle",{r:46,fill:"url(#glowGrad)",class:"glow"},g);make("circle",{r:6.5,class:"star-core"},g);}
+  else{if(p.final)make("circle",{r:12,class:"outer"},g);make("circle",{r:p.patch?5:(p.status==="released"?9:7),class:"dot"},g);}
+  g.addEventListener("click",()=>select(i));
+  g.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();select(Math.min(N-1,i+1),true);}
+    else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();select(Math.max(0,i-1),true);}
+    else if(e.key==="Enter"||e.key===" "){e.preventDefault();select(i);}
+  });
+  nodes.push(g);
+
+  const lr=R+(star?56:32),[lx,ly]=pt(a,lr),c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);
+  const anchor=c>.35?"start":c<-.35?"end":"middle";
+  let vy,ty;
+  if(s<-.45){vy=ly;ty=ly-26;}else if(s>.45){vy=ly+14;ty=ly+40;}else{vy=ly-2;ty=ly+24;}
+  const lg=make("g",{class:"lbl "+p.status,"aria-hidden":"true"},labelsG);
+  const tv=make("text",{x:lx.toFixed(1),y:vy.toFixed(1),"text-anchor":anchor,class:"lv"},lg);tv.textContent=p.v;
+  const ringName=p.ring!==undefined?p.ring:p.theme;
+  if(ringName){const tt=make("text",{x:lx.toFixed(1),y:ty.toFixed(1),"text-anchor":anchor,class:"lt"},lg);tt.textContent=ringName;}
+  lg.addEventListener("click",()=>select(i));
+  labels.push(lg);
+});
+
+/* The panel */
+let sel=starIdx;
+function select(i,focus){
+  sel=i;const p=P1[i];
+  nodes.forEach((n,k)=>{n.classList.toggle("sel",k===i);n.setAttribute("aria-pressed",k===i?"true":"false");});
+  labels.forEach((l,k)=>l.classList.toggle("sel",k===i));
+  if(focus)nodes[i].focus();
+  $("pVer").textContent=p.v;
+  const chip=$("pChip");chip.className="chip "+p.status;
+  chip.innerHTML='<i class="'+mkClass(p)+'"></i>'+esc(statusText(p));
+  $("pTheme").textContent=p.theme;
+  $("pItems").innerHTML=p.items.map(t=>"<li>"+esc(t)+"</li>").join("");
+  const note=$("pNote");note.hidden=!p.note;note.textContent=p.note||"";
+  $("pLink").href="#"+vid(p.v);
+  const prev=$("prev"),next=$("next");
+  prev.disabled=i===0;next.disabled=i===N-1;
+  prev.textContent=i>0?"← "+P1[i-1].v:"← start";
+  next.textContent=i<N-1?P1[i+1].v+" →":"end →";
+}
+$("prev").addEventListener("click",()=>{if(sel>0)select(sel-1);});
+$("next").addEventListener("click",()=>{if(sel<N-1)select(sel+1);});
+select(sel);
+
+/* The full list */
+$("tl").innerHTML=P1.map(p=>
+  '<li class="tl-item '+p.status+'" id="'+vid(p.v)+'">'+
+  '<i class="'+mkClass(p)+'" aria-hidden="true"></i>'+
+  '<div class="tl-v"><span class="ver">'+esc(p.v)+'</span><span class="st">'+esc(statusText(p))+'</span></div>'+
+  '<div class="tl-c"><h3>'+esc(p.theme)+'</h3>'+
+  '<ul class="bul">'+p.items.map(t=>"<li>"+esc(t)+"</li>").join("")+'</ul>'+
+  (p.note?'<p class="note">'+esc(p.note)+'</p>':'')+'</div></li>'
+).join("");
+
+$("why").innerHTML=WHY.map(([h,t])=>"<div><h3>"+esc(h)+"</h3><p>"+esc(t)+"</p></div>").join("");
+$("xgrid").innerHTML=P1X.map(x=>'<article><span class="ver">'+esc(x.v)+'</span><h3>'+esc(x.theme)+'</h3><p>'+esc(x.text)+'</p></article>').join("");
+$("chips").innerHTML=ECHOES.map(t=>"<li>"+esc(t)+"</li>").join("");
+$("beyond").innerHTML=BEYOND.map(t=>"<li>"+esc(t)+"</li>").join("");
+
+/* One pass of mana along the finished arc, then the star flares */
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const L=cometCore.getTotalLength();
+[cometGlow,cometCore].forEach(e=>{e.style.strokeDasharray="70 "+(L+300);e.style.strokeDashoffset="70";});
+if(!reduce&&cometCore.animate){
+  const opts={duration:2400,delay:450,easing:"cubic-bezier(.45,0,.25,1)",fill:"forwards"};
+  cometGlow.animate([{strokeDashoffset:70},{strokeDashoffset:-L}],opts);
+  const run=cometCore.animate([{strokeDashoffset:70},{strokeDashoffset:-L}],opts);
+  run.finished.then(()=>{if(glowEl&&glowEl.animate)glowEl.animate([{transform:"scale(1)"},{transform:"scale(1.45)"},{transform:"scale(1)"}],{duration:900,easing:"ease-out"});}).catch(()=>{});
+}
+
+/* A still, faint star field behind everything */
+const sky=$("sky"),ctx=sky.getContext("2d");
+function drawSky(){
+  const dpr=Math.min(window.devicePixelRatio||1,2),w=window.innerWidth,h=window.innerHeight;
+  sky.width=w*dpr;sky.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  let seed=27112026;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const n=Math.round(w*h/7000);
+  for(let k=0;k<n;k++){
+    const x=rnd()*w,y=rnd()*h,r=.35+rnd()*rnd()*1.3,a=.12+rnd()*.45,blue=rnd()<.3;
+    ctx.fillStyle=blue?"rgba(169,213,255,"+a+")":"rgba(236,236,255,"+a+")";
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+}
+drawSky();
+let skyT;window.addEventListener("resize",()=>{clearTimeout(skyT);skyT=setTimeout(drawSky,150);});
+</script>
+</body>
+</html>
