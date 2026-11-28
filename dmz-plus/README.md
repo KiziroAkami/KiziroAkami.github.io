@@ -24,7 +24,7 @@ A new feature's page goes in its own folder (`/instant-transmission/`, `/age/`, 
 
 - `assets/pixel.js`: the seeded random numbers and `pixelSprite`, loaded first by every page.
 - `assets/data.js`: the features and the space roadmap, loaded second.
-- `assets/case.js` and `assets/case.css`: the capsule case on every page. The capsules, the puff when one pops, the smoke that carries you from one page to the next (a flag in `sessionStorage` tells the next page to clear it; a short script in each page's `<head>` covers the page until then, for at most 1.5 s), and the case that drops down from the bar on a feature's page. With reduced motion there is no smoke; the page just loads.
+- `assets/case.js` and `assets/case.css`: the capsule case on every page. The capsules, the puff when one pops, the smoke that carries you from one page to the next (a flag in `sessionStorage` tells the next page to clear it; when the flag says `light`, set by the dragon balls on kiziro.com, the page clears a plain white cover with no puffs; a short script in each page's `<head>` covers the page until then, for at most 1.5 s), and the case that drops down from the bar on a feature's page. With reduced motion there is no smoke; the page just loads.
 - `assets/fonts/`: Fredoka, Rubik and Silkscreen, served from this site so that no visitor's browser contacts Google. Every page links `assets/fonts/fonts.css`; never link Google Fonts directly. To change the fonts, re-run `python3 -I tools/get_fonts.py fonts.css "<the css2 query>"` with the full query (it is written at the top of `fonts.css`). The fonts' licences (OFL) are kept beside them.
 - `.nojekyll` makes GitHub Pages serve the files as they are.
 

@@ -1,0 +1,60 @@
+/* kiziro.com click effects: each mod tile opens its site with that mod's own moment. */
+
+/* DragonMineZ Plus: the dragon balls. */
+.fx { position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
+
+/* The dragon balls: dusk falls, the balls arrive one by one, glow, and their light fills the screen. */
+.balls { background: rgba(5, 10, 28, 0); animation: dusk 0.5s ease-out forwards; }
+@keyframes dusk { to { background: rgba(5, 10, 28, 0.86); } }
+.ball-ring { position: absolute; inset: 0; }
+.ball { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; image-rendering: pixelated; transform: scale(0); filter: drop-shadow(0 0 0 rgba(255, 179, 71, 0));
+  animation: ball-in 0.32s cubic-bezier(0.3, 1.6, 0.5, 1) forwards, ball-glow 0.45s ease-in-out 1.05s infinite alternate;
+  animation-delay: calc(var(--i) * 110ms + 150ms), 1.05s; }
+@keyframes ball-in { to { transform: scale(1); } }
+@keyframes ball-glow { from { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 179, 71, 0.7)); } to { transform: scale(1.08); filter: drop-shadow(0 0 22px rgba(255, 212, 58, 1)); } }
+.flash { position: absolute; inset: 0; background: #F4F7FF; clip-path: circle(0 at var(--x) var(--y)); animation: flash-fill 0.45s ease-in 1.45s forwards; }
+@keyframes flash-fill { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx { display: none; }
+}
+
+/* Aevum: the night of its site fills the screen from the tile, and a circle of mana is drawn on it.
+   Colours are the game's for a circle of plain mana: lines #BFE6FF, glow #3F7FFF (MagicCircles.java, raw.json). */
+.aevum {
+  display: grid;
+  place-items: center;
+  background: var(--aevum-night);
+  clip-path: circle(0 at var(--x) var(--y));
+  animation: night-fill 0.45s ease-in forwards;
+}
+@keyframes night-fill { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
+
+.mc {
+  width: min(84vmin, 660px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 1.5px rgba(63, 127, 255, 0.9)) drop-shadow(0 0 8px rgba(63, 127, 255, 0.45));
+}
+.mc-line { fill: none; stroke: #BFE6FF; stroke-linecap: round; stroke-linejoin: round; }
+.mc-ink, .mc-wash { fill: #BFE6FF; }
+
+/* drawn: each mark draws itself at its moment (--t) over its time (--d) */
+.mc-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mc-draw var(--d) linear var(--t) forwards; }
+@keyframes mc-draw { to { stroke-dashoffset: 0; } }
+.mc-show { opacity: 0; animation: mc-show 0.16s ease-out var(--t) forwards; }
+@keyframes mc-show { to { opacity: 1; } }
+.mc-wash.mc-show { animation-name: mc-wash; animation-duration: 0.3s; }
+@keyframes mc-wash { to { opacity: 0.1; } }
+/* the closing ring's notches: a hole in the ring, then filled as mana flows in */
+.mc-notch { fill: var(--aevum-night); stroke: #BFE6FF; }
+.mc-notch.mc-show { animation: mc-show 0.16s ease-out var(--t) forwards, mc-fill 0.2s ease-out var(--fill) forwards; }
+@keyframes mc-fill { to { fill: #BFE6FF; } }
+
+/* cast: the circle grows 12% while it fades, as a cast circle does in the game */
+.aevum.cast .mc { animation: mc-cast 0.42s ease-out forwards; }
+@keyframes mc-cast { to { transform: scale(1.12); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aevum { display: none; }
+}

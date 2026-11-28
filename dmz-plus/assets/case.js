@@ -1,6 +1,7 @@
 // The capsule case, shared by every page. It draws the capsules, pops them, and turns the page into the feature
 // inside: smoke bursts out of the capsule and fills the screen, the feature's page loads, and the smoke clears.
 // On a feature's own page it also fills the case that drops down from the bar, so you can switch features.
+// Coming from kiziro.com's dragon balls, the page starts under their white light, which simply fades.
 // Needs pixel.js and data.js first. Each page's <body> says where the site's root is (data-base) and, on a
 // feature's page, which capsule it is (data-feature).
 (function () {
@@ -89,11 +90,11 @@
     b.appendChild(p); p.addEventListener("animationend", () => p.remove());
   }
 
-  function smoke(x, y, clearing) {
+  function smoke(x, y, clearing, bare) {
     const s = document.createElement("div");
     s.className = "smoke" + (clearing ? " clearing" : "");
     s.style.setProperty("--x", x + "px"); s.style.setProperty("--y", y + "px");
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < (bare ? 0 : 12); i++) {
       const a = (i / 12) * Math.PI * 2, d = 30 + (i % 3) * 18;
       const p = new Image(); p.className = "smoke-puff"; p.alt = ""; p.src = POOF;
       p.style.left = x + "px"; p.style.top = y + "px";
@@ -117,11 +118,11 @@
     setTimeout(() => { location.href = url; }, 600);
   }
 
-  // Arriving through a capsule: the smoke clears to show the page.
-  let arriving = false;
-  try { arriving = sessionStorage.getItem("dmzplus-arrive") === "1"; sessionStorage.removeItem("dmzplus-arrive"); } catch (e) { /* no storage */ }
+  // Arriving through a capsule: the smoke clears to show the page. From the hub's dragon balls ("light"), their light fades.
+  let arriving = null;
+  try { arriving = sessionStorage.getItem("dmzplus-arrive"); sessionStorage.removeItem("dmzplus-arrive"); } catch (e) { /* no storage */ }
   if (arriving && !still.matches) {
-    const s = smoke(innerWidth / 2, innerHeight / 2, true);
+    const s = smoke(innerWidth / 2, innerHeight / 2, true, arriving === "light");
     setTimeout(() => s.remove(), 900);
   }
   document.documentElement.classList.remove("arriving");
