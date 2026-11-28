@@ -1,0 +1,86 @@
+{
+  "_about": "The Saga page: the story so far, told as journal entries (user, 2026-11-27: storytelling, not only the game's own words). Every fact must be one the game holds; the prose around it is the site's. Blocks: 'p' is prose (*italics* allowed); 'quote' pulls exact game lines by language key, with a source label; 'note' pulls one page of the mage's notes by key; 'carving' draws words cut in stone, in the Galactic Alphabet. An entry shows only once every key it names, and every key in 'requires', is in en_us.json at the release tag (tools/build_saga.py), so a later version's story stays off the site until its release. 'found' says where the game shows it, never what it means. Set aside for now (user: 'those dont fit quite yet'): the oddly familiar thoughts (aevum.journal.circulating.note.familiar_clean_lap, aevum.journal.shape.familiar, aevum.journal.rings.note.ring_sealed_2).",
+  "chapters": [
+    {
+      "id": "waking-up",
+      "title": "Waking up",
+      "ribbon": "silver",
+      "entries": [
+        {
+          "id": "the-first-page",
+          "title": "The first page",
+          "found": "The Journal's first page, Waking up, written in your first moments in a world.",
+          "requires": ["aevum.journal.waking_up.note.first_join"],
+          "blocks": [
+            {"p": "I woke in the grass with nothing to go on. No road behind me, no memory of lying down, no idea how long I had been there. The sky was ordinary, and so was the world around me, and somehow that was the strangest part."},
+            {"p": "So I started a book. The first thing I wrote in it was a promise to myself."},
+            {"quote": ["aevum.journal.waking_up.note.first_join"], "source": "The Journal · Waking up"},
+            {"p": "For a while there was little else to write. I walked, I built, I slept. But some days, sitting still, I had the feeling that something was moving just past the edge of what I could feel."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cave",
+      "title": "The cave",
+      "ribbon": "star",
+      "entries": [
+        {
+          "id": "a-red-cross",
+          "title": "A red cross",
+          "found": "A rare Mage's Map in a village chest marks the cave with a red cross. There is one cave a world, in the mountains nearest spawn, on peaks or snowy slopes.",
+          "requires": ["item.aevum.dead_mages_map", "aevum.journal.the_cave.first"],
+          "blocks": [
+            {"p": "The map lay at the bottom of a chest in a village I was only passing through. Old paper, no names, no roads. Only the land around the place where I woke, and a red cross on the mountains nearest to it."},
+            {"p": "I climbed most of a day. Grass gave way to stone and stone to snow, and near the top the rock opened into a cave the wind did not reach. Inside, the air was still and dry. Nobody had been here in a very long time."}
+          ]
+        },
+        {
+          "id": "the-circle-by-the-way-in",
+          "title": "The circle by the way in",
+          "found": "Just inside the cave's mouth. It opens Sense for the first who reads it, once, and is gone.",
+          "requires": ["aevum.journal.the_cave.note.cave_awakened"],
+          "blocks": [
+            {"p": "Just inside, where the daylight still reached, a small circle was cut into the floor. I almost walked past it. Instead I stopped and looked, the way you look at a word you nearly know."},
+            {"quote": ["aevum.journal.the_cave.note.cave_awakened", "aevum.journal.waking_up.note.sense_unlocked"], "source": "The Journal"},
+            {"p": "Mana. It was in the stone under my hands and in the snow outside, in every living thing and in me. The circle had waited a long time for someone. It had one reading in it, and I was the one who read it."}
+          ]
+        },
+        {
+          "id": "half-a-sentence",
+          "title": "Half a sentence",
+          "found": "Alone in the middle of the cave's back wall, in the Galactic Alphabet. It is read by looking at it.",
+          "requires": ["aevum.journal.the_cave.first", "aevum.journal.the_cave.wiki.halves"],
+          "blocks": [
+            {"p": "At the back of the cave, alone in the middle of the wall, someone had cut a single line. The letters were strange, but they did not stay strange for long. I read them by looking at them."},
+            {"carving": "mana take the form of a ball"},
+            {"p": "*Mana, take the form of a ball.* Then the wall is bare. Someone carved this line long ago, and it stops halfway, as if the rest were mine to say."}
+          ]
+        },
+        {
+          "id": "his-notes",
+          "title": "His notes",
+          "found": "On the lectern in the cave: six pages.",
+          "requires": ["aevum.journal.the_cave.wiki.lead", "aevum.cave.notes.page2", "aevum.cave.notes.page3", "aevum.cave.notes.page4"],
+          "blocks": [
+            {"p": "Below the line stood a lectern, and on it a book. A mage died in this cave long ago. What he knew, he cut into its back wall and wrote into this book, and he wrote it for whoever came after him."},
+            {"note": "aevum.cave.notes.page1", "folio": "i"},
+            {"p": "He set it down in the order he had learned it. First you feel it. Then you move it, round and round inside you, until your hands know what mana is. Then you gather it, and it wants to be a ball."},
+            {"note": "aevum.cave.notes.page5", "folio": "v"}
+          ]
+        },
+        {
+          "id": "where-people-built",
+          "title": "Where people built",
+          "found": "Written chants and old circles wait in villages, ruined portals and ancient cities. One find in a hundred is a circle.",
+          "requires": [],
+          "blocks": [
+            {"note": "aevum.cave.notes.page6", "folio": "vi"},
+            {"p": "So I went back down the mountain with half a sentence and a book that was not mine. Others had been here before me. In villages, in the ruins of old portals, in the cities buried deep under the ground, they wrote down what worked for them."},
+            {"p": "I mean to find it. And I mean to keep writing, so I don't lose it again."}
+          ]
+        }
+      ]
+    }
+  ]
+}

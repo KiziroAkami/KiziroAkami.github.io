@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aevum Saga</title>
+<meta name="description" content="The story of Aevum, a magic mod for Minecraft, so far: journal entries, each veiled until you open it.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0b28">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kiziro.com/aevum/saga/">
+<meta property="og:title" content="Aevum Saga">
+<meta property="og:description" content="The story so far of the Minecraft magic mod Aevum, told as a journal.">
+<meta property="og:image" content="https://kiziro.com/aevum/aevum-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/fonts/saga-fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Saga page. Layout: the story so far as numbered journal entries in one reading column on the night sky,
+   chapters hanging from ribbon bookmarks listed in a contents column. One look throughout: the story in the
+   site's serif, the game's own lines on quiet panels of the same night, and words cut into stone where the
+   game carves them. Every entry veiled until opened. Built by tools/build_saga.py from this template:
+   edit here, never saga/index.html. */
+:root{
+  --stone:#2f2e3a;
+  --stone-hi:#4a4958;
+  --carve:#17161e;
+  --prose:#dddbef;
+  --f-sga:"Noto Sans Canadian Aboriginal","Noto Sans Vai","Noto Sans Math","Noto Sans Symbols 2","Apple Symbols",sans-serif;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --ring:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='14' fill='none' stroke='%23cfd1dc' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='77 11' transform='rotate(-24.5 20 20)'/><circle cx='29.9' cy='10.1' r='2.2' fill='%23a9d5ff'/></svg>");
+}
+.rb-silver{--rib:var(--silver)}
+.rb-star{--rib:var(--star)}
+
+.top{padding-block:clamp(28px,5vw,60px) 8px;display:grid;gap:14px}
+.top h1{font-size:clamp(2.8rem,6.5vw,5rem);letter-spacing:-.01em}
+.top h1 em{font-style:italic;color:var(--star)}
+.lede{color:var(--muted);max-width:62ch;font-size:1.05rem}
+
+.saga{display:grid;gap:36px;padding-block:28px 96px}
+.saga>*{min-width:0}
+@media (min-width:980px){.saga{grid-template-columns:250px minmax(0,1fr);gap:72px}}
+
+/* Contents: ribbon bookmarks */
+.toc{align-self:start;display:grid;gap:20px}
+@media (min-width:980px){.toc{position:sticky;top:24px}}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#unveil{background:transparent;color:var(--star);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+#unveil:hover{border-color:var(--star)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc-ch{display:grid;gap:22px}
+.ch-a{display:flex;align-items:flex-start;gap:12px;color:var(--text);text-decoration:none;font:italic 500 1.4rem/1.1 var(--f-display)}
+.ch-a:hover{color:var(--rib)}
+.ch-n{display:block;font:400 10px/1.8 var(--f-pixel);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.rib{flex:none;width:14px;height:38px;background:var(--rib);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);opacity:.9}
+.ch ol{display:grid;gap:2px;margin:10px 0 0 6px;border-left:1px solid var(--line);padding-left:16px}
+.ch ol a{display:flex;gap:10px;align-items:baseline;padding:4px 0;color:var(--muted);text-decoration:none;font-size:.93rem}
+.t-n{flex:none;width:2.2em;font:400 10px/1 var(--f-pixel);letter-spacing:.05em;color:var(--faint)}
+.ch ol a:hover{color:var(--text)}
+.ch ol a.on{color:var(--text)}
+.ch ol a.on .t-n{color:var(--rib)}
+
+/* Chapters and entries */
+.chapter{display:grid;gap:40px;padding-bottom:88px;scroll-margin-top:16px}
+.ch-head{position:relative;display:grid;gap:8px;padding-left:38px}
+.ch-head .rib{position:absolute;left:0;top:-8px;width:20px;height:72px}
+.ch-head h2{font-size:clamp(2.5rem,5vw,3.7rem)}
+.mark{display:block;width:30px;height:30px;margin-left:2px;background:var(--ring) center/contain no-repeat;opacity:.55}
+.entry{display:grid;gap:18px;scroll-margin-top:16px;max-width:760px}
+.e-head{display:grid;gap:6px}
+.e-n{font:400 10px/1.6 var(--f-pixel);letter-spacing:.08em;text-transform:uppercase;color:var(--rib)}
+.e-head h3{font-size:clamp(1.9rem,3.4vw,2.4rem)}
+.found{display:flex;gap:12px;align-items:baseline;color:var(--muted);font-size:.88rem;max-width:68ch}
+.found span{flex:none;font:400 10px/1.6 var(--f-pixel);letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+
+/* The story: prose, the game's lines, words in stone */
+.veil-body{display:grid;gap:22px}
+.prose{font:500 1.32rem/1.72 var(--f-display);color:var(--prose);max-width:62ch}
+.prose em{color:var(--text)}
+.found-text{margin:0;padding:18px 24px;border:1px solid var(--line);border-left:2px solid var(--rib);border-radius:3px 12px 12px 3px;background:linear-gradient(180deg,var(--deep),rgb(21 19 58 / .55));max-width:62ch}
+.found-text blockquote{margin:0;display:grid;gap:8px}
+.found-text p{font:italic 500 1.3rem/1.6 var(--f-display);color:var(--text)}
+.found-text figcaption{margin-top:10px;font:400 10px/1.6 var(--f-pixel);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.stone{margin:6px 0;padding:46px 36px 40px;text-align:center;border-radius:6px;background-color:var(--stone);background-image:var(--grain),radial-gradient(120% 140% at 28% 18%,var(--stone-hi),var(--stone) 58%,#22212b);box-shadow:inset 0 2px 0 rgb(255 255 255 / .07),inset 0 -4px 0 rgb(0 0 0 / .35),0 26px 50px -24px rgb(0 0 0 / .95)}
+.sga{font:400 clamp(1.7rem,4.4vw,2.7rem)/1.5 var(--f-sga);letter-spacing:.14em;color:var(--carve);text-shadow:0 1px 0 rgb(255 255 255 / .17),0 -1px 0 rgb(0 0 0 / .6);overflow-wrap:anywhere}
+.carve-en{margin-top:16px;font:italic 500 1.3rem/1.4 var(--f-display);color:#c4c2d6}
+.cut-gap{display:inline-block;width:3.4em;margin-left:.45em;border-bottom:2px dashed rgb(255 255 255 / .22);vertical-align:.25em}
+.sga .cut-gap{border-color:rgb(0 0 0 / .5);height:.1em}
+
+/* The veil */
+.veil{position:relative}
+.veil-body{transition:filter .7s ease,opacity .7s ease}
+.veil[data-open="false"] .veil-body{filter:blur(9px) saturate(.6);opacity:.7;user-select:none}
+.veil-btn{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:inline-flex;align-items:center;gap:10px;background:rgb(13 11 40 / .88);color:var(--text);border:1px solid var(--rib);border-radius:999px;padding:9px 18px 9px 10px;font-weight:600;font-size:.92rem;cursor:pointer}
+.veil-btn:hover{background:rgb(21 19 58 / .96)}
+.veil[data-open="true"] .veil-btn{display:none}
+.seal{width:24px;height:24px;border-radius:50%;background:var(--ring) center/86% no-repeat,radial-gradient(circle,rgb(169 213 255 / .18),transparent 70%)}
+
+@media (max-width:560px){.prose,.found-text p{font-size:1.2rem}.stone{padding:36px 18px 32px}.found-text{padding:16px 18px}}
+@media (prefers-reduced-motion:reduce){.veil-body{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav class="wrap bar" aria-label="Aevum">
+  <a class="brand" href="../"><img src="../favicon.png" alt="" width="34" height="34">Aevum</a>
+  <div class="nav">
+    <a href="../">Roadmap</a>
+    <a href="../changelog/">Changelog</a>
+    <a href="./" aria-current="page">Saga</a>
+  </div>
+  <div class="links">
+    <a class="cta ghost" href="https://discord.gg/jzTcpjGDZt">Discord</a>
+    <a class="cta" href="https://www.curseforge.com/minecraft/mc-mods/aevum">Download<span class="long"> on CurseForge</span></a>
+  </div>
+</nav>
+
+<main>
+  <header class="wrap top">
+    <p class="eyebrow">Saga · up to {{REF}}</p>
+    <h1>The story so far</h1>
+    <p class="lede">Aevum's story as a player lives it, written as the pages of a journal. Each entry stays veiled until you open it, so nothing reaches you before you want it. More pages come as the story grows.</p>
+  </header>
+
+  <div class="wrap saga">
+    <nav class="toc" aria-label="Contents">
+      <div class="toc-head"><p class="eyebrow">Contents</p><button type="button" id="unveil" aria-pressed="false">Open every entry</button></div>
+      <ol class="toc-ch">
+{{TOC}}
+      </ol>
+    </nav>
+
+    <div>
+{{CHAPTERS}}
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Aevum is a magic mod for Minecraft: Java Edition on NeoForge 26.1.2. <a href="https://www.curseforge.com/minecraft/mc-mods/aevum">Download it on CurseForge</a> and <a href="https://discord.gg/jzTcpjGDZt">join the Discord</a>.</p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+
+<script>
+(function(){
+  const veils=[...document.querySelectorAll(".veil")],all=document.getElementById("unveil");
+  function setOpen(v,open){
+    v.dataset.open=open?"true":"false";
+    const body=v.querySelector(".veil-body");
+    if(open)body.removeAttribute("inert");else body.setAttribute("inert","");
+  }
+  function syncAll(){
+    const every=veils.length>0&&veils.every(v=>v.dataset.open==="true");
+    all.textContent=every?"Veil every entry":"Open every entry";
+    all.setAttribute("aria-pressed",every?"true":"false");
+  }
+  function remember(every){try{localStorage.setItem("aevum-saga-open",every?"1":"0");}catch(e){}}
+  veils.forEach(v=>v.querySelector(".veil-btn").addEventListener("click",()=>{setOpen(v,true);syncAll();}));
+  all.addEventListener("click",()=>{
+    const open=all.getAttribute("aria-pressed")!=="true";
+    veils.forEach(v=>setOpen(v,open));syncAll();remember(open);
+  });
+  let saved=null;try{saved=localStorage.getItem("aevum-saga-open");}catch(e){}
+  if(saved==="1")veils.forEach(v=>setOpen(v,true));
+  /* A link straight to an entry means the reader wants that entry: open it. */
+  function openTarget(){
+    const el=location.hash&&document.getElementById(location.hash.slice(1));
+    const v=el&&el.querySelector&&el.querySelector(".veil");if(v)setOpen(v,true);syncAll();
+  }
+  window.addEventListener("hashchange",openTarget);openTarget();syncAll();
+
+  /* The contents mark the entry being read. */
+  const links=new Map([...document.querySelectorAll(".ch ol a")].map(a=>[a.getAttribute("href").slice(1),a]));
+  const entries=[...document.querySelectorAll(".entry")];
+  if("IntersectionObserver" in window){
+    const seen=new Set();
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id));
+      const first=entries.find(x=>seen.has(x.id))||(window.scrollY<200?entries[0]:null);
+      links.forEach((a,id)=>a.classList.toggle("on",!!first&&id===first.id));
+    },{rootMargin:"-15% 0px -55% 0px"});
+    entries.forEach(x=>io.observe(x));
+  }
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
