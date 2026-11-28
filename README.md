@@ -31,6 +31,6 @@ A new feature's page goes in its own folder (`/instant-transmission/`, `/age/`, 
 
 From this folder: `python3 -m http.server 8000`, then open <http://localhost:8000>. Links between pages are relative, so the site also works under a GitHub Pages project address.
 
-## Going live
+## Where it is served
 
-Not live yet. The repository is private. To publish it with GitHub Pages: make the repository public (or use a paid plan), then in its Settings → Pages choose "Deploy from a branch", branch `main`, folder `/`. A domain can be added later with a `CNAME` file, as the Aevum site does.
+Live at <https://kiziroakami.github.io/dmz-plus-site/>, by GitHub Pages from branch `main`, folder `/` (public since 2026-11-28). Every push to `main` deploys. A domain can be added later with a `CNAME` file, as the Aevum site does.
