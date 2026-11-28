@@ -1,0 +1,149 @@
+// The capsule case, shared by every page. It draws the capsules, pops them, and turns the page into the feature
+// inside: smoke bursts out of the capsule and fills the screen, the feature's page loads, and the smoke clears.
+// On a feature's own page it also fills the case that drops down from the bar, so you can switch features.
+// Needs pixel.js and data.js first. Each page's <body> says where the site's root is (data-base) and, on a
+// feature's page, which capsule it is (data-feature).
+(function () {
+  const base = document.body.dataset.base || "";
+  const here = Number(document.body.dataset.feature || 0);
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const STATUS = { testing: "In testing", sealed: "Sealed" };
+
+  // ---------- one icon per feature ----------
+  const ICONS = {
+    // Space: a square Earth with its little square Moon
+    space: pixelSprite(18, 18, ({ R, P, pick }) => {
+      for (let y = 4; y < 16; y++) for (let x = 2; x < 14; x++) P(x, y, pick(["#2F6FD0", "#2A64C0", "#3478D8"]));
+      R(4, 6, 4, 3, "#3FA34D"); R(5, 9, 3, 2, "#3FA34D"); R(9, 11, 3, 3, "#3FA34D"); R(10, 6, 2, 2, "#3FA34D");
+      R(2, 4, 12, 1, "#6FA0E8");
+      R(14, 1, 3, 3, "#D3D6DD"); P(15, 2, "#A9AEB9");
+    }),
+    // Age: an hourglass
+    age: pixelSprite(18, 18, ({ R, P }) => {
+      R(3, 1, 12, 2, "#8A5A2B"); R(3, 15, 12, 2, "#8A5A2B");
+      for (let i = 0; i < 6; i++) { R(4 + i, 3 + i, 10 - 2 * i, 1, "#CFE6FF"); R(4 + i, 14 - i, 10 - 2 * i, 1, "#CFE6FF"); }
+      R(6, 5, 6, 1, "#F3C96A"); R(7, 6, 4, 1, "#F3C96A"); R(8, 7, 2, 1, "#F3C96A");
+      P(8, 9, "#F3C96A"); P(9, 10, "#F3C96A"); R(6, 13, 6, 1, "#F3C96A"); R(5, 14, 8, 1, "#F3C96A"); R(7, 12, 4, 1, "#F3C96A");
+    }),
+    // Story: an open book
+    story: pixelSprite(18, 18, ({ R, P }) => {
+      R(1, 4, 16, 11, "#B02A22");
+      R(2, 3, 7, 11, "#FBF8F0"); R(9, 3, 7, 11, "#FBF8F0"); R(8, 3, 2, 12, "#E2DCCB");
+      for (let y = 5; y <= 11; y += 2) { R(3, y, 5, 1, "#8C8676"); R(10, y, 5, 1, "#8C8676"); }
+      P(12, 11, "#FBF8F0"); P(13, 11, "#FBF8F0");
+    }),
+    // Instant Transmission: a figure, hand to the forehead, breaking up into vertical streaks as it goes
+    teleport: pixelSprite(18, 18, ({ P, R, D, pick }) => {
+      D(9, 4, 2.6, "#3E2A78"); R(6, 7, 7, 10, "#3E2A78"); R(12, 3, 2, 5, "#3E2A78"); R(11, 3, 2, 1, "#3E2A78");
+      [1, 3, 5, 6, 8, 10, 11, 13, 15, 16].forEach(x => {
+        const top = Math.floor(pick([0, 1, 2, 3, 5])), len = 7 + Math.floor(pick([0, 3, 5, 7, 9]));
+        for (let y = top; y < Math.min(18, top + len); y++) {
+          const end = y === top || y === top + len - 1;
+          P(x, y, end ? "#CDB8F5" : pick(["#FFFFFF", "#FFFFFF", "#EEE6FF"]));
+        }
+      });
+    }, false),
+    // Ki sense: an eye inside a ring of aura
+    ki: pixelSprite(18, 18, ({ D, R, P }) => {
+      D(9, 9, 8, "#7FD8F0", (x, y) => Math.hypot(x + 0.5 - 9, y + 0.5 - 9) > 6.5);
+      D(9, 9, 5.5, "#FFFFFF", (x, y) => Math.abs(y + 0.5 - 9) < 3.2);
+      D(9, 9, 2.6, "#1F9E8F"); R(8, 8, 2, 2, "#0A0F24"); P(10, 7, "#FFFFFF");
+    }),
+    // Gravity training: a heavy weight marked G
+    gravity: pixelSprite(18, 18, ({ R, P }) => {
+      R(6, 1, 6, 2, "#8C95A8"); R(5, 3, 2, 3, "#8C95A8"); R(11, 3, 2, 3, "#8C95A8");
+      R(3, 6, 12, 10, "#4A5263"); R(3, 6, 12, 2, "#5E6778"); R(12, 8, 3, 8, "#3A4150");
+      ["###", "#..", "#.#", "#.#", "###"].forEach((row, j) => [...row].forEach((c, i) => { if (c === "#") P(7 + i, 9 + j, "#FFD43A"); }));
+    })
+  };
+
+  // a little cloud of pixel smoke
+  const POOF = pixelSprite(30, 20, ({ D }) => {
+    [[8, 12, 6], [15, 9, 7.5], [22, 12, 6], [12, 14, 5], [19, 14, 5]].forEach(([x, y, r]) => D(x, y, r, "#FFFFFF"));
+    [[8, 14, 4], [22, 14, 4], [15, 15, 5]].forEach(([x, y, r]) => D(x, y, r, "#DDE4F2", (px, py) => py >= 14));
+  });
+
+  // ---------- a capsule ----------
+  function capsule(f, small) {
+    const b = document.createElement("button");
+    const status = f.no === here ? "You are here" : STATUS[f.status];
+    b.type = "button"; b.className = "capsule " + f.status + (small ? " small" : "");
+    b.style.setProperty("--c", f.color);
+    b.setAttribute("aria-label", "Capsule " + f.no + ": " + f.name + ", " + status);
+    if (f.no === here) b.setAttribute("aria-current", "page");
+    b.innerHTML = '<span aria-hidden="true"></span><span class="label"><span class="txt"><span class="num"></span><span class="name"></span><span class="st"></span></span><img alt=""></span>' +
+      '<span aria-hidden="true"></span><span class="neck" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span>';
+    b.querySelector(".label img").src = ICONS[f.icon];
+    b.querySelector(".num").textContent = String(f.no).padStart(3, "0");
+    b.querySelector(".name").textContent = f.name;
+    b.querySelector(".st").textContent = status.toUpperCase();
+    b.addEventListener("click", () => go(f, b));
+    return b;
+  }
+  function slot(b) { const s = document.createElement("div"); s.className = "slot"; s.appendChild(b); return s; }
+
+  function puff(b) {
+    if (still.matches) return;
+    b.classList.remove("popping"); void b.offsetWidth; b.classList.add("popping");
+    const p = new Image(); p.className = "poof"; p.alt = ""; p.src = POOF;
+    b.appendChild(p); p.addEventListener("animationend", () => p.remove());
+  }
+
+  function smoke(x, y, clearing) {
+    const s = document.createElement("div");
+    s.className = "smoke" + (clearing ? " clearing" : "");
+    s.style.setProperty("--x", x + "px"); s.style.setProperty("--y", y + "px");
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2, d = 30 + (i % 3) * 18;
+      const p = new Image(); p.className = "smoke-puff"; p.alt = ""; p.src = POOF;
+      p.style.left = x + "px"; p.style.top = y + "px";
+      p.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "vmax");
+      p.style.setProperty("--dy", (Math.sin(a) * d).toFixed(1) + "vmax");
+      s.appendChild(p);
+    }
+    document.body.appendChild(s);
+    return s;
+  }
+
+  // Open a capsule: a feature with a page turns this page into it; a sealed one, or the one you are on, only pops.
+  function go(f, b) {
+    if (!f.page || f.no === here) { puff(b); return; }
+    const url = base + f.page;
+    if (still.matches) { location.href = url; return; }
+    puff(b);
+    const r = b.getBoundingClientRect();
+    smoke(r.left + r.width / 2, r.top + r.height / 2, false);
+    try { sessionStorage.setItem("dmzplus-arrive", "1"); } catch (e) { /* no storage: the page just loads */ }
+    setTimeout(() => { location.href = url; }, 600);
+  }
+
+  // Arriving through a capsule: the smoke clears to show the page.
+  let arriving = false;
+  try { arriving = sessionStorage.getItem("dmzplus-arrive") === "1"; sessionStorage.removeItem("dmzplus-arrive"); } catch (e) { /* no storage */ }
+  if (arriving && !still.matches) {
+    const s = smoke(innerWidth / 2, innerHeight / 2, true);
+    setTimeout(() => s.remove(), 900);
+  }
+  document.documentElement.classList.remove("arriving");
+  // Coming back with the browser's back button can restore the page mid-smoke; clear it.
+  window.addEventListener("pageshow", e => {
+    if (!e.persisted) return;
+    document.querySelectorAll(".smoke").forEach(n => n.remove());
+    document.querySelectorAll(".capsule.popping").forEach(n => n.classList.remove("popping"));
+  });
+
+  // ---------- the case in the bar, on a feature's own page ----------
+  const btn = document.getElementById("caseBtn"), panel = document.getElementById("casePanel");
+  if (btn && panel) {
+    panel.innerHTML = '<div class="box small"><div class="box-top"><h2>CAPSULE CASE</h2><a class="all"></a></div><div class="slots"></div></div>';
+    const all = panel.querySelector(".all"); all.href = base || "./"; all.textContent = "All features";
+    const slots = panel.querySelector(".slots");
+    FEATURES.forEach(f => slots.appendChild(slot(capsule(f, true))));
+    const toggle = open => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", e => { e.stopPropagation(); toggle(panel.hidden); });
+    document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target)) toggle(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { toggle(false); btn.focus(); } });
+  }
+
+  window.CASE = { ICONS, STATUS, capsule, slot, go };
+})();

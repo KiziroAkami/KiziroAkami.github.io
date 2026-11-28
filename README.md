@@ -8,22 +8,23 @@ The public site for the Minecraft mod DragonMineZ Plus, an addon for DragonMineZ
 
 | Address | File | What it is |
 |---|---|---|
-| `/` | `index.html` | The capsule case: one numbered Hoi-Poi capsule per feature. Clicking one pops it open and shows what is inside on the case's green screen; a feature with a page links to it. |
+| `/` | `index.html` | The capsule case: one numbered Hoi-Poi capsule per feature. Hovering a capsule shows what is inside on the case's green screen; clicking one turns the page into that feature (smoke bursts out of the capsule, fills the screen and clears on the feature's page). A sealed capsule only pops. |
 | `/space/` | `space/index.html` | Feature 1, space. The page opens on the ground and you scroll **up** to fly up: Kame House, the clouds, Korin's Tower, Kami's Lookout, then space at y 1,500. Each update sits at its height, with its dragon ball. |
 
-A new feature's page goes in its own folder (`/instant-transmission/`, `/age/`, …), copies the top bar from an existing page, and gets a link in every other page's bar. Its capsule in `assets/data.js` gets `link: true` and the address.
+A new feature's page goes in its own folder (`/instant-transmission/`, `/age/`, …) and copies the top bar from the space page, with its "Capsules" button and the empty `casePanel` under it: the case drops down from there on every feature's page, so people switch features through it. Its `<body>` gets `data-base="../"` and `data-feature="<its number>"`, and its capsule in `assets/data.js` gets `page: "<folder>/"`. The bar has no per-feature links; the capsules are the way in.
 
 ## How to update
 
 - **The space roadmap** is `SPACE_UPDATES` in `assets/data.js`. Keep it in step with the wiki's `wiki/state/roadmap.md` (in `dmz-plus-2-wiki`). `zone` is where on the climb a card sits: `climb` (below the Lookout), `dusk` (the sky turning black) or `space`.
-- **The capsules** are `FEATURES` in `assets/data.js`: number, name, label colour, icon, status (`testing` or `sealed`) and the line the green screen shows. The icons are drawn in `index.html` (`ICONS`).
-- **Pixel art** is drawn in the browser, not stored as images: `assets/pixel.js` holds the shared helper (`pixelSprite`), and each page draws its own sprites with it (the space page's waypoints, ships and dragon balls; the home page's capsule icons and clouds).
+- **The capsules** are `FEATURES` in `assets/data.js`: number, name, label colour, icon, status (`testing` or `sealed`), the line the green screen shows, and `page` once the feature has one. The icons are drawn in `assets/case.js` (`ICONS`).
+- **Pixel art** is drawn in the browser, not stored as images: `assets/pixel.js` holds the shared helper (`pixelSprite`), and each page draws its own sprites with it (the space page's waypoints, ships and dragon balls; the home page's clouds); the capsule icons are in `assets/case.js`.
 - **The logo** is `assets/logo.webp`, cut out of the old mod's `logo.jpg`. The favicons are a pixel dragon ball.
 
 ## Shared files
 
 - `assets/pixel.js`: the seeded random numbers and `pixelSprite`, loaded first by every page.
 - `assets/data.js`: the features and the space roadmap, loaded second.
+- `assets/case.js` and `assets/case.css`: the capsule case on every page. The capsules, the puff when one pops, the smoke that carries you from one page to the next (a flag in `sessionStorage` tells the next page to clear it; a short script in each page's `<head>` covers the page until then, for at most 1.5 s), and the case that drops down from the bar on a feature's page. With reduced motion there is no smoke; the page just loads.
 - `assets/fonts/`: Fredoka, Rubik and Silkscreen, served from this site so that no visitor's browser contacts Google. Every page links `assets/fonts/fonts.css`; never link Google Fonts directly. To change the fonts, re-run `python3 -I tools/get_fonts.py fonts.css "<the css2 query>"` with the full query (it is written at the top of `fonts.css`). The fonts' licences (OFL) are kept beside them.
 - `.nojekyll` makes GitHub Pages serve the files as they are.
 

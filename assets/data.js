@@ -2,10 +2,10 @@
 // Keep SPACE_UPDATES in step with the wiki's wiki/state/roadmap.md, and add a feature here when it gets a capsule.
 
 // The capsules: number, name, colour of the label, icon (drawn in index.html), status, what the green screen says,
-// and whether the feature has a page yet (link).
+// and, once it has one, the feature's page (page, from the site's root).
 const FEATURES = [
   { no: 1, name: "Space", color: "#6F95E8", icon: "space", status: "testing",
-    text: "Fly from the ground through the clouds and into space, with no loading screen. Then the Moon, Namek and ships of your own.", link: true },
+    text: "Fly from the ground through the clouds and into space, with no loading screen. Then the Moon, Namek and ships of your own.", page: "space/" },
   { no: 2, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "sealed",
     text: "Instant Transmission, reworked." },
   { no: 3, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed",
