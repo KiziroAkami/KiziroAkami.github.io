@@ -16,7 +16,7 @@ The public site for the Minecraft mod Aevum, served at https://kiziro.com/aevum/
 
 1. `git fetch` (other sessions push here too).
 2. `python3 -I tools/build_changelog.py` and `python3 -I tools/build_saga.py`.
-3. Update the roadmap's lists in `index.html` if the release moved anything.
+3. In the roadmap's lists in `index.html`, mark the version released (`status:"released"` and its `date`), move anything else the release moved, and set the "Updated" date at the top of the page.
 4. Commit and push `dev`.
 
 ## Shared files
