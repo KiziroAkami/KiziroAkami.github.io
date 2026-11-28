@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Space · DragonMineZ Plus</title>
+<meta name="description" content="DragonMineZ Plus, feature 1: space. Fly from the ground through the clouds into space, and the updates that follow.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* Layout: the page is the climb, read from the bottom up. It opens on the ground; scrolling up flies up through
+   the clouds (y 620), past Kami's Lookout (864) into space (1,500). Each update sits at its height.
+   Look: the logo's thick outlines and hard block shadows, Capsule Corp's white casings and numbered capsules,
+   the mod's green screens. */
+:root {
+  color-scheme: dark;
+  /* outlines and shadows, from the logo */
+  --outline: #0A0F24;
+  --shadow: #050A1C;
+  /* Capsule Corp */
+  --casing: #EEF2FA;
+  --casing-2: #D9E1F1;
+  --cc-blue: #2457B8;
+  --ink: #101833;
+  --ink-soft: #3E4A72;
+  /* Dragon Ball, from the logo */
+  --gold: #FFD43A;
+  --orb: #FF9A1F;
+  --orb-deep: #E0600C;
+  --red: #D7261E;
+  /* the mod's UI palette: the green screen */
+  --screen: #003100;
+  --screen-line: #00420A;
+  --phosphor: #8CFF7A;
+  --phosphor-dim: #4FB847;
+  /* the climb, bottom to top */
+  --sky-ground: #3E7AD0;
+  --sky-low: #2B5FB9;
+  --sky-clouds: #2858B2;
+  --sky-lookout: #183A85;
+  --sky-black: #070D26;
+  --space: #05070F;
+  --fg: #F4F7FF;
+  --fg-soft: #C9D6F3;
+
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
+  --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step-1: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  --step-2: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+  --step-3: clamp(1.8rem, 1.4rem + 1.6vw, 2.7rem);
+  --step-4: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+[id] { scroll-margin-top: 96px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--space); color: var(--fg); font-family: var(--f-body); font-size: var(--step-1); line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--space); }
+.wrap { max-width: 920px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* the mod's green screen */
+.screen {
+  background-color: var(--screen);
+  background-image: linear-gradient(var(--screen-line) 1px, transparent 1px), linear-gradient(90deg, var(--screen-line) 1px, transparent 1px);
+  background-size: 14px 14px;
+  border: 2px solid var(--outline);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.6);
+  color: var(--phosphor);
+  font-family: var(--f-screen);
+}
+
+/* a numbered capsule: blue cap, white body */
+.capsule { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--shadow); font-family: var(--f-display); font-size: 0.85rem; line-height: 1.5; white-space: nowrap; }
+.capsule i { font-style: normal; font-weight: 600; background: var(--cc-blue); color: #FFFFFF; padding: 1px 8px 1px 11px; }
+.capsule b { font-weight: 600; background: #FFFFFF; color: var(--ink); padding: 1px 11px 1px 8px; font-variant-numeric: tabular-nums; }
+
+/* ---------- top bar: a floating capsule ---------- */
+.bar-outer { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
+.bar .home { display: flex; align-items: center; min-height: 40px; }
+.bar .home img { height: 40px; width: auto; transition: opacity 0.25s, width 0.25s; }
+.bar.hero-logo-visible .home img { opacity: 0; width: 0; }
+.bar .home span { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; }
+.bar.hero-logo-visible .home span { display: inline; }
+.bar .home span { display: none; }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.links .nav { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
+.links .nav[aria-current="page"] { background: var(--cc-blue); color: #FFFFFF; }
+.links .nav small { font-weight: 500; font-size: 0.75rem; color: var(--ink-soft); }
+.bar .ychip { color: var(--phosphor); border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; min-width: 7.6em; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- the page runs bottom to top ---------- */
+.climb-page { display: flex; flex-direction: column-reverse; position: relative; }
+.climb-page .wrap, .clouds { position: relative; z-index: 2; }
+
+/* ---------- waypoints on the sides: Kame House, Korin's Tower, Kami's Lookout ---------- */
+.scenery { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.scenery > * { position: absolute; transform: translateX(-50%); }
+.scenery svg { display: block; height: auto; overflow: visible; filter: drop-shadow(4px 5px 0 rgba(5, 10, 28, 0.4)); }
+.shaft { background-repeat: repeat-y; background-position: center top; image-rendering: pixelated; }
+.scenery .pixel { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+#moon { filter: drop-shadow(0 0 16px rgba(220, 230, 255, 0.45)); }
+#sun { filter: drop-shadow(0 0 10px rgba(255, 230, 120, 0.9)) drop-shadow(0 0 36px rgba(255, 170, 50, 0.7)); }
+#namek { filter: drop-shadow(0 0 14px rgba(95, 168, 232, 0.75)); }
+@media (max-width: 1179px) { .scenery { display: none; } }
+.rise { display: flex; flex-direction: column-reverse; gap: 30px; }
+
+/* ---------- the ground ---------- */
+.hero { background: linear-gradient(to top, var(--sky-ground), var(--sky-low)); }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 44px; align-items: center; padding-block: 36px 28px; }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.logo-big { display: block; width: min(100%, 250px); height: auto; margin-block: 10px 14px; filter: drop-shadow(5px 6px 0 rgba(5, 10, 28, 0.55)); }
+.hero h1 { font-size: var(--step-4); color: var(--fg); text-shadow: 3px 3px 0 var(--shadow); }
+.hero .lead { margin-top: 12px; max-width: 33em; color: var(--fg); }
+.cta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.discord { display: inline-flex; align-items: center; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; color: #FFFFFF; padding: 10px 20px; border: 3px solid var(--outline); border-radius: 999px; background: #5865F2; box-shadow: 5px 5px 0 var(--shadow); }
+.discord:hover { transform: translate(-1px, -2px); box-shadow: 6px 7px 0 var(--shadow); }
+.fly { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); padding: 10px 20px; border: 3px solid var(--outline); border-radius: 999px; background: linear-gradient(var(--gold), var(--orb)); box-shadow: 5px 5px 0 var(--shadow); }
+.fly:hover { transform: translate(-1px, -2px); box-shadow: 6px 7px 0 var(--shadow); }
+.fly:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+.fly .arrow { display: inline-block; animation: up 1.4s ease-in-out infinite; }
+@keyframes up { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-4px); } }
+.right { display: grid; gap: 18px; }
+.needs { display: grid; gap: 10px; }
+.needs .row { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.needs p { color: var(--fg-soft); font-size: 0.9rem; }
+
+/* the update radar: a white casing with a button on top and the mod's green screens */
+.radar { position: relative; background: var(--casing); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 7px 7px 0 var(--shadow); padding: 16px 16px 12px; display: grid; gap: 10px; }
+.radar::before { content: ""; position: absolute; top: -13px; left: calc(50% - 24px); width: 48px; height: 12px; background: var(--casing-2); border: 3px solid var(--outline); border-bottom: 0; border-radius: 8px 8px 0 0; }
+.radar .screens { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; }
+.radar-main { aspect-ratio: 1 / 1.05; max-width: 100%; position: relative; overflow: hidden; border-radius: 14px; }
+.radar-main::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 58%, transparent 0 22%, rgba(140,255,122,0.22) 22.5% 23.1%, transparent 23.6% 44%, rgba(140,255,122,0.17) 44.5% 45.1%, transparent 45.6%); }
+.blip { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--orb); box-shadow: 0 0 10px var(--orb); }
+.blip.now { left: calc(50% - 5px); top: calc(58% - 5px); animation: blink 1.1s ease-in-out infinite alternate; }
+.blip-tag { position: absolute; font-size: 0.6rem; color: var(--phosphor); white-space: nowrap; }
+.side { display: grid; gap: 10px; grid-template-rows: 1fr 1fr; }
+.side .screen { border-radius: 12px; padding: 9px 10px; font-size: 0.62rem; line-height: 1.5; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.side .screen strong { display: block; font-size: 0.86rem; color: #CFFFC4; font-weight: 400; line-height: 1.25; margin-top: 3px; }
+.side .dim { color: var(--phosphor-dim); }
+.radar .label { font-family: var(--f-display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--cc-blue); text-align: center; }
+@keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
+
+.sea { position: relative; background: linear-gradient(#1D8FCB, #125E93); }
+.sea::before { content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 14px; z-index: 2; background: radial-gradient(circle at 12px 0, transparent 9px, #F4F7FF 10px 12px, transparent 13px) 0 0 / 24px 14px repeat-x; opacity: 0.85; }
+.sea .needs-line { color: #FFFFFF; font-weight: 500; }
+.sea .needs-line b { font-family: var(--f-display); font-weight: 700; color: var(--gold); margin-right: 6px; }
+.sea .wrap { padding-block: 18px 18px; display: grid; gap: 4px; color: #CFE9FA; font-size: 0.8rem; }
+
+/* ---------- height marks ---------- */
+.mark { display: flex; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); }
+.mark::after { content: ""; flex: 1; border-top: 2px dashed currentColor; opacity: 0.5; }
+.mark b { font-family: var(--f-screen); font-weight: 400; letter-spacing: 0.02em; text-transform: none; color: var(--fg); font-variant-numeric: tabular-nums; }
+
+/* ---------- through the clouds ---------- */
+.cloudband { background: linear-gradient(to top, var(--sky-low), var(--sky-clouds)); }
+.clouds { height: 170px; image-rendering: pixelated; background-repeat: repeat-x; background-size: auto 170px; animation: drift 220s linear infinite; }
+@keyframes drift { from { background-position-x: 0; } to { background-position-x: -1600px; } }
+.cloudband .wrap { padding-block: 4px 18px; }
+
+/* ---------- sections ---------- */
+.climb { background: linear-gradient(to top, var(--sky-clouds), var(--sky-lookout)); }
+.dusk { background: linear-gradient(to top, var(--sky-lookout), #10255E 45%, var(--sky-black)); }
+.edge { background: linear-gradient(to top, var(--sky-black), var(--space)); }
+.space { background-color: var(--space); background-size: 512px 512px; }
+.climb > .wrap, .space > .wrap { padding-block: 40px 48px; }
+.dusk > .wrap { padding-block: 110px 90px; }
+.edge .wrap { padding-block: 22px; display: grid; gap: 6px; }
+.edge .mark, .edge .mark b { color: var(--orb); }
+.edge p { color: var(--fg-soft); font-size: 0.92rem; }
+.section-head { display: grid; gap: 8px; max-width: 40em; }
+.section-head h2 { font-size: var(--step-3); text-shadow: 3px 3px 0 var(--shadow); }
+.section-head p { color: var(--fg-soft); }
+.top-end { display: flex; justify-content: center; }
+.down { cursor: pointer; font-family: var(--f-display); font-weight: 600; color: var(--fg); background: none; border: 2px solid var(--fg-soft); border-radius: 999px; padding: 6px 16px; }
+
+/* ---------- update cards: white casings ---------- */
+.card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 20px 22px 22px; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 22px; box-shadow: 7px 7px 0 var(--shadow); }
+.card.current { box-shadow: 7px 7px 0 var(--orb-deep); }
+.card .orb { width: 60px; height: 60px; image-rendering: pixelated; }
+.card .top { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.card h3 { font-size: var(--step-2); margin-block: 10px 6px; color: var(--ink); }
+.card p { color: var(--ink-soft); max-width: 62ch; }
+.card.current p { color: var(--ink); }
+.chip { font-family: var(--f-display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--outline); }
+.chip.testing { background: var(--screen); color: var(--phosphor); }
+.chip.next { background: var(--orb); color: var(--ink); }
+.chip.planned { background: #FFFFFF; color: var(--cc-blue); }
+.chip.later { background: var(--casing-2); color: var(--ink-soft); border-color: #8C97B8; }
+.feat { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.feat li { position: relative; padding-left: 20px; font-size: 0.94rem; line-height: 1.5; color: var(--ink); }
+.feat li::before { content: ""; position: absolute; left: 1px; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--orb); border: 2px solid var(--outline); box-sizing: border-box; }
+
+/* ---------- the height meter: a capsule, ground at the bottom ---------- */
+.meter { position: fixed; left: max(20px, env(safe-area-inset-left, 0px)); top: 104px; z-index: 8; display: none; width: 150px; transition: opacity 0.3s, transform 0.3s; }
+.meter.away { opacity: 0; transform: translateX(-30px); }
+.meter .tube { position: relative; margin-left: 29px; width: 46px; height: 290px; background: var(--casing); border: 3px solid var(--outline); border-radius: 999px; box-shadow: 4px 4px 0 var(--shadow); }
+.meter .track { position: absolute; left: 50%; top: 22px; bottom: 22px; width: 12px; transform: translateX(-50%); border-radius: 999px; overflow: hidden; background: var(--screen); border: 2px solid var(--outline); }
+.meter .fill { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, var(--gold), var(--orb)); }
+.meter .pin { position: absolute; left: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--orb); border: 3px solid var(--outline); transform: translate(-50%, 50%); box-shadow: 0 0 10px rgba(255, 154, 31, 0.6); }
+.meter .tick::before { content: ""; position: absolute; left: -12px; top: 50%; width: 8px; height: 3px; border-radius: 2px; background: var(--fg); box-shadow: 1px 1px 0 var(--shadow); transform: translateY(-50%); }
+.meter .tick { position: absolute; left: 56px; transform: translateY(50%); font-family: var(--f-display); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); text-shadow: 2px 2px 0 var(--shadow); white-space: nowrap; }
+.meter .read { margin: 10px 0 0 0; width: 104px; border-radius: 999px; text-align: center; padding: 4px 0; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 1240px) { .meter { display: block; } }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 760px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .logo-big { width: min(100%, 240px); }
+  .feat { grid-template-columns: minmax(0, 1fr); }
+  .card { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 16px 16px 18px; }
+  .card .orb { width: 40px; height: 40px; }
+  .bar { border-radius: 22px; }
+  .links { margin-left: 0; width: 100%; }
+  .bar .ychip { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .clouds, .blip.now, .fly .arrow { animation: none; } }
+</style>
+</head>
+<body>
+<div class="bar-outer">
+  <nav class="wrap" aria-label="DragonMineZ Plus">
+    <div class="bar hero-logo-visible" id="bar">
+      <a class="home" href="../" aria-label="DragonMineZ Plus home"><img src="../assets/logo.webp" alt="" width="52" height="40"><span>DragonMineZ Plus</span></a>
+      <div class="links">
+        <a class="nav" href="../">Features</a>
+        <a class="nav" href="#ground" aria-current="page">Space</a>
+        <a class="nav" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <span class="nav">Changelog <small>(first release)</small></span>
+        <span class="nav">CurseForge <small>(soon)</small></span>
+        <span class="screen ychip" id="ychip" title="Your height on this page">Y 64</span>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Written in reading order, ground first; shown bottom to top. -->
+<main class="climb-page">
+  <div class="scenery" id="scenery" aria-hidden="true">
+    <img id="kame" class="pixel" alt="">
+
+    <div class="shaft" id="shaft"></div>
+    <img id="islet" class="pixel" alt="">
+    <img id="towerTop" class="pixel" alt="">
+
+    <img id="moon" class="pixel" alt="">
+    <img id="sun" class="pixel" alt="">
+    <img id="namek" class="pixel" alt="">
+    <img id="shipCC" class="pixel" alt="">
+    <img id="shipNamek" class="pixel" alt="">
+    <img id="lookout" class="pixel" alt="">
+  </div>
+  <header class="hero" id="ground" data-y="620">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">An addon for DragonMineZ</p>
+        <img class="logo-big" id="logoBig" src="../assets/logo.webp" alt="DragonMineZ Plus" width="560" height="434">
+        <h1>DragonMineZ, taken further.</h1>
+        <p class="lead">New systems for DragonMineZ, one big feature at a time, made for playing together on servers. First up: space.</p>
+        <div class="cta">
+          <button class="fly" type="button" id="flyBtn">Scroll up to fly <span class="arrow" aria-hidden="true">↑</span></button>
+          <a class="discord" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Join the Discord</a>
+        </div>
+      </div>
+      <div class="right">
+      <div class="radar" aria-label="The current update">
+        <div class="screens">
+          <div class="screen radar-main">
+            <span class="blip now"></span>
+            <span class="blip-tag" style="left: calc(50% + 10px); top: calc(58% - 18px);">2.0.0</span>
+            <span class="blip" style="left: 58%; top: 26%; opacity: 0.8;"></span>
+            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">2.1.0</span>
+            <span class="blip" style="left: 20%; top: 16%; opacity: 0.55;"></span>
+            <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">2.2.0</span>
+          </div>
+          <div class="side">
+            <div class="screen"><span class="dim">NOW</span><strong>2.0.0<br>Earth to space</strong><span>IN TESTING</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>2.1.0<br>The sky of space</strong><span>STARS</span></div>
+          </div>
+        </div>
+        <p class="label">UPDATE RADAR</p>
+      </div>
+      </div>
+    </div>
+    <div class="sea" data-y="64">
+      <div class="wrap">
+        <p class="needs-line"><b>Needs</b> Minecraft 1.21.1 · NeoForge 21.1 · DragonMineZ 2.1.3 · Distant Horizons 3.3.3 · GeckoLib 4.9.2+</p>
+        <p>2.0 is a fresh start. Worlds from DragonMineZ Plus 1.x do not open in it.</p>
+        <p>DragonMineZ Plus is a fan-made addon for DragonMineZ.</p>
+        <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Dragon Ball belongs to Bird Studio, Shueisha and Toei Animation.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="cloudband" data-y="705">
+    <div class="clouds" id="clouds" aria-hidden="true"></div>
+    <div class="wrap"><p class="mark"><b>y 620–705</b> Clouds</p></div>
+  </div>
+
+  <section class="climb" aria-labelledby="climbTitle">
+    <div class="wrap rise">
+      <div class="section-head">
+        <h2 id="climbTitle">Seven updates on the way up</h2>
+        <p>Each update brings one theme. Its dragon ball's stars show its place in line.</p>
+      </div>
+      <div class="updates rise" data-zone="climb" id="first"></div>
+      <p class="mark" data-y="864"><b>y 864</b> Kami's Lookout, the top of the world</p>
+    </div>
+  </section>
+
+  <section class="dusk" aria-labelledby="duskTitle">
+    <div class="wrap rise">
+      <div class="section-head">
+        <h2 id="duskTitle">Where the sky turns black</h2>
+        <p>Above the Lookout the blue fades, overhead first, until it is black all around.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="edge" data-y="1500">
+    <div class="wrap">
+      <p class="mark"><b>y 1,500</b> Space</p>
+      <p>The overworld ends here and space begins. You fly straight through.</p>
+    </div>
+  </div>
+
+  <section class="space" id="space" aria-labelledby="spaceTitle">
+    <div class="wrap rise">
+      <div class="section-head">
+        <h2 id="spaceTitle">In space</h2>
+        <p>Everything from here happens above y 1,500. The order and details of the later updates can still change.</p>
+      </div>
+      <div class="updates rise" data-zone="space"></div>
+      <div class="top-end"><button class="down" type="button" id="downBtn">Back to the ground ↓</button></div>
+    </div>
+  </section>
+</main>
+
+<aside class="meter" aria-hidden="true">
+  <div class="tube"><div class="track"><div class="fill" id="fill"></div></div><span class="pin" id="pin"></span></div>
+  <div class="screen read" id="read">Y 64</div>
+</aside>
+
+<script src="../assets/pixel.js"></script>
+<script src="../assets/data.js"></script>
+<script>
+// Start on the ground: the page opens at its bottom.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+let moved = false;
+["wheel", "touchstart", "keydown", "mousedown"].forEach(e => window.addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+const toGround = () => { if (!moved) window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); };
+
+const UPDATES = SPACE_UPDATES;
+const STATUS = { testing: "In testing", next: "Next", planned: "Planned", later: "Later" };
+
+
+// A square pixel dragon ball, like a block: lit top and left edges, shaded bottom and right, red stars.
+const BALL_STARS = {
+  2: [[7, 10], [12, 10]],
+  3: [[10, 7], [7, 12], [13, 12]],
+  4: [[7, 7], [12, 7], [7, 12], [12, 12]],
+  5: [[10, 10], [7, 7], [13, 7], [7, 13], [13, 13]],
+  6: [[10, 10], [10, 6], [14, 8], [13, 14], [7, 14], [6, 8]],
+  7: [[10, 10], [10, 6], [14, 8], [14, 12], [10, 14], [6, 12], [6, 8]]
+};
+function dragonBall(n) {
+  return pixelSprite(20, 20, ({ P, R }) => {
+    R(2, 2, 16, 16, "#FF9A1F");
+    R(2, 2, 16, 2, "#FFB347"); R(2, 2, 2, 16, "#FFB347");
+    R(2, 16, 16, 2, "#E0700F"); R(16, 2, 2, 16, "#E0700F");
+    P(16, 2, "#F08A1A"); P(17, 2, "#F08A1A"); P(2, 16, "#F08A1A"); P(2, 17, "#F08A1A");
+    const star = "#D7261E";
+    if (n === 1) {
+      ["..#..", ".###.", "#####", ".###.", ".#.#."].forEach((row, j) => [...row].forEach((ch, i) => { if (ch === "#") P(8 + i, 8 + j, star); }));
+    } else {
+      for (const [x, y] of BALL_STARS[n]) { P(x, y, star); P(x - 1, y, star); P(x + 1, y, star); P(x, y - 1, star); P(x, y + 1, star); }
+    }
+    R(4, 4, 2, 1, "#FFFFFF"); P(4, 5, "#FFFFFF");
+  });
+}
+
+// Minecraft-style pixel clouds, the same cloud as on the home page, tiled sideways (1,600 px) for the drift.
+function cloudStrip() {
+  const W = 1600, H = 170, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"), r = rng(620);
+  const unit = document.createElement("canvas"); unit.width = 40; unit.height = 14;
+  const u = unit.getContext("2d");
+  const R = (x, y, w, h, col) => { u.fillStyle = col; u.fillRect(x, y, w, h); };
+  R(6, 6, 28, 5, "#FFFFFF"); R(10, 3, 12, 4, "#FFFFFF"); R(20, 2, 10, 5, "#FFFFFF"); R(3, 8, 34, 3, "#FFFFFF"); R(3, 11, 34, 1, "#C9D6F0");
+  g.imageSmoothingEnabled = false;
+  for (let x = 20; x < W - 40;) {
+    const n = 4 + Math.floor(r() * 4), w = 40 * n, h = 14 * n;
+    const y = 150 - h + Math.floor(r() * 3) * n;
+    for (const dx of [-W, 0, W]) g.drawImage(unit, x + dx, y, w, h);
+    x += w + 60 + Math.floor(r() * 160);
+  }
+  return c.toDataURL();
+}
+
+function starTile() {
+  const S = 512, c = document.createElement("canvas"); c.width = c.height = S;
+  const g = c.getContext("2d"), r = rng(1500);
+  g.fillStyle = "#05070F"; g.fillRect(0, 0, S, S);
+  const tints = ["#FFFFFF", "#FFFFFF", "#FFFFFF", "#CFE0FF", "#FFE3C2"];
+  for (let i = 0; i < 240; i++) {
+    const x = r() * S, y = r() * S, rad = r() < 0.08 ? 1.3 : 0.65;
+    g.globalAlpha = 0.3 + r() * 0.6; g.fillStyle = tints[Math.floor(r() * tints.length)];
+    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  return c.toDataURL();
+}
+
+// ---------- the roadmap ----------
+function card(u, i) {
+  const el = document.createElement("article");
+  el.className = "card" + (u.status === "testing" ? " current" : "");
+  el.dataset.v = u.v;
+  el.innerHTML = '<img class="orb" width="60" height="60" alt="">' +
+    '<div><div class="top"><span class="capsule"><i>No.</i><b></b></span><span class="chip ' + u.status + '"></span></div><h3></h3><p></p></div>';
+  const orb = el.querySelector(".orb");
+  orb.src = dragonBall(i + 1); orb.alt = (i + 1) + "-star dragon ball";
+  el.querySelector(".capsule b").textContent = u.v;
+  el.querySelector(".chip").textContent = STATUS[u.status];
+  el.querySelector("h3").textContent = u.theme;
+  if (u.text) el.querySelector("p").textContent = u.text; else el.querySelector("p").remove();
+  if (u.list) {
+    const ul = document.createElement("ul"); ul.className = "feat";
+    u.list.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    el.querySelector("div").appendChild(ul);
+  }
+  return el;
+}
+UPDATES.forEach((u, i) => document.querySelector('[data-zone="' + u.zone + '"]').appendChild(card(u, i)));
+document.getElementById("clouds").style.backgroundImage = "url(" + cloudStrip() + ")";
+document.getElementById("space").style.backgroundImage = "url(" + starTile() + ")";
+
+document.getElementById("flyBtn").addEventListener("click", () => {
+  document.querySelector(".card.current").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+});
+document.getElementById("downBtn").addEventListener("click", () => {
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+
+// The small logo in the bar shows once the big one is out of view.
+const bar = document.getElementById("bar");
+new IntersectionObserver(([e]) => bar.classList.toggle("hero-logo-visible", e.isIntersecting), { threshold: 0.2 })
+  .observe(document.getElementById("logoBig"));
+
+// ---------- the height counter: up the page is up the sky ----------
+const LOW = 64, HIGH = 1500, MARKS = [[64, "Kame House"], [620, "Clouds"], [864, "Lookout"], [1500, "Space"]];
+const tube = document.querySelector(".meter .tube"), pin = document.getElementById("pin"), fill = document.getElementById("fill");
+const along = y => ((Math.min(Math.max(y, LOW), HIGH) - LOW) / (HIGH - LOW));
+const TRACK_PAD = 22; // px from each end of the tube to its track
+function onTrack(frac) { return "calc(" + TRACK_PAD + "px + (100% - " + 2 * TRACK_PAD + "px) * " + frac.toFixed(4) + ")"; }
+MARKS.forEach(([y, name]) => { const t = document.createElement("span"); t.className = "tick"; t.textContent = name; t.style.bottom = onTrack(along(y)); tube.appendChild(t); });
+const anchors = [...document.querySelectorAll("[data-y]")];
+function heightNow() {
+  // On the ground your height is the bottom of the screen (y 64 as the page opens); a screen up, it is the
+  // middle of the screen, so the meter matches what you are looking at.
+  const fromBottom = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - window.scrollY);
+  const k = Math.min(1, fromBottom / window.innerHeight);
+  const at = window.scrollY + window.innerHeight * (1 - 0.5 * k) - 2;
+  const pts = anchors.map(el => ({ top: el.getBoundingClientRect().top + window.scrollY, y: +el.dataset.y })).sort((a, b) => a.top - b.top);
+  if (at <= pts[0].top) return null; // above y 1,500: in space
+  if (at >= pts[pts.length - 1].top) return pts[pts.length - 1].y;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    if (at < b.top) return a.y + (b.y - a.y) * (at - a.top) / Math.max(1, b.top - a.top);
+  }
+  return LOW;
+}
+const ychip = document.getElementById("ychip"), read = document.getElementById("read");
+let queued = false;
+function paint() {
+  queued = false;
+  const y = heightNow();
+  const text = y === null ? "SPACE" : "Y " + Math.round(y).toLocaleString("en-US");
+  ychip.textContent = text; read.textContent = text;
+  document.querySelector(".meter").classList.toggle("away", y === null);
+  const f = along(y === null ? HIGH : y);
+  pin.style.bottom = onTrack(f);
+  fill.style.height = (f * 100).toFixed(2) + "%";
+}
+window.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+window.addEventListener("resize", () => { toGround(); paint(); });
+
+
+// ---------- pixel waypoints for space, in Minecraft's style ----------
+// Each sprite is drawn on a tiny grid; empty pixels touching it become a dark outline, like the rest of the page.
+
+// Minecraft's full moon: a grey square with craters.
+const MOON = pixelSprite(18, 18, ({ P, R, pick }) => {
+  for (let y = 1; y < 17; y++) for (let x = 1; x < 17; x++) P(x, y, pick(["#CDD0D8", "#C6C9D2", "#D3D6DD"]));
+  for (let i = 1; i < 17; i++) { P(16, i, "#A9AEB9"); P(i, 16, "#A9AEB9"); P(1, i, "#E2E4E9"); P(i, 1, "#E2E4E9"); }
+  const crater = (x, y, w, h) => { R(x, y, w, h, "#A3A8B4"); R(x, y, w, 1, "#8F95A2"); R(x, y, 1, h, "#8F95A2"); R(x + 1, y + h - 1, w - 1, 1, "#DADDE3"); };
+  crater(4, 4, 3, 3); crater(11, 3, 3, 2); crater(9, 9, 4, 4); crater(3, 11, 3, 3); crater(13, 13, 2, 2);
+  R(6, 8, 2, 1, "#B8BCC6"); R(13, 7, 1, 1, "#B8BCC6"); R(7, 14, 2, 1, "#B8BCC6");
+});
+
+// Minecraft's sun: a square, white at its heart, golden at its edge.
+const SUN = pixelSprite(18, 18, ({ P }) => {
+  for (let y = 0; y < 18; y++) for (let x = 0; x < 18; x++) {
+    const d = Math.max(Math.abs(x + 0.5 - 9), Math.abs(y + 0.5 - 9));
+    P(x, y, d > 8 ? "#FFA62B" : d > 6.5 ? "#FFC23C" : d > 5 ? "#FFDA55" : d > 3 ? "#FFEC94" : "#FFFBE2");
+  }
+}, false);
+
+// Namek from space, square like Minecraft's sun and moon: green, pale streaks, a bright patch, a blue rim.
+const NAMEK = pixelSprite(36, 36, ({ P }) => {
+  for (let y = 2; y < 34; y++) for (let x = 2; x < 34; x++) {
+    const dx = x + 0.5 - 18, dy = y + 0.5 - 18;
+    const lit = (dx - dy) / 32;                                               // light from the upper right
+    const streak = Math.sin((dx * 0.78 - dy * 0.62) * 0.75 + Math.sin((dx + dy) * 0.3) * 0.9);
+    let col = lit > 0.3 ? "#3DBA5A" : lit > -0.15 ? "#2E9E4A" : lit > -0.5 ? "#237E3B" : "#1A5F2E";
+    if (streak > 0.6) col = lit > -0.1 ? "#B9E27A" : "#6FB058";
+    if (streak > 0.9 && lit > -0.3) col = "#DDF29A";
+    const spot = Math.max(Math.abs(dx - 6), Math.abs(dy + 6));
+    if (spot < 3) col = "#F1FAE2"; else if (spot < 5) col = "#D3EFB0";
+    if (x === 2 || y === 2 || x === 33 || y === 33) col = lit > 0 ? "#7FC0F0" : "#4F8FD6";
+    P(x, y, col);
+  }
+});
+
+// The Capsule Corp ship: a white sphere with its lettering, a dark band of blue portholes, its door and four legs.
+const FONT3 = {
+  C: ["###", "#..", "#..", "#..", "###"], A: [".#.", "#.#", "###", "#.#", "#.#"], P: ["##.", "#.#", "##.", "#..", "#.."],
+  S: ["###", "#..", "###", "..#", "###"], U: ["#.#", "#.#", "#.#", "#.#", "###"], O: ["###", "#.#", "#.#", "#.#", "###"],
+  R: ["##.", "#.#", "##.", "#.#", "#.#"]
+};
+const SHIP_CC = pixelSprite(42, 42, ({ P, R, D }) => {
+  const word = (text, x0, y0, col) => [...text].forEach((ch, k) => FONT3[ch].forEach((row, j) => [...row].forEach((c, i) => { if (c === "#") P(x0 + k * 4 + i, y0 + j, col); })));
+  const leg = (x1, y1, x2, y2, pad) => {
+    const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
+    for (let i = 0; i <= n; i++) { const x = Math.round(x1 + (x2 - x1) * i / n), y = Math.round(y1 + (y2 - y1) * i / n); P(x, y, "#7E879C"); P(x + 1, y, "#9AA3B5"); }
+    R(pad[0], pad[1], pad[2], 2, "#F4F6FA"); R(pad[0], pad[1] + 2, pad[2], 1, "#9AA3B5");
+  };
+  leg(9, 28, 5, 34, [2, 34, 7]); leg(32, 28, 36, 34, [33, 34, 7]);
+  leg(14, 31, 11, 37, [7, 37, 9]); leg(27, 31, 30, 37, [26, 37, 9]);
+  D(21, 18, 15.6, "#F4F6FA");
+  D(21, 18, 15.6, "#D3D9E4", (x, y) => (x - 21) * 0.8 + (y - 18) > 9);
+  D(21, 18, 15.6, "#FFFFFF", (x, y) => (x - 21) + (y - 18) < -14);
+  D(21, 18, 15.6, "#1A1D26", (x, y) => y >= 23 && y <= 27);
+  [[8, 24], [13, 24], [18, 24]].forEach(([x, y]) => { R(x, y, 3, 3, "#3F6FD6"); P(x, y, "#BFD7FF"); P(x + 2, y + 2, "#2A4FA6"); });
+  R(25, 19, 7, 10, "#FAFBFD"); P(25, 19, "#F4F6FA"); P(31, 19, "#F4F6FA");
+  for (let y = 20; y <= 28; y++) { P(25, y, "#9AA3B5"); P(31, y, "#9AA3B5"); }
+  R(26, 19, 5, 1, "#9AA3B5");
+  word("CAPSU", 11, 7, "#1A1D26");
+  word("CORP", 17, 13, "#1A1D26"); P(33, 17, "#1A1D26");
+});
+
+// The Namekian ship: a white egg with a dark panel and round window, a cupola, gold knobs and long spines.
+const SHIP_NAMEK = pixelSprite(50, 50, ({ P, R, D, E }) => {
+  const cx = 25, cy = 26;
+  const spine = (deg, len) => {
+    const a = deg * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+    for (let i = 0; i <= len; i++) {
+      const r0 = 10 + i, x = Math.round(cx + ux * r0), y = Math.round(cy + uy * r0 * 1.15);
+      P(x, y, i > len - 3 ? "#C9CFDB" : "#E4E8EF");
+      if (i < len * 0.55) P(x - Math.round(uy), y + Math.round(ux), "#AEB5C4");
+    }
+  };
+  [-155, -120, -60, -25, 15, 50, 130, 165].forEach((d, k) => spine(d, k % 2 ? 11 : 13));
+  E(cx, cy, 12, 14.5, "#EEF1F6");
+  E(cx, cy, 12, 14.5, "#C9CFDB", (x) => x + 0.5 - cx > 5);
+  E(cx, cy, 7, 11.5, "#15181F");
+  D(25, 27, 4.6, "#5D8FD8");
+  D(25, 27, 4.6, "#CFE2FF", (x, y) => x === 24 || y === 26);
+  D(cx, 12.5, 3.4, "#AFC8E8", (x, y) => y <= 12);
+  R(24, 7, 2, 3, "#C9CFDB");
+  R(22, 40, 6, 3, "#C9B89A"); R(22, 42, 6, 1, "#A8977A");
+  [-145, -35, 0, 35, 75, 105, 145, 180].forEach(d => {
+    const a = d * Math.PI / 180, x = cx + Math.cos(a) * 12.2, y = cy + Math.sin(a) * 14.6;
+    D(x, y, 2.3, "#E9B23C"); P(Math.floor(x - 1), Math.floor(y - 1), "#FFE48A");
+  });
+});
+
+// Kame House: the pink house with its red roof and sign, a palm tree, on a little sand island.
+const KAME = pixelSprite(48, 40, ({ P, R, E }) => {
+  E(24, 35, 21, 4.2, "#F3D79A"); E(24, 35, 21, 4.2, "#E2C47F", (x, y) => y >= 36);
+  for (let y = 33; y >= 15; y--) { const x = 9 + Math.round((33 - y) * 0.18); P(x, y, "#9A6430"); P(x + 1, y, y % 3 ? "#7A4A22" : "#5E3818"); }
+  const leaf = (pts, c1, c2) => pts.forEach(([x, y]) => { P(x, y, c1); P(x, y + 1, c2); });
+  leaf([[11, 13], [10, 12], [9, 12], [8, 12], [7, 13], [6, 14], [5, 15]], "#3BAA4A", "#2F8A3F");
+  leaf([[14, 13], [15, 12], [16, 12], [17, 12], [18, 13], [19, 14], [20, 15]], "#3BAA4A", "#2F8A3F");
+  leaf([[12, 12], [11, 11], [10, 10], [9, 9]], "#4DBE5C", "#3BAA4A");
+  leaf([[13, 12], [14, 11], [15, 10], [16, 9]], "#4DBE5C", "#3BAA4A");
+  P(12, 14, "#5E3818"); P(13, 14, "#5E3818");
+  R(21, 24, 22, 10, "#F6A9BC"); R(37, 24, 6, 10, "#E58FA5");
+  for (let i = 0; i <= 6; i++) for (let x = 19 + i; x <= 44 - i; x++) P(x, 23 - i, i === 0 ? "#B21F18" : x > 38 - i ? "#B92019" : "#D7261E");
+  R(28, 14, 8, 3, "#D7261E"); R(33, 14, 3, 3, "#B92019");
+  R(25, 25, 14, 3, "#FFFFFF"); for (let x = 26; x <= 37; x += 2) P(x, 26, "#0A0F24");
+  R(23, 29, 3, 3, "#BFE6FF"); R(39, 29, 3, 3, "#BFE6FF"); R(30, 29, 4, 5, "#7A3524");
+});
+
+// The forest islet at the foot of Korin's Tower.
+const ISLET = pixelSprite(36, 14, ({ P, D, E }) => {
+  E(18, 12, 15.5, 8, "#2F8A3F", (x, y) => y <= 11);
+  D(10, 8, 4.2, "#2F8A3F"); D(18, 6, 5.2, "#2F8A3F"); D(26, 8, 4.2, "#2F8A3F");
+  D(9, 7, 1.8, "#56B865"); D(17, 4.5, 2.2, "#56B865"); D(25, 7, 1.8, "#56B865");
+});
+
+// Korin's Tower: the domed saucer with its zig-zag band, dark wall, blue railing and the bowl with its openings.
+const KORIN = pixelSprite(50, 40, ({ P, R, E }) => {
+  E(25, 23, 23, 11, "#C9C5B0", (x, y) => y >= 23);
+  E(25, 23, 23, 11, "#B4AF98", (x, y) => y >= 23 && x >= 34);
+  R(6, 26, 5, 2, "#2A3140"); R(39, 26, 5, 2, "#2A3140"); R(14, 29, 3, 2, "#2A3140"); R(33, 29, 3, 2, "#2A3140");
+  P(21, 31, "#2A3140"); P(25, 32, "#2A3140"); P(28, 31, "#2A3140");
+  R(22, 33, 6, 2, "#D0CCB8"); R(23, 35, 4, 5, "#D0CCB8"); R(26, 35, 1, 5, "#B4AF98");
+  E(25, 22, 23.5, 3.2, "#DCD8C6");
+  R(8, 16, 34, 5, "#3E4758");
+  for (let x = 3; x <= 47; x++) { P(x, 23, "#4F8FD6"); if (x % 3 === 0) P(x, 24, "#4F8FD6"); }
+  E(25, 17, 21.5, 14, "#D3CFBB", (x, y) => y <= 16);
+  E(25, 17, 21.5, 14, "#BEB9A3", (x, y) => y <= 16 && x >= 35);
+  E(25, 17, 21.5, 14, "#B3AE97", (x, y) => y >= 12 && y <= 14);
+  E(25, 17, 21.5, 14, "#F4F1EA", (x, y) => (y === 12 && x % 4 === 0) || (y === 13 && x % 2 === 1) || (y === 14 && x % 4 === 2));
+  R(25, 1, 1, 2, "#E9B23C");
+});
+
+// One length of Korin's pillar, repeated down the shaft: a ring knob, then plain stone.
+const PILLAR = pixelSprite(8, 16, ({ P, R }) => {
+  R(0, 0, 8, 3, "#0A0F24"); R(1, 1, 6, 1, "#B9C3C7");
+  for (let y = 3; y < 16; y++) { P(1, y, "#0A0F24"); P(2, y, "#F2F5F4"); P(3, y, "#D7DEDE"); P(4, y, "#D7DEDE"); P(5, y, "#C2CACB"); P(6, y, "#0A0F24"); }
+}, false);
+
+// Kami's Lookout: the deck with its cypress rows and palace, over a round banded hull.
+const LOOKOUT = pixelSprite(54, 40, ({ P, R, D }) => {
+  const cx = 27;
+  for (let y = 14; y < 40; y++) for (let x = 0; x < 54; x++) {
+    const dx = (x + 0.5 - cx) / 24, dy = (y + 0.5 - 14) / 21;
+    if (dx * dx + dy * dy > 1) continue;
+    let col = y <= 19 ? "#C8342B" : y <= 24 ? "#F3F1EC" : y <= 26 ? "#C8342B" : y === 27 ? "#F3F1EC" : "#2F5FB0";
+    if (y === 17 && x % 5 === 2) col = "#F3F1EC";                                      // white triangles
+    if (y === 18 && x % 5 >= 1 && x % 5 <= 3) col = "#F3F1EC";
+    if ((y === 21 || y === 22) && x % 8 >= 3 && x % 8 <= 5 && x > 5 && x < 48) col = "#1C2433"; // windows
+    if (y === 27 && x % 3 === 0) col = "#E9B23C";                                      // gold studs
+    if (y >= 28 && dx > 0.3) col = "#24489A";                                         // shade on the blue
+    if (y >= 20 && y <= 24 && dx > 0.6 && col === "#F3F1EC") col = "#D9D6CE";
+    if (y <= 19 && y >= 16 && dx > 0.6 && col === "#C8342B") col = "#A82A23";
+    if (y === 26 && dx > 0.6) col = "#A82A23";
+    P(x, y, col);
+  }
+  R(26, 34, 2, 1, "#E9B23C");
+  // the deck
+  for (let y = 8; y < 18; y++) for (let x = 0; x < 54; x++) {
+    const dx = (x + 0.5 - cx) / 24.5, dy = (y + 0.5 - 13) / 3.4;
+    if (dx * dx + dy * dy <= 1) P(x, y, y < 13 ? "#EEEBE3" : "#E0DCD1");
+  }
+  // cypress rows on both sides
+  [[6, 6], [9, 8], [12, 9], [15, 7], [46, 6], [43, 8], [40, 9], [37, 7]].forEach(([x, h]) => {
+    R(x, 13 - h, 2, h, "#2F6B3D"); P(x + 1, 13 - h, "#2F6B3D");
+    R(x, 13 - h + 1, 1, h - 1, "#3E8A4C");
+    P(x + 1, 12 - h, "#2F6B3D");
+  });
+  // the palace: wings, hall, drum and gold dome
+  R(17, 8, 6, 1, "#3FA39A"); R(31, 8, 6, 1, "#3FA39A");
+  R(18, 9, 4, 4, "#F2D3C3"); R(32, 9, 4, 4, "#F2D3C3");
+  R(22, 7, 10, 6, "#F8F5EC"); R(26, 9, 2, 4, "#3FA39A");
+  R(23, 5, 8, 2, "#FFFFFF"); R(23, 6, 8, 1, "#E9B23C");
+  D(27, 5, 3.7, "#E9C45A", (x, y) => y < 5);
+  P(26, 1, "#E9B23C"); P(27, 1, "#E9B23C");
+});
+
+// ---------- the waypoints, placed at their heights in the side margins ----------
+const $ = id => document.getElementById(id);
+function placeScenery() {
+  const main = document.querySelector(".climb-page"), mr = main.getBoundingClientRect();
+  const content = document.querySelector(".hero-inner").getBoundingClientRect();
+  const margin = content.left - mr.left;
+  const scenery = $("scenery");
+  if (margin < 120) { scenery.hidden = true; return; }
+  scenery.hidden = false;
+  const s = Math.min(1, margin / 200);
+  const leftX = margin / 2, rightX = content.right - mr.left + (mr.right - content.right) / 2;
+  const top = el => el.getBoundingClientRect().top - mr.top;
+  const seaTop = top(document.querySelector(".sea")), cloudTop = top(document.querySelector(".cloudband"));
+  const lookTop = top(document.querySelector('.mark[data-y="864"]'));
+  const put = (el, x, bottom, w) => {
+    if (w) el.style.width = w + "px";
+    const h = el.getBoundingClientRect().height; // SVG elements have no offsetHeight
+    el.style.left = x + "px"; el.style.top = (bottom - h) + "px";
+    return bottom - h;
+  };
+  // Kame House sits in the sea at the left.
+  const n3 = Math.max(2, Math.round(3 * s));
+  const pixPut = (el, src, x, bottom, gw, gh, n) => {
+    if (!el.src) el.src = src;
+    el.style.width = gw * n + "px"; el.style.height = gh * n + "px";
+    el.style.left = x + "px"; el.style.top = (bottom - gh * n) + "px";
+    return bottom - gh * n;
+  };
+  pixPut($("kame"), KAME, leftX, seaTop + 4 * n3, 48, 40, n3);
+  // Korin's Tower rises on the right from a forest islet; its top sits just above the clouds.
+  const towerTop = pixPut($("towerTop"), KORIN, rightX, cloudTop + 52 * s, 50, 40, n3);
+  const shaft = $("shaft"), shaftTop = towerTop + 39 * n3;
+  shaft.style.backgroundImage = "url(" + PILLAR + ")";
+  shaft.style.backgroundSize = 8 * n3 + "px " + 16 * n3 + "px";
+  shaft.style.width = 8 * n3 + "px"; shaft.style.left = rightX + "px"; shaft.style.top = shaftTop + "px";
+  shaft.style.height = Math.max(0, seaTop - shaftTop + 2 * n3) + "px";
+  pixPut($("islet"), ISLET, rightX, seaTop + 3 * n3, 36, 14, n3);
+  // Kami's Lookout floats above the tower, its deck on the y 864 line.
+  const lk = $("lookout"), ln = Math.max(3, Math.round(3.4 * s));
+  if (!lk.src) lk.src = LOOKOUT;
+  lk.style.width = 54 * ln + "px"; lk.style.height = 38 * ln + "px";
+  lk.style.left = rightX + "px"; lk.style.top = (lookTop - 13 * ln) + "px"; // the deck on the y 864 line
+  // In space, beside their updates: the Moon, the Sun, Namek and a block ship.
+  const card = v => document.querySelector('.card[data-v="' + v + '"]').getBoundingClientRect();
+  const between = (upper, lower) => ((card(upper).bottom + card(lower).top) / 2) - mr.top;
+  const mid = v => { const b = card(v); return (b.top + b.bottom) / 2 - mr.top; };
+  const pix = (el, src, x, y, gw, gh, base) => {
+    if (!el.src) el.src = src;
+    const n = Math.max(3, Math.round(base * s)); // whole pixels stay crisp
+    el.style.width = gw * n + "px"; el.style.height = gh * n + "px";
+    el.style.left = x + "px"; el.style.top = (y - gh * n / 2) + "px";
+  };
+  pix($("moon"), MOON, rightX, between("2.3.0", "2.2.0"), 18, 18, 6);
+  pix($("sun"), SUN, rightX, mid("2.4.0"), 18, 18, 7);
+  pix($("namek"), NAMEK, rightX, mid("2.5.0"), 36, 36, 4);
+  pix($("shipCC"), SHIP_CC, leftX, mid("2.6.0"), 42, 42, 3);
+  pix($("shipNamek"), SHIP_NAMEK, rightX, mid("2.6.0"), 50, 50, 3);
+}
+const settle = () => { placeScenery(); toGround(); paint(); };
+window.addEventListener("resize", placeScenery);
+settle();
+requestAnimationFrame(settle);
+window.addEventListener("load", settle);
+if (document.fonts) document.fonts.ready.then(settle);
+</script>
+</body>
+</html>
