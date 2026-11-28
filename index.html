@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kiziro</title>
-<meta name="description" content="Kiziro's Minecraft mods: Aevum and DragonMineZ Plus.">
+<meta name="description" content="Kiziro's projects: the Minecraft mods Aevum and DragonMineZ Plus, and Sudoku.">
 <link rel="preload" href="assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/silkscreen-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -112,6 +112,8 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 }
 .top nav a:hover { text-decoration: underline; }
 
+main { display: grid; gap: clamp(40px, 7vw, 56px); }
+
 /* Mods */
 .label {
   margin: 0 0 20px;
@@ -206,6 +208,37 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
   font-size: 15px;
 }
 
+/* Other: plain rows, no picture panel */
+.others {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.other {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.other img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+}
+.other div { min-width: 0; }
+.other h3 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.other h3 a { color: var(--fg); text-decoration: none; }
+.other h3 a:hover { text-decoration: underline; }
+.other p { margin: 2px 0 0; color: var(--muted); max-width: 62ch; }
+
 /* Footer */
 footer {
   border-top: 1px solid var(--line);
@@ -238,6 +271,7 @@ footer p { margin: 0; }
   </header>
 
   <main>
+    <section>
     <h2 class="label">Mods</h2>
     <ul class="mods">
       <li class="mod">
@@ -269,6 +303,20 @@ footer p { margin: 0; }
         </div>
       </li>
     </ul>
+    </section>
+
+    <section>
+    <h2 class="label">Other</h2>
+    <ul class="others">
+      <li class="other">
+        <img src="/sudoku/icons/icon-192.png" alt="" width="48" height="48">
+        <div>
+          <h3><a href="/sudoku/">Sudoku</a></h3>
+          <p>Sudoku with candidate notes, and a board you can fill yourself. To use it as an app, open it on your phone and add it to your home screen.</p>
+        </div>
+      </li>
+    </ul>
+    </section>
   </main>
 
   <footer>
