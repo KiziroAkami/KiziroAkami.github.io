@@ -36,6 +36,10 @@ button,input{font:inherit}
 .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand nav links";align-items:center;gap:12px 20px;padding-block:18px}
 .brand{grid-area:brand;display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:600 1.6rem/1 var(--f-display);letter-spacing:.02em}
 .brand img{width:34px;height:34px;border-radius:50%}
+.crumb{grid-area:brand;display:inline-flex;align-items:center;gap:10px;min-width:0}
+.hub{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap}
+.hub:hover{color:var(--star)}
+.hub-sep{color:var(--faint)}
 .nav{grid-area:nav;justify-self:end;display:flex;gap:2px}
 .nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:8px}
 .nav a:hover{color:var(--text)}
@@ -51,6 +55,6 @@ button,input{font:inherit}
   .links{justify-self:end}
 }
 @media (max-width:520px){.cta .long{display:none}}
-@media (max-width:420px){.bar{column-gap:10px}.brand{font-size:1.35rem;gap:9px}.brand img{width:28px;height:28px}.cta{padding:8px 11px;font-size:.85rem}}
+@media (max-width:420px){.crumb{gap:6px}.hub{font-size:.8rem}.bar{column-gap:10px}.brand{font-size:1.35rem;gap:9px}.brand img{width:28px;height:28px}.cta{padding:8px 11px;font-size:.85rem}}
 
 footer{padding-block:40px 64px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:grid;gap:8px}
