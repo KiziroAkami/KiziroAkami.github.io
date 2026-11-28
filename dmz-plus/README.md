@@ -8,7 +8,7 @@ The public site for the Minecraft mod DragonMineZ Plus, an addon for DragonMineZ
 
 | Address | File | What it is |
 |---|---|---|
-| `/` | `index.html` | The capsule case: one numbered Hoi-Poi capsule per feature. Hovering a capsule shows what is inside on the case's green screen; clicking one turns the page into that feature (smoke bursts out of the capsule, fills the screen and clears on the feature's page). A sealed capsule only pops. |
+| `/` | `index.html` | The capsule case: one numbered Hoi-Poi capsule per feature. Hovering a capsule shows what is inside on the case's green screen; clicking one turns the page into that feature, as in the anime: its button is pressed, it is thrown into the middle of the screen, lands with a plop and bursts into smoke, which fills the screen and clears on the feature's page. A sealed capsule only pops. |
 | `/space/` | `space/index.html` | Feature 1, space. The page opens on the ground and you scroll **up** to fly up: Kame House, the clouds, Korin's Tower, Kami's Lookout, then space at y 1,500. Each update sits at its height, with its dragon ball. |
 
 A new feature's page goes in its own folder (`/instant-transmission/`, `/age/`, …) and copies the top bar from the space page, with its "Capsules" button and the empty `casePanel` under it: the case drops down from there on every feature's page, so people switch features through it. Its `<body>` gets `data-base="../"` and `data-feature="<its number>"`, and its capsule in `assets/data.js` gets `page: "<folder>/"`. The bar has no per-feature links; the capsules are the way in.
@@ -24,7 +24,7 @@ A new feature's page goes in its own folder (`/instant-transmission/`, `/age/`, 
 
 - `assets/pixel.js`: the seeded random numbers and `pixelSprite`, loaded first by every page.
 - `assets/data.js`: the features and the space roadmap, loaded second.
-- `assets/case.js` and `assets/case.css`: the capsule case on every page. The capsules, the puff when one pops, the smoke that carries you from one page to the next (a flag in `sessionStorage` tells the next page to clear it; when the flag says `light`, set by the dragon balls on kiziro.com, the page clears a plain white cover with no puffs; a short script in each page's `<head>` covers the page until then, for at most 1.5 s), and the case that drops down from the bar on a feature's page. With reduced motion there is no smoke; the page just loads.
+- `assets/case.js` and `assets/case.css`: the capsule case on every page. The capsules, the puff when one pops, the throw, the smoke that carries you from one page to the next (a flag in `sessionStorage` tells the next page to clear it; when the flag says `light`, set by the dragon balls on kiziro.com, the page clears a plain white cover with no puffs; a short script in each page's `<head>` covers the page until then, for at most 1.5 s), and the case that drops down from the bar on a feature's page. With reduced motion there is no smoke; the page just loads.
 - `assets/fonts/`: Fredoka, Rubik and Silkscreen, served from this site so that no visitor's browser contacts Google. Every page links `assets/fonts/fonts.css`; never link Google Fonts directly. To change the fonts, re-run `python3 -I tools/get_fonts.py fonts.css "<the css2 query>"` with the full query (it is written at the top of `fonts.css`). The fonts' licences (OFL) are kept beside them.
 - `.nojekyll` makes GitHub Pages serve the files as they are.
 

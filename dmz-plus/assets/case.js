@@ -1,5 +1,6 @@
 // The capsule case, shared by every page. It draws the capsules, pops them, and turns the page into the feature
-// inside: smoke bursts out of the capsule and fills the screen, the feature's page loads, and the smoke clears.
+// inside, as in the anime: the capsule's button is pressed, it is thrown, lands with a plop and bursts into smoke
+// that fills the screen; the feature's page loads, and the smoke clears.
 // On a feature's own page it also fills the case that drops down from the bar, so you can switch features.
 // Coming from kiziro.com's dragon balls, the page starts under their white light, which simply fades.
 // Needs pixel.js and data.js first. Each page's <body> says where the site's root is (data-base) and, on a
@@ -111,11 +112,49 @@
     if (!f.page || f.no === here) { puff(b); return; }
     const url = base + f.page;
     if (still.matches) { location.href = url; return; }
-    puff(b);
+    throwCapsule(b, (x, y) => {
+      smoke(x, y, false);
+      try { sessionStorage.setItem("dmzplus-arrive", "1"); } catch (e) { /* no storage: the page just loads */ }
+      setTimeout(() => { location.href = url; }, 600);
+    });
+  }
+
+  // Throwing a capsule, as in the anime: its button is pressed, it flies in an arc into the middle of the screen,
+  // tumbling once and getting smaller as it goes away from you, lands with a plop, and bursts.
+  function throwCapsule(b, burst) {
     const r = b.getBoundingClientRect();
-    smoke(r.left + r.width / 2, r.top + r.height / 2, false);
-    try { sessionStorage.setItem("dmzplus-arrive", "1"); } catch (e) { /* no storage: the page just loads */ }
-    setTimeout(() => { location.href = url; }, 600);
+    const fly = b.cloneNode(true);
+    fly.classList.remove("popping"); fly.classList.add("thrown");
+    fly.removeAttribute("aria-current"); fly.setAttribute("aria-hidden", "true"); fly.tabIndex = -1;
+    Object.assign(fly.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    document.body.appendChild(fly);
+    b.classList.add("gone");
+    const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+    const x1 = innerWidth / 2, y1 = innerHeight * 0.6, end = 0.4, lift = Math.min(260, innerHeight * 0.3);
+    // its shadow on the ground grows as it comes down
+    const shadow = document.createElement("div");
+    shadow.className = "landing";
+    shadow.style.left = x1 + "px"; shadow.style.top = (y1 + r.height * end / 2 + 4) + "px";
+    document.body.appendChild(shadow);
+    const path = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16;
+      const x = (x1 - x0) * t, y = (y1 - y0) * t - lift * 4 * t * (1 - t);
+      path.push({ offset: t, transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(-360 * t).toFixed(1)}deg) scale(${(1 - (1 - end) * t).toFixed(3)})` });
+    }
+    const landed = path[path.length - 1].transform;
+    fly.querySelector(".knob").animate([{ transform: "none" }, { transform: "translateX(-6px)" }, { transform: "none" }], { duration: 160 });
+    shadow.animate([{ opacity: 0, transform: "translate(-50%, -50%) scale(0.3)" }, { opacity: 0.4, transform: "translate(-50%, -50%) scale(1)" }],
+      { duration: 560, delay: 140, easing: "ease-in", fill: "forwards" });
+    fly.animate(path, { duration: 560, delay: 140, fill: "forwards" }).onfinish = () => {
+      fly.animate([{ transform: landed }, { transform: landed + " scale(1.22, 0.7)" }, { transform: landed }], { duration: 130, fill: "forwards" }).onfinish = () => {
+        fly.remove(); shadow.remove();
+        const p = new Image(); p.className = "poof landed"; p.alt = ""; p.src = POOF;
+        p.style.left = x1 + "px"; p.style.top = y1 + "px";
+        document.body.appendChild(p); p.addEventListener("animationend", () => p.remove());
+        burst(x1, y1);
+      };
+    };
   }
 
   // Arriving through a capsule: the smoke clears to show the page. From the hub's dragon balls ("light"), their light fades.
@@ -129,8 +168,9 @@
   // Coming back with the browser's back button can restore the page mid-smoke; clear it.
   window.addEventListener("pageshow", e => {
     if (!e.persisted) return;
-    document.querySelectorAll(".smoke").forEach(n => n.remove());
+    document.querySelectorAll(".smoke, .capsule.thrown, .landing, .poof.landed").forEach(n => n.remove());
     document.querySelectorAll(".capsule.popping").forEach(n => n.classList.remove("popping"));
+    document.querySelectorAll(".capsule.gone").forEach(n => n.classList.remove("gone"));
   });
 
   // ---------- the case in the bar, on a feature's own page ----------

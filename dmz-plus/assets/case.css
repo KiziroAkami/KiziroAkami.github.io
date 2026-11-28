@@ -51,6 +51,12 @@ html.arriving body::after { content: ""; position: fixed; inset: 0; z-index: 100
 .capsule.popping { animation: shake 0.3s steps(3, end); }
 @keyframes shake { 0% { transform: translateX(0); } 33% { transform: translateX(-3px) rotate(-1deg); } 66% { transform: translateX(3px) rotate(1deg); } 100% { transform: translateX(0); } }
 
+/* ---------- a capsule thrown, as in the anime: it leaves its pocket, flies, lands on its shadow and bursts ---------- */
+.capsule.thrown { position: fixed; z-index: 1001; margin: 0; pointer-events: none; transition: none; }
+.capsule.gone { visibility: hidden; }
+.landing { position: fixed; z-index: 1000; width: 70px; height: 14px; border-radius: 50%; background: rgba(10, 15, 36, 0.55); pointer-events: none; opacity: 0; transform: translate(-50%, -50%); }
+.poof.landed { position: fixed; z-index: 1002; width: 240px; height: 160px; margin: -80px 0 0 -120px; }
+
 /* ---------- the smoke between pages: it bursts out of the capsule, fills the screen, then clears on the feature's page ---------- */
 .smoke { position: fixed; inset: 0; z-index: 1000; pointer-events: none; overflow: hidden; }
 .smoke::before { content: ""; position: absolute; inset: 0; background: #F4F7FF; clip-path: circle(0 at var(--x) var(--y)); animation: smoke-fill 0.6s ease-in forwards; }
