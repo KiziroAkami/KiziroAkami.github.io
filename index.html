@@ -60,6 +60,8 @@ button { font: inherit; color: inherit; }
 .links { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .nav { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
 .nav[aria-current="page"] { background: var(--cc-blue); color: #FFFFFF; }
+.nav small { font-weight: 500; font-size: 0.75rem; color: var(--ink-soft); }
+span.nav { color: var(--ink-soft); }
 
 /* ---------- the one screen ---------- */
 .stage { position: relative; overflow: hidden; background: linear-gradient(var(--sky-top), var(--sky-low)); }
@@ -110,6 +112,8 @@ footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--f
       <a class="home" href="#top">DragonMineZ Plus</a>
       <div class="links">
         <a class="nav" href="#top" aria-current="page">Features</a>
+        <span class="nav">Changelog <small>(first release)</small></span>
+        <a class="nav" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">CurseForge</a>
         <a class="nav" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
       </div>
     </div>

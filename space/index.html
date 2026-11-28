@@ -84,10 +84,10 @@ button { font: inherit; }
   font-family: var(--f-screen);
 }
 
-/* a numbered capsule: blue cap, white body */
-.capsule { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--shadow); font-family: var(--f-display); font-size: 0.85rem; line-height: 1.5; white-space: nowrap; }
-.capsule i { font-style: normal; font-weight: 600; background: var(--cc-blue); color: #FFFFFF; padding: 1px 8px 1px 11px; }
-.capsule b { font-weight: 600; background: #FFFFFF; color: var(--ink); padding: 1px 11px 1px 8px; font-variant-numeric: tabular-nums; }
+/* a version tag: blue cap, white body (vtag, so it never takes the case's .capsule styles) */
+.vtag { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--shadow); font-family: var(--f-display); font-size: 0.85rem; line-height: 1.5; white-space: nowrap; }
+.vtag i { font-style: normal; font-weight: 600; background: var(--cc-blue); color: #FFFFFF; padding: 1px 8px 1px 11px; }
+.vtag b { font-weight: 600; background: #FFFFFF; color: var(--ink); padding: 1px 11px 1px 8px; font-variant-numeric: tabular-nums; }
 
 /* ---------- top bar: a floating capsule ---------- */
 .bar-outer { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
@@ -240,8 +240,6 @@ button { font: inherit; }
       <div class="links">
         <button class="case-btn" id="caseBtn" type="button" aria-expanded="false" aria-controls="casePanel"><span class="case-ico" aria-hidden="true"></span>Capsules</button>
         <a class="nav" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
-        <span class="nav">Changelog <small>(first release)</small></span>
-        <span class="nav">CurseForge <small>(soon)</small></span>
         <span class="screen ychip" id="ychip" title="Your height on this page">Y 64</span>
       </div>
     </div>
@@ -432,10 +430,10 @@ function card(u, i) {
   el.className = "card" + (u.status === "testing" ? " current" : "");
   el.dataset.v = u.v;
   el.innerHTML = '<img class="orb" width="60" height="60" alt="">' +
-    '<div><div class="top"><span class="capsule"><i>No.</i><b></b></span><span class="chip ' + u.status + '"></span></div><h3></h3><p></p></div>';
+    '<div><div class="top"><span class="vtag"><i>No.</i><b></b></span><span class="chip ' + u.status + '"></span></div><h3></h3><p></p></div>';
   const orb = el.querySelector(".orb");
   orb.src = dragonBall(i + 1); orb.alt = (i + 1) + "-star dragon ball";
-  el.querySelector(".capsule b").textContent = u.v;
+  el.querySelector(".vtag b").textContent = u.v;
   el.querySelector(".chip").textContent = STATUS[u.status];
   el.querySelector("h3").textContent = u.theme;
   if (u.text) el.querySelector("p").textContent = u.text; else el.querySelector("p").remove();
