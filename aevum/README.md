@@ -19,6 +19,8 @@ The public site for the Minecraft mod Aevum, served at https://kiziro.com/aevum/
 3. In the roadmap's lists in `index.html`, mark the version released (`status:"released"` and its `date`), move anything else the release moved, and set the "Updated" date at the top of the page.
 4. Commit and push `dev`.
 
+When a released version's entry in the mod's `CHANGELOG.md` is corrected, rebuild `/changelog/` the same way (steps 1, 2 and 4).
+
 ## Shared files
 
 - `assets/site.css`: colours, fonts, the top bar with the page links, the footer. Every page links it and adds its own layout in its own `<style>`.
