@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DragonMineZ Plus</title>
+<meta name="description" content="DragonMineZ Plus, an addon for DragonMineZ: new systems, one big feature at a time, made for playing together on servers.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/case.css">
+<script>try { if (sessionStorage.getItem("dmzplus-arrive") === "1") { document.documentElement.classList.add("arriving"); setTimeout(() => document.documentElement.classList.remove("arriving"), 1500); } } catch (e) {}</script>
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* Layout: one screen. The pitch on the left; on the right a Capsule Corp capsule case holding one Hoi-Poi
+   capsule per feature. Hovering a capsule shows what is inside on the green screen; clicking it turns the page
+   into that feature. */
+:root {
+  color-scheme: dark;
+  --outline: #0A0F24;
+  --shadow: #050A1C;
+  --casing: #EEF2FA;
+  --casing-2: #D9E1F1;
+  --cc-blue: #2457B8;
+  --ink: #101833;
+  --ink-soft: #3E4A72;
+  --gold: #FFD43A;
+  --orb: #FF9A1F;
+  --screen: #003100;
+  --screen-line: #00420A;
+  --phosphor: #8CFF7A;
+  --phosphor-dim: #4FB847;
+  --sky-top: #2B5FB9;
+  --sky-low: #3E7AD0;
+  --fg: #F4F7FF;
+  --fg-soft: #C9D6F3;
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
+  --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+body { background: var(--sky-top); color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+h1, h2 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- top bar: a floating capsule ---------- */
+.bar-outer { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
+.bar .home { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.nav { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
+.nav[aria-current="page"] { background: var(--cc-blue); color: #FFFFFF; }
+.nav small { font-weight: 500; font-size: 0.75rem; color: var(--ink-soft); }
+span.nav { color: var(--ink-soft); }
+/* Discord and the download stand apart from the page links, as on the Aevum site: Discord outlined, the download filled */
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.bar-btn.ghost { margin-left: 8px; background: transparent; box-shadow: none; }
+.bar-btn.ghost:hover { transform: none; background: var(--casing-2); }
+
+/* ---------- the one screen ---------- */
+.stage { position: relative; overflow: hidden; background: linear-gradient(var(--sky-top), var(--sky-low)); }
+.cloud { position: absolute; image-rendering: pixelated; opacity: 0.9; pointer-events: none; }
+.home-grid { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 36px 48px; align-items: center; padding-block: 44px 56px; }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.logo { display: block; width: min(100%, 300px); height: auto; margin-block: 12px 18px; filter: drop-shadow(5px 6px 0 rgba(5, 10, 28, 0.55)); }
+.pitch h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.1rem); text-shadow: 3px 3px 0 var(--shadow); }
+.pitch .lead { margin-top: 14px; max-width: 30em; }
+.discord { margin-top: 22px; display: inline-flex; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; color: #FFFFFF; padding: 10px 20px; border: 3px solid var(--outline); border-radius: 999px; background: #5865F2; box-shadow: 5px 5px 0 var(--shadow); }
+.discord:hover { transform: translate(-1px, -2px); box-shadow: 6px 7px 0 var(--shadow); }
+
+/* the capsule box and the capsules themselves are in assets/case.css */
+
+/* the case's green screen shows what is inside */
+/* every capsule's contents sit in one cell, so the screen keeps the height of the longest and nothing below it moves */
+.ro-stack { display: grid; }
+.ro-item { grid-area: 1 / 1; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; visibility: hidden; }
+.ro-item.on { visibility: visible; }
+.readout { border-radius: 18px; padding: 16px 18px;
+  background-color: var(--screen); background-image: linear-gradient(var(--screen-line) 1px, transparent 1px), linear-gradient(90deg, var(--screen-line) 1px, transparent 1px); background-size: 14px 14px;
+  border: 2px solid var(--outline); box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6); color: var(--phosphor); }
+.readout img { width: 72px; height: 72px; image-rendering: pixelated; }
+.readout .title { font-family: var(--f-screen); font-size: 0.95rem; color: #CFFFC4; line-height: 1.3; }
+.readout .status { font-family: var(--f-screen); font-size: 0.7rem; color: var(--phosphor-dim); margin-top: 2px; }
+.readout .text { margin-top: 6px; color: var(--phosphor); font-size: 0.95rem; }
+.readout .hint { margin-top: 8px; font-family: var(--f-screen); font-size: 0.7rem; color: #CFFFC4; }
+
+footer { background: #1D4C95; border-top: 3px solid var(--outline); }
+footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--fg-soft); font-size: 0.8rem; }
+
+@media (max-width: 900px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ro-item { grid-template-columns: minmax(0, 1fr); }
+  .links { margin-left: 0; width: 100%; }
+  .bar-btn .long { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discord { transition: none; }
+}
+</style>
+</head>
+<body data-base="">
+<div class="bar-outer">
+  <nav class="wrap" aria-label="DragonMineZ Plus">
+    <div class="bar">
+      <a class="home" href="#top">DragonMineZ Plus</a>
+      <div class="links">
+        <a class="nav" href="#top" aria-current="page">Features</a>
+        <span class="nav">Changelog <small>(first release)</small></span>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main class="stage">
+  <div class="wrap home-grid">
+    <div class="pitch">
+      <p class="eyebrow">An addon for DragonMineZ</p>
+      <img class="logo" src="assets/logo.webp" alt="DragonMineZ Plus" width="560" height="434">
+      <h1>DragonMineZ, taken further.</h1>
+      <p class="lead">New systems for DragonMineZ, one big feature at a time, made for playing together on servers. Each feature comes in its own capsule. Open one to see what is inside.</p>
+      <a class="discord" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+
+    <section class="box" aria-labelledby="boxTitle">
+      <div class="box-top">
+        <h2 id="boxTitle">CAPSULE CASE</h2>
+      </div>
+      <div class="slots" id="slots"></div>
+      <div class="readout" aria-live="polite"><div class="ro-stack" id="roStack"></div></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>DragonMineZ Plus is a fan-made addon for DragonMineZ.</p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Dragon Ball belongs to Bird Studio, Shueisha and Toei Animation.</p>
+  </div>
+</footer>
+
+<script src="assets/pixel.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/case.js"></script>
+<script>
+
+
+// ---------- the capsule case: the capsules come from assets/case.js ----------
+// Hovering a capsule shows what is inside on the green screen; clicking it turns the page into that feature.
+const slots = document.getElementById("slots"), stack = document.getElementById("roStack");
+const screens = new Map();
+const show = f => screens.forEach((node, g) => node.classList.toggle("on", g === f));
+FEATURES.forEach(f => {
+  const b = CASE.capsule(f, false);
+  slots.appendChild(CASE.slot(b));
+  const it = document.createElement("div"); it.className = "ro-item";
+  it.innerHTML = '<img alt=""><div><p class="title"></p><p class="status"></p><p class="text"></p><p class="hint"></p></div>';
+  it.querySelector("img").src = CASE.ICONS[f.icon];
+  it.querySelector(".title").textContent = "CAPSULE NO. " + f.no + " · " + f.name.toUpperCase();
+  it.querySelector(".status").textContent = f.status === "testing" ? "STATUS: IN TESTING" : "STATUS: SEALED UNTIL SPACE IS DONE";
+  it.querySelector(".text").textContent = f.text;
+  it.querySelector(".hint").textContent = f.page ? "CLICK THE CAPSULE TO OPEN IT" : "";
+  stack.appendChild(it); screens.set(f, it);
+  ["mouseenter", "focus"].forEach(e => b.addEventListener(e, () => show(f)));
+});
+show(FEATURES[0]);
+
+// a few pixel clouds drifting behind it all
+const CLOUD = pixelSprite(40, 14, ({ R }) => {
+  R(6, 6, 28, 5, "#FFFFFF"); R(10, 3, 12, 4, "#FFFFFF"); R(20, 2, 10, 5, "#FFFFFF"); R(3, 8, 34, 3, "#FFFFFF");
+  R(3, 11, 34, 1, "#C9D6F0");
+}, false);
+const stage = document.querySelector(".stage");
+[[1, 80, 5], [36, 88, 4], [86, 74, 6], [44, 2, 4]].forEach(([left, top, n]) => {
+  const c = document.createElement("img"); c.className = "cloud"; c.alt = ""; c.src = CLOUD;
+  c.style.cssText = "left:" + left + "%;top:" + top + "%;width:" + 40 * n + "px";
+  stage.prepend(c);
+});
+</script>
+</body>
+</html>
