@@ -16,7 +16,7 @@ A new feature's page goes in its own folder (`/instant-transmission/`, `/age/`, 
 ## How to update
 
 - **The space roadmap** is `SPACE_UPDATES` in `assets/data.js`. Keep it in step with the wiki's `wiki/state/roadmap.md` (in `dmz-plus-2-wiki`). `zone` is where on the climb a card sits: `climb` (below the Lookout), `dusk` (the sky turning black) or `space`.
-- **The capsules** are `FEATURES` in `assets/data.js`: number, name, label colour, icon, status (`testing` or `sealed`), the line the green screen shows, and `page` once the feature has one. The icons are drawn in `assets/case.js` (`ICONS`).
+- **The capsules** are `FEATURES` in `assets/data.js`: number, name, label colour, icon, status (`testing` or `sealed`), the line the green screen shows, and `page` once the feature has one. `locked: true` hangs a gold padlock on a capsule whose feature has no page yet; drop it when the page comes. The icons are drawn in `assets/case.js` (`ICONS`).
 - **Pixel art** is drawn in the browser, not stored as images: `assets/pixel.js` holds the shared helper (`pixelSprite`), and each page draws its own sprites with it (the space page's waypoints, ships and dragon balls; the home page's clouds); the capsule icons are in `assets/case.js`.
 - **The logo** is `assets/logo.webp`, cut out of the old mod's `logo.jpg`. The favicons are a pixel dragon ball.
 

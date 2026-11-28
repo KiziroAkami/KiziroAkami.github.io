@@ -65,13 +65,20 @@
     [[8, 14, 4], [22, 14, 4], [15, 15, 5]].forEach(([x, y, r]) => D(x, y, r, "#DDE4F2", (px, py) => py >= 14));
   });
 
+  // a gold padlock, hung on a capsule whose feature has no page yet
+  const LOCK = pixelSprite(11, 15, ({ R }) => {
+    R(3, 1, 5, 1, "#C9CFDA"); R(2, 2, 1, 5, "#EEF1F6"); R(8, 2, 1, 5, "#C9CFDA");
+    R(1, 6, 9, 8, "#F3C24A"); R(1, 6, 9, 1, "#FFE08A"); R(1, 13, 9, 1, "#C98F1E");
+    R(4, 8, 3, 2, "#0A0F24"); R(5, 10, 1, 2, "#0A0F24");
+  });
+
   // ---------- a capsule ----------
   function capsule(f, small) {
     const b = document.createElement("button");
     const status = f.no === here ? "You are here" : STATUS[f.status];
-    b.type = "button"; b.className = "capsule " + f.status + (small ? " small" : "");
+    b.type = "button"; b.className = "capsule " + f.status + (f.locked ? " locked" : "") + (small ? " small" : "");
     b.style.setProperty("--c", f.color);
-    b.setAttribute("aria-label", "Capsule " + f.no + ": " + f.name + ", " + status);
+    b.setAttribute("aria-label", "Capsule " + f.no + ": " + f.name + ", " + status + (f.locked ? ", locked" : ""));
     if (f.no === here) b.setAttribute("aria-current", "page");
     b.innerHTML = '<span aria-hidden="true"></span><span class="label"><span class="txt"><span class="num"></span><span class="name"></span><span class="st"></span></span><img alt=""></span>' +
       '<span aria-hidden="true"></span><span class="neck" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span>';
@@ -79,6 +86,7 @@
     b.querySelector(".num").textContent = String(f.no).padStart(3, "0");
     b.querySelector(".name").textContent = f.name;
     b.querySelector(".st").textContent = status.toUpperCase();
+    if (f.locked) { const l = new Image(); l.className = "lock"; l.alt = ""; l.src = LOCK; b.appendChild(l); }
     b.addEventListener("click", () => go(f, b));
     return b;
   }

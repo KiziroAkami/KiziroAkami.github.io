@@ -31,6 +31,8 @@ html.arriving body::after { content: ""; position: fixed; inset: 0; z-index: 100
 .capsule .knob { position: absolute; right: -33px; top: calc(50% - 18px); width: 21px; height: 36px; border: 3px solid var(--outline); border-radius: 6px;
   background: repeating-linear-gradient(#F4F6FA 0 3px, #AEB5C4 3px 5px); }
 .capsule.sealed .label { filter: saturate(0.8); }
+/* a padlock hung on the neck, over the button that opens the capsule */
+.capsule .lock { position: absolute; right: -22px; top: calc(50% - 12px); width: 22px; height: 30px; image-rendering: pixelated; pointer-events: none; z-index: 1; }
 
 /* the smaller case and capsules that drop down from the bar */
 .box.small { padding: 0 14px 14px; box-shadow: 6px 6px 0 var(--shadow); }
@@ -44,6 +46,7 @@ html.arriving body::after { content: ""; position: fixed; inset: 0; z-index: 100
 .capsule.small .label img { width: 26px; height: 26px; }
 .capsule.small .neck { right: -11px; top: calc(50% - 8px); width: 11px; height: 16px; }
 .capsule.small .knob { right: -26px; top: calc(50% - 13px); width: 16px; height: 26px; border-radius: 5px; }
+.capsule.small .lock { right: -18px; top: calc(50% - 9px); width: 16.5px; height: 22.5px; }
 
 /* ---------- the puff when a capsule pops ---------- */
 .poof { position: absolute; left: 50%; top: 50%; width: 120px; height: 80px; margin: -40px 0 0 -60px; image-rendering: pixelated; pointer-events: none; z-index: 3; animation: poof 0.65s ease-out forwards; }
