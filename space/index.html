@@ -102,10 +102,11 @@ button { font: inherit; }
 .links .nav { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
 .links .nav[aria-current="page"] { background: var(--cc-blue); color: #FFFFFF; }
 .links .nav small { font-weight: 500; font-size: 0.75rem; color: var(--ink-soft); }
-/* Discord outlined, as in the home bar */
-.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); }
-.bar-btn.ghost { background: transparent; }
-.bar-btn.ghost:hover { background: var(--casing-2); }
+/* Discord outlined and the download filled, as in the home bar */
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.bar-btn.ghost { background: transparent; box-shadow: none; }
+.bar-btn.ghost:hover { transform: none; background: var(--casing-2); }
 .bar .ychip { color: var(--phosphor); border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; min-width: 7.6em; text-align: center; font-variant-numeric: tabular-nums; }
 
 /* ---------- the page runs bottom to top ---------- */
@@ -232,6 +233,7 @@ button { font: inherit; }
   .bar { border-radius: 22px; }
   .links { margin-left: 0; width: 100%; }
   .bar .ychip { margin-left: auto; }
+  .bar-btn .long { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .clouds, .blip.now, .fly .arrow { animation: none; } }
 </style>
@@ -244,6 +246,7 @@ button { font: inherit; }
       <div class="links">
         <button class="case-btn" id="caseBtn" type="button" aria-expanded="false" aria-controls="casePanel"><span class="case-ico" aria-hidden="true"></span>Capsules</button>
         <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
         <span class="screen ychip" id="ychip" title="Your height on this page">Y 64</span>
       </div>
     </div>
