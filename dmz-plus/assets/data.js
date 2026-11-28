@@ -7,14 +7,14 @@
 const FEATURES = [
   { no: 1, name: "Space", color: "#6F95E8", icon: "space", status: "testing",
     text: "Fly from the ground through the clouds and into space, with no loading screen. Then the Moon, Namek and ships of your own.", page: "space/" },
-  { no: 2, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "sealed",
-    text: "Instant Transmission, reworked." },
-  { no: 3, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed", locked: true,
-    text: "Your character grows up and grows older." },
-  { no: 4, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
-    text: "Live through the sagas on your server, one arc at a time." },
-  { no: 5, name: "Ki sense", color: "#5FC7B5", icon: "ki", status: "sealed", locked: true,
+  { no: 2, name: "Ki sense", color: "#5FC7B5", icon: "ki", status: "sealed", locked: true,
     text: "Sensing ki, reworked." },
+  { no: 3, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "sealed",
+    text: "Instant Transmission, reworked." },
+  { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed", locked: true,
+    text: "Your character grows up and grows older." },
+  { no: 5, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
+    text: "Live through the sagas on your server, one arc at a time." },
   { no: 6, name: "Gravity training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
     text: "Gravity training, reworked." }
 ];
