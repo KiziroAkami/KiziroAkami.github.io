@@ -34,4 +34,4 @@ From this folder: `python3 -m http.server 8000`, then open <http://localhost:800
 
 ## Where it is served
 
-Live at <https://kiziroakami.github.io/dmz-plus-site/>, by GitHub Pages from branch `main`, folder `/` (public since 2026-11-28). Every push to `main` deploys. A domain can be added later with a `CNAME` file, as the Aevum site does.
+Live at <https://kiziroakami.github.io/dmz-plus-site/>, by GitHub Pages from branch `dev`, folder `/` (public since 2026-11-28). Every push to `dev` deploys; `dev` is the only branch (it was `main` until 2026-11-28). A domain can be added later with a `CNAME` file, as the Aevum site does.
