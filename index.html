@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiziro</title>
+<meta name="description" content="Kiziro's Minecraft mods: Aevum and DragonMineZ Plus.">
+<link rel="preload" href="assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/silkscreen-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+</style>
+<style>
+/* Layout: one narrow column. A pixel wordmark, one line, then the mods as tiles.
+   Each tile's picture keeps its mod's own colours; the page around them stays quiet. */
+:root {
+  --bg: #f1f2f7;
+  --surface: #ffffff;
+  --fg: #15172a;
+  --muted: #5a5e78;
+  --line: #d8dbe7;
+  --link: #2747a8;
+
+  --aevum-night: #0e0b2a;
+  --dmz-sky-top: #2b5fb9;
+  --dmz-sky-low: #3e7ad0;
+
+  /* The name as it looks on Discord: pale blue letters, blue outline, soft glow. Same in both themes. */
+  --name-fill: #b9e2ff;
+  --name-line: #2763d8;
+  --name-glow: rgba(64, 150, 255, 0.5);
+
+  --font-pixel: 'Silkscreen', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0c13; --surface: #131521; --fg: #e8e9f2; --muted: #9a9db6;
+    --line: #24273a; --link: #a3baff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0c13; --surface: #131521; --fg: #e8e9f2; --muted: #9a9db6;
+  --line: #24273a; --link: #a3baff; color-scheme: dark;
+}
+
+@font-face {
+  font-family: 'Silkscreen'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(assets/fonts/silkscreen-normal-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(assets/fonts/manrope-normal-latin.woff2) format('woff2');
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-block: clamp(40px, 8vw, 88px) 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: clamp(40px, 7vw, 64px);
+}
+
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+/* Header */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.wordmark {
+  margin: 0;
+  font-family: 'Manrope', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 9vw, 64px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--name-fill);
+  text-shadow:
+    2px 0 0 var(--name-line), -2px 0 0 var(--name-line),
+    0 2px 0 var(--name-line), 0 -2px 0 var(--name-line),
+    1.5px 1.5px 0 var(--name-line), -1.5px 1.5px 0 var(--name-line),
+    1.5px -1.5px 0 var(--name-line), -1.5px -1.5px 0 var(--name-line),
+    0 0 16px var(--name-glow);
+}
+.intro {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+.top nav a {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.top nav a:hover { text-decoration: underline; }
+
+/* Mods */
+.label {
+  margin: 0 0 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.label::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+  transform: translateY(-4px);
+}
+.mods {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+.mod {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  overflow: hidden;
+}
+.art img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  transition: transform 300ms ease;
+}
+.art:hover img { transform: scale(1.04); }
+.art--aevum { background: var(--aevum-night); }
+.art--aevum img { height: 100%; }
+.art--dmz { background: linear-gradient(180deg, var(--dmz-sky-top), var(--dmz-sky-low)); }
+.art--dmz img { height: 74%; filter: drop-shadow(0 6px 0 rgba(5, 10, 28, 0.35)); }
+
+.mod-body {
+  padding: 20px 22px 22px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  min-width: 0;
+}
+.mod h3 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.mod h3 a { color: var(--fg); text-decoration: none; }
+.mod h3 a:hover { text-decoration: underline; }
+.kind {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mod p { margin: 0; }
+.links {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+footer p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .art img { transition: none; }
+  .art:hover img { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1 class="wordmark"><span aria-hidden="true">『</span>Kiziro<span aria-hidden="true">』</span></h1>
+      <p class="intro">I do random stuff</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/KiziroAkami">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="label">Mods</h2>
+    <ul class="mods">
+      <li class="mod">
+        <a class="art art--aevum" href="https://aevum-eras.com" aria-label="Aevum website">
+          <img src="assets/aevum-logo.png" alt="" width="393" height="400">
+        </a>
+        <div class="mod-body">
+          <h3><a href="https://aevum-eras.com">Aevum</a><span class="kind">Magic mod</span></h3>
+          <p>Awaken a sense for mana, move it through your body, form circles in your inner world and shape your own spells.</p>
+          <ul class="links">
+            <li><a href="https://aevum-eras.com">Website</a></li>
+            <li><a href="https://www.curseforge.com/minecraft/mc-mods/aevum">CurseForge</a></li>
+            <li><a href="https://discord.gg/jzTcpjGDZt">Discord</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="mod">
+        <a class="art art--dmz" href="/dmz-plus-site/" aria-label="DragonMineZ Plus website">
+          <img src="assets/dmz-plus-logo.webp" alt="" width="560" height="434">
+        </a>
+        <div class="mod-body">
+          <h3><a href="/dmz-plus-site/">DragonMineZ Plus</a><span class="kind">Addon for DragonMineZ</span></h3>
+          <p>New systems, one big feature at a time, made for playing together on servers.</p>
+          <ul class="links">
+            <li><a href="/dmz-plus-site/">Website</a></li>
+            <li><a href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus">CurseForge</a></li>
+            <li><a href="https://discord.gg/BArX9Ve83E">Discord</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>© 2026 Kiziro</p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </footer>
+</div>
+</body>
+</html>
