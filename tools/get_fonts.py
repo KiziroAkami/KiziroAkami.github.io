@@ -17,7 +17,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 # A current desktop browser: Google picks the file format by the user agent, and only browsers get woff2.
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-BLOCK = re.compile(r"/\* ([\w-]+) \*/\s*@font-face \{(.*?)\}", re.S)
+# A rule may follow a subset comment such as /* latin */ or /* [3] */; a font with a single file has none.
+BLOCK = re.compile(r"(?:/\* ([^*]+?) \*/\s*)?@font-face \{(.*?)\}", re.S)
 
 
 def get(url):
@@ -38,7 +39,11 @@ def main():
     css = get("https://fonts.googleapis.com/css2?" + query).decode("utf-8")
     FONTS.mkdir(parents=True, exist_ok=True)
     by_url, taken, families, rules = {}, {}, set(), []
-    for subset, body in BLOCK.findall(css):
+    blocks = BLOCK.findall(css)
+    if len(blocks) != css.count("@font-face"):
+        sys.exit(f"read {len(blocks)} of {css.count('@font-face')} @font-face rules; the css2 format changed")
+    for label, body in blocks:
+        subset = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-") or "all"
         family, style, weight = field(body, "font-family"), field(body, "font-style"), field(body, "font-weight")
         url = re.search(r"url\((https://[^)]+\.woff2)\)", body).group(1)
         slug = re.sub(r"[^a-z0-9]+", "-", family.lower()).strip("-")
@@ -50,7 +55,7 @@ def main():
             taken[name] = url
             by_url[url] = name
             (FONTS / name).write_bytes(get(url))
-        rules.append(f"/* {subset} */\n@font-face {{{body.replace(url, by_url[url])}}}")
+        rules.append(f"/* {label or 'all'} */\n@font-face {{{body.replace(url, by_url[url])}}}")
     for family, slug in sorted(families):
         ofl = get(f"https://raw.githubusercontent.com/google/fonts/main/ofl/{slug.replace('-', '')}/OFL.txt")
         (FONTS / f"OFL-{slug}.txt").write_bytes(ofl)
