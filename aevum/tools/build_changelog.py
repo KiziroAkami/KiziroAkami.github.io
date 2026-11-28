@@ -3,7 +3,7 @@
     python3 -I tools/build_changelog.py [path/to/CHANGELOG.md]
 
 Run it from the site repo's root after a release, then commit and push. It reads the mod's
-CHANGELOG.md (by default the sibling repo ../magic-mod-code), keeps only released versions
+CHANGELOG.md (by default ../../magic-mod-code, beside the kiziro-site folder), keeps only released versions
 (the "Unreleased" section never reaches the site) and writes changelog/index.html from
 tools/changelog-template.html. The code repo is private, so the page is built here, not fetched.
 """
@@ -13,7 +13,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = ROOT.parent / "magic-mod-code" / "CHANGELOG.md"
+DEFAULT_SOURCE = ROOT.parent.parent / "magic-mod-code" / "CHANGELOG.md"
 TEMPLATE = ROOT / "tools" / "changelog-template.html"
 OUTPUT = ROOT / "changelog" / "index.html"
 

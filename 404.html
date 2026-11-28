@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Kiziro</title>
+<script>
+// Sites that moved: an old address forwards to the same page at the new one.
+(function () {
+  var moved = { "/dmz-plus-site": "/dmz-plus" };
+  var path = location.pathname;
+  for (var from in moved) {
+    if (path === from || path.indexOf(from + "/") === 0) {
+      location.replace(moved[from] + path.slice(from.length) + location.search + location.hash);
+      return;
+    }
+  }
+})();
+</script>
+<style>
+:root { --bg: #f1f2f7; --fg: #15172a; --muted: #5a5e78; --link: #2747a8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b0c13; --fg: #e8e9f2; --muted: #9a9db6; --link: #a3baff; color-scheme: dark; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+main { max-width: 880px; margin: 0 auto; padding: 88px 16px; }
+h1 { margin: 0 0 8px; font-size: 28px; }
+p { margin: 0; color: var(--muted); }
+a { color: var(--link); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>Nothing lives at this address. <a href="/">Go to kiziro.com</a></p>
+</main>
+</body>
+</html>
