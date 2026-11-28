@@ -102,6 +102,10 @@ button { font: inherit; }
 .links .nav { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
 .links .nav[aria-current="page"] { background: var(--cc-blue); color: #FFFFFF; }
 .links .nav small { font-weight: 500; font-size: 0.75rem; color: var(--ink-soft); }
+/* Discord outlined, as in the home bar */
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); }
+.bar-btn.ghost { background: transparent; }
+.bar-btn.ghost:hover { background: var(--casing-2); }
 .bar .ychip { color: var(--phosphor); border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; min-width: 7.6em; text-align: center; font-variant-numeric: tabular-nums; }
 
 /* ---------- the page runs bottom to top ---------- */
@@ -239,7 +243,7 @@ button { font: inherit; }
       <a class="home" href="../" aria-label="DragonMineZ Plus home"><img src="../assets/logo.webp" alt="" width="52" height="40"><span>DragonMineZ Plus</span></a>
       <div class="links">
         <button class="case-btn" id="caseBtn" type="button" aria-expanded="false" aria-controls="casePanel"><span class="case-ico" aria-hidden="true"></span>Capsules</button>
-        <a class="nav" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
         <span class="screen ychip" id="ychip" title="Your height on this page">Y 64</span>
       </div>
     </div>
@@ -535,31 +539,32 @@ const NAMEK = pixelSprite(36, 36, ({ P }) => {
   }
 });
 
-// The Capsule Corp ship: a white sphere with its lettering, a dark band of blue portholes, its door and four legs.
+// The Capsule Corp ship: a white sphere lettered CAPSULE CORP., a dark band of blue portholes, its door and four legs.
+// The sphere is 38 pixels across so that CAPSULE fits on one line of the 3x5 font.
 const FONT3 = {
   C: ["###", "#..", "#..", "#..", "###"], A: [".#.", "#.#", "###", "#.#", "#.#"], P: ["##.", "#.#", "##.", "#..", "#.."],
   S: ["###", "#..", "###", "..#", "###"], U: ["#.#", "#.#", "#.#", "#.#", "###"], O: ["###", "#.#", "#.#", "#.#", "###"],
-  R: ["##.", "#.#", "##.", "#.#", "#.#"]
+  R: ["##.", "#.#", "##.", "#.#", "#.#"], L: ["#..", "#..", "#..", "#..", "###"], E: ["###", "#..", "##.", "#..", "###"]
 };
-const SHIP_CC = pixelSprite(42, 42, ({ P, R, D }) => {
+const SHIP_CC = pixelSprite(50, 50, ({ P, R, D }) => {
   const word = (text, x0, y0, col) => [...text].forEach((ch, k) => FONT3[ch].forEach((row, j) => [...row].forEach((c, i) => { if (c === "#") P(x0 + k * 4 + i, y0 + j, col); })));
   const leg = (x1, y1, x2, y2, pad) => {
     const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
     for (let i = 0; i <= n; i++) { const x = Math.round(x1 + (x2 - x1) * i / n), y = Math.round(y1 + (y2 - y1) * i / n); P(x, y, "#7E879C"); P(x + 1, y, "#9AA3B5"); }
     R(pad[0], pad[1], pad[2], 2, "#F4F6FA"); R(pad[0], pad[1] + 2, pad[2], 1, "#9AA3B5");
   };
-  leg(9, 28, 5, 34, [2, 34, 7]); leg(32, 28, 36, 34, [33, 34, 7]);
-  leg(14, 31, 11, 37, [7, 37, 9]); leg(27, 31, 30, 37, [26, 37, 9]);
-  D(21, 18, 15.6, "#F4F6FA");
-  D(21, 18, 15.6, "#D3D9E4", (x, y) => (x - 21) * 0.8 + (y - 18) > 9);
-  D(21, 18, 15.6, "#FFFFFF", (x, y) => (x - 21) + (y - 18) < -14);
-  D(21, 18, 15.6, "#1A1D26", (x, y) => y >= 23 && y <= 27);
-  [[8, 24], [13, 24], [18, 24]].forEach(([x, y]) => { R(x, y, 3, 3, "#3F6FD6"); P(x, y, "#BFD7FF"); P(x + 2, y + 2, "#2A4FA6"); });
-  R(25, 19, 7, 10, "#FAFBFD"); P(25, 19, "#F4F6FA"); P(31, 19, "#F4F6FA");
-  for (let y = 20; y <= 28; y++) { P(25, y, "#9AA3B5"); P(31, y, "#9AA3B5"); }
-  R(26, 19, 5, 1, "#9AA3B5");
-  word("CAPSU", 11, 7, "#1A1D26");
-  word("CORP", 17, 13, "#1A1D26"); P(33, 17, "#1A1D26");
+  leg(10, 34, 5, 42, [2, 42, 8]); leg(38, 34, 43, 42, [40, 42, 8]);
+  leg(16, 38, 13, 45, [8, 45, 11]); leg(32, 38, 35, 45, [31, 45, 11]);
+  D(25, 22, 19, "#F4F6FA");
+  D(25, 22, 19, "#D3D9E4", (x, y) => (x - 25) * 0.8 + (y - 22) > 11);
+  D(25, 22, 19, "#FFFFFF", (x, y) => (x - 25) + (y - 22) < -17);
+  D(25, 22, 19, "#1A1D26", (x, y) => y >= 28 && y <= 33);
+  [[11, 29], [17, 29], [23, 29]].forEach(([x, y]) => { R(x, y, 4, 4, "#3F6FD6"); P(x, y, "#BFD7FF"); P(x + 3, y + 3, "#2A4FA6"); });
+  R(30, 23, 8, 12, "#FAFBFD"); P(30, 23, "#F4F6FA"); P(37, 23, "#F4F6FA");
+  for (let y = 24; y <= 34; y++) { P(30, y, "#9AA3B5"); P(37, y, "#9AA3B5"); }
+  R(31, 23, 6, 1, "#9AA3B5");
+  word("CAPSULE", 11, 10, "#1A1D26");
+  word("CORP", 17, 16, "#1A1D26"); P(33, 20, "#1A1D26");
 });
 
 // The Namekian ship: a white egg with a dark panel and round window, a cupola, gold knobs and long spines.
@@ -728,7 +733,7 @@ function placeScenery() {
   pix($("moon"), MOON, rightX, between("2.3.0", "2.2.0"), 18, 18, 6);
   pix($("sun"), SUN, rightX, mid("2.4.0"), 18, 18, 7);
   pix($("namek"), NAMEK, rightX, mid("2.5.0"), 36, 36, 4);
-  pix($("shipCC"), SHIP_CC, leftX, mid("2.6.0"), 42, 42, 3);
+  pix($("shipCC"), SHIP_CC, leftX, mid("2.6.0"), 50, 50, 3);
   pix($("shipNamek"), SHIP_NAMEK, rightX, mid("2.6.0"), 50, 50, 3);
 }
 const settle = () => { placeScenery(); toGround(); paint(); };

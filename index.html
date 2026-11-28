@@ -57,11 +57,16 @@ button { font: inherit; color: inherit; }
 .bar-outer { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
 .bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
 .bar .home { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
-.links { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
 .nav { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
 .nav[aria-current="page"] { background: var(--cc-blue); color: #FFFFFF; }
 .nav small { font-weight: 500; font-size: 0.75rem; color: var(--ink-soft); }
 span.nav { color: var(--ink-soft); }
+/* Discord and the download stand apart from the page links, as on the Aevum site: Discord outlined, the download filled */
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.bar-btn.ghost { margin-left: 8px; background: transparent; box-shadow: none; }
+.bar-btn.ghost:hover { transform: none; background: var(--casing-2); }
 
 /* ---------- the one screen ---------- */
 .stage { position: relative; overflow: hidden; background: linear-gradient(var(--sky-top), var(--sky-low)); }
@@ -99,6 +104,7 @@ footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--f
 @media (max-width: 560px) {
   .ro-item { grid-template-columns: minmax(0, 1fr); }
   .links { margin-left: 0; width: 100%; }
+  .bar-btn .long { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .discord { transition: none; }
@@ -113,14 +119,14 @@ footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--f
       <div class="links">
         <a class="nav" href="#top" aria-current="page">Features</a>
         <span class="nav">Changelog <small>(first release)</small></span>
-        <a class="nav" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">CurseForge</a>
-        <a class="nav" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
       </div>
     </div>
   </nav>
 </div>
 
-<main class="stage" id="top">
+<main class="stage">
   <div class="wrap home-grid">
     <div class="pitch">
       <p class="eyebrow">An addon for DragonMineZ</p>
