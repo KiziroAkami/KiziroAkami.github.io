@@ -1,5 +1,6 @@
-// The site's data. FEATURES fills the capsule case on the home page; SPACE_UPDATES is the space page's roadmap.
-// Keep SPACE_UPDATES in step with the wiki's wiki/state/roadmap.md, and add a feature here when it gets a capsule.
+// The site's data. FEATURES fills the capsule case on the home page; SPACE_UPDATES is the space page's roadmap and
+// IT_UPDATE the Instant Transmission page's. Keep both in step with the wiki's wiki/state/roadmap.md, and add a feature
+// here when it gets a capsule.
 
 // The capsules: number, name, colour of the label, icon (drawn in index.html), status, what the green screen says,
 // and, once it has one, the feature's page (page, from the site's root). locked: true hangs a padlock on a capsule
@@ -10,7 +11,7 @@ const FEATURES = [
   { no: 2, name: "Ki sense", color: "#5FC7B5", icon: "ki", status: "sealed", locked: true,
     text: "Sensing ki, reworked." },
   { no: 3, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "sealed",
-    text: "Instant Transmission, reworked." },
+    text: "Instant Transmission, reworked.", page: "instant-transmission/" },
   { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed", locked: true,
     text: "Your character grows up and grows older." },
   { no: 5, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
@@ -46,3 +47,21 @@ const SPACE_UPDATES = [
   { v: "2.6.0", theme: "Block ships", status: "later", zone: "space",
     text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels." }
 ];
+
+// The Instant Transmission page: its update and the five cards you transmit through, in order. where is the place each
+// card hovers in: kame (Kame House), korin (Korin's Tower), lookout (Kami's Lookout), tunnel, yardrat.
+const IT_UPDATE = {
+  v: "4.0.0", theme: "Instant Transmission",
+  steps: [
+    { name: "Fingers up", where: "kame", title: "Two fingers to the forehead",
+      text: "Instead of a cut, Instant Transmission starts with a short wind-up. Everyone around sees you raise two fingers to your forehead, and in first person you see your own hand rise. The higher your Instant Transmission skill, the shorter the wind-up." },
+    { name: "Search", where: "korin", title: "Feel for their ki",
+      text: "While your fingers are up, the world turns grey and the ki you are looking for glows where it is. This builds on the reworked ki sense in 3.0.0. Someone who hides their ki, with an anti-ki cloak or by dropping their power to 5%, can't be found." },
+    { name: "Flicker", where: "lookout", title: "Flicker, then vanish",
+      text: "Your body flickers in place for a moment, then you are gone. A hit during the flicker cancels the jump, and the ki is spent. Anyone touching you, players and mobs alike, flickers too and comes with you. Masters stay where they are." },
+    { name: "Tunnel", where: "tunnel", title: "A tunnel of stars",
+      text: "When the place you are going still has to load, you fly through a tunnel of rushing stars instead of a loading screen. As soon as it is ready, you are through." },
+    { name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
+      text: "You flicker in beside the one you were looking for, even on another planet. 4.0.0 brings planet Yardrat and the Yardrats who live there, the people who taught Goku the technique." }
+  ]
+};

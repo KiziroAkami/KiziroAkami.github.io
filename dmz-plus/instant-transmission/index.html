@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instant Transmission · DragonMineZ Plus</title>
+<meta name="description" content="DragonMineZ Plus, feature 3: Instant Transmission, reworked in 4.0.0. See it in first person, from Kame House to Yardrat.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/case.css">
+<script>try { if (sessionStorage.getItem("dmzplus-arrive")) { document.documentElement.classList.add("arriving"); setTimeout(() => document.documentElement.classList.remove("arriving"), 1500); } } catch (e) {}</script>
+<style>
+/* Layout: the page is what the player sees, in first person: a Minecraft view filling the window, the site's bar
+   over it, and one card hovering in front. Each scroll is one Instant Transmission to the next card, from Kame
+   House to Yardrat. The card is drawn over the hand, as Minecraft draws its menus.
+   Look: the space page's capsule bar, white casings and green screens, over the site's pixel art. */
+:root {
+  color-scheme: dark;
+  /* outlines and shadows, from the logo */
+  --outline: #0A0F24;
+  --shadow: #050A1C;
+  /* Capsule Corp */
+  --casing: #EEF2FA;
+  --casing-2: #D9E1F1;
+  --cc-blue: #2457B8;
+  --ink: #101833;
+  --ink-soft: #3E4A72;
+  /* Dragon Ball, from the logo */
+  --gold: #FFD43A;
+  --orb: #FF9A1F;
+  /* the mod's UI palette: the green screen */
+  --screen: #003100;
+  --phosphor: #8CFF7A;
+  --fg: #F4F7FF;
+  --night: #05070F;
+
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
+  --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { margin: 0; background: var(--night); color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: 920px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.screen { background-color: var(--screen); border: 2px solid var(--outline); color: var(--phosphor); font-family: var(--f-screen); }
+
+/* ---------- top bar: a floating capsule, as on the space page, over the view ---------- */
+.bar-outer { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
+.bar .home { display: flex; align-items: center; min-height: 40px; }
+.bar .hub { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+.bar .hub:hover { color: var(--cc-blue); }
+.bar .hub-sep { color: var(--ink-soft); margin-left: -6px; }
+.bar .home img { height: 40px; width: auto; }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.bar-btn.ghost { background: transparent; box-shadow: none; }
+.bar-btn.ghost:hover { transform: none; background: var(--casing-2); }
+.bar .ychip { border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; min-width: 10.4em; text-align: center; white-space: nowrap; }
+
+/* ---------- the view ---------- */
+.view { position: fixed; inset: 0; overflow: hidden; touch-action: none; outline: none; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.cross { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%); z-index: 2;
+  background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)) center / 2px 100% no-repeat, linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)) center / 100% 2px no-repeat; }
+.hotbar { position: absolute; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5; display: grid; grid-template-columns: repeat(9, 1fr); width: min(62%, 320px); border: 2px solid #1A1A1A; background: rgba(20, 20, 20, 0.55); }
+.hotbar i { aspect-ratio: 1; border: 2px solid rgba(140, 140, 140, 0.55); }
+.hotbar i.sel { border-color: #FFFFFF; box-shadow: inset 0 0 0 1px #1A1A1A; }
+/* the arm in the right corner, under the card */
+.arm { position: absolute; right: 3%; bottom: 0; height: 56%; width: auto; max-width: none; z-index: 3; image-rendering: pixelated; image-rendering: crisp-edges; transform-origin: 50% 100%; transform: translate(14%, 56%) rotate(-20deg); transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.arm[data-pose="up"] { transform: translate(-4%, -6%) scale(1.1) rotate(-6deg); }
+.plate { position: absolute; left: var(--gutter-l); top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 12px); z-index: 4; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; font-size: 0.8rem; }
+.plate .eyebrow { font-family: var(--f-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-shadow: 2px 2px 0 var(--shadow); }
+.vtag { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--shadow); font-family: var(--f-display); font-size: 0.8rem; line-height: 1.5; white-space: nowrap; }
+.vtag i { font-style: normal; font-weight: 600; background: var(--cc-blue); color: #FFFFFF; padding: 1px 8px 1px 11px; }
+.vtag b { font-weight: 600; background: #FFFFFF; color: var(--ink); padding: 1px 11px 1px 8px; }
+/* the card, hovering in front */
+.stage { position: absolute; left: 50%; top: 42%; width: min(28rem, calc(100% - 64px)); transform: translate(-50%, -50%); z-index: 4; display: grid; gap: 12px; animation: hover 3.2s ease-in-out infinite alternate; }
+@keyframes hover { from { margin-top: -4px; } to { margin-top: 4px; } }
+.card { position: relative; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 22px; box-shadow: 7px 7px 0 var(--shadow), 0 18px 40px rgba(0, 0, 0, 0.35); padding: 16px 20px 20px; width: 100%; display: grid; gap: 6px; }
+.card .stag { justify-self: start; font-family: var(--f-screen); font-size: 0.68rem; background: var(--screen); color: var(--phosphor); border: 2px solid var(--outline); border-radius: 999px; padding: 2px 10px; }
+.card h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); margin-top: 2px; color: var(--ink); }
+.card p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; }
+.legal { display: grid; gap: 3px; font-size: 0.72rem; line-height: 1.45; color: var(--fg); text-shadow: 1px 1px 0 var(--shadow), 0 0 6px rgba(5, 10, 28, 0.7); }
+/* the dots: one per card, a jump straight to it */
+.dots { position: absolute; right: calc(var(--gutter-r) - 4px); top: 50%; transform: translateY(-50%); z-index: 5; display: grid; gap: 4px; }
+.dots button { cursor: pointer; padding: 5px; background: none; border: 0; }
+.dots button i { display: block; width: 12px; height: 12px; border: 2px solid var(--outline); background: rgba(10, 15, 36, 0.35); transition: transform 0.2s; }
+.dots button[aria-current="step"] i { background: #FFFFFF; transform: scale(1.35); }
+.hint { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + min(62vw, 320px) / 9 + 22px); transform: translateX(-50%); z-index: 5; font-family: var(--f-display); font-weight: 600; font-size: 0.9rem; color: var(--fg); text-shadow: 2px 2px 0 var(--shadow); white-space: nowrap; transition: opacity 0.3s; }
+
+/* the flicker: the card is cut into vertical strips (streak() below); the view is crossed by streaks (fx) */
+.streaks { position: absolute; pointer-events: none; z-index: 4; }
+.streaks .sl { position: absolute; top: 0; height: 100%; overflow: hidden; }
+.streaks .sl > .card { position: absolute; top: 0; margin: 0; }
+.streaks .ln { position: absolute; left: 50%; top: -6%; bottom: -6%; width: 2px; background: linear-gradient(transparent, rgba(255, 255, 255, 0.95), transparent); opacity: 0; }
+.fx { position: absolute; inset: 0; z-index: 6; pointer-events: none; display: flex; }
+.fx .dim { position: absolute; inset: 0; background: #0E0A26; opacity: 0; }
+.fx i { position: relative; flex: 1 1 auto; opacity: 0; background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95) 35%, rgba(205, 184, 245, 0.9) 65%, rgba(205, 184, 245, 0)); }
+.fx i.gap { background: none; }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 760px) {
+  .bar { border-radius: 22px; }
+  .links { margin-left: 0; width: 100%; }
+  .bar .ychip { margin-left: auto; }
+  .bar-btn .long { display: none; }
+  .stage { top: 46%; left: var(--gutter-l); width: calc(100% - var(--gutter-l) - 46px); transform: translateY(-50%); }
+  .card { padding: 14px 16px 16px; }
+  .card p { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .stage { animation: none; } .arm { transition: none; } }
+</style>
+</head>
+<body data-base="../" data-feature="3">
+<div class="bar-outer">
+  <nav class="wrap" aria-label="DragonMineZ Plus">
+    <div class="bar" id="bar">
+      <a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="../" aria-label="DragonMineZ Plus home"><img src="../assets/logo.webp" alt="" width="52" height="40"></a>
+      <div class="links">
+        <button class="case-btn" id="caseBtn" type="button" aria-expanded="false" aria-controls="casePanel"><span class="case-ico" aria-hidden="true"></span>Capsules</button>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
+        <span class="screen ychip" id="place" title="Where you are">KAME HOUSE</span>
+      </div>
+    </div>
+    <div class="case-panel" id="casePanel" hidden></div>
+  </nav>
+</div>
+
+<main class="view" id="view" tabindex="-1" aria-label="Instant Transmission in first person. Scroll, swipe or press the down arrow to transmit to the next card.">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="cross" aria-hidden="true"></div>
+  <div class="plate"><h1 class="eyebrow" id="plateTitle">Instant Transmission</h1><span class="vtag"><i>v</i><b id="plateV"></b></span></div>
+  <div class="stage" id="stage">
+    <article class="card" id="card" aria-live="polite"></article>
+    <div class="legal" id="legal" hidden>
+      <p>DragonMineZ Plus is a fan-made addon for DragonMineZ.</p>
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Dragon Ball belongs to Bird Studio, Shueisha and Toei Animation.</p>
+    </div>
+  </div>
+  <nav class="dots" id="dots" aria-label="The cards"></nav>
+  <p class="hint" id="hint">Scroll to transmit ↓</p>
+  <img class="arm" id="arm" alt="" data-pose="rest">
+  <div class="hotbar" aria-hidden="true"><i class="sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="fx" id="fx" aria-hidden="true"><span class="dim" id="fxdim"></span></div>
+</main>
+
+<script src="../assets/pixel.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/case.js"></script>
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+const STEPS = IT_UPDATE.steps;
+const PLACE = { kame: "KAME HOUSE", korin: "KORIN'S TOWER", lookout: "KAMI'S LOOKOUT", tunnel: "IN TRANSIT", yardrat: "YARDRAT" };
+const $ = id => document.getElementById(id);
+
+// The plate: this capsule's number, the feature and its update.
+const me = FEATURES.find(f => f.page === "instant-transmission/");
+$("plateTitle").textContent = "Capsule No. " + me.no + " · " + IT_UPDATE.theme;
+$("plateV").textContent = IT_UPDATE.v;
+
+function cardHTML(i) {
+  const s = STEPS[i];
+  return '<span class="stag">' + (i + 1) + '/' + STEPS.length + ' · ' + s.name.toUpperCase() + '</span><h2>' + s.title + '</h2><p>' + s.text + '</p>';
+}
+
+// ---------- sprites ----------
+// The arm: a blocky first-person arm in an orange gi sleeve, as a fist at rest and with two fingers up.
+function armSprite(fingers) {
+  return pixelSprite(18, 44, ({ R }) => {
+    const skin = "#F2C39A", skin2 = "#DDA77B", skin3 = "#C98F63";
+    R(0, 30, 18, 14, "#F28A1E"); R(14, 30, 4, 14, "#D46E10"); R(0, 30, 18, 1, "#FFA545");
+    R(1, 25, 16, 5, "#2A4FA8"); R(13, 25, 4, 5, "#1F3C85"); R(1, 25, 16, 1, "#3C66C8");
+    R(2, 13, 14, 12, skin); R(12, 13, 4, 12, skin2);
+    R(11, 18, 5, 4, skin2); R(11, 18, 5, 1, skin3);
+    R(2, 13, 6, 1, skin3); R(2, 15, 6, 1, skin3);
+    if (fingers) {
+      R(8, 2, 4, 11, skin); R(12, 0, 4, 13, skin); R(12, 0, 1, 13, skin2); R(15, 0, 1, 13, skin2);
+      R(8, 2, 4, 1, "#F8D7B8"); R(12, 0, 3, 1, "#F8D7B8");
+    } else {
+      R(7, 11, 8, 2, skin); R(7, 12, 8, 1, skin3);
+    }
+  }, false);
+}
+// Kame House, as on the space page.
+const KAME = pixelSprite(48, 40, ({ P, R, E }) => {
+  E(24, 35, 21, 4.2, "#F3D79A"); E(24, 35, 21, 4.2, "#E2C47F", (x, y) => y >= 36);
+  for (let y = 33; y >= 15; y--) { const x = 9 + Math.round((33 - y) * 0.18); P(x, y, "#9A6430"); P(x + 1, y, y % 3 ? "#7A4A22" : "#5E3818"); }
+  const leaf = (pts, c1, c2) => pts.forEach(([x, y]) => { P(x, y, c1); P(x, y + 1, c2); });
+  leaf([[11, 13], [10, 12], [9, 12], [8, 12], [7, 13], [6, 14], [5, 15]], "#3BAA4A", "#2F8A3F");
+  leaf([[14, 13], [15, 12], [16, 12], [17, 12], [18, 13], [19, 14], [20, 15]], "#3BAA4A", "#2F8A3F");
+  leaf([[12, 12], [11, 11], [10, 10], [9, 9]], "#4DBE5C", "#3BAA4A");
+  leaf([[13, 12], [14, 11], [15, 10], [16, 9]], "#4DBE5C", "#3BAA4A");
+  P(12, 14, "#5E3818"); P(13, 14, "#5E3818");
+  R(21, 24, 22, 10, "#F6A9BC"); R(37, 24, 6, 10, "#E58FA5");
+  for (let i = 0; i <= 6; i++) for (let x = 19 + i; x <= 44 - i; x++) P(x, 23 - i, i === 0 ? "#B21F18" : x > 38 - i ? "#B92019" : "#D7261E");
+  R(28, 14, 8, 3, "#D7261E"); R(33, 14, 3, 3, "#B92019");
+  R(25, 25, 14, 3, "#FFFFFF"); for (let x = 26; x <= 37; x += 2) P(x, 26, "#0A0F24");
+  R(23, 29, 3, 3, "#BFE6FF"); R(39, 29, 3, 3, "#BFE6FF"); R(30, 29, 4, 5, "#7A3524");
+});
+// The Lookout's palace, cut from the space page's Lookout: wings, hall, drum and gold dome.
+const PALACE = pixelSprite(24, 14, ({ P, R, D }) => {
+  R(2, 8, 6, 1, "#3FA39A"); R(16, 8, 6, 1, "#3FA39A");
+  R(3, 9, 4, 4, "#F2D3C3"); R(17, 9, 4, 4, "#F2D3C3");
+  R(7, 7, 10, 6, "#F8F5EC"); R(11, 9, 2, 4, "#3FA39A");
+  R(8, 5, 8, 2, "#FFFFFF"); R(8, 6, 8, 1, "#E9B23C");
+  D(12, 5, 3.7, "#E9C45A", (x, y) => y < 5);
+  P(11, 1, "#E9B23C"); P(12, 1, "#E9B23C");
+});
+// Korin: the white cat with his staff.
+const KORIN = pixelSprite(16, 22, ({ P, R, E }) => {
+  R(13, 2, 1, 20, "#9A6430"); R(12, 2, 3, 2, "#7A4A22");
+  P(3, 1, "#F4F4F0"); P(3, 2, "#F4F4F0"); P(4, 2, "#F4F4F0"); P(10, 1, "#F4F4F0"); P(10, 2, "#F4F4F0"); P(9, 2, "#F4F4F0");
+  E(7, 6, 5, 4.2, "#F4F4F0"); E(7, 6, 5, 4.2, "#DCDCD4", (x, y) => x >= 10);
+  P(5, 5, "#1A1A1A"); P(9, 5, "#1A1A1A"); P(7, 7, "#E58FA5"); P(6, 8, "#8C8C84"); P(8, 8, "#8C8C84");
+  E(7, 15, 4.6, 5.8, "#F4F4F0"); E(7, 15, 4.6, 5.8, "#DCDCD4", (x, y) => x >= 9);
+  R(11, 12, 2, 2, "#F4F4F0");
+  R(4, 20, 2, 2, "#F4F4F0"); R(8, 20, 2, 2, "#F4F4F0");
+});
+// Dende: a young Namekian guardian in a white robe with the round emblem.
+const DENDE = pixelSprite(12, 22, ({ P, R, E }) => {
+  P(4, 0, "#5FBF52"); P(4, 1, "#4CA640"); P(7, 0, "#5FBF52"); P(7, 1, "#4CA640");
+  E(6, 5, 3.6, 3.6, "#5FBF52"); E(6, 5, 3.6, 3.6, "#4CA640", (x, y) => x >= 8);
+  P(1, 3, "#5FBF52"); P(2, 4, "#5FBF52"); P(10, 3, "#5FBF52"); P(9, 4, "#5FBF52");
+  P(5, 5, "#1A1A1A"); P(7, 5, "#1A1A1A");
+  R(3, 9, 6, 2, "#F4F4F0"); R(2, 11, 8, 9, "#F4F4F0"); R(8, 11, 2, 9, "#D9D9D2"); R(1, 16, 10, 4, "#F4F4F0"); R(9, 16, 2, 4, "#D9D9D2");
+  R(4, 11, 4, 3, "#FFFFFF"); P(5, 12, "#1A1A1A"); P(6, 12, "#1A1A1A");
+  P(1, 13, "#5FBF52"); P(10, 13, "#4CA640");
+  R(3, 20, 2, 2, "#6B4A2B"); R(7, 20, 2, 2, "#6B4A2B");
+});
+// A Yardrat: the big pink head with blue spots, pointed ears, sleepy eyes, the pale wrap round the neck, a dark suit.
+const YARDRAT = pixelSprite(22, 28, ({ P, R, E }) => {
+  E(11, 8, 8, 7.5, "#E04A86"); E(11, 8, 8, 7.5, "#C23A72", (x, y) => x >= 16);
+  [[7, 3], [8, 3], [12, 2], [13, 2], [13, 3], [16, 5], [6, 6], [10, 5], [11, 5], [15, 8]].forEach(([x, y]) => P(x, y, "#5E8FD0"));
+  P(1, 10, "#E04A86"); P(2, 10, "#E04A86"); P(2, 11, "#C23A72"); P(20, 10, "#C23A72"); P(19, 10, "#E04A86"); P(19, 11, "#C23A72");
+  R(6, 10, 4, 1, "#B02F64"); R(12, 10, 4, 1, "#B02F64");
+  R(7, 11, 3, 1, "#F5F0F0"); P(8, 11, "#1A1A1A"); R(12, 11, 3, 1, "#F5F0F0"); P(13, 11, "#1A1A1A");
+  P(10, 13, "#B02F64"); P(11, 13, "#B02F64");
+  E(11, 17.5, 8, 3, "#E8E4F4"); E(11, 17.5, 8, 3, "#C8C2E0", (x, y) => y >= 19 || x >= 16);
+  R(5, 20, 12, 8, "#2F3A3A"); R(14, 20, 3, 8, "#232C2C"); R(5, 20, 3, 4, "#E8E4F4");
+});
+const img = src => { const i = new Image(); i.src = src; return i; };
+const SPR = { kame: img(KAME), palace: img(PALACE), korin: img(KORIN), dende: img(DENDE), yardrat: img(YARDRAT) };
+const ARM_FIST = armSprite(false), ARM_UP = armSprite(true);
+const arm = $("arm");
+function setArm(pose) { arm.dataset.pose = pose; arm.src = pose === "up" ? ARM_UP : ARM_FIST; }
+setArm("rest");
+
+// ---------- the scene: pixel art 200 wide, scaled up like Minecraft ----------
+const view = $("view"), sc = $("scene"), g = sc.getContext("2d");
+const LW = 200; let LH = 112, where = "kame";
+const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+function mix(a, b, t) { const A = hex(a), B = hex(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")"; }
+function sky(top, bottom, y1) { for (let y = 0; y < y1; y += 3) R(0, y, LW, 3, mix(top, bottom, y / y1)); }
+function cloud(x, y, s) { R(x, y, 12 * s, 3 * s, "#FFFFFF"); R(x + 2 * s, y - 2 * s, 6 * s, 2 * s, "#FFFFFF"); R(x, y + 3 * s, 12 * s, s, "#DCE6F5"); }
+function rows(y0, a, b, maxH) { for (let y = y0, h = 1, k = 0; y < LH; y += h, h = Math.min(maxH, h + 1), k++) R(0, y, LW, h, k % 2 ? a : b); }
+function specks(y0, n, col, r) { for (let i = 0; i < n; i++) R(Math.floor(r() * LW), y0 + Math.floor(r() * (LH - y0)), 1, 1, col); }
+function disc(cx, cy, rad, col) { for (let y = -rad; y <= rad; y++) for (let x = -rad; x <= rad; x++) if (x * x + y * y <= rad * rad + rad * 0.6) R(cx + x, cy + y, 1, 1, col); }
+function oval(cx, cy, rx, ry, col) { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry; if (dx * dx + dy * dy <= 1) R(x, y, 1, 1, col); } }
+function block(x0, y0, x1, y1, w, col) { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (let t = 0; t <= n; t++) R(x0 + (x1 - x0) * t / n, y0 + (y1 - y0) * t / n, w, w, col); }
+// A sprite stands on the ground with its bottom at `bottom`, scaled to about `frac` of the view's height, measured on a
+// view no taller than 0.9 of its width, so a phone held upright doesn't blow it up.
+function put(spr, cx, bottom, frac) {
+  const k = Math.max(1, Math.round(frac * Math.min(LH, LW * 0.9) / spr.naturalHeight));
+  g.imageSmoothingEnabled = false;
+  g.drawImage(spr, Math.round(cx - spr.naturalWidth * k / 2), Math.round(bottom - spr.naturalHeight * k), spr.naturalWidth * k, spr.naturalHeight * k);
+}
+
+const SCENES = {
+  kame() {
+    const r = rng(11), y0 = Math.round(LH * 0.46);
+    sky("#4F86DD", "#B6D6F8", y0); cloud(30, LH * 0.13, 2); cloud(130, LH * 0.2, 1); cloud(165, LH * 0.09, 2);
+    rows(y0, "#2A69BE", "#2F74C8", 10);
+    for (let i = 0; i < 60; i++) R(Math.floor(r() * LW), y0 + Math.floor(r() * (LH - y0)), 2, 1, "#E8F2FF");
+    oval(LW * 0.26, LH * 1.02, LW * 0.36, LH * 0.13, "#F3D79A");
+    put(SPR.kame, LW * 0.24, LH * 0.97, 0.4);
+  },
+  korin() {
+    const r = rng(23), y0 = Math.round(LH * 0.55), floor = Math.round(LH * 0.8);
+    sky("#3E74D0", "#A9C8F2", y0);
+    for (let y = y0, k = 0; y < floor; y += 2, k++) R(0, y, LW, 2, k % 2 ? "#FFFFFF" : "#E6EEF9");
+    for (let x = 0; x < LW; x += 4) { const h = 2 + Math.floor(r() * 4); R(x, y0 - h, 4 + Math.floor(r() * 4), h, "#FFFFFF"); }
+    for (let y = floor, h = 2, k = 0; y < LH; y += h, h = Math.min(8, h + 1), k++) R(0, y, LW, h, k % 2 ? "#C9C5B0" : "#BEB9A3");
+    R(0, floor - 4, LW, 1, "#4F8FD6"); for (let x = 1; x < LW; x += 4) R(x, floor - 3, 1, 3, "#4F8FD6");
+    put(SPR.korin, LW * 0.2, LH * 0.96, 0.3);
+  },
+  lookout() {
+    const y0 = Math.round(LH * 0.6);
+    sky("#1D4FA8", "#7FB0F0", y0); cloud(20, y0 - 6, 1); cloud(150, y0 - 10, 1);
+    rows(y0, "#EEEBE3", "#E0DCD1", 10);
+    for (let x = 4; x < LW; x += 12) R(x, y0, 1, LH - y0, "#D2CEC2");
+    put(SPR.palace, LW * 0.3, y0 + 2, 0.22);
+    [[6, 14], [12, 18], [178, 16], [186, 20], [194, 14]].forEach(([x, h]) => { const hh = Math.round(h * LH / 112); R(x, y0 - hh, 4, hh, "#2F6B3D"); R(x, y0 - hh, 1, hh, "#3E8A4C"); });
+    put(SPR.dende, LW * 0.16, LH * 0.95, 0.3);
+  },
+  yardrat() {
+    const r = rng(53), y0 = Math.round(LH * 0.64);
+    sky("#FFF27E", "#F2C94A", y0); disc(LW / 2, Math.round(LH * 0.16), 9, "#FFFBE0");
+    block(-6, LH * 0.05, 40, LH * 0.3, 7, "#3B2F5C"); block(206, LH * 0.02, 160, LH * 0.26, 8, "#3B2F5C");
+    block(150, y0, 172, LH * 0.38, 5, "#2A2147"); block(60, y0, 74, LH * 0.44, 4, "#4A3D70");
+    rows(y0, "#5A4A7A", "#524470", 10); specks(y0, 40, "#7464A0", r);
+    put(SPR.yardrat, LW * 0.2, LH * 0.97, 0.36);
+  }
+};
+
+// The tunnel, drawn every frame at the same resolution.
+const stars = [];
+function resetStar(s, far) { const a = Math.random() * Math.PI * 2, rad = 0.12 + Math.random() * 1.1; s.x = Math.cos(a) * rad; s.y = Math.sin(a) * rad; s.z = far ? 1 : 0.05 + Math.random() * 0.95; }
+for (let i = 0; i < 170; i++) { const s = {}; resetStar(s, false); stars.push(s); }
+function tunnelFrame(v) {
+  const grd = g.createRadialGradient(LW / 2, LH / 2, 0, LW / 2, LH / 2, Math.max(LW, LH) * 0.7);
+  grd.addColorStop(0, "#6A98FF"); grd.addColorStop(0.32, "#2457D6"); grd.addColorStop(1, "#050C33");
+  g.fillStyle = grd; g.fillRect(0, 0, LW, LH);
+  const f = Math.min(LW, LH) * 0.2;
+  for (const s of stars) {
+    s.z -= v;
+    if (s.z <= 0.02) { resetStar(s, true); continue; }
+    const z0 = s.z + v * 9, x1 = LW / 2 + s.x / z0 * f, y1 = LH / 2 + s.y / z0 * f, x2 = LW / 2 + s.x / s.z * f, y2 = LH / 2 + s.y / s.z * f;
+    if (x2 < -10 || x2 > LW + 10 || y2 < -10 || y2 > LH + 10) { resetStar(s, true); continue; }
+    const len = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1))), col = 1 - s.z > 0.55 ? "#FFFFFF" : "#BFD2FF";
+    for (let t = 0; t <= len; t++) R(x1 + (x2 - x1) * t / len, y1 + (y2 - y1) * t / len, 1, 1, col);
+  }
+}
+let tunnelOn = false;
+function tunnelLoop() { if (!tunnelOn) return; tunnelFrame(0.012); requestAnimationFrame(tunnelLoop); }
+
+function draw(w) {
+  where = w;
+  if (w === "tunnel") {
+    if (still) { for (let i = 0; i < 30; i++) tunnelFrame(0.012); return; }
+    if (!tunnelOn) { tunnelOn = true; requestAnimationFrame(tunnelLoop); }
+    return;
+  }
+  tunnelOn = false;
+  SCENES[w]();
+}
+function fit() {
+  LH = Math.max(100, Math.min(420, Math.round(LW * innerHeight / Math.max(1, innerWidth))));
+  sc.width = LW; sc.height = LH; draw(where);
+  document.documentElement.style.setProperty("--bar-h", Math.round($("bar").getBoundingClientRect().bottom) + "px");
+}
+
+// ---------- the flicker ----------
+const fx = $("fx"), fxdim = $("fxdim"), strips = [];
+{ const r = rng(5); for (let i = 0; i < 30; i++) { const s = document.createElement("i"); if (i % 3 === 2) s.className = "gap"; s.style.flexGrow = (0.4 + r() * 1.8).toFixed(2); s.style.transformOrigin = r() < 0.5 ? "50% 0" : "50% 100%"; fx.appendChild(s); strips.push(s); } }
+function fxCover() {
+  if (still) return Promise.resolve();
+  const a = strips.map(s => s.animate([{ opacity: 0, transform: "scaleY(0)" }, { opacity: 1, transform: "scaleY(1.15)" }], { duration: 200 + Math.random() * 170, delay: Math.random() * 130, fill: "forwards", easing: "cubic-bezier(.5,0,.8,.6)" }).finished);
+  a.push(fxdim.animate([{ opacity: 0 }, { opacity: 0.55 }], { duration: 320, fill: "forwards" }).finished);
+  return Promise.all(a);
+}
+function fxClear() {
+  if (still) return Promise.resolve();
+  const a = strips.map(s => s.animate([{ opacity: 1, transform: "scaleY(1.15)" }, { opacity: 0, transform: "scaleY(0)" }], { duration: 260 + Math.random() * 200, delay: Math.random() * 140, fill: "forwards", easing: "cubic-bezier(.2,.5,.4,1)" }).finished);
+  a.push(fxdim.animate([{ opacity: 0.55 }, { opacity: 0 }], { duration: 360, fill: "forwards" }).finished);
+  return Promise.all(a).then(() => strips.concat([fxdim]).forEach(el => el.getAnimations().forEach(x => x.cancel())));
+}
+const FLICK = [{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }, { opacity: 0.25 }, { opacity: 1 }];
+// The card, cut into vertical strips that slide and fade out, or come together.
+function streak(el, dir) {
+  if (still) { el.style.visibility = dir === "out" ? "hidden" : ""; return Promise.resolve(); }
+  const host = document.createElement("div"); host.className = "streaks";
+  const w = el.offsetWidth, h = el.offsetHeight, n = 18, sw = w / n, rnd = Math.random, anims = [];
+  Object.assign(host.style, { left: el.offsetLeft + "px", top: el.offsetTop + "px", width: w + "px", height: h + "px" });
+  const pre = dir === "out" ? el.animate(FLICK, { duration: 320 }).finished : Promise.resolve();
+  return pre.then(() => {
+    for (let i = 0; i < n; i++) {
+      const sl = document.createElement("div"); sl.className = "sl";
+      sl.style.left = (i * sw) + "px"; sl.style.width = Math.ceil(sw) + 1 + "px";
+      const cl = el.cloneNode(true); cl.removeAttribute("id"); cl.removeAttribute("aria-live"); cl.setAttribute("aria-hidden", "true"); cl.style.visibility = "";
+      cl.style.left = (-i * sw) + "px"; cl.style.width = w + "px";
+      const ln = document.createElement("div"); ln.className = "ln";
+      sl.appendChild(cl); sl.appendChild(ln); host.appendChild(sl);
+      const dy = (rnd() < 0.5 ? -1 : 1) * (18 + rnd() * 52);
+      const k = [{ transform: "translateY(0) scaleY(1)", opacity: 1 }, { transform: "translateY(" + dy + "px) scaleY(1.18)", opacity: 0 }];
+      const t = { duration: 300 + rnd() * 280, delay: rnd() * 160, fill: "both", easing: dir === "out" ? "cubic-bezier(.6,0,.9,.5)" : "cubic-bezier(.1,.5,.4,1)" };
+      anims.push(sl.animate(dir === "out" ? k : k.slice().reverse(), t));
+      anims.push(ln.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], t));
+    }
+    el.style.visibility = "hidden";
+    el.offsetParent.appendChild(host);
+    return Promise.all(anims.map(x => x.finished));
+  }).then(() => { host.remove(); el.style.visibility = dir === "out" ? "hidden" : ""; });
+}
+
+// ---------- moving between cards ----------
+const card = $("card"), place = $("place"), hint = $("hint"), legal = $("legal"), dots = $("dots"), panel = $("casePanel");
+const touch = matchMedia("(pointer: coarse)").matches;
+const dotBtns = STEPS.map((s, i) => {
+  const b = document.createElement("button"); b.type = "button";
+  b.setAttribute("aria-label", "Card " + (i + 1) + ": " + s.name + ", at " + PLACE[s.where].toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()));
+  b.innerHTML = "<i></i>"; b.addEventListener("click", () => go(i));
+  dots.appendChild(b); return b;
+});
+let idx = 0, busy = false, coolUntil = 0;
+function show(i) {
+  draw(STEPS[i].where);
+  place.textContent = PLACE[STEPS[i].where];
+  card.innerHTML = cardHTML(i);
+  legal.hidden = i !== STEPS.length - 1;
+}
+function ui() {
+  dotBtns.forEach((b, i) => { if (i === idx) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  hint.textContent = idx === STEPS.length - 1 ? (touch ? "Swipe down to go back" : "Scroll up to go back ↑") : (touch ? "Swipe up to transmit" : "Scroll to transmit ↓");
+  hint.style.opacity = busy ? "0" : "1";
+}
+// One Instant Transmission: fingers up, a flicker in place, the view crossed by streaks, the next place, the hand down.
+async function go(to) {
+  if (busy || to === idx || to < 0 || to >= STEPS.length) return;
+  busy = true; ui();
+  if (arm.dataset.pose !== "up") { setArm("up"); await wait(480); }
+  const flick = still ? Promise.resolve() : Promise.all([sc.animate(FLICK, { duration: 340 }).finished, arm.animate(FLICK, { duration: 340 }).finished]);
+  legal.hidden = true;
+  await Promise.all([flick, streak(card, "out")]);
+  await fxCover();
+  idx = to; show(to); card.style.visibility = "hidden"; legal.hidden = true;
+  await fxClear();
+  await streak(card, "in");
+  legal.hidden = idx !== STEPS.length - 1;
+  setArm("rest"); await wait(320);
+  busy = false; coolUntil = performance.now() + 450; ui();
+}
+// The page opens with the hand rising to the forehead and the first card flickering in.
+async function opening() {
+  busy = true; show(0); ui();
+  if (still) { busy = false; ui(); return; }
+  card.style.visibility = "hidden";
+  await wait(500);
+  setArm("up"); await wait(650);
+  await streak(card, "in");
+  await wait(600);
+  setArm("rest"); await wait(320);
+  busy = false; ui();
+}
+
+// Scroll, swipe and keys: one gesture is one jump. Nothing moves while the capsule case is open.
+let acc = 0, accTimer = 0;
+addEventListener("wheel", e => {
+  if (!panel.hidden) return;
+  e.preventDefault();
+  if (busy || performance.now() < coolUntil) { acc = 0; return; }
+  acc += e.deltaY; clearTimeout(accTimer); accTimer = setTimeout(() => { acc = 0; }, 220);
+  if (acc > 50) { acc = 0; go(idx + 1); } else if (acc < -50) { acc = 0; go(idx - 1); }
+}, { passive: false });
+let ty = null;
+view.addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, { passive: true });
+view.addEventListener("touchend", e => {
+  if (ty === null || !panel.hidden) return;
+  const dy = e.changedTouches[0].clientY - ty; ty = null;
+  if (dy < -40) go(idx + 1); else if (dy > 40) go(idx - 1);
+}, { passive: true });
+addEventListener("keydown", e => {
+  if (!panel.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  const onControl = e.target.closest && e.target.closest("a, button, input, select, textarea");
+  if (["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !onControl)) { e.preventDefault(); go(idx + 1); }
+  if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+});
+addEventListener("resize", fit);
+
+Promise.all(Object.values(SPR).map(i => i.decode().catch(() => {}))).then(() => { fit(); opening(); });
+</script>
+</body>
+</html>
