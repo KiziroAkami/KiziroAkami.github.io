@@ -416,9 +416,11 @@ function show(i) {
   place.textContent = PLACE[STEPS[i].where];
   card.innerHTML = cardHTML(i);
 }
+// The dots mark the card you are heading for the moment you scroll, not only once you arrive.
 function ui() {
-  dotBtns.forEach((b, i) => { if (i === idx) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
-  hint.textContent = idx === STEPS.length - 1 ? (touch ? "Swipe down to go back" : "Scroll up to go back ↑") : (touch ? "Swipe up to transmit" : "Scroll to transmit ↓");
+  const at = busy ? want : idx;
+  dotBtns.forEach((b, i) => { if (i === at) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  hint.textContent = at === STEPS.length - 1 ? (touch ? "Swipe down to go back" : "Scroll up to go back ↑") : (touch ? "Swipe up to transmit" : "Scroll to transmit ↓");
   hint.style.opacity = busy ? "0" : "1";
 }
 // One Instant Transmission: fingers up, a flicker in place, the view crossed by streaks, the next place, the hand down.
