@@ -77,9 +77,10 @@ button { font: inherit; }
 .hotbar { position: absolute; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5; display: grid; grid-template-columns: repeat(9, 1fr); width: min(62%, 320px); border: 2px solid #1A1A1A; background: rgba(20, 20, 20, 0.55); }
 .hotbar i { aspect-ratio: 1; border: 2px solid rgba(140, 140, 140, 0.55); }
 .hotbar i.sel { border-color: #FFFFFF; box-shadow: inset 0 0 0 1px #1A1A1A; }
-/* the arm in the right corner, under the card */
-.arm { position: absolute; right: 3%; bottom: 0; height: 56%; width: auto; max-width: none; z-index: 3; image-rendering: pixelated; image-rendering: crisp-edges; transform-origin: 50% 100%; transform: translate(14%, 56%) rotate(-20deg); transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.3, 1); }
-.arm[data-pose="up"] { transform: translate(-4%, -6%) scale(1.1) rotate(-6deg); }
+/* the arm in the right corner, under the card; its wrapper carries the pose, so the flicker's strips tilt with it */
+.armwrap { position: absolute; right: 3%; bottom: 0; height: 56%; aspect-ratio: 18 / 44; z-index: 3; transform-origin: 50% 100%; transform: translate(14%, 56%) rotate(-20deg); transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.armwrap[data-pose="up"] { transform: translate(-4%, -6%) scale(1.1) rotate(-6deg); }
+.arm { display: block; width: 100%; height: 100%; max-width: none; image-rendering: pixelated; image-rendering: crisp-edges; }
 .plate { position: absolute; left: var(--gutter-l); top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 12px); z-index: 4; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; font-size: 0.8rem; }
 .plate .eyebrow { font-family: var(--f-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-shadow: 2px 2px 0 var(--shadow); }
 .vtag { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--shadow); font-family: var(--f-display); font-size: 0.8rem; line-height: 1.5; white-space: nowrap; }
@@ -102,7 +103,7 @@ button { font: inherit; }
 /* the flicker: the card is cut into vertical strips (streak() below); the view is crossed by streaks (fx) */
 .streaks { position: absolute; pointer-events: none; z-index: 4; }
 .streaks .sl { position: absolute; top: 0; height: 100%; overflow: hidden; }
-.streaks .sl > .card { position: absolute; top: 0; margin: 0; }
+.streaks .sl > * { position: absolute; top: 0; margin: 0; }
 .streaks .ln { position: absolute; left: 50%; top: -6%; bottom: -6%; width: 2px; background: linear-gradient(transparent, rgba(255, 255, 255, 0.95), transparent); opacity: 0; }
 .fx { position: absolute; inset: 0; z-index: 6; pointer-events: none; display: flex; }
 .fx .dim { position: absolute; inset: 0; background: #0E0A26; opacity: 0; }
@@ -147,7 +148,7 @@ button { font: inherit; }
   </div>
   <nav class="dots" id="dots" aria-label="The cards"></nav>
   <p class="hint" id="hint">Scroll to transmit ↓</p>
-  <img class="arm" id="arm" alt="" data-pose="rest">
+  <div class="armwrap" id="armwrap" data-pose="rest"><img class="arm" id="arm" alt=""></div>
   <div class="hotbar" aria-hidden="true"><i class="sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="fx" id="fx" aria-hidden="true"><span class="dim" id="fxdim"></span></div>
 </main>
@@ -250,8 +251,8 @@ const YARDRAT = pixelSprite(22, 28, ({ P, R, E }) => {
 const img = src => { const i = new Image(); i.src = src; return i; };
 const SPR = { kame: img(KAME), palace: img(PALACE), korin: img(KORIN), dende: img(DENDE), yardrat: img(YARDRAT) };
 const ARM_FIST = armSprite(false), ARM_UP = armSprite(true);
-const arm = $("arm");
-function setArm(pose) { arm.dataset.pose = pose; arm.src = pose === "up" ? ARM_UP : ARM_FIST; }
+const arm = $("arm"), armwrap = $("armwrap");
+function setArm(pose) { armwrap.dataset.pose = pose; arm.src = pose === "up" ? ARM_UP : ARM_FIST; }
 setArm("rest");
 
 // ---------- the scene: pixel art 200 wide, scaled up like Minecraft ----------
@@ -365,11 +366,11 @@ function fxClear() {
   return Promise.all(a).then(() => strips.concat([fxdim]).forEach(el => el.getAnimations().forEach(x => x.cancel())));
 }
 const FLICK = [{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }, { opacity: 0.25 }, { opacity: 1 }];
-// The card, cut into vertical strips that slide and fade out, or come together.
-function streak(el, dir) {
+// The card or the hand, cut into vertical strips that slide and fade out, or come together.
+function streak(el, dir, n = 18) {
   if (still) { el.style.visibility = dir === "out" ? "hidden" : ""; return Promise.resolve(); }
   const host = document.createElement("div"); host.className = "streaks";
-  const w = el.offsetWidth, h = el.offsetHeight, n = 18, sw = w / n, rnd = Math.random, anims = [];
+  const w = el.offsetWidth, h = el.offsetHeight, sw = w / n, rnd = Math.random, anims = [];
   Object.assign(host.style, { left: el.offsetLeft + "px", top: el.offsetTop + "px", width: w + "px", height: h + "px" });
   const pre = dir === "out" ? el.animate(FLICK, { duration: 320 }).finished : Promise.resolve();
   return pre.then(() => {
@@ -377,7 +378,7 @@ function streak(el, dir) {
       const sl = document.createElement("div"); sl.className = "sl";
       sl.style.left = (i * sw) + "px"; sl.style.width = Math.ceil(sw) + 1 + "px";
       const cl = el.cloneNode(true); cl.removeAttribute("id"); cl.removeAttribute("aria-live"); cl.setAttribute("aria-hidden", "true"); cl.style.visibility = "";
-      cl.style.left = (-i * sw) + "px"; cl.style.width = w + "px";
+      cl.style.left = (-i * sw) + "px"; cl.style.width = w + "px"; cl.style.height = h + "px";
       const ln = document.createElement("div"); ln.className = "ln";
       sl.appendChild(cl); sl.appendChild(ln); host.appendChild(sl);
       const dy = (rnd() < 0.5 ? -1 : 1) * (18 + rnd() * 52);
@@ -416,13 +417,13 @@ function ui() {
 async function go(to) {
   if (busy || to === idx || to < 0 || to >= STEPS.length) return;
   busy = true; ui();
-  if (arm.dataset.pose !== "up") { setArm("up"); await wait(480); }
-  const flick = still ? Promise.resolve() : Promise.all([sc.animate(FLICK, { duration: 340 }).finished, arm.animate(FLICK, { duration: 340 }).finished]);
-  await Promise.all([flick, streak(card, "out")]);
+  if (armwrap.dataset.pose !== "up") { setArm("up"); await wait(480); }
+  const flick = still ? Promise.resolve() : sc.animate(FLICK, { duration: 340 }).finished;
+  await Promise.all([flick, streak(arm, "out", 9), streak(card, "out")]);
   await fxCover();
   idx = to; show(to); card.style.visibility = "hidden";
   await fxClear();
-  await streak(card, "in");
+  await Promise.all([streak(arm, "in", 9), streak(card, "in")]);
   setArm("rest"); await wait(320);
   busy = false; coolUntil = performance.now() + 450; ui();
 }
