@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Instant Transmission · DragonMineZ Plus</title>
-<meta name="description" content="DragonMineZ Plus, feature 3: Instant Transmission, reworked in 4.0.0. See it in first person, from Kame House to Yardrat.">
+<meta name="description" content="DragonMineZ Plus, feature 3: Instant Transmission, reworked from 4.0.0 to 4.4.0. See it in first person, from Kame House to Yardrat.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -171,7 +171,7 @@ $("plateV").textContent = IT_UPDATE.v;
 
 function cardHTML(i) {
   const s = STEPS[i];
-  return '<span class="stag">' + (i + 1) + '/' + STEPS.length + ' · ' + s.name.toUpperCase() + '</span><h2>' + s.title + '</h2><p>' + s.text + '</p>';
+  return '<span class="stag">' + s.v + ' · ' + s.name.toUpperCase() + '</span><h2>' + s.title + '</h2><p>' + s.text + '</p>';
 }
 
 // ---------- sprites ----------
