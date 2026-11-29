@@ -206,6 +206,7 @@ button { font: inherit; }
 .card p { color: var(--ink-soft); max-width: 62ch; }
 .card.current p { color: var(--ink); }
 .chip { font-family: var(--f-display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--outline); }
+.chip.built { background: var(--phosphor); color: var(--screen); }
 .chip.testing { background: var(--screen); color: var(--phosphor); }
 .chip.next { background: var(--orb); color: var(--ink); }
 .chip.planned { background: #FFFFFF; color: var(--cc-blue); }
@@ -297,7 +298,7 @@ button { font: inherit; }
             <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">2.2.0</span>
           </div>
           <div class="side">
-            <div class="screen"><span class="dim">NOW</span><strong>2.0.0<br>Earth to space</strong><span>IN TESTING</span></div>
+            <div class="screen"><span class="dim">NOW</span><strong>2.0.0<br>Earth to space</strong><span>BUILT</span></div>
             <div class="screen"><span class="dim">NEXT</span><strong>2.1.0<br>The sky of space</strong><span>STARS</span></div>
           </div>
         </div>
@@ -376,7 +377,7 @@ let moved = false;
 const toGround = () => { if (!moved) window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); };
 
 const UPDATES = SPACE_UPDATES;
-const STATUS = { testing: "In testing", next: "Next", planned: "Planned", later: "Later" };
+const STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned", later: "Later" };
 
 
 // A square pixel dragon ball, like a block: lit top and left edges, shaded bottom and right, red stars.

@@ -22,7 +22,7 @@ const FEATURES = [
 
 // The space page's updates, lowest first; zone is where on the climb the card sits (climb, dusk or space).
 const SPACE_UPDATES = [
-  { v: "2.0.0", theme: "Earth to space", status: "testing", zone: "climb",
+  { v: "2.0.0", theme: "Earth to space", status: "built", zone: "climb",
     text: "",
     list: [
       "The world is 864 blocks tall, with Kami's Lookout at the very top and a shaft down to the ground",

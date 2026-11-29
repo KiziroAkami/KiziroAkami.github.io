@@ -19,7 +19,7 @@ On the first-person pages, scrolling never waits for an animation: a new scroll,
 
 ## How to update
 
-- **The space roadmap** is `SPACE_UPDATES` in `assets/data.js`. Keep it in step with the wiki's `wiki/state/roadmap.md` (in `dmz-plus-2-wiki`). `status` is `testing`, `next`, `planned` or `later` (their labels are `STATUS` in `space/index.html`, their chip colours its `.chip.<status>` styles). `zone` is where on the climb a card sits: `climb` (below the Lookout), `dusk` (the sky turning black) or `space`.
+- **The space roadmap** is `SPACE_UPDATES` in `assets/data.js`. Keep it in step with the wiki's `wiki/state/roadmap.md` (in `dmz-plus-2-wiki`). `status` is `built`, `testing`, `next`, `planned` or `later` (their labels are `STATUS` in `space/index.html`, their chip colours its `.chip.<status>` styles). `zone` is where on the climb a card sits: `climb` (below the Lookout), `dusk` (the sky turning black) or `space`.
 - **The ki sense page** is `KI_UPDATES` in `assets/data.js`: one card per version, 3.0.0 to 3.4.0, each played out in the page's scene in that order. Keep it in step with 3.0.0 to 3.4.0 in the wiki's roadmap.
 - **The Instant Transmission page** is `IT_UPDATE` in `assets/data.js`: its versions, theme and five cards, each with its version (`where` names the place each one hovers in). Keep it in step with 4.0.0 to 4.4.0 in the wiki's roadmap.
 - **The capsules** are `FEATURES` in `assets/data.js`: number, name, label colour, icon, status (`testing` or `sealed`), the line the green screen shows, and `page` once the feature has one. `locked: true` hangs a gold padlock on a capsule whose feature has no page yet; drop it when the page comes. The icons are drawn in `assets/case.js` (`ICONS`).
@@ -31,7 +31,7 @@ On the first-person pages, scrolling never waits for an animation: a new scroll,
 Once the mod's tag is pushed (the code repo's `CLAUDE.md`, "A release"):
 
 1. `git fetch` and pull: other sessions push here too.
-2. Mark the version released: its `status` in `SPACE_UPDATES`, a capsule's `status` in `FEATURES` if the release changes it, and the "NOW" and "NEXT" screens, which `space/index.html` writes out by hand. The first release adds a `released` status and its look: a label in `STATUS` and a `.chip.released` style in `space/index.html` (and in `assets/case.js` and `index.html`'s status line if a capsule is released).
+2. Mark the version released: its `status` in `SPACE_UPDATES`, a capsule's `status` in `FEATURES` if the release changes it, and the "NOW" and "NEXT" screens, which `space/index.html` writes out by hand. A released version is `built`, never "out" (the user, 2026-11-29: 2.0.0 was the first): its label is in `STATUS` and its look is `.chip.built` in `space/index.html`; a capsule that is done needs the same in `assets/case.js` and `index.html`'s status line.
 3. Once the site has a changelog page, rebuild it from the mod's `CHANGELOG.md`, also when a released version's entry there is corrected. Until then the bar says "Changelog (first release)" (`index.html`).
 4. Commit and push `dev`.
 
