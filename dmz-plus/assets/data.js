@@ -9,7 +9,7 @@ const FEATURES = [
   { no: 1, name: "Space", color: "#6F95E8", icon: "space", status: "testing",
     text: "Fly from the ground through the clouds and into space, with no loading screen. Then the Moon, Namek and ships of your own.", page: "space/" },
   { no: 2, name: "Ki sense", color: "#5FC7B5", icon: "ki", status: "sealed", locked: true,
-    text: "Sensing ki, reworked." },
+    text: "Feel power-ups and danger from far away, search for ki around you without a single number, and find old friends even on other planets. The scouter keeps the numbers." },
   { no: 3, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "sealed",
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
   { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed", locked: true,
