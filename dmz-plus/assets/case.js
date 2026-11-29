@@ -184,7 +184,7 @@
   // ---------- the case in the bar, on a feature's own page ----------
   const btn = document.getElementById("caseBtn"), panel = document.getElementById("casePanel");
   if (btn && panel) {
-    panel.innerHTML = '<div class="box small"><div class="box-top"><h2>CAPSULE CASE</h2><a class="all"></a></div><div class="slots"></div></div>';
+    panel.innerHTML = '<div class="box small"><div class="box-top"><h2>ROADMAP CAPSULE CASE</h2><a class="all"></a></div><div class="slots"></div></div>';
     const all = panel.querySelector(".all"); all.href = base || "./"; all.textContent = "All features";
     const slots = panel.querySelector(".slots");
     FEATURES.forEach(f => slots.appendChild(slot(capsule(f, true))));
