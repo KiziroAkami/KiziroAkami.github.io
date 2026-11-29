@@ -1,0 +1,108 @@
+/* The Impressum and the privacy page: the start page's colours and fonts, one reading column. */
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f1f2f7;
+  --surface: #ffffff;
+  --fg: #15172a;
+  --muted: #5a5e78;
+  --line: #d8dbe7;
+  --link: #2747a8;
+
+  --name-fill: #b9e2ff;
+  --name-line: #2763d8;
+  --name-glow: rgba(64, 150, 255, 0.5);
+
+  --font-pixel: 'Silkscreen', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0c13; --surface: #131521; --fg: #e8e9f2; --muted: #9a9db6;
+    --line: #24273a; --link: #a3baff; color-scheme: dark;
+  }
+}
+
+@font-face {
+  font-family: 'Silkscreen'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/silkscreen-normal-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(fonts/manrope-normal-latin.woff2) format('woff2');
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-block: clamp(32px, 6vw, 64px) 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 40px;
+}
+
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+/* The name from the start page, smaller, as the way home */
+.wordmark {
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.1;
+  text-decoration: none;
+  color: var(--name-fill);
+  text-shadow:
+    1.5px 0 0 var(--name-line), -1.5px 0 0 var(--name-line),
+    0 1.5px 0 var(--name-line), 0 -1.5px 0 var(--name-line),
+    1px 1px 0 var(--name-line), -1px 1px 0 var(--name-line),
+    1px -1px 0 var(--name-line), -1px -1px 0 var(--name-line),
+    0 0 12px var(--name-glow);
+}
+
+main { display: grid; gap: 32px; }
+h1 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: clamp(28px, 6vw, 36px);
+  line-height: 1.2;
+}
+.sub { margin: 6px 0 0; color: var(--muted); }
+h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+section p { margin: 0 0 10px; }
+section p:last-child { margin-bottom: 0; }
+.short {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+.items { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 10px; }
+code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.88em; overflow-wrap: anywhere; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+footer p { margin: 0; }

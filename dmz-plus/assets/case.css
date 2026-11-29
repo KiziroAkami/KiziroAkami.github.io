@@ -87,3 +87,8 @@ html.arriving body::after { content: ""; position: fixed; inset: 0; z-index: 100
   .capsule { transition: none; }
   html.arriving body::after { display: none; }
 }
+
+/* ---------- the legal links on the full-screen feature pages, which have no footer: small, bottom left ---------- */
+.legal-corner { position: fixed; left: max(10px, env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 6; margin: 0; display: grid; gap: 2px; font-family: var(--f-display); font-weight: 600; font-size: 0.7rem; line-height: 1.2; }
+.legal-corner a { color: var(--fg); text-decoration: none; text-shadow: 1px 1px 0 var(--shadow); opacity: 0.8; }
+.legal-corner a:hover, .legal-corner a:focus-visible { text-decoration: underline; opacity: 1; }
