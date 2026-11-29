@@ -736,10 +736,11 @@ function placeScenery() {
     el.style.width = gw * n + "px"; el.style.height = gh * n + "px";
     el.style.left = x + "px"; el.style.top = (y - gh * n / 2) + "px";
   };
-  pix($("moon"), MOON, rightX, between("2.3.0", "2.2.0"), 18, 18, 6);
+  const moonY = between("2.3.0", "2.2.0"), namekY = mid("2.5.0");
+  pix($("moon"), MOON, rightX, moonY, 18, 18, 6);
   pix($("sun"), SUN, rightX, mid("2.4.0"), 18, 18, 7);
-  pix($("namek"), NAMEK, rightX, mid("2.5.0"), 36, 36, 4);
-  pix($("shipCC"), SHIP_CC, leftX, mid("2.6.0"), 50, 50, 3);
+  pix($("namek"), NAMEK, rightX, namekY, 36, 36, 4);
+  pix($("shipCC"), SHIP_CC, leftX, (moonY + namekY) / 2, 50, 50, 3); // halfway between the Moon and Namek, on the left
   pix($("shipNamek"), SHIP_NAMEK, rightX, mid("2.6.0"), 50, 50, 3);
 }
 const settle = () => { placeScenery(); toGround(); paint(); };
