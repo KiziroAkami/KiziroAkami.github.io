@@ -526,7 +526,7 @@ function targetPos() {
 function lensGeo() {
   const D = dpr, top = (barH + 52) * D;
   if (SC.tier === 3) return { lx: 0, ly: (barH + 46) * D, lw: W, lh: Math.max(150 * D, H * 0.3) };
-  if (SC.tier === 2) { const lw = clamp(W * 0.26, 250 * D, W * 0.56); return { lx: 16 * D, ly: top, lw, lh: lw * 0.4 }; }
+  if (SC.tier === 2) { const lw = clamp(W * 0.34, 320 * D, W * 0.62); return { lx: 16 * D, ly: top, lw, lh: lw * 0.4 }; }
   const lw = clamp(W * 0.28, 260 * D, W * 0.6); return { lx: 16 * D, ly: top, lw, lh: lw * 0.6 };
 }
 function lensPath(g) {
@@ -556,7 +556,7 @@ function readBox(g) {
   if (SC.tier === 3) return { x: 26 * D, y: g.ly + pad, w: W * 0.36, pad };
   // the old model's readout starts where its lens grows tall, past the narrow part by the ear
   if (SC.tier === 1) { const x0 = g.lx + g.lw * 0.36; return { x: x0 + pad, y: g.ly + g.lh * 0.16, w: g.lx + g.lw - x0 - pad * 2, pad }; }
-  return { x: g.lx + pad, y: g.ly + pad, w: g.lw - pad * 2, pad };
+  return { x: g.lx + pad, y: g.ly + pad, w: g.lw * 0.56 - pad * 2, pad };   // Frieza's: the text on the left, its reticle on the right
 }
 // Finding: the nearest ki stronger than yours, its direction and distance; the visor adds how soon it arrives.
 function drawFind(t, c) {
@@ -575,7 +575,8 @@ function drawFind(t, c) {
 // how dangerous it is, and the visor reads everyone in view at once.
 function drawRead(t, c) {
   const D = dpr, age = t - S.lockT0, locking = age < 0.7, goal = SC.tier === 1 ? LIMIT : VIS_BP;
-  if (still || Math.floor(t * 4) % 2 === 0) { f.fillStyle = RED; f.beginPath(); f.arc(c.x + c.w - 6 * D, c.y + 5 * D, 6 * D, 0, Math.PI * 2); f.fill(); }
+  const dotX = SC.tier === 2 ? c.x + lensGeo().lw - c.pad * 2 - 6 * D : c.x + c.w - 6 * D;   // Frieza's: in the bar's far corner
+  if (still || Math.floor(t * 4) % 2 === 0) { f.fillStyle = RED; f.beginPath(); f.arc(dotX, c.y + 5 * D, 6 * D, 0, Math.PI * 2); f.fill(); }
   say(locking ? "LOCK ON" : "READING", "label", c.x, c.y, 12 * D, YEL, c.w - 24 * D);
   const s = curReading;
   const spin = SC.tier >= 3, numX = c.x + (spin ? 32 * D : 0);
@@ -599,7 +600,8 @@ function figBox(i) {
 function reticle(b, p, age, label, widthOf, h, triCol, col, dir = 0) {
   const D = dpr, R = b.hs * (1.2 - 0.82 * p), beat = still || p < 1 ? 0 : Math.sin(age * 8) * 0.04;
   const dT = b.hs * 2.4 + (b.hs * 0.38 * (1.6 + beat) - b.hs * 2.4) * p, ts = Math.max(5 * D, b.hs * 0.11);
-  const tw = measure(widthOf, "number", h), cx = Math.cos(0.7), uy = -Math.sin(0.7), reach = R * 2.55 * cx + tw + 14 * D;
+  // the line rises less steeply on a phone held upright, so the reading stays clear of the lens text above it
+  const ang = portrait ? 0.35 : 0.7, tw = measure(widthOf, "number", h), cx = Math.cos(ang), uy = -Math.sin(ang), reach = R * 2.55 * cx + tw + 14 * D;
   if (dir === 0) dir = b.cx + reach > W - 6 * D ? -1 : 1;
   tri(b.cx, b.cy - dT, ts, Math.PI / 2, triCol); tri(b.cx - dir * dT, b.cy, ts, dir === 1 ? 0 : Math.PI, triCol); tri(b.cx, b.cy + dT, ts, -Math.PI / 2, triCol);
   f.strokeStyle = col; f.lineWidth = Math.max(2 * D, R * 0.15); f.beginPath(); f.arc(b.cx, b.cy, R, 0, Math.PI * 2); f.stroke();
@@ -615,7 +617,7 @@ function reticle(b, p, age, label, widthOf, h, triCol, col, dir = 0) {
 // Its marks out in the world: a small reticle on the ki it points at; while reading, the full reticle on the one you
 // look at, and with the visor on everyone in view.
 function worldMarks(t) {
-  const D = dpr, triCol = SC.tier === 1 ? YEL : RED, col = SC.tier === 3 ? "#FFFFFF" : YEL;
+  const D = dpr, triCol = SC.tier === 1 ? YEL : RED, col = YEL;
   f.save(); f.globalAlpha = clamp(S.scouter, 0, 1);
   if (S.scMode === "find" && S.approach < 1) {
     const tp = targetPos(), r = (7 + 8 * S.approach) * D, ts = 5 * D;
@@ -632,6 +634,27 @@ function worldMarks(t) {
     }
   }
   f.restore();
+}
+// The reticle on the glass too: below the readout on the old model, on the right of Frieza's, and on the visor one per
+// ki in view, side by side across its right half, the one you read the largest. While pointing its line carries the
+// distance, while reading the battle power. On a phone held upright the fighters stand behind the glass and their own
+// reticles show through it, so the glass draws none of its own there.
+function lensReticles(t, g) {
+  if (portrait) return;
+  const D = dpr, triCol = SC.tier === 1 ? YEL : RED, col = YEL;
+  const reading = S.scMode === "read", age = reading ? t - S.lockT0 : 99, p = reading ? easeOut(clamp(age / 0.6, 0, 1)) : 1;
+  const lab = reading ? curReading : fmt(S.scDist), wid = reading ? fmt(SC.tier === 1 ? LIMIT : VIS_BP) : "2,400";
+  const one = (cx, cy, hs, a, pp, l, w, h) => reticle({ cx, cy, hs }, pp, a, l, w, h, triCol, col, 1);
+  if (SC.tier === 1) one(readBox(g).x + 18 * D, g.ly + g.lh * 0.82, 32 * D, age, p, lab, wid, Math.min(9 * D, g.lw * 0.025));
+  else if (SC.tier === 2) one(g.lx + g.lw * 0.62, g.ly + g.lh * 0.56, 30 * D, age, p, lab, wid, Math.min(9 * D, g.lw * 0.022));
+  else {
+    const cy = g.ly + g.lh * 0.55;
+    one(W * 0.66, cy, 38 * D, age, p, lab, wid, Math.min(10 * D, W * 0.02));
+    if (reading && age > 0.9) [[1, W * 0.5], [2, W * 0.82]].forEach(([i, x]) => {
+      const a2 = age - 0.9, bp = fmt(SQUAD[i].bp);
+      one(x, cy + 8 * D, 28 * D, a2, easeOut(clamp(a2 / 0.6, 0, 1)), bp, bp, 8 * D);
+    });
+  }
 }
 // The reading as it shows this frame, the same on the lens and on the reticle's line: dashes while it locks on, then the
 // number counting up with its last digits flickering.
@@ -666,8 +689,8 @@ function drawScouter(t) {
     f.strokeStyle = "rgba(255,255,255,0.95)"; f.lineWidth = 1.6 * D;
     for (const c of CRACKS) { f.beginPath(); c.forEach(([x, y], i) => i ? f.lineTo(cx + x * k, cy + y * k) : f.moveTo(cx, cy)); f.stroke(); }
     if (age < 0.16) { f.fillStyle = "rgba(255,255,255," + 0.9 * (1 - age / 0.16) + ")"; f.fillRect(g.lx, g.ly, g.lw, g.lh); }
-  } else if (S.scMode === "find") drawFind(t, readBox(g));
-  else drawRead(t, readBox(g));
+  } else if (S.scMode === "find") { drawFind(t, readBox(g)); lensReticles(t, g); }
+  else { drawRead(t, readBox(g)); lensReticles(t, g); }
   f.restore();
   lensPath(g); f.lineWidth = 2 * D; f.strokeStyle = "rgba(150,255,170,0.85)"; f.stroke();
   f.restore();
