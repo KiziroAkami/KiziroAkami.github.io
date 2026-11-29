@@ -35,7 +35,7 @@ const SPACE_UPDATES = [
       "Made for servers: everyone sees the same planet, and players see each other on both sides of the switch"
     ] },
   { v: "2.1.0", theme: "The sky of space", status: "testing", zone: "space",
-    text: "Space gets its own sky: black, with the Milky Way across it as a clear band, and dense round stars, the way space looks in photos taken from a space station. You choose whether stars always show, or only far from planets, the way photos taken on the Moon show a black sky." },
+    text: "Space gets its own sky: black, with the Milky Way across it as a clear band, and dense round stars, the way space looks in photos taken from a space station. You choose whether stars always show, or only far from planets, the way photos taken on the Moon show a black sky. With no light pollution in Minecraft, you see the Milky Way from the ground at night too, and rain clouds are white seen from above." },
   { v: "2.2.0", theme: "The Moon and the Sun", status: "next", zone: "space",
     text: "The Moon orbits Earth every 8 Minecraft days, so the phase in the overworld's night sky is where it really is. Its orbit is tilted a little, and eclipses happen whenever the Sun, Earth and the Moon line up. The Sun lights space and outshines the stars around it, and Earth spins once a day: from far out you watch it turn." },
   { v: "2.3.0", theme: "To the Moon", status: "later", zone: "space",
