@@ -56,7 +56,7 @@ const IT_UPDATE = {
     { name: "Fingers up", where: "kame", title: "Two fingers to the forehead",
       text: "Instead of a cut, Instant Transmission starts with a short wind-up. Everyone around sees you raise two fingers to your forehead, and in first person you see your own hand rise. The higher your Instant Transmission skill, the shorter the wind-up." },
     { name: "Search", where: "korin", title: "Feel for their ki",
-      text: "While your fingers are up, the world turns grey and the ki you are looking for glows where it is. This builds on the reworked ki sense in 3.0.0. Someone who hides their ki, with an anti-ki cloak or by dropping their power to 5%, can't be found." },
+      text: "While your fingers are up, the world turns grey and the ki you are looking for glows where it is. This builds on the reworked ki sense in 3.0.0. Someone who hides their ki can't be found: an anti-ki cloak hides them from everyone, and dropping their power to 5% from everyone but the friends they let feel them." },
     { name: "Flicker", where: "lookout", title: "Flicker, then vanish",
       text: "Your body flickers in place for a moment, then you are gone. A hit during the flicker cancels the jump, and the ki is spent. Anyone touching you, players and mobs alike, flickers too and comes with you. Masters stay where they are." },
     { name: "Tunnel", where: "tunnel", title: "A tunnel of stars",
