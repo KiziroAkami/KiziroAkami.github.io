@@ -555,14 +555,14 @@ function readBox(g) {
   const D = dpr, pad = 12 * D;
   if (SC.tier === 3) return { x: 26 * D, y: g.ly + pad, w: W * 0.36, pad };
   // the old model's readout starts where its lens grows tall, past the narrow part by the ear
-  if (SC.tier === 1) { const x0 = g.lx + g.lw * 0.36; return { x: x0 + pad, y: g.ly + g.lh * 0.16, w: g.lx + g.lw - x0 - pad * 2, pad }; }
+  if (SC.tier === 1) { const x0 = g.lx + g.lw * 0.36; return { x: x0 + pad, y: g.ly + g.lh * 0.1, w: g.lx + g.lw - x0 - pad * 2, pad }; }
   return { x: g.lx + pad, y: g.ly + pad, w: g.lw * 0.6 - pad * 2, pad };   // the newer model: the text on the left, its reticle on the right
 }
 // Finding: the nearest ki stronger than yours, its direction and distance; the visor adds how soon it arrives.
 function drawFind(t, c) {
   const D = dpr;
-  say("NEAREST STRONGER", "label", c.x, c.y, 12 * D, YEL, c.w - (SC.tier >= 3 ? 50 * D : 0));
-  if (SC.tier >= 3) ticker(t, c.x + c.w - 42 * D, c.y, 11 * D);
+  say("NEAREST STRONGER", "label", c.x, c.y, 12 * D, YEL, c.w);
+  if (SC.tier >= 3) ticker(t, W - 70 * D, c.y, 11 * D);   // the visor: in the band's top right
   const tp = targetPos(), ang = Math.atan2(tp.x - W / 2, -(tp.y - H / 2));
   f.save(); f.translate(c.x + 18 * D, c.y + 46 * D); f.rotate(ang);
   f.beginPath(); f.moveTo(0, -19 * D); f.lineTo(13 * D, 13 * D); f.lineTo(0, 5 * D); f.lineTo(-13 * D, 13 * D); f.closePath(); f.fillStyle = YEL; f.fill(); f.restore();
@@ -575,7 +575,8 @@ function drawFind(t, c) {
 // how dangerous it is, and the visor reads everyone in view at once.
 function drawRead(t, c) {
   const D = dpr, age = t - S.lockT0, locking = age < 0.7, goal = SC.tier === 1 ? LIMIT : VIS_BP;
-  const dotX = SC.tier === 2 ? c.x + lensGeo().lw - c.pad * 2 - 6 * D : c.x + c.w - 6 * D;   // the newer model: in the bar's far corner
+  // the newer model: in the bar's far corner; the visor: in the band's top right
+  const dotX = SC.tier === 3 ? W - 34 * D : SC.tier === 2 ? c.x + lensGeo().lw - c.pad * 2 - 6 * D : c.x + c.w - 6 * D;
   if (still || Math.floor(t * 4) % 2 === 0) { f.fillStyle = RED; f.beginPath(); f.arc(dotX, c.y + 5 * D, 6 * D, 0, Math.PI * 2); f.fill(); }
   say(locking ? "LOCK ON" : "READING", "label", c.x, c.y, 12 * D, YEL, c.w - 24 * D);
   const s = curReading;
@@ -644,10 +645,14 @@ function lensReticles(t, g) {
   const D = dpr, triCol = SC.tier === 1 ? YEL : RED;
   const reading = S.scMode === "read", age = reading ? t - S.lockT0 : 99, p = reading ? easeOut(clamp(age / 0.6, 0, 1)) : 1;
   const one = (cx, cy, hs, a, pp) => reticle({ cx, cy, hs }, pp, a, "", "", 0, triCol, YEL, 1);
-  // on a short window the card climbs over the lens: the mark moves up into the glass still in view, and is left out if
-  // the text above leaves it no room
+  // on a short window the card climbs over the lens: the mark moves up into the glass still in view and shrinks to fit
+  // between the text and the card
   const stage = document.querySelector(".stage"), vis = Math.min(g.ly + g.lh, stage ? stage.getBoundingClientRect().top * D - 6 * D : H);
-  const fit = (cx, cy, hs, textEnd) => { const R = hs * 0.38, ts = Math.max(5 * D, hs * 0.11), y = Math.min(cy, vis - R * 1.6 - ts - 4 * D); if (y - R * 1.65 - ts >= textEnd) one(cx, y, hs, age, p); };
+  const fit = (cx, cy, hs, textEnd) => {
+    const h = Math.min(hs, (vis - textEnd - 8 * D) / 1.44); if (h < 14 * D) return;
+    const ext = h * 0.38 * 1.65 + Math.max(5 * D, h * 0.11);
+    one(cx, Math.max(textEnd + ext + 4 * D, Math.min(cy, vis - ext - 4 * D)), h, age, p);
+  };
   const textEnd = readBox(g).y + (reading ? 50 : 68) * D;
   if (SC.tier === 1) fit(g.lx + g.lw * 0.5, g.ly + g.lh * 0.74, g.lh * 0.32, textEnd);
   else if (SC.tier === 2) fit(g.lx + g.lw * 0.74, g.ly + g.lh * 0.56, g.lh * 0.36, g.ly);
