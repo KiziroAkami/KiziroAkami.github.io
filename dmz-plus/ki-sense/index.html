@@ -86,9 +86,9 @@ button { font: inherit; }
 .card .stag { justify-self: start; font-family: var(--f-screen); font-size: 0.68rem; background: var(--screen); color: var(--phosphor); border: 2px solid var(--outline); border-radius: 999px; padding: 2px 10px; }
 .card h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); margin-top: 2px; color: var(--ink); }
 .card p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; }
-/* the scouter card's model picker: each choice replays the scene with that model */
+/* the scouter card's pickers, model and lettering: each choice replays the scene */
 .models { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; font-family: var(--f-display); font-size: 0.85rem; }
-.models > span { font-weight: 600; color: var(--ink-soft); margin-right: 2px; }
+.models > span { font-weight: 600; color: var(--ink-soft); margin-right: 2px; min-width: 4.4em; }
 .models button { border: 2px solid var(--outline); border-radius: 999px; background: #FFFFFF; color: var(--ink); padding: 1px 11px; font-family: var(--f-display); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 .models button:hover { background: var(--casing-2); }
 .models button[aria-pressed="true"] { background: var(--orb); box-shadow: 2px 2px 0 var(--shadow); }
@@ -106,6 +106,9 @@ button { font: inherit; }
   .stage { width: calc(100% - var(--gutter-l) - 46px); }
   .card { padding: 14px 16px 16px; }
   .card p { font-size: 0.9rem; }
+  .models, .models button { font-size: 0.78rem; }
+  .models { gap: 3px 4px; }
+  .models button { padding: 0 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .stage { animation: none; } }
 </style>
@@ -312,7 +315,7 @@ function fit() {
   LW = portrait ? 150 : 200; OX1 = portrait ? 38 : 0; OX2 = portrait ? 150 : 130;
   if (Math.abs(S.ox - was.o1) < 0.5) S.ox = OX1; else if (Math.abs(S.ox - was.o2) < 0.5) S.ox = OX2;
   LH = Math.max(100, Math.min(420, Math.round(LW * innerHeight / Math.max(1, innerWidth))));
-  hy = Math.round(LH * 0.5);
+  hy = Math.round(LH * (portrait ? 0.44 : 0.5));   // higher on a phone held upright, where the card takes the lower part
   sc.width = LW; sc.height = LH; tmp.width = LW; tmp.height = LH;
   W = fx.width = Math.round(innerWidth * dpr); H = fx.height = Math.round(innerHeight * dpr);
   barH = Math.round($("bar").getBoundingClientRect().bottom);
@@ -487,15 +490,19 @@ const SC = { mode: "mixed", tier: 1 };
 const YEL = "#F5E35A", RED = "#FF4B3A", YOU_BP = 3000000;
 // Writes a label or a number in the chosen lettering, shrunk to fit maxW; h is the letter height in device pixels.
 // The scouter font has letters, digits, the dot and the hyphen, so a number's commas become dots in it.
-function say(text, kind, x, y, h, col, maxW = Infinity) {
+function textFont(text, kind, h) {
   const scouter = SC.mode === "scouter" || (SC.mode === "mixed" && kind === "label");
-  const fam = scouter ? '"DBS Scouter", Silkscreen, monospace' : "Silkscreen, ui-monospace, monospace";
-  if (scouter) text = text.replace(/,/g, ".");
-  let fs = Math.round(h * (scouter ? 1.25 : 1.45));
-  f.font = fs + "px " + fam; f.textBaseline = "top"; f.fillStyle = col;
-  const w = f.measureText(text).width;
-  if (w > maxW) { fs = Math.floor(fs * maxW / w); f.font = fs + "px " + fam; }
-  f.fillText(text, x, y - fs * (scouter ? 0.02 : 0.12));
+  return { scouter, text: scouter ? text.replace(/,/g, ".") : text, fs: Math.round(h * (scouter ? 1.25 : 1.45)),
+    fam: scouter ? '"DBS Scouter", Silkscreen, monospace' : "Silkscreen, ui-monospace, monospace" };
+}
+function measure(text, kind, h) { const o = textFont(text, kind, h); f.font = o.fs + "px " + o.fam; return f.measureText(o.text).width; }
+function say(text, kind, x, y, h, col, maxW = Infinity) {
+  const o = textFont(text, kind, h);
+  let fs = o.fs;
+  f.font = fs + "px " + o.fam; f.textBaseline = "top"; f.fillStyle = col;
+  const w = f.measureText(o.text).width;
+  if (w > maxW) { fs = Math.floor(fs * maxW / w); f.font = fs + "px " + o.fam; }
+  f.fillText(o.text, x, y - fs * (o.scouter ? 0.02 : 0.12));
 }
 function tri(x, y, s, ang, col) { f.save(); f.translate(x, y); f.rotate(ang); f.beginPath(); f.moveTo(s, 0); f.lineTo(-s * 0.8, -s * 0.85); f.lineTo(-s * 0.8, s * 0.85); f.closePath(); f.fillStyle = col; f.fill(); f.restore(); }
 function spinner(t, cx, cy, r) {
@@ -570,9 +577,7 @@ function drawRead(t, c) {
   const D = dpr, age = t - S.lockT0, locking = age < 0.7, goal = SC.tier === 1 ? LIMIT : VIS_BP;
   if (still || Math.floor(t * 4) % 2 === 0) { f.fillStyle = RED; f.beginPath(); f.arc(c.x + c.w - 6 * D, c.y + 5 * D, 6 * D, 0, Math.PI * 2); f.fill(); }
   say(locking ? "LOCK ON" : "READING", "label", c.x, c.y, 12 * D, YEL, c.w - 24 * D);
-  let s = "";
-  if (!locking) { let v = S.scRead; if (!still && v > 0 && v < goal) v = Math.floor(v / 1000) * 1000 + Math.floor(Math.random() * 1000); s = fmt(Math.min(goal, v)); }
-  else if (!still && Math.floor(t * 8) % 2 === 0) s = "- - -";
+  const s = curReading;
   const spin = SC.tier >= 3, numX = c.x + (spin ? 32 * D : 0);
   if (spin && !locking && S.scRead < goal) spinner(t, c.x + 12 * D, c.y + 35 * D, 11 * D);
   if (s) say(s, "number", numX, c.y + 22 * D, 26 * D, YEL, c.x + c.w - numX);
@@ -588,32 +593,58 @@ function figBox(i) {
   const im = SPR.fighter, k = kx(), x = (LAND.x + SQUAD[i].dx - S.ox) * k, bot = (LAND.y + SQUAD[i].dy) * ky(), top = bot - im.naturalHeight * figK(i) * ky();
   return { cx: x, top, bot, hs: (bot - top) * 0.5, cy: top + (bot - top) * 0.42 };
 }
+// The reticle, as on the scouter's lens: a ring on the target with three triangles pointing in (above, left, below), and
+// a line rising to the right that carries the battle power. It closes in over the lock-on, then the line draws out.
+// dir is the side the line rises to: 1 right, -1 left, 0 right unless the reading would run off the screen.
+function reticle(b, p, age, label, widthOf, h, triCol, col, dir = 0) {
+  const D = dpr, R = b.hs * (1.2 - 0.82 * p), beat = still || p < 1 ? 0 : Math.sin(age * 8) * 0.04;
+  const dT = b.hs * 2.4 + (b.hs * 0.38 * (1.6 + beat) - b.hs * 2.4) * p, ts = Math.max(5 * D, b.hs * 0.11);
+  const tw = measure(widthOf, "number", h), cx = Math.cos(0.7), uy = -Math.sin(0.7), reach = R * 2.55 * cx + tw + 14 * D;
+  if (dir === 0) dir = b.cx + reach > W - 6 * D ? -1 : 1;
+  tri(b.cx, b.cy - dT, ts, Math.PI / 2, triCol); tri(b.cx - dir * dT, b.cy, ts, dir === 1 ? 0 : Math.PI, triCol); tri(b.cx, b.cy + dT, ts, -Math.PI / 2, triCol);
+  f.strokeStyle = col; f.lineWidth = Math.max(2 * D, R * 0.15); f.beginPath(); f.arc(b.cx, b.cy, R, 0, Math.PI * 2); f.stroke();
+  if (p < 1) return;
+  const grow = still ? 1 : clamp((age - 0.6) / 0.3, 0, 1), ux = cx * dir;
+  const x0 = b.cx + ux * R * 1.15, y0 = b.cy + uy * R * 1.15, x1 = x0 + ux * R * 1.4, y1 = y0 + uy * R * 1.4, x2 = x1 + dir * (tw + 14 * D);
+  f.lineWidth = Math.max(2 * D, R * 0.1); f.lineCap = "round"; f.beginPath(); f.moveTo(x0, y0);
+  if (grow < 0.5) f.lineTo(x0 + (x1 - x0) * grow * 2, y0 + (y1 - y0) * grow * 2);
+  else { f.lineTo(x1, y1); f.lineTo(x1 + (x2 - x1) * (grow - 0.5) * 2, y1); }
+  f.stroke(); f.lineCap = "butt";
+  if (grow >= 1 && label) say(label, "number", dir === 1 ? x1 + 7 * D : x1 - 7 * D - measure(label, "number", h), y1 - h - 7 * D, h, col);
+}
+// Its marks out in the world: a small reticle on the ki it points at; while reading, the full reticle on the one you
+// look at, and with the visor on everyone in view.
 function worldMarks(t) {
-  const D = dpr;
-  f.save(); f.globalAlpha = clamp(S.scouter, 0, 1); f.strokeStyle = YEL; f.lineWidth = 2.5 * D;
+  const D = dpr, triCol = SC.tier === 1 ? YEL : RED, col = SC.tier === 3 ? "#FFFFFF" : YEL;
+  f.save(); f.globalAlpha = clamp(S.scouter, 0, 1);
   if (S.scMode === "find" && S.approach < 1) {
-    const tp = targetPos(), r = (7 + 8 * S.approach) * D;
-    f.beginPath(); f.arc(tp.x, tp.y, r, 0, Math.PI * 2); f.stroke();
-    tri(tp.x - r * 2, tp.y, 5 * D, 0, YEL); tri(tp.x + r * 2, tp.y, 5 * D, Math.PI, YEL);
+    const tp = targetPos(), r = (7 + 8 * S.approach) * D, ts = 5 * D;
+    f.strokeStyle = YEL; f.lineWidth = 2.5 * D; f.beginPath(); f.arc(tp.x, tp.y, r, 0, Math.PI * 2); f.stroke();
+    tri(tp.x, tp.y - r * 1.9, ts, Math.PI / 2, triCol); tri(tp.x - r * 1.9, tp.y, ts, 0, triCol); tri(tp.x, tp.y + r * 1.9, ts, -Math.PI / 2, triCol);
   } else if (S.scMode === "read" && S.visitor) {
-    const b = figBox(0), p = easeOut(clamp((t - S.lockT0) / 0.6, 0, 1)), beat = still || p < 1 ? 0 : Math.sin(t * 8) * 0.05;
-    const d = b.hs * (2.4 - 1.45 * p + beat), ts = b.hs * 0.16, r = Math.max(4 * D, b.hs * (1.2 - 0.85 * p));
-    const side = SC.tier === 1 ? YEL : RED, upDown = RED, ring = SC.tier >= 3 ? "#FFFFFF" : YEL;
-    tri(b.cx - d, b.cy, ts, 0, side); tri(b.cx + d, b.cy, ts, Math.PI, side);
-    if (SC.tier >= 2) { tri(b.cx, b.cy - d, ts, Math.PI / 2, upDown); tri(b.cx, b.cy + d, ts, -Math.PI / 2, upDown); }
-    f.strokeStyle = ring; f.lineWidth = 3 * D; f.beginPath(); f.arc(b.cx, b.cy, r, 0, Math.PI * 2); f.stroke();
-    if (SC.tier === 1) { f.beginPath(); f.moveTo(b.cx + r * 0.7, b.cy + r * 0.7); f.lineTo(b.cx + r * 1.7, b.cy + r * 1.7); f.stroke(); }
-    if (SC.tier >= 3 && t - S.lockT0 > 0.9) for (let i = 1; i < SQUAD.length; i++) {
-      const q = figBox(i), tw = 92 * D, th = 22 * D, tx = q.cx - tw / 2, ty = q.top - th - 8 * D;
-      f.strokeStyle = "#FFFFFF"; f.lineWidth = 2 * D; f.beginPath(); f.arc(q.cx, q.cy, q.hs * 0.35, 0, Math.PI * 2); f.stroke();
-      rr(tx, ty, tw, th, 6 * D); f.fillStyle = "rgba(20,70,40,0.75)"; f.fill(); f.strokeStyle = "rgba(150,255,170,0.85)"; f.lineWidth = 1.5 * D; f.stroke();
-      say(fmt(SQUAD[i].bp), "number", tx + 8 * D, ty + 5 * D, 11 * D, YEL, tw - 16 * D);
+    const age = t - S.lockT0, p = easeOut(clamp(age / 0.6, 0, 1));
+    // the readings get smaller on a narrow screen; there the one standing to the left reads out to the left
+    const hMain = Math.min(14 * D, W * 0.028), hSquad = Math.min(10 * D, W * 0.02);
+    reticle(figBox(0), p, age, curReading, fmt(SC.tier === 1 ? LIMIT : VIS_BP), hMain, triCol, col);
+    if (SC.tier >= 3 && age > 0.9) for (let i = 1; i < SQUAD.length; i++) {
+      const a2 = age - 0.9;
+      reticle(figBox(i), easeOut(clamp(a2 / 0.6, 0, 1)), a2, fmt(SQUAD[i].bp), fmt(SQUAD[i].bp), hSquad, triCol, col, SQUAD[i].dx < 0 && portrait ? -1 : 0);
     }
   }
   f.restore();
 }
+// The reading as it shows this frame, the same on the lens and on the reticle's line: dashes while it locks on, then the
+// number counting up with its last digits flickering.
+let curReading = "";
+function readingText(t) {
+  const goal = SC.tier === 1 ? LIMIT : VIS_BP;
+  if (t - S.lockT0 < 0.7) return !still && Math.floor(t * 8) % 2 === 0 ? "- - -" : "";
+  let v = S.scRead; if (!still && v > 0 && v < goal) v = Math.floor(v / 1000) * 1000 + Math.floor(Math.random() * 1000);
+  return fmt(Math.min(goal, v));
+}
 function drawScouter(t) {
   if (S.scMode === "none" || S.scouter <= 0) return;
+  if (S.scMode === "read") curReading = readingText(t);
   const D = dpr, g = lensGeo(), burst = S.scMode === "burst";
   let fall = 0, fade = 1, age = 0;
   if (burst) { age = t - S.burstT; if (age > 1.4 || still) return; fall = 320 * D * age * age; fade = clamp(1 - (age - 0.3) / 1.1, 0, 1); }
@@ -674,14 +705,18 @@ function frame(ms) {
 // ---------- moving between cards ----------
 const card = $("card"), hint = $("hint"), dots = $("dots"), panel = $("casePanel");
 const touch = matchMedia("(pointer: coarse)").matches;
-// The scouter card (3.3.0) carries a picker for the three models; the others are words only.
-const MODELS = ["Old", "Frieza's", "Visor"];
-const modelsHTML = () => '<div class="models" role="group" aria-label="Scouter model"><span>Model</span>' + MODELS.map((m, k) => '<button type="button" data-tier="' + (k + 1) + '" aria-pressed="' + (SC.tier === k + 1) + '">' + m + '</button>').join("") + '</div>';
-const cardHTML = i => '<span class="stag">' + UPD[i].v + ' · ' + UPD[i].theme.toUpperCase() + '</span><h2>' + UPD[i].title + '</h2><p>' + UPD[i].text + '</p>' + (i === 3 ? modelsHTML() : '');
+// The scouter card (3.3.0) carries two pickers, the model and the lettering, the mod's client option; each choice replays
+// the scene. The other cards are words only.
+const MODELS = [[1, "Old"], [2, "Frieza's"], [3, "Visor"]];
+const LETTERING = [["regular", "Regular"], ["scouter", "Scouter"], ["mixed", "Plain numbers", "Scouter lettering with plain numbers"]];
+const pick = (label, attr, items, cur) => '<div class="models" role="group" aria-label="Scouter ' + label.toLowerCase() + '"><span>' + label + '</span>' +
+  items.map(([v, t, tip]) => '<button type="button" data-' + attr + '="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + t + '</button>').join("") + '</div>';
+const pickersHTML = () => pick("Model", "tier", MODELS, SC.tier) + pick("Lettering", "mode", LETTERING, SC.mode);
+const cardHTML = i => '<span class="stag">' + UPD[i].v + ' · ' + UPD[i].theme.toUpperCase() + '</span><h2>' + UPD[i].title + '</h2><p>' + UPD[i].text + '</p>' + (i === 3 ? pickersHTML() : '');
 card.addEventListener("click", e => {
-  const b = e.target.closest("button[data-tier]"); if (!b) return;
-  SC.tier = Number(b.dataset.tier);
-  card.querySelectorAll("button[data-tier]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const b = e.target.closest("button[data-tier], button[data-mode]"); if (!b) return;
+  if (b.dataset.tier) SC.tier = Number(b.dataset.tier); else SC.mode = b.dataset.mode;
+  b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
   play(3);
 });
 const dotBtns = UPD.map((u, i) => {
