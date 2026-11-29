@@ -516,11 +516,15 @@ function ticker(t, x, y, h) {
   f.fillStyle = YEL; f.fillRect(x + 3 * h * 1.1, y, h * 0.25, h);
 }
 const CRACKS = (() => { const r = rng(77), out = []; for (let i = 0; i < 8; i++) { let a = i / 8 * Math.PI * 2 + r() * 0.5, x = 0, y = 0; const pts = [[0, 0]]; for (let j = 0; j < 4; j++) { a += (r() - 0.5) * 0.9; const l = 0.08 + r() * 0.12; x += Math.cos(a) * l; y += Math.sin(a) * l; pts.push([x, y]); } out.push(pts); } return out; })();
-function targetPos() {
-  const d = GLOWS.find(gl => gl.id === "danger"), a = S.approach, vh = SPR.fighter.naturalHeight * vk;
-  const x = d.x + (LAND.x - d.x) * a, y = d.y + (LAND.y - vh * 0.7 - d.y) * a;
+// Where each incoming fighter is on screen while the scouter points: they fly in together from the mesa, the leader in
+// front, and land where they stand.
+function approachPos(i) {
+  const d = GLOWS.find(gl => gl.id === "danger"), a = S.approach, q = SQUAD[i], vh = SPR.fighter.naturalHeight * figK(i);
+  const x0 = d.x + q.dx * 0.25, y0 = d.y + (i ? 3 : 0);
+  const x = x0 + (LAND.x + q.dx - x0) * a, y = y0 + (LAND.y + q.dy - vh * 0.7 - y0) * a;
   return { x: (x - S.ox) * kx(), y: y * ky() };
 }
+const targetPos = () => approachPos(0);
 // The three models, oldest first; each shows all the older ones do and more. Their lenses differ: the old model's is
 // round, low by the ear and tall at its outer end; the newer one's is a thin bar; the visor spans both eyes.
 function lensGeo() {
@@ -563,13 +567,10 @@ function drawFind(t, c) {
   const D = dpr;
   say("NEAREST STRONGER", "label", c.x, c.y, 12 * D, YEL, c.w);
   if (SC.tier >= 3) ticker(t, W - 70 * D, c.y, 11 * D);   // the visor: in the band's top right
-  const tp = targetPos(), ang = Math.atan2(tp.x - W / 2, -(tp.y - H / 2));
-  f.save(); f.translate(c.x + 18 * D, c.y + 46 * D); f.rotate(ang);
-  f.beginPath(); f.moveTo(0, -19 * D); f.lineTo(13 * D, 13 * D); f.lineTo(0, 5 * D); f.lineTo(-13 * D, 13 * D); f.closePath(); f.fillStyle = YEL; f.fill(); f.restore();
-  say(fmt(S.scDist), "number", c.x + 50 * D, c.y + 22 * D, 26 * D, YEL, c.w - 50 * D);
-  say("BLOCKS", "label", c.x + 50 * D, c.y + 56 * D, 10 * D, YEL, c.w - 50 * D);
+  say(fmt(S.scDist), "number", c.x, c.y + 22 * D, 26 * D, YEL, c.w);
+  say("BLOCKS", "label", c.x, c.y + 56 * D, 10 * D, YEL, c.w);
   if (SC.tier >= 2) say("PLAYER", "label", c.x, c.y + 76 * D, 10 * D, YEL, c.w);
-  if (SC.tier >= 3) { say("ARRIVING", "label", c.x, c.y + 96 * D, 10 * D, YEL, c.w * 0.5); say(((1 - S.approach) * 2).toFixed(1) + " S", "number", c.x + c.w * 0.5, c.y + 94 * D, 14 * D, YEL, c.w * 0.5); }
+  if (SC.tier >= 3) { say("ARRIVING", "label", c.x, c.y + 96 * D, 10 * D, YEL, c.w * 0.5); say(((1 - S.approach) * 2).toFixed(1) + " S", "number", c.x + c.w * 0.5, c.y + 94 * D, 14 * D, YEL, c.w * 0.5); say("3 TRACKED", "label", c.x, c.y + 116 * D, 10 * D, YEL, c.w); }
 }
 // Reading: it locks on, the red dot blinks while it measures, the number counts up. Newer models add what it reads,
 // how dangerous it is, and the visor reads everyone in view at once.
@@ -621,9 +622,11 @@ function worldMarks(t) {
   const D = dpr, triCol = SC.tier === 1 ? YEL : RED, col = YEL;
   f.save(); f.globalAlpha = clamp(S.scouter, 0, 1);
   if (S.scMode === "find" && S.approach < 1) {
-    const tp = targetPos(), r = (7 + 8 * S.approach) * D, ts = 5 * D;
-    f.strokeStyle = YEL; f.lineWidth = 2.5 * D; f.beginPath(); f.arc(tp.x, tp.y, r, 0, Math.PI * 2); f.stroke();
-    tri(tp.x, tp.y - r * 1.9, ts, Math.PI / 2, triCol); tri(tp.x - r * 1.9, tp.y, ts, 0, triCol); tri(tp.x, tp.y + r * 1.9, ts, -Math.PI / 2, triCol);
+    for (let i = 0; i < (SC.tier === 3 ? SQUAD.length : 1); i++) {
+      const tp = approachPos(i), r = (i ? 5 : 7) * D + 8 * D * S.approach, ts = (i ? 4 : 5) * D;
+      f.strokeStyle = YEL; f.lineWidth = 2.5 * D; f.beginPath(); f.arc(tp.x, tp.y, r, 0, Math.PI * 2); f.stroke();
+      tri(tp.x, tp.y - r * 1.9, ts, Math.PI / 2, triCol); tri(tp.x - r * 1.9, tp.y, ts, 0, triCol); tri(tp.x, tp.y + r * 1.9, ts, -Math.PI / 2, triCol);
+    }
   } else if (S.scMode === "read" && S.visitor) {
     const age = t - S.lockT0, p = easeOut(clamp(age / 0.6, 0, 1));
     // the readings get smaller on a narrow screen; there the one standing to the left reads out to the left
@@ -636,31 +639,40 @@ function worldMarks(t) {
   }
   f.restore();
 }
-// The reticle on the glass too, as a mark only: circle, triangles and line, no number, since the readout already shows
-// it. Under the readout on the old model, on the right of the newer one, and on the visor one per ki in view, side by side
-// across its right half, the one you read the largest. On a phone held upright the fighters stand behind the glass and
-// their own reticles show through it, so the glass draws none of its own there.
-function lensReticles(t, g) {
+// The direction ring on the glass, as on the anime's scouters: a ring with two triangles on its rim at the side a ki is
+// coming from, straight ahead at the top, to your right on the right. They close in as it locks on and turn as the ki
+// moves. All yellow on the old model; the newer ones keep red triangles. The old model's sits below its readout, the newer
+// one's on the right of the bar, and the visor tracks every ki at once, one ring each, side by side on the right of its
+// band. On a phone held upright the fighters stand behind the glass and their own reticles show through, so none there.
+const bearingOf = sx => clamp((sx - W / 2) / (W / 2), -1, 1) * Math.PI / 4;
+function dirRing(cx, cy, R, ang, close, triCol) {
+  const D = dpr, d = R * (1.4 + 0.9 * (1 - close)), ts = Math.max(4 * D, R * 0.3);
+  f.strokeStyle = YEL; f.lineWidth = Math.max(2 * D, R * 0.16); f.beginPath(); f.arc(cx, cy, R, 0, Math.PI * 2); f.stroke();
+  for (const da of [-0.26, 0.26]) { const a = ang + da - Math.PI / 2; tri(cx + Math.cos(a) * d, cy + Math.sin(a) * d, ts, a + Math.PI, triCol); }
+}
+// Where each ki it tracks is on screen: the incoming ones while it points (the visor follows all three), the ones in view
+// while it reads.
+function trackedX() {
+  const n = SC.tier === 3 ? SQUAD.length : 1, xs = [];
+  for (let i = 0; i < n; i++) xs.push(S.scMode === "read" ? figBox(i).cx : approachPos(i).x);
+  return xs.sort((a, b) => a - b);
+}
+function lensRings(t, g) {
   if (portrait) return;
   const D = dpr, triCol = SC.tier === 1 ? YEL : RED;
-  const reading = S.scMode === "read", age = reading ? t - S.lockT0 : 99, p = reading ? easeOut(clamp(age / 0.6, 0, 1)) : 1;
-  const one = (cx, cy, hs, a, pp) => reticle({ cx, cy, hs }, pp, a, "", "", 0, triCol, YEL, 1);
-  // on a short window the card climbs over the lens: the mark moves up into the glass still in view and shrinks to fit
-  // between the text and the card
-  const stage = document.querySelector(".stage"), vis = Math.min(g.ly + g.lh, stage ? stage.getBoundingClientRect().top * D - 6 * D : H);
-  const fit = (cx, cy, hs, textEnd) => {
-    const h = Math.min(hs, (vis - textEnd - 8 * D) / 1.44); if (h < 14 * D) return;
-    const ext = h * 0.38 * 1.65 + Math.max(5 * D, h * 0.11);
-    one(cx, Math.max(textEnd + ext + 4 * D, Math.min(cy, vis - ext - 4 * D)), h, age, p);
-  };
-  const textEnd = readBox(g).y + (reading ? 50 : 68) * D;
-  if (SC.tier === 1) fit(g.lx + g.lw * 0.5, g.ly + g.lh * 0.74, g.lh * 0.32, textEnd);
-  else if (SC.tier === 2) fit(g.lx + g.lw * 0.74, g.ly + g.lh * 0.56, g.lh * 0.36, g.ly);
-  else {
-    const cy = g.ly + g.lh * 0.55;
-    one(W * 0.66, cy, 38 * D, age, p);
-    if (reading && age > 0.9) [W * 0.5, W * 0.82].forEach(x => { const a2 = age - 0.9; one(x, cy + 8 * D, 28 * D, a2, easeOut(clamp(a2 / 0.6, 0, 1))); });
-  }
+  const reading = S.scMode === "read", close = reading ? easeOut(clamp((t - S.lockT0) / 0.6, 0, 1)) : 1;
+  if (reading && SC.tier === 3 && t - S.lockT0 < 0.9) { dirRing(W - 60 * D, g.ly + g.lh * 0.55, 24 * D, bearingOf(figBox(0).cx), close, triCol); return; }
+  const xs = trackedX();
+  if (SC.tier === 1) {
+    // on a short window the card climbs over the lens: the ring moves up into the glass still in view and shrinks to fit
+    // between the text and the card
+    const stage = document.querySelector(".stage"), vis = Math.min(g.ly + g.lh, stage ? stage.getBoundingClientRect().top * D - 6 * D : H);
+    const textEnd = readBox(g).y + (reading ? 50 : 68) * D, R = Math.min(g.lh * 0.13, (vis - textEnd - 8 * D) / 3.5);
+    if (R < 8 * D) return;
+    const ext = R * 1.4 + Math.max(4 * D, R * 0.3) + 4 * D, cy = Math.max(textEnd + ext, Math.min(g.ly + g.lh * 0.74, vis - ext));
+    dirRing(g.lx + g.lw * 0.5, cy, R, bearingOf(xs[0]), close, triCol);
+  } else if (SC.tier === 2) dirRing(g.lx + g.lw * 0.8, g.ly + g.lh * 0.52, g.lh * 0.2, bearingOf(xs[0]), close, triCol);
+  else xs.forEach((x, k) => dirRing(W - 60 * D - (xs.length - 1 - k) * 96 * D, g.ly + g.lh * 0.55, 24 * D, bearingOf(x), close, triCol));
 }
 // The reading as it shows this frame, the same on the lens and on the reticle's line: dashes while it locks on, then the
 // number counting up with its last digits flickering.
@@ -695,8 +707,8 @@ function drawScouter(t) {
     f.strokeStyle = "rgba(255,255,255,0.95)"; f.lineWidth = 1.6 * D;
     for (const c of CRACKS) { f.beginPath(); c.forEach(([x, y], i) => i ? f.lineTo(cx + x * k, cy + y * k) : f.moveTo(cx, cy)); f.stroke(); }
     if (age < 0.16) { f.fillStyle = "rgba(255,255,255," + 0.9 * (1 - age / 0.16) + ")"; f.fillRect(g.lx, g.ly, g.lw, g.lh); }
-  } else if (S.scMode === "find") { drawFind(t, readBox(g)); lensReticles(t, g); }
-  else { drawRead(t, readBox(g)); lensReticles(t, g); }
+  } else if (S.scMode === "find") { drawFind(t, readBox(g)); lensRings(t, g); }
+  else { drawRead(t, readBox(g)); lensRings(t, g); }
   f.restore();
   lensPath(g); f.lineWidth = 2 * D; f.strokeStyle = "rgba(150,255,170,0.85)"; f.stroke();
   f.restore();
