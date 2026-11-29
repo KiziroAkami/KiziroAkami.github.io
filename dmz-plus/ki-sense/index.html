@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ki Sense · DragonMineZ Plus</title>
+<meta name="description" content="DragonMineZ Plus, feature 2: ki sense, reworked in 3.0.0 to 3.4.0. See it in first person at Mount Paozu, from searching to the scouter to friends on other planets.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/case.css">
+<script>try { if (sessionStorage.getItem("dmzplus-arrive")) { document.documentElement.classList.add("arriving"); setTimeout(() => document.documentElement.classList.remove("arriving"), 1500); } } catch (e) {}</script>
+<style>
+/* The scouter's lettering: DBS Scouter by Hackesta (github.com/hackesta/DBSScouterFont), the scouter alphabet of Dragon Ball
+   Super: Broly as decoded by u/SummerFlux; SIL Open Font License 1.1, see assets/fonts/OFL-dbs-scouter.txt. */
+@font-face { font-family: "DBS Scouter"; src: url("../assets/fonts/dbs-scouter.woff") format("woff"); font-display: block; }
+/* Layout: the page is what the player sees, in first person, standing at Mount Paozu: a Minecraft view filling the
+   window, the site's bar over it, one card in the lower left. Each scroll is the next update of ki sense, played out
+   in the same place: searching, friends, danger, the scouter, other worlds.
+   Look: the Instant Transmission page's bar, card and dots, over the site's pixel art; glows as in the ki sense design. */
+:root {
+  color-scheme: dark;
+  --outline: #0A0F24;
+  --shadow: #050A1C;
+  --casing: #EEF2FA;
+  --casing-2: #D9E1F1;
+  --cc-blue: #2457B8;
+  --ink: #101833;
+  --ink-soft: #3E4A72;
+  --gold: #FFD43A;
+  --orb: #FF9A1F;
+  --screen: #003100;
+  --phosphor: #8CFF7A;
+  --fg: #F4F7FF;
+  --night: #05070F;
+  --ki: #5FC7B5;
+
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
+  --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { margin: 0; background: var(--night); color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; }
+.wrap { max-width: 920px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+h1, h2 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.screen { background-color: var(--screen); border: 2px solid var(--outline); color: var(--phosphor); font-family: var(--f-screen); }
+
+/* ---------- top bar, as on the other feature pages ---------- */
+.bar-outer { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
+.bar .home { display: flex; align-items: center; min-height: 40px; }
+.bar .home img { height: 40px; width: auto; max-width: none; }
+.bar .hub { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+.bar .hub-sep { color: var(--ink-soft); margin-left: -6px; }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn.ghost { background: transparent; box-shadow: none; }
+.bar .ychip { border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; min-width: 10.4em; text-align: center; white-space: nowrap; }
+
+/* ---------- the view ---------- */
+.view { position: fixed; inset: 0; overflow: hidden; touch-action: none; outline: none; }
+#scene, #fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#scene { image-rendering: pixelated; image-rendering: crisp-edges; }
+#fx { z-index: 1; pointer-events: none; }
+.cross { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%); z-index: 2;
+  background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)) center / 2px 100% no-repeat, linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)) center / 100% 2px no-repeat; }
+.hotbar { position: absolute; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5; display: grid; grid-template-columns: repeat(9, 1fr); width: min(62%, 320px); border: 2px solid #1A1A1A; background: rgba(20, 20, 20, 0.55); }
+.hotbar i { aspect-ratio: 1; border: 2px solid rgba(140, 140, 140, 0.55); }
+.hotbar i.sel { border-color: #FFFFFF; box-shadow: inset 0 0 0 1px #1A1A1A; }
+.plate { position: absolute; left: var(--gutter-l); top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 12px); z-index: 4; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; font-size: 0.8rem; }
+.plate .eyebrow { font-family: var(--f-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-shadow: 2px 2px 0 var(--shadow); }
+.vtag { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--shadow); font-family: var(--f-display); font-size: 0.8rem; line-height: 1.5; white-space: nowrap; }
+.vtag i { font-style: normal; font-weight: 600; background: var(--cc-blue); color: #FFFFFF; padding: 1px 8px 1px 11px; }
+.vtag b { font-weight: 600; background: #FFFFFF; color: var(--ink); padding: 1px 11px 1px 8px; }
+/* the card, in the lower left, so the place stays in view */
+.stage { position: absolute; left: var(--gutter-l); bottom: calc(env(safe-area-inset-bottom, 0px) + min(62vw, 320px) / 9 + 58px); width: min(25rem, calc(100% - var(--gutter-l) - 64px)); z-index: 4; animation: hover 3.2s ease-in-out infinite alternate; }
+@keyframes hover { from { margin-bottom: -4px; } to { margin-bottom: 4px; } }
+.card { position: relative; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 22px; box-shadow: 7px 7px 0 var(--shadow), 0 18px 40px rgba(0, 0, 0, 0.35); padding: 16px 20px 20px; display: grid; gap: 6px; }
+.card .stag { justify-self: start; font-family: var(--f-screen); font-size: 0.68rem; background: var(--screen); color: var(--phosphor); border: 2px solid var(--outline); border-radius: 999px; padding: 2px 10px; }
+.card h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); margin-top: 2px; color: var(--ink); }
+.card p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; }
+.dots { position: absolute; right: calc(var(--gutter-r) - 4px); top: 50%; transform: translateY(-50%); z-index: 5; display: grid; gap: 4px; }
+.dots button { cursor: pointer; padding: 5px; background: none; border: 0; }
+.dots button i { display: block; width: 12px; height: 12px; border: 2px solid var(--outline); background: rgba(10, 15, 36, 0.35); transition: transform 0.2s; }
+.dots button[aria-current="step"] i { background: #FFFFFF; transform: scale(1.35); }
+.hint { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + min(62vw, 320px) / 9 + 22px); transform: translateX(-50%); z-index: 5; font-family: var(--f-display); font-weight: 600; font-size: 0.9rem; color: var(--fg); text-shadow: 2px 2px 0 var(--shadow); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .bar { border-radius: 22px; }
+  .links { margin-left: 0; width: 100%; }
+  .bar .ychip { margin-left: auto; }
+  .bar-btn .long { display: none; }
+  .stage { width: calc(100% - var(--gutter-l) - 46px); }
+  .card { padding: 14px 16px 16px; }
+  .card p { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .stage { animation: none; } }
+</style>
+</head>
+<body data-base="../" data-feature="2">
+<div class="bar-outer">
+  <nav class="wrap" aria-label="DragonMineZ Plus">
+    <div class="bar" id="bar">
+      <a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="../" aria-label="DragonMineZ Plus home"><img src="../assets/logo.webp" alt="" width="52" height="40"></a>
+      <div class="links">
+        <button class="case-btn" id="caseBtn" type="button" aria-expanded="false" aria-controls="casePanel"><span class="case-ico" aria-hidden="true"></span>Capsules</button>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
+        <span class="screen ychip" id="mode" title="What your ki sense is doing">FEELING</span>
+      </div>
+    </div>
+    <div class="case-panel" id="casePanel" hidden></div>
+  </nav>
+</div>
+
+<main class="view" id="view" tabindex="-1" aria-label="Ki sense in first person. Scroll, swipe or press the down arrow for the next update.">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="cross" aria-hidden="true"></div>
+  <div class="plate"><h1 class="eyebrow" id="plateTitle">Ki sense</h1><span class="vtag"><i>v</i><b id="plateV"></b></span></div>
+  <div class="stage"><article class="card" id="card" aria-live="polite"></article></div>
+  <nav class="dots" id="dots" aria-label="The updates"></nav>
+  <p class="hint" id="hint">Scroll to sense ↓</p>
+  <div class="hotbar" aria-hidden="true"><i class="sel"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</main>
+
+<script src="../assets/pixel.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/case.js"></script>
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const UPD = KI_UPDATES;
+const me = FEATURES.find(f => f.page === "ki-sense/");
+$("plateTitle").textContent = "Capsule No. " + me.no + " · " + me.name;
+$("plateV").textContent = UPD[0].v + " – " + UPD[UPD.length - 1].v;
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const easeInOut = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+const easeOut = p => 1 - (1 - p) * (1 - p);
+const easeIn = p => p * p;
+const linear = p => p;
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mixRGB = (a, b, t) => { const A = hex(a), B = hex(b); return A.map((v, i) => Math.round(v + (B[i] - v) * t)); };
+const rgba = (c, a) => { const [r, g, b] = Array.isArray(c) ? c : hex(c); return "rgba(" + r + "," + g + "," + b + "," + a + ")"; };
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const sleep = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+
+// ---------- sprites, each with a pixel of margin for its outline ----------
+// Goku's house at Mount Paozu: two white domes with round blue windows and a red door.
+const HOUSE = pixelSprite(32, 19, ({ R, D, E }) => {
+  R(2, 16, 28, 2, "#A39A86");
+  E(12, 16.5, 10, 10, "#F4F4F0", (x, y) => y < 16); E(12, 16.5, 10, 10, "#D5DAE2", (x, y) => y < 16 && x >= 17);
+  E(25, 16.5, 5.5, 6, "#F4F4F0", (x, y) => y < 16); E(25, 16.5, 5.5, 6, "#D5DAE2", (x, y) => y < 16 && x >= 27);
+  D(8, 10.5, 1.7, "#5E9BE0"); D(14.5, 9.5, 1.7, "#5E9BE0"); D(25, 13, 1.4, "#5E9BE0");
+  R(10, 12, 4, 4, "#C8452E"); R(10, 12, 4, 1, "#E0644A");
+});
+// A long-necked dinosaur, whose head pokes out over the trees.
+const DINO = pixelSprite(18, 22, ({ P, R, E }) => {
+  const c = "#86A85E", s = "#6C8C48";
+  E(10, 17, 6, 3.4, c); E(10, 17, 6, 3.4, s, (x, y) => y >= 18);
+  for (let i = 0; i < 12; i++) { const x = 4 + Math.round(i * 0.25); R(x, 15 - i, 2, 1, c); P(x + 1, 15 - i, s); }
+  E(5.5, 3, 2.8, 1.8, c); P(4, 3, "#1A1A1A"); R(2, 4, 2, 1, s);
+  R(6, 19, 2, 2, s); R(12, 19, 2, 2, s); R(15, 16, 2, 1, c);
+});
+// Mira, a friend standing by the house, small with distance.
+const MIRA = pixelSprite(7, 12, ({ P, R }) => {
+  R(2, 1, 3, 1, "#3A2A1E"); R(2, 2, 3, 2, "#F2C39A"); P(2, 2, "#3A2A1E");
+  R(1, 4, 5, 3, "#E86AA8"); R(4, 4, 2, 3, "#C9508C");
+  R(2, 7, 1, 3, "#2F3A6A"); R(4, 7, 1, 3, "#2F3A6A");
+});
+// The visitors: a fighter in a red gi who lands right in front of you, and two of his squad beside him.
+const fighter = (gi, gi2, hair) => pixelSprite(12, 23, ({ P, R }) => {
+  const r = (x, y, w, h, c) => R(x + 1, y + 1, w, h, c), p = (x, y, c) => P(x + 1, y + 1, c);
+  const skin = "#F2C39A", skin2 = "#DDA77B";
+  p(1, 0, hair); p(3, 0, hair); p(5, 0, hair); p(7, 0, hair);
+  r(1, 1, 7, 2, hair);
+  r(2, 3, 6, 3, skin); r(6, 3, 2, 3, skin2); p(3, 4, "#1A1A1A"); p(6, 4, "#1A1A1A");
+  r(1, 6, 8, 6, gi); r(6, 6, 3, 6, gi2); r(4, 6, 2, 2, skin);
+  r(0, 6, 1, 5, gi); r(9, 6, 1, 5, gi2); r(0, 11, 1, 1, "#FFFFFF"); r(9, 11, 1, 1, "#FFFFFF");
+  r(1, 12, 8, 1, "#1A1A1A");
+  r(2, 13, 3, 6, gi); r(5, 13, 3, 6, gi2);
+  r(2, 19, 3, 1, "#3A2A1E"); r(5, 19, 3, 1, "#3A2A1E");
+});
+// Namek in the night sky, from the space page's Namek, drawn small.
+function namekSprite(n) {
+  return pixelSprite(n, n, ({ P }) => {
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const dx = 2 + (x + 0.5) * 32 / n - 18, dy = 2 + (y + 0.5) * 32 / n - 18;
+      const lit = (dx - dy) / 32, streak = Math.sin((dx * 0.78 - dy * 0.62) * 0.75 + Math.sin((dx + dy) * 0.3) * 0.9);
+      let col = lit > 0.3 ? "#3DBA5A" : lit > -0.15 ? "#2E9E4A" : lit > -0.5 ? "#237E3B" : "#1A5F2E";
+      if (streak > 0.6) col = lit > -0.1 ? "#B9E27A" : "#6FB058";
+      const spot = Math.max(Math.abs(dx - 6), Math.abs(dy + 6));
+      if (spot < 3) col = "#F1FAE2"; else if (spot < 5) col = "#D3EFB0";
+      if (x === 0 || y === 0 || x === n - 1 || y === n - 1) col = lit > 0 ? "#7FC0F0" : "#4F8FD6";
+      P(x, y, col);
+    }
+  }, false);
+}
+const img = src => { const i = new Image(); i.src = src; return i; };
+const SPR = { house: img(HOUSE), dino: img(DINO), mira: img(MIRA), fighter: img(fighter("#B8322A", "#922520", "#1A1A1A")), f2: img(fighter("#3F6FB8", "#2F5590", "#5A3A22")), f3: img(fighter("#4C8C3E", "#3A6E2F", "#1A1A1A")), namek: img(namekSprite(14)) };
+const SQUAD = [{ spr: "fighter", dx: 0, dy: 0, bp: 180000000 }, { spr: "f2", dx: -30, dy: -11, bp: 1240000 }, { spr: "f3", dx: 30, dy: -11, bp: 960000 }];
+const figK = i => i === 0 ? vk : Math.max(1, vk - 1);   // the two behind him, smaller with distance
+const VIS_BP = SQUAD[0].bp;
+
+// ---------- the world: a panorama wider than the view, so the head can turn ----------
+const PW = 330;                                // the panorama's width
+let LW = 200, OX1 = 0, OX2 = 130;              // the view's width (narrower on a phone held upright); where you face first, and after turning
+const view = $("view"), sc = $("scene"), g = sc.getContext("2d"), fx = $("fx"), f = fx.getContext("2d");
+const tmp = document.createElement("canvas"), tg = tmp.getContext("2d");
+let LH = 112, hy = 62, portrait = false, W = 1, H = 1, dpr = 1, barH = 72, NAMEK_Y = 24, LAND = { x: 230, y: 100 }, vk = 2;
+const L = {};
+const GLOWS = [];
+const rect = c => (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+function put(c, im, cx, bottom, k) { c.imageSmoothingEnabled = false; c.drawImage(im, Math.round(cx - im.naturalWidth * k / 2), Math.round(bottom - im.naturalHeight * k), im.naturalWidth * k, im.naturalHeight * k); }
+const mk = (w = PW, h = LH) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+
+function paintSkyDay(c) {
+  const R = rect(c);
+  for (let y = 0; y < hy; y += 3) R(0, y, PW, 3, rgba(mixRGB("#4F86DD", "#B6D6F8", y / hy), 1));
+  const cloud = (x, y, s) => { R(x, y, 12 * s, 3 * s, "#FFFFFF"); R(x + 2 * s, y - 2 * s, 6 * s, 2 * s, "#FFFFFF"); R(x, y + 3 * s, 12 * s, s, "#DCE6F5"); };
+  cloud(18, LH * 0.13, 2); cloud(118, LH * 0.22, 1); cloud(170, LH * 0.1, 2); cloud(236, LH * 0.17, 1); cloud(292, LH * 0.09, 2);
+}
+function paintSkyNight(c) {
+  const R = rect(c), r = rng(31);
+  for (let y = 0; y < hy; y += 3) R(0, y, PW, 3, rgba(mixRGB("#0A1030", "#2A3566", y / hy), 1));
+  for (let i = 0; i < 120; i++) R(Math.floor(r() * PW), Math.floor(r() * (hy - 8)), 1, 1, r() < 0.7 ? "#FFFFFF" : "#BFD2FF");
+  c.imageSmoothingEnabled = false; c.drawImage(SPR.namek, 262 - 7, NAMEK_Y - 7);
+}
+function pillar(R, x, w, h, base) {
+  const top = base - h, sh = Math.max(2, Math.round(w * 0.3));
+  R(x, top, w, h, "#C9A27A"); R(x + w - sh, top, sh, h, "#A9825C");
+  for (let y = top + 3; y < base; y += 4) R(x, y, w - sh, 1, "#B48D66");
+  R(x - 1, top - 2, w + 2, 3, "#4E9A3A"); R(x - 1, top, w + 2, 1, "#3B7F2C");
+}
+function mesa(R, x, w, h, base) {
+  const top = base - h;
+  R(x, top, w, h, "#A86A3E"); R(x + w - 4, top, 4, h, "#8A5432"); R(x - 1, top, w + 2, 2, "#C88A56");
+  for (let y = top + 4; y < base; y += 4) R(x, y, w - 4, 1, "#9A5E36");
+}
+function tree(R, x, base) {
+  R(x, base - 5, 2, 5, "#6B4A2B");
+  R(x - 3, base - 12, 8, 7, "#3E8A3A"); R(x + 2, base - 12, 3, 7, "#2F7030"); R(x - 3, base - 12, 8, 1, "#52A64A"); R(x - 2, base - 13, 6, 1, "#3E8A3A");
+}
+function paintLand(c) {
+  const R = rect(c), r = rng(7);
+  GLOWS.length = 0;
+  for (let x = 0, h = 6; x < PW; x += 2) { h = clamp(h + Math.round((r() - 0.5) * 4), 3, 12); R(x, hy - h, 2, h, "#8FA6D2"); R(x, hy - h, 2, 1, "#A9BCE0"); }
+  for (let y = hy, hh = 1, k = 0; y < LH; y += hh, hh = Math.min(10, hh + 1), k++) R(0, y, PW, hh, k % 2 ? "#4E9A3A" : "#57A642");
+  for (let i = 0; i < 200; i++) R(Math.floor(r() * 210), hy + 2 + Math.floor(r() * (LH - hy - 2)), 1, 1, r() < 0.5 ? "#6BB850" : "#3F8530");
+  // to the right, the grass gives way to dry rock
+  const gr = c.createLinearGradient(190, 0, 238, 0); gr.addColorStop(0, "rgba(156,116,72,0)"); gr.addColorStop(1, "rgba(156,116,72,1)");
+  c.fillStyle = gr; c.fillRect(190, hy, PW - 190, LH - hy);
+  for (let i = 0; i < 150; i++) R(222 + Math.floor(r() * (PW - 222)), hy + 2 + Math.floor(r() * (LH - hy - 2)), 1 + Math.floor(r() * 3), 1, r() < 0.5 ? "#7E5A36" : "#B58A5C");
+  // mesas on the horizon, where a strong ki rises
+  const mb = hy + 1;
+  mesa(R, 244, 22, 9, mb); mesa(R, 290, 30, 7, mb); mesa(R, 266, 18, 15, mb);
+  GLOWS.push({ id: "danger", kind: "danger", x: 275, y: mb - 20, base: mb, s: 15, a: 0.95, seed: 9 });
+  // the village: a crowd of ki that glows as one
+  [[163, 0], [169, 1], [175, 0], [181, 1]].forEach(([x, k]) => { R(x, hy - 2, 5, 4, "#EFE6D2"); R(x + 3, hy - 2, 2, 4, "#D6CBB2"); R(x - 1, hy - 4, 7, 2, k ? "#C8452E" : "#D96A2E"); R(x + 2, hy, 1, 2, "#7A4A22"); });
+  GLOWS.push({ id: "village", kind: "crowd", x: 173, y: hy - 2, base: hy + 2, s: 5.5, a: 0.7, sx: 2, seed: 4 });
+  // a friend far beyond a stranger's reach, felt only through the bond
+  GLOWS.push({ id: "sora", kind: "far", x: 153, y: hy - 3, base: hy, s: 3.4, a: 0.8, col: "#5FD0F0", name: "Sora", seed: 6 });
+  // Mount Paozu's rock spires, with someone standing behind the tallest
+  const pb = hy + 5;
+  pillar(R, 112, 7, 26, pb); pillar(R, 134, 8, 33, pb); pillar(R, 120, 10, 44, pb);
+  GLOWS.push({ id: "spire", kind: "stranger", x: 124, y: pb - 13, base: pb, s: 5, a: 0.78, seed: 2 });
+  // a dinosaur behind the trees, and one more tree on the left
+  put(c, SPR.dino, 103, hy + 7, 1);
+  [94, 101, 108].forEach(x => tree(R, x, hy + 7)); tree(R, 26, hy + 9);
+  GLOWS.push({ id: "dino", kind: "mob", x: 98, y: hy - 9, base: hy + 7, s: 3.2, a: 0.55, seed: 7 });
+  // Goku's house, and Mira beside it
+  put(c, SPR.house, 61, hy + 8, 1);
+  put(c, SPR.mira, 80, hy + 10, 1);
+  GLOWS.push({ id: "mira", kind: "friend", x: 80, y: hy + 4, base: hy + 10, s: 4, a: 0.62, col: "#FF7FC8", name: "Mira", seed: 1 });
+  // Namek, in the night sky: a friend on it, and the Namekians there as one blur
+  GLOWS.push({ id: "daro", kind: "world", x: 260, y: NAMEK_Y, s: 3.8, a: 0.9, col: "#FFC23A", name: "Daro", seed: 3 });
+  GLOWS.push({ id: "namekians", kind: "worldblur", x: 266, y: NAMEK_Y + 2, s: 4.4, a: 0.45, sx: 1.6, seed: 5 });
+}
+// Searching greys the world, darker and a little blue, as DragonMineZ does.
+function greyOf(src) {
+  const c = mk(), x = c.getContext("2d"); x.drawImage(src, 0, 0);
+  const im = x.getImageData(0, 0, PW, LH), d = im.data;
+  for (let i = 0; i < d.length; i += 4) { const l = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; d[i] = l * 0.6 + 12 * 0.4; d[i + 1] = l * 0.6 + 16 * 0.4; d[i + 2] = l * 0.6 + 26 * 0.4; }
+  x.putImageData(im, 0, 0); return c;
+}
+function build() {
+  const skyD = mk(), skyN = mk(), land = mk(), landN = mk();
+  paintSkyDay(skyD.getContext("2d")); paintSkyNight(skyN.getContext("2d")); paintLand(land.getContext("2d"));
+  const ln = landN.getContext("2d"); ln.drawImage(land, 0, 0); ln.globalCompositeOperation = "source-atop"; ln.fillStyle = "rgba(8,12,40,0.62)"; ln.fillRect(0, 0, PW, LH);
+  L.day = mk(); L.day.getContext("2d").drawImage(skyD, 0, 0); L.day.getContext("2d").drawImage(land, 0, 0);
+  L.night = mk(); L.night.getContext("2d").drawImage(skyN, 0, 0); L.night.getContext("2d").drawImage(landN, 0, 0);
+  L.dayG = greyOf(L.day); L.nightG = greyOf(L.night);
+}
+function fit() {
+  dpr = Math.min(2, devicePixelRatio || 1);
+  portrait = innerHeight > innerWidth * 1.15;
+  const was = { o1: OX1, o2: OX2 };
+  LW = portrait ? 150 : 200; OX1 = portrait ? 38 : 0; OX2 = portrait ? 150 : 130;
+  if (Math.abs(S.ox - was.o1) < 0.5) S.ox = OX1; else if (Math.abs(S.ox - was.o2) < 0.5) S.ox = OX2;
+  LH = Math.max(100, Math.min(420, Math.round(LW * innerHeight / Math.max(1, innerWidth))));
+  hy = Math.round(LH * 0.5);
+  sc.width = LW; sc.height = LH; tmp.width = LW; tmp.height = LH;
+  W = fx.width = Math.round(innerWidth * dpr); H = fx.height = Math.round(innerHeight * dpr);
+  barH = Math.round($("bar").getBoundingClientRect().bottom);
+  document.documentElement.style.setProperty("--bar-h", barH + "px");
+  NAMEK_Y = Math.max(Math.round(LH * 0.2), Math.round((barH + 70) / innerHeight * LH));
+  LAND = { x: OX2 + LW / 2, y: Math.round(hy + (LH - hy) * (portrait ? 0.3 : 0.62)) };
+  vk = Math.max(1, Math.round(0.34 * Math.min(LH, LW * 0.9) / 23));
+  build();
+}
+
+// ---------- what the view is doing: every value the cards animate ----------
+const BASE = { ox: 0, grey: 0, reveal: 0, ringA: 0, friends: 0, sora: 0, danger: 0, night: 0, namek: 0,
+  scouter: 0, scMode: "none", scDist: 2400, scRead: 0, burstT: -9, lockT0: -9, approach: 0, visitor: 0, landed: 0, pulseT0: -9, pulseSide: "right", shakeT0: -9 };
+const S = Object.assign({}, BASE);
+const dust = [];
+const LIMIT = 150000000;
+const tweens = new Map();
+function T(key, to, ms, ease = easeInOut) {
+  return new Promise(res => {
+    if (still || ms <= 0) { S[key] = to; tweens.delete(key); res(); return; }
+    tweens.set(key, { from: S[key], to, t0: performance.now(), ms, ease, res });
+  });
+}
+const now = () => performance.now() / 1000;
+const modeChip = $("mode");
+const mode = t => { modeChip.textContent = t; };
+function pulse(side) { S.pulseT0 = now(); S.pulseSide = side; }
+function landDust() {
+  S.shakeT0 = now();
+  if (still) return;
+  const r = Math.random;
+  for (let i = 0; i < 22; i++) dust.push({ x: LAND.x + (r() - 0.5) * 10, y: LAND.y - r() * 2, vx: (r() - 0.5) * 34, vy: -8 - r() * 16, t0: now(), life: 0.5 + r() * 0.4 });
+}
+
+// ---------- the five cards, each played out from its own start ----------
+let gen = 0;
+const STOP = {};
+const runner = my => p => p.then(v => { if (my !== gen) throw STOP; return v; });
+function reset(over) { tweens.clear(); dust.length = 0; Object.assign(S, BASE, { ox: OX1 }, over); }
+const CARDS = [
+  // 3.0.0: the world greys and the reach spreads out over the ground; each ki glows as it is reached.
+  async my => { const w = runner(my);
+    reset({}); mode("FEELING");
+    await w(sleep(700));
+    mode("SEARCHING"); T("grey", 1, 450); S.ringA = 1;
+    await w(T("reveal", 1, 2800, linear));
+    await w(T("ringA", 0, 600));
+  },
+  // 3.1.0: the friends you know take their colour and name; one far beyond a stranger's reach comes in.
+  async my => { const w = runner(my);
+    reset({ grey: 1, reveal: 1 }); mode("SEARCHING");
+    await w(sleep(450));
+    await w(T("friends", 1, 1000));
+    await w(sleep(350));
+    await w(T("sora", 1, 1200, easeOut));
+  },
+  // 3.2.0: searching stops; a red heartbeat pulses from the right; you turn and search, and there it is.
+  async my => { const w = runner(my);
+    reset({ grey: 1, reveal: 1, friends: 1, sora: 1 }); mode("SEARCHING");
+    await w(sleep(500));
+    mode("FEELING"); await w(T("grey", 0, 500));
+    await w(sleep(450));
+    pulse("right"); await w(sleep(1150));
+    pulse("right"); await w(sleep(800));
+    await w(T("ox", OX2, 1400));
+    mode("SEARCHING"); T("grey", 1, 400);
+    await w(T("danger", 1, 900, easeOut));
+  },
+  // 3.3.0: the scouter on; it points to the strong ki, counts down as he comes, reads him, and bursts.
+  async my => { const w = runner(my);
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, scMode: "find" }); mode("FEELING");
+    await w(sleep(400));
+    mode("SCOUTER ON"); await w(T("scouter", 1, 550, easeOut));
+    await w(sleep(700));
+    T("scDist", 12, 2000, easeIn); await w(T("approach", 1, 2000, easeIn));
+    S.visitor = 1; await w(T("landed", 1, 380, easeIn));
+    landDust(); S.scMode = "read"; S.scRead = 0; S.lockT0 = now();
+    await w(sleep(750));
+    await w(T("scRead", SC.tier === 1 ? LIMIT : VIS_BP, 2100, easeIn));
+    if (SC.tier === 1) { S.scMode = "burst"; S.burstT = now(); S.shakeT0 = now(); mode("SCOUTER BURST"); }
+  },
+  // 3.4.0: night falls; you search, and a friend on Namek glows where Namek is in the sky.
+  async my => { const w = runner(my);
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1 }); mode("FEELING");
+    await w(sleep(400));
+    await w(T("night", 1, 1700));
+    mode("SEARCHING"); T("grey", 1, 450);
+    await w(T("namek", 1, 1100, easeOut));
+  }
+];
+
+// ---------- drawing, every frame ----------
+const kx = () => W / LW, ky = () => H / LH, kr = () => Math.min(W / LW, H / LH);
+function compose(t, dt) {
+  const ox = Math.round(S.ox);
+  g.globalAlpha = 1; g.drawImage(L.day, -ox, 0);
+  if (S.night > 0) { g.globalAlpha = S.night; g.drawImage(L.night, -ox, 0); }
+  if (S.grey > 0) {
+    tg.globalAlpha = 1; tg.drawImage(L.dayG, -ox, 0);
+    if (S.night > 0) { tg.globalAlpha = S.night; tg.drawImage(L.nightG, -ox, 0); }
+    g.globalAlpha = S.grey; g.drawImage(tmp, 0, 0);
+  }
+  g.globalAlpha = 1;
+  if (S.visitor) for (let i = SQUAD.length - 1; i >= 0; i--) {
+    const q = SQUAD[i], drop = (1 - S.landed) * (LAND.y + 30);
+    put(g, SPR[q.spr], LAND.x + q.dx - ox, LAND.y + q.dy - drop, figK(i));
+  }
+  for (let i = dust.length - 1; i >= 0; i--) {
+    const p = dust[i], age = t - p.t0;
+    if (age > p.life) { dust.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 30 * dt;
+    g.globalAlpha = 1 - age / p.life; g.fillStyle = "#D8C7A0"; g.fillRect(Math.round(p.x - ox), Math.round(p.y), 1, 1);
+  }
+  g.globalAlpha = 1;
+}
+const revealAt = gl => 1 - Math.sqrt(Math.max(0, gl.base - hy) / (LH * 1.05 - hy));
+function glowAlpha(gl) {
+  if (S.grey <= 0) return 0;
+  let k = S.grey;
+  if (gl.kind === "far") k *= S.sora;
+  else if (gl.kind === "danger") k *= S.danger;
+  else if (gl.kind === "world" || gl.kind === "worldblur") k *= S.namek;
+  else k *= clamp((S.reveal - revealAt(gl)) / 0.05, 0, 1);
+  return k;
+}
+function glow(x, y, r, col, a, seed, t, sx = 1, wild = 0) {
+  const fl = still ? 1 : 1 + (0.07 + wild) * Math.sin(t * 7 + seed * 3.1) + 0.04 * Math.sin(t * 13 + seed);
+  r *= fl;
+  f.save(); f.globalCompositeOperation = "lighter"; f.translate(x, y); f.scale(sx, 1.55);
+  let gr = f.createRadialGradient(0, r * 0.15, 0, 0, 0, r);
+  gr.addColorStop(0, rgba(col, a)); gr.addColorStop(0.35, rgba(col, a * 0.55)); gr.addColorStop(1, rgba(col, 0));
+  f.fillStyle = gr; f.beginPath(); f.arc(0, 0, r, 0, Math.PI * 2); f.fill();
+  gr = f.createRadialGradient(0, 0, 0, 0, 0, r * 0.3);
+  gr.addColorStop(0, "rgba(255,255,255," + a * 0.9 + ")"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  f.fillStyle = gr; f.beginPath(); f.arc(0, 0, r * 0.3, 0, Math.PI * 2); f.fill();
+  f.restore();
+}
+function label(x, y, text, col, a) {
+  f.save(); f.globalAlpha = a; f.font = "600 " + Math.round(13 * dpr) + "px Fredoka, Rubik, system-ui, sans-serif"; f.textAlign = "center"; f.textBaseline = "bottom";
+  f.fillStyle = "#0A0F24"; f.fillText(text, x + 1.5 * dpr, y + 1.5 * dpr); f.fillStyle = rgba(col, 1); f.fillText(text, x, y); f.restore();
+}
+function drawRing() {
+  if (S.ringA <= 0) return;
+  const p = S.reveal, hyD = hy * ky(), cy = LH * 1.05 * ky(), top = hyD + (cy - hyD) * (1 - p) * (1 - p), ry = cy - top, rx = ry * 2.6 + W * 0.04;
+  f.save(); f.beginPath(); f.rect(0, hyD - 1, W, H); f.clip(); f.globalCompositeOperation = "lighter";
+  f.beginPath(); f.ellipse(W / 2, cy, rx, Math.max(1, ry), 0, 0, Math.PI * 2);
+  f.strokeStyle = "rgba(200,235,255," + 0.1 * S.ringA + ")"; f.lineWidth = 12 * dpr; f.stroke();
+  f.strokeStyle = "rgba(230,245,255," + 0.5 * S.ringA * (1 - p * 0.5) + ")"; f.lineWidth = 2 * dpr; f.stroke();
+  f.restore();
+}
+function drawGlows(t) {
+  const X = kx(), Y = ky(), K = kr();
+  for (const gl of GLOWS) {
+    const a = glowAlpha(gl); if (a <= 0.002) continue;
+    const x = (gl.x - S.ox) * X, y = gl.y * Y;
+    if (x < -200 * dpr || x > W + 200 * dpr) continue;
+    let col = "#FFFFFF", r = gl.s * K, wild = 0;
+    if (gl.kind === "friend") col = mixRGB("#FFFFFF", gl.col, S.friends);
+    else if (gl.col) col = gl.col;
+    if (gl.kind === "danger") { wild = 0.08; r *= 1 + (still ? 0 : 0.12 * Math.sin(t * 4.2)); }
+    glow(x, y, r, col, gl.a * a, gl.seed, t, gl.sx || 1, wild);
+    if (gl.name) label(x, y - r * 1.55 - 3 * dpr, gl.name, gl.col, a * (gl.kind === "friend" ? S.friends : 1));
+  }
+}
+function rr(x, y, w, h, r) { f.beginPath(); f.moveTo(x + r, y); f.arcTo(x + w, y, x + w, y + h, r); f.arcTo(x + w, y + h, x, y + h, r); f.arcTo(x, y + h, x, y, r); f.arcTo(x, y, x + w, y, r); f.closePath(); }
+// ---------- the scouter ----------
+// The scouter on this page: scouter lettering with plain numbers, the mod's default, on the old model, which bursts.
+// mode can be regular, scouter (numbers too) or mixed; tier is the model: 1 old, 2 Frieza's, 3 the visor.
+const SC = { mode: "mixed", tier: 1 };
+const YEL = "#F5E35A", RED = "#FF4B3A", YOU_BP = 3000000;
+// Writes a label or a number in the chosen lettering, shrunk to fit maxW; h is the letter height in device pixels.
+// The scouter font has letters, digits, the dot and the hyphen, so a number's commas become dots in it.
+function say(text, kind, x, y, h, col, maxW = Infinity) {
+  const scouter = SC.mode === "scouter" || (SC.mode === "mixed" && kind === "label");
+  const fam = scouter ? '"DBS Scouter", Silkscreen, monospace' : "Silkscreen, ui-monospace, monospace";
+  if (scouter) text = text.replace(/,/g, ".");
+  let fs = Math.round(h * (scouter ? 1.25 : 1.45));
+  f.font = fs + "px " + fam; f.textBaseline = "top"; f.fillStyle = col;
+  const w = f.measureText(text).width;
+  if (w > maxW) { fs = Math.floor(fs * maxW / w); f.font = fs + "px " + fam; }
+  f.fillText(text, x, y - fs * (scouter ? 0.02 : 0.12));
+}
+function tri(x, y, s, ang, col) { f.save(); f.translate(x, y); f.rotate(ang); f.beginPath(); f.moveTo(s, 0); f.lineTo(-s * 0.8, -s * 0.85); f.lineTo(-s * 0.8, s * 0.85); f.closePath(); f.fillStyle = col; f.fill(); f.restore(); }
+function spinner(t, cx, cy, r) {
+  const a0 = still ? 0 : t * 5, a1 = a0 + Math.PI * 1.6;
+  f.strokeStyle = YEL; f.lineWidth = 2.5 * dpr; f.beginPath(); f.arc(cx, cy, r, a0, a1); f.stroke();
+  tri(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r, 4.5 * dpr, a1 + Math.PI / 2, YEL);
+}
+function ticker(t, x, y, h) {
+  const k = still ? 3 : Math.floor(t * 6) % 4;
+  for (let i = 0; i < 3; i++) tri(x + i * h * 1.1 + h * 0.45, y + h / 2, h * 0.5, 0, i < k ? YEL : "rgba(245,227,90,0.35)");
+  f.fillStyle = YEL; f.fillRect(x + 3 * h * 1.1, y, h * 0.25, h);
+}
+const CRACKS = (() => { const r = rng(77), out = []; for (let i = 0; i < 8; i++) { let a = i / 8 * Math.PI * 2 + r() * 0.5, x = 0, y = 0; const pts = [[0, 0]]; for (let j = 0; j < 4; j++) { a += (r() - 0.5) * 0.9; const l = 0.08 + r() * 0.12; x += Math.cos(a) * l; y += Math.sin(a) * l; pts.push([x, y]); } out.push(pts); } return out; })();
+function targetPos() {
+  const d = GLOWS.find(gl => gl.id === "danger"), a = S.approach, vh = SPR.fighter.naturalHeight * vk;
+  const x = d.x + (LAND.x - d.x) * a, y = d.y + (LAND.y - vh * 0.7 - d.y) * a;
+  return { x: (x - S.ox) * kx(), y: y * ky() };
+}
+// The three models, oldest first; each shows all the older ones do and more. Their lenses differ: the old model's is
+// round, low by the ear and tall at its outer end; Frieza's is a thin bar; the visor spans both eyes.
+function lensGeo() {
+  const D = dpr, top = (barH + 52) * D;
+  if (SC.tier === 3) return { lx: 0, ly: (barH + 46) * D, lw: W, lh: Math.max(150 * D, H * 0.3) };
+  if (SC.tier === 2) { const lw = clamp(W * 0.26, 250 * D, W * 0.56); return { lx: 16 * D, ly: top, lw, lh: lw * 0.4 }; }
+  const lw = clamp(W * 0.28, 260 * D, W * 0.6); return { lx: 16 * D, ly: top, lw, lh: lw * 0.6 };
+}
+function lensPath(g) {
+  const { lx, ly, lw, lh } = g, D = dpr;
+  if (SC.tier === 2) { rr(lx, ly, lw, lh, 8 * D); return; }
+  f.beginPath();
+  if (SC.tier === 1) {
+    // the old model: round all over, low by the ear and tall at its outer end, the step between them a soft curve
+    const rt = lh * 0.22, rb = lh * 0.42, rs = 8 * D, step = ly + lh * 0.62;
+    f.moveTo(lx, ly + rs); f.quadraticCurveTo(lx, ly, lx + rs, ly);
+    f.lineTo(lx + lw - rt, ly); f.quadraticCurveTo(lx + lw, ly, lx + lw, ly + rt);
+    f.lineTo(lx + lw, ly + lh - rb); f.quadraticCurveTo(lx + lw, ly + lh, lx + lw - rb, ly + lh);
+    f.lineTo(lx + lw * 0.42, ly + lh);
+    f.bezierCurveTo(lx + lw * 0.3, ly + lh, lx + lw * 0.27, step, lx + lw * 0.16, step);
+    f.lineTo(lx + rs, step); f.quadraticCurveTo(lx, step, lx, step - rs);
+  } else {
+    const nb = lh * 0.14;
+    f.moveTo(0, ly); f.lineTo(W, ly); f.lineTo(W, ly + lh * 0.92);
+    f.quadraticCurveTo(W * 0.78, ly + lh * 1.04, W * 0.56, ly + lh); f.lineTo(W * 0.5, ly + lh - nb); f.lineTo(W * 0.44, ly + lh);
+    f.quadraticCurveTo(W * 0.22, ly + lh * 1.04, 0, ly + lh * 0.92);
+  }
+  f.closePath();
+}
+// Where the readout sits: inside the lens, or on the visor's left side.
+function readBox(g) {
+  const D = dpr, pad = 12 * D;
+  if (SC.tier === 3) return { x: 26 * D, y: g.ly + pad, w: W * 0.36, pad };
+  // the old model's readout starts where its lens grows tall, past the narrow part by the ear
+  if (SC.tier === 1) { const x0 = g.lx + g.lw * 0.36; return { x: x0 + pad, y: g.ly + g.lh * 0.16, w: g.lx + g.lw - x0 - pad * 2, pad }; }
+  return { x: g.lx + pad, y: g.ly + pad, w: g.lw - pad * 2, pad };
+}
+// Finding: the nearest ki stronger than yours, its direction and distance; the visor adds how soon it arrives.
+function drawFind(t, c) {
+  const D = dpr;
+  say("NEAREST STRONGER", "label", c.x, c.y, 12 * D, YEL, c.w - (SC.tier >= 3 ? 50 * D : 0));
+  if (SC.tier >= 3) ticker(t, c.x + c.w - 42 * D, c.y, 11 * D);
+  const tp = targetPos(), ang = Math.atan2(tp.x - W / 2, -(tp.y - H / 2));
+  f.save(); f.translate(c.x + 18 * D, c.y + 46 * D); f.rotate(ang);
+  f.beginPath(); f.moveTo(0, -19 * D); f.lineTo(13 * D, 13 * D); f.lineTo(0, 5 * D); f.lineTo(-13 * D, 13 * D); f.closePath(); f.fillStyle = YEL; f.fill(); f.restore();
+  say(fmt(S.scDist), "number", c.x + 50 * D, c.y + 22 * D, 26 * D, YEL, c.w - 50 * D);
+  say("BLOCKS", "label", c.x + 50 * D, c.y + 56 * D, 10 * D, YEL, c.w - 50 * D);
+  if (SC.tier >= 2) say("PLAYER", "label", c.x, c.y + 76 * D, 10 * D, YEL, c.w);
+  if (SC.tier >= 3) { say("ARRIVING", "label", c.x, c.y + 96 * D, 10 * D, YEL, c.w * 0.5); say(((1 - S.approach) * 2).toFixed(1) + " S", "number", c.x + c.w * 0.5, c.y + 94 * D, 14 * D, YEL, c.w * 0.5); }
+}
+// Reading: it locks on, the red dot blinks while it measures, the number counts up. Newer models add what it reads,
+// how dangerous it is, and the visor reads everyone in view at once.
+function drawRead(t, c) {
+  const D = dpr, age = t - S.lockT0, locking = age < 0.7, goal = SC.tier === 1 ? LIMIT : VIS_BP;
+  if (still || Math.floor(t * 4) % 2 === 0) { f.fillStyle = RED; f.beginPath(); f.arc(c.x + c.w - 6 * D, c.y + 5 * D, 6 * D, 0, Math.PI * 2); f.fill(); }
+  say(locking ? "LOCK ON" : "READING", "label", c.x, c.y, 12 * D, YEL, c.w - 24 * D);
+  let s = "";
+  if (!locking) { let v = S.scRead; if (!still && v > 0 && v < goal) v = Math.floor(v / 1000) * 1000 + Math.floor(Math.random() * 1000); s = fmt(Math.min(goal, v)); }
+  else if (!still && Math.floor(t * 8) % 2 === 0) s = "- - -";
+  const spin = SC.tier >= 3, numX = c.x + (spin ? 32 * D : 0);
+  if (spin && !locking && S.scRead < goal) spinner(t, c.x + 12 * D, c.y + 35 * D, 11 * D);
+  if (s) say(s, "number", numX, c.y + 22 * D, 26 * D, YEL, c.x + c.w - numX);
+  if (SC.tier >= 2 && age > 0.5) say("PLAYER  SAIYAN", "label", c.x, c.y + 58 * D, 10 * D, YEL, c.w);
+  if (SC.tier >= 2 && !locking && S.scRead > YOU_BP) {
+    const ext = S.scRead > YOU_BP * 10;
+    if (!ext || still || Math.floor(t * 5) % 2 === 0) say(ext ? "THREAT  EXTREME" : "THREAT  HIGH", "label", c.x, c.y + 78 * D, 10 * D, ext ? RED : YEL, c.w);
+  }
+  if (SC.tier >= 3 && age > 0.9) say("3 IN VIEW", "label", c.x, c.y + 98 * D, 10 * D, YEL, c.w);
+}
+// Its marks out in the world: a ring and triangles on what it points at or reads, in each model's own colours.
+function figBox(i) {
+  const im = SPR.fighter, k = kx(), x = (LAND.x + SQUAD[i].dx - S.ox) * k, bot = (LAND.y + SQUAD[i].dy) * ky(), top = bot - im.naturalHeight * figK(i) * ky();
+  return { cx: x, top, bot, hs: (bot - top) * 0.5, cy: top + (bot - top) * 0.42 };
+}
+function worldMarks(t) {
+  const D = dpr;
+  f.save(); f.globalAlpha = clamp(S.scouter, 0, 1); f.strokeStyle = YEL; f.lineWidth = 2.5 * D;
+  if (S.scMode === "find" && S.approach < 1) {
+    const tp = targetPos(), r = (7 + 8 * S.approach) * D;
+    f.beginPath(); f.arc(tp.x, tp.y, r, 0, Math.PI * 2); f.stroke();
+    tri(tp.x - r * 2, tp.y, 5 * D, 0, YEL); tri(tp.x + r * 2, tp.y, 5 * D, Math.PI, YEL);
+  } else if (S.scMode === "read" && S.visitor) {
+    const b = figBox(0), p = easeOut(clamp((t - S.lockT0) / 0.6, 0, 1)), beat = still || p < 1 ? 0 : Math.sin(t * 8) * 0.05;
+    const d = b.hs * (2.4 - 1.45 * p + beat), ts = b.hs * 0.16, r = Math.max(4 * D, b.hs * (1.2 - 0.85 * p));
+    const side = SC.tier === 1 ? YEL : RED, upDown = RED, ring = SC.tier >= 3 ? "#FFFFFF" : YEL;
+    tri(b.cx - d, b.cy, ts, 0, side); tri(b.cx + d, b.cy, ts, Math.PI, side);
+    if (SC.tier >= 2) { tri(b.cx, b.cy - d, ts, Math.PI / 2, upDown); tri(b.cx, b.cy + d, ts, -Math.PI / 2, upDown); }
+    f.strokeStyle = ring; f.lineWidth = 3 * D; f.beginPath(); f.arc(b.cx, b.cy, r, 0, Math.PI * 2); f.stroke();
+    if (SC.tier === 1) { f.beginPath(); f.moveTo(b.cx + r * 0.7, b.cy + r * 0.7); f.lineTo(b.cx + r * 1.7, b.cy + r * 1.7); f.stroke(); }
+    if (SC.tier >= 3 && t - S.lockT0 > 0.9) for (let i = 1; i < SQUAD.length; i++) {
+      const q = figBox(i), tw = 92 * D, th = 22 * D, tx = q.cx - tw / 2, ty = q.top - th - 8 * D;
+      f.strokeStyle = "#FFFFFF"; f.lineWidth = 2 * D; f.beginPath(); f.arc(q.cx, q.cy, q.hs * 0.35, 0, Math.PI * 2); f.stroke();
+      rr(tx, ty, tw, th, 6 * D); f.fillStyle = "rgba(20,70,40,0.75)"; f.fill(); f.strokeStyle = "rgba(150,255,170,0.85)"; f.lineWidth = 1.5 * D; f.stroke();
+      say(fmt(SQUAD[i].bp), "number", tx + 8 * D, ty + 5 * D, 11 * D, YEL, tw - 16 * D);
+    }
+  }
+  f.restore();
+}
+function drawScouter(t) {
+  if (S.scMode === "none" || S.scouter <= 0) return;
+  const D = dpr, g = lensGeo(), burst = S.scMode === "burst";
+  let fall = 0, fade = 1, age = 0;
+  if (burst) { age = t - S.burstT; if (age > 1.4 || still) return; fall = 320 * D * age * age; fade = clamp(1 - (age - 0.3) / 1.1, 0, 1); }
+  f.save(); f.globalAlpha = fade * clamp(S.scouter, 0, 1);
+  if (SC.tier === 3) f.translate(0, -(1 - S.scouter) * (g.ly + g.lh)); else f.translate(-(1 - S.scouter) * (g.lx + g.lw + 30 * D), fall);
+  // the white casing at the edge of the screen (both edges for the visor), then the glass
+  f.fillStyle = "#E9EDF2";
+  if (SC.tier === 3) { f.fillRect(0, g.ly - 6 * D, 12 * D, g.lh * 0.7); f.fillRect(W - 12 * D, g.ly - 6 * D, 12 * D, g.lh * 0.7); }
+  else { f.fillRect(0, g.ly + g.lh * 0.1, g.lx + 8 * D, g.lh * 0.52); f.fillStyle = "#A9B2BF"; f.fillRect(0, g.ly + g.lh * 0.1, 5 * D, g.lh * 0.52); }
+  lensPath(g); f.fillStyle = SC.tier === 3 ? "rgba(60,190,95,0.16)" : "rgba(60,190,95,0.32)"; f.fill();
+  f.save(); lensPath(g); f.clip();
+  if (SC.tier >= 3) {
+    f.strokeStyle = "rgba(210,255,210,0.12)"; f.lineWidth = 1;
+    for (let gx = g.lx + 14 * D; gx < g.lx + g.lw; gx += 14 * D) { f.beginPath(); f.moveTo(gx, g.ly - g.lh * 0.1); f.lineTo(gx, g.ly + g.lh * 1.1); f.stroke(); }
+    for (let gy = g.ly + 14 * D; gy < g.ly + g.lh * 1.1; gy += 14 * D) { f.beginPath(); f.moveTo(g.lx, gy); f.lineTo(g.lx + g.lw, gy); f.stroke(); }
+  }
+  if (burst) {
+    const cx = g.lx + g.lw * 0.55, cy = g.ly + g.lh * 0.45, k = Math.min(g.lw, g.lh) * 1.3;
+    f.strokeStyle = "rgba(255,255,255,0.95)"; f.lineWidth = 1.6 * D;
+    for (const c of CRACKS) { f.beginPath(); c.forEach(([x, y], i) => i ? f.lineTo(cx + x * k, cy + y * k) : f.moveTo(cx, cy)); f.stroke(); }
+    if (age < 0.16) { f.fillStyle = "rgba(255,255,255," + 0.9 * (1 - age / 0.16) + ")"; f.fillRect(g.lx, g.ly, g.lw, g.lh); }
+  } else if (S.scMode === "find") drawFind(t, readBox(g));
+  else drawRead(t, readBox(g));
+  f.restore();
+  lensPath(g); f.lineWidth = 2 * D; f.strokeStyle = "rgba(150,255,170,0.85)"; f.stroke();
+  f.restore();
+  if (!burst) worldMarks(t);
+}
+const bump = (a, s, d) => a < s || a > s + d ? 0 : Math.sin(Math.PI * (a - s) / d);
+function drawPulse(t) {
+  const age = t - S.pulseT0; if (age < 0 || age > 0.9) return 0;
+  const env = still ? 0.55 * (1 - age / 0.9) : bump(age, 0, 0.3) + 0.85 * bump(age, 0.34, 0.38);
+  if (env <= 0.001) return 0;
+  const px = S.pulseSide === "right" ? W : W / 2, py = S.pulseSide === "right" ? H / 2 : 0, r = 0.62 * Math.min(W, H);
+  const gr = f.createRadialGradient(px, py, 0, px, py, r);
+  gr.addColorStop(0, "rgba(255,59,59," + 0.85 * env + ")"); gr.addColorStop(0.4, "rgba(255,59,59," + 0.35 * env + ")"); gr.addColorStop(1, "rgba(255,59,59,0)");
+  f.fillStyle = gr; f.fillRect(0, 0, W, H);
+  return env;
+}
+function shake(t, env) {
+  if (still) return;
+  const land = Math.max(0, 1 - (t - S.shakeT0) / 0.35);
+  const amp = 4 * env + 5 * land;
+  const tr = amp > 0.05 ? "translate(" + ((Math.random() * 2 - 1) * amp).toFixed(1) + "px," + ((Math.random() * 2 - 1) * amp).toFixed(1) + "px)" : "";
+  sc.style.transform = tr; fx.style.transform = tr;
+}
+let last = performance.now();
+function frame(ms) {
+  for (const [k, tw] of tweens) { const p = Math.min(1, (ms - tw.t0) / tw.ms); S[k] = tw.from + (tw.to - tw.from) * tw.ease(p); if (p >= 1) { tweens.delete(k); tw.res(); } }
+  const t = ms / 1000, dt = Math.min(0.05, (ms - last) / 1000); last = ms;
+  compose(t, dt);
+  f.clearRect(0, 0, W, H);
+  drawRing(); drawGlows(t); drawScouter(t);
+  shake(t, drawPulse(t));
+  requestAnimationFrame(frame);
+}
+
+// ---------- moving between cards ----------
+const card = $("card"), hint = $("hint"), dots = $("dots"), panel = $("casePanel");
+const touch = matchMedia("(pointer: coarse)").matches;
+const cardHTML = i => '<span class="stag">' + UPD[i].v + ' · ' + UPD[i].theme.toUpperCase() + '</span><h2>' + UPD[i].title + '</h2><p>' + UPD[i].text + '</p>';
+const dotBtns = UPD.map((u, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Update " + u.v + ": " + u.theme);
+  b.innerHTML = "<i></i>"; b.addEventListener("click", () => go(i)); dots.appendChild(b); return b;
+});
+let idx = 0;
+function ui() {
+  dotBtns.forEach((b, i) => { if (i === idx) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  hint.textContent = idx === UPD.length - 1 ? (touch ? "Swipe down to go back" : "Scroll up to go back ↑") : (touch ? "Swipe up for the next" : "Scroll to sense ↓");
+}
+function swapCard(i) {
+  if (still) { card.innerHTML = cardHTML(i); return; }
+  card.getAnimations().forEach(a => a.cancel());
+  card.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(8px)" }], { duration: 140, fill: "forwards" }).finished.then(() => {
+    card.innerHTML = cardHTML(i); card.getAnimations().forEach(a => a.cancel());
+    card.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.6,.3,1)" });
+  }).catch(() => {});
+}
+function play(i) { gen++; CARDS[i](gen).catch(e => { if (e !== STOP) console.error(e); }); }
+function go(to) {
+  if (to < 0 || to >= UPD.length || to === idx) return;
+  idx = to; swapCard(to); ui(); play(to);
+}
+
+// Scroll, swipe and keys: one gesture is one card, at any moment. A gesture starts after a pause or with a fresh push (a
+// trackpad's momentum only fades); each notch of a mouse wheel is one. Nothing moves while the capsule case is open.
+let acc = 0, lastWheel = 0, lastAbs = 0, used = false;
+addEventListener("wheel", e => {
+  if (!panel.hidden) return;
+  e.preventDefault();
+  const n = performance.now(), a = Math.abs(e.deltaY);
+  const notch = e.deltaMode !== 0 || (e.wheelDeltaY && Math.abs(e.wheelDeltaY) % 120 === 0);
+  if (notch || n - lastWheel > 140 || a > lastAbs * 1.5 + 2) { used = false; acc = 0; }
+  lastWheel = n; lastAbs = a;
+  if (used) return;
+  acc += e.deltaY;
+  if (Math.abs(acc) >= 40) { used = true; go(idx + Math.sign(acc)); }
+}, { passive: false });
+let ty = null;
+view.addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, { passive: true });
+view.addEventListener("touchend", e => {
+  if (ty === null || !panel.hidden) return;
+  const dy = e.changedTouches[0].clientY - ty; ty = null;
+  if (dy < -40) go(idx + 1); else if (dy > 40) go(idx - 1);
+}, { passive: true });
+addEventListener("keydown", e => {
+  if (!panel.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  const onControl = e.target.closest && e.target.closest("a, button, input, select, textarea");
+  if (["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !onControl)) { e.preventDefault(); go(idx + 1); }
+  if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+});
+addEventListener("resize", fit);
+
+Promise.all(Object.values(SPR).map(i => i.decode().catch(() => {})).concat([document.fonts.load('20px "DBS Scouter"').catch(() => {})])).then(() => {
+  fit(); card.innerHTML = cardHTML(0); ui(); play(0); requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-// The site's data. FEATURES fills the capsule case on the home page; SPACE_UPDATES is the space page's roadmap and
-// IT_UPDATE the Instant Transmission page's. Keep both in step with the wiki's wiki/state/roadmap.md, and add a feature
-// here when it gets a capsule.
+// The site's data. FEATURES fills the capsule case on the home page; SPACE_UPDATES is the space page's roadmap,
+// KI_UPDATES the ki sense page's and IT_UPDATE the Instant Transmission page's. Keep them in step with the wiki's
+// wiki/state/roadmap.md, and add a feature here when it gets a capsule.
 
 // The capsules: number, name, colour of the label, icon (drawn in index.html), status, what the green screen says,
 // and, once it has one, the feature's page (page, from the site's root). locked: true hangs a padlock on a capsule
@@ -8,8 +8,8 @@
 const FEATURES = [
   { no: 1, name: "Space", color: "#6F95E8", icon: "space", status: "testing",
     text: "Fly from the ground through the clouds and into space, with no loading screen. Then the Moon, Namek and ships of your own.", page: "space/" },
-  { no: 2, name: "Ki sense", color: "#5FC7B5", icon: "ki", status: "sealed", locked: true,
-    text: "Feel power-ups and danger from far away, search for ki around you without a single number, and find old friends even on other planets. The scouter keeps the numbers." },
+  { no: 2, name: "Ki sense", color: "#5FC7B5", icon: "ki", status: "sealed",
+    text: "Feel power-ups and danger from far away, search for ki around you without a single number, and find old friends even on other planets. The scouter keeps the numbers.", page: "ki-sense/" },
   { no: 3, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "sealed",
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
   { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed", locked: true,
@@ -46,6 +46,20 @@ const SPACE_UPDATES = [
     text: "The long trip. Steer by hand or set a course with a navigation item, and arrive at Namek." },
   { v: "2.6.0", theme: "Block ships", status: "later", zone: "space",
     text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels." }
+];
+
+// The ki sense page's updates, lowest first: each card is played out in the same first-person scene at Mount Paozu.
+const KI_UPDATES = [
+  { v: "3.0.0", theme: "Sensing ki", title: "Feel for the ki around you",
+    text: "Hold the ki sense key and the world turns grey while your reach spreads out. Every ki strong enough to reach you glows on its owner, even through rock, and a whole village glows as one. No numbers, and anyone at 5% power or less stays hidden." },
+  { v: "3.1.0", theme: "Familiar ki", title: "Know your friends by their ki",
+    text: "The more time you spend with someone, the better you know their ki. Friends glow in their own aura colour with their name, and you feel them from up to ten times as far. When you hide, you choose whether they still can." },
+  { v: "3.2.0", theme: "Feeling danger", title: "Feel danger from afar",
+    text: "You don't have to search to feel it. When a strong ki shows up or powers up, the edge of your screen pulses from its side: gold for about your strength, orange for stronger, and red, beating like a heart, for far beyond you." },
+  { v: "3.3.0", theme: "The scouter", title: "The scouter keeps the numbers",
+    text: "Switch it on and it points to the nearest ki stronger than yours, even thousands of blocks away, and reads whoever you look at. Newer models read more, up to a visor that reads everyone in view. The old ones burst when a reading goes past what they can take." },
+  { v: "3.4.0", theme: "Other worlds", title: "Friends on other planets",
+    text: "Look up at night. A friend on Namek or the Moon glows where their world is in your sky, so the people you know are never out of reach." }
 ];
 
 // The Instant Transmission page: its update and the five cards you transmit through, in order. where is the place each
