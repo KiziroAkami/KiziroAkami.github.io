@@ -37,7 +37,7 @@ const SPACE_UPDATES = [
   { v: "2.1.0", theme: "The sky of space", status: "testing", zone: "space",
     text: "Space gets its own sky: black, with the Milky Way across it as a clear band, and dense round stars, the way space looks in photos taken from a space station. You choose whether stars always show, or only far from planets, the way photos taken on the Moon show a black sky." },
   { v: "2.2.0", theme: "The Moon and the Sun", status: "next", zone: "space",
-    text: "The Moon orbits Earth every 8 Minecraft days, so the phase in the overworld's night sky is where it really is. Its orbit is tilted a little, and eclipses happen whenever the Sun, Earth and the Moon line up. The Sun lights space and outshines the stars around it." },
+    text: "The Moon orbits Earth every 8 Minecraft days, so the phase in the overworld's night sky is where it really is. Its orbit is tilted a little, and eclipses happen whenever the Sun, Earth and the Moon line up. The Sun lights space and outshines the stars around it, and Earth spins once a day: from far out you watch it turn." },
   { v: "2.3.0", theme: "To the Moon", status: "later", zone: "space",
     text: "The Moon you see is a place you can reach. Fly there and land on any of its six sides, each 7,168 blocks across." },
   { v: "2.4.0", theme: "Surviving space", status: "later", zone: "space",
