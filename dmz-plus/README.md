@@ -14,6 +14,8 @@ The public site for the Minecraft mod DragonMineZ Plus, an addon for DragonMineZ
 
 A new feature's page goes in its own folder (`/instant-transmission/`, `/age/`, …) and copies the top bar from the space page, with its "Capsules" button and the empty `casePanel` under it: the case drops down from there on every feature's page, so people switch features through it. Its `<body>` gets `data-base="../"` and `data-feature="<its number>"`, and its capsule in `assets/data.js` gets `page: "<folder>/"`. The bar has no per-feature links; the capsules are the way in.
 
+On the first-person pages, scrolling never waits for an animation: a new scroll, swipe or key press cancels the one playing and moves on at once (the user, 2026-11-29).
+
 ## How to update
 
 - **The space roadmap** is `SPACE_UPDATES` in `assets/data.js`. Keep it in step with the wiki's `wiki/state/roadmap.md` (in `dmz-plus-2-wiki`). `status` is `testing`, `next`, `planned` or `later` (their labels are `STATUS` in `space/index.html`, their chip colours its `.chip.<status>` styles). `zone` is where on the climb a card sits: `climb` (below the Lookout), `dusk` (the sky turning black) or `space`.

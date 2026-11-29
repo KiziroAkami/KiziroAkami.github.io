@@ -369,7 +369,7 @@ const FLICK = [{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }, { opacity: 0.2
 // The card or the hand, cut into vertical strips that slide and fade out, or come together.
 function streak(el, dir, n = 18) {
   if (still) { el.style.visibility = dir === "out" ? "hidden" : ""; return Promise.resolve(); }
-  const host = document.createElement("div"); host.className = "streaks";
+  const my = gen, host = document.createElement("div"); host.className = "streaks";
   const w = el.offsetWidth, h = el.offsetHeight, sw = w / n, rnd = Math.random, anims = [];
   Object.assign(host.style, { left: el.offsetLeft + "px", top: el.offsetTop + "px", width: w + "px", height: h + "px" });
   const pre = dir === "out" ? el.animate(FLICK, { duration: 320 }).finished : Promise.resolve();
@@ -390,7 +390,7 @@ function streak(el, dir, n = 18) {
     el.style.visibility = "hidden";
     el.offsetParent.appendChild(host);
     return Promise.all(anims.map(x => x.finished));
-  }).then(() => { host.remove(); el.style.visibility = dir === "out" ? "hidden" : ""; });
+  }).then(() => { host.remove(); if (my === gen) el.style.visibility = dir === "out" ? "hidden" : ""; });
 }
 
 // ---------- moving between cards ----------
@@ -402,7 +402,15 @@ const dotBtns = STEPS.map((s, i) => {
   b.innerHTML = "<i></i>"; b.addEventListener("click", () => go(i));
   dots.appendChild(b); return b;
 });
-let idx = 0, busy = false, coolUntil = 0;
+let idx = 0, want = 0, busy = false, gen = 0;
+const step = d => go((busy ? want : idx) + d);
+// A newer jump stops an older one where it is: its animations are cancelled and its remaining steps skipped.
+function cancelFx() {
+  document.querySelectorAll(".streaks").forEach(h => h.remove());
+  strips.concat([fxdim, card, arm, sc]).forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  card.style.visibility = ""; arm.style.visibility = "";
+}
+const settle = p => p.catch(() => {});   // a cancelled animation's promise rejects
 function show(i) {
   draw(STEPS[i].where);
   place.textContent = PLACE[STEPS[i].where];
@@ -414,53 +422,62 @@ function ui() {
   hint.style.opacity = busy ? "0" : "1";
 }
 // One Instant Transmission: fingers up, a flicker in place, the view crossed by streaks, the next place, the hand down.
+// Scrolling never waits for it: a new jump cancels this one and starts from where things are.
 async function go(to) {
-  if (busy || to === idx || to < 0 || to >= STEPS.length) return;
-  busy = true; ui();
-  if (armwrap.dataset.pose !== "up") { setArm("up"); await wait(480); }
+  if (to < 0 || to >= STEPS.length || to === (busy ? want : idx)) return;
+  const my = ++gen, alive = () => my === gen;
+  if (busy) cancelFx();
+  busy = true; want = to; ui();
+  if (armwrap.dataset.pose !== "up") { setArm("up"); await wait(480); if (!alive()) return; }
   const flick = still ? Promise.resolve() : sc.animate(FLICK, { duration: 340 }).finished;
-  await Promise.all([flick, streak(arm, "out", 9), streak(card, "out")]);
-  await fxCover();
+  await settle(Promise.all([flick, streak(arm, "out", 9), streak(card, "out")])); if (!alive()) return;
+  await settle(fxCover()); if (!alive()) return;
   idx = to; show(to); card.style.visibility = "hidden";
-  await fxClear();
-  await Promise.all([streak(arm, "in", 9), streak(card, "in")]);
-  setArm("rest"); await wait(320);
-  busy = false; coolUntil = performance.now() + 450; ui();
+  await settle(fxClear()); if (!alive()) return;
+  await settle(Promise.all([streak(arm, "in", 9), streak(card, "in")])); if (!alive()) return;
+  setArm("rest"); await wait(320); if (!alive()) return;
+  busy = false; ui();
 }
 // The page opens with the hand rising to the forehead and the first card flickering in.
 async function opening() {
-  busy = true; show(0); ui();
+  const my = gen, alive = () => my === gen;
+  busy = true; want = 0; show(0); ui();
   if (still) { busy = false; ui(); return; }
   card.style.visibility = "hidden";
-  await wait(500);
-  setArm("up"); await wait(650);
-  await streak(card, "in");
-  await wait(600);
-  setArm("rest"); await wait(320);
+  await wait(500); if (!alive()) return;
+  setArm("up"); await wait(650); if (!alive()) return;
+  await settle(streak(card, "in")); if (!alive()) return;
+  await wait(600); if (!alive()) return;
+  setArm("rest"); await wait(320); if (!alive()) return;
   busy = false; ui();
 }
 
-// Scroll, swipe and keys: one gesture is one jump. Nothing moves while the capsule case is open.
-let acc = 0, accTimer = 0;
+// Scroll, swipe and keys: one gesture is one jump, at any moment. A gesture starts after a pause or with a fresh push
+// (a trackpad's momentum only fades); each notch of a mouse wheel is one. Nothing moves while the capsule case is open.
+let acc = 0, lastWheel = 0, lastAbs = 0, used = false;
 addEventListener("wheel", e => {
   if (!panel.hidden) return;
   e.preventDefault();
-  if (busy || performance.now() < coolUntil) { acc = 0; return; }
-  acc += e.deltaY; clearTimeout(accTimer); accTimer = setTimeout(() => { acc = 0; }, 220);
-  if (acc > 50) { acc = 0; go(idx + 1); } else if (acc < -50) { acc = 0; go(idx - 1); }
+  const n = performance.now(), a = Math.abs(e.deltaY);
+  const notch = e.deltaMode !== 0 || (e.wheelDeltaY && Math.abs(e.wheelDeltaY) % 120 === 0);
+  if (notch || n - lastWheel > 140 || a > lastAbs * 1.5 + 2) { used = false; acc = 0; }
+  lastWheel = n; lastAbs = a;
+  if (used) return;
+  acc += e.deltaY;
+  if (Math.abs(acc) >= 40) { used = true; step(Math.sign(acc)); }
 }, { passive: false });
 let ty = null;
 view.addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, { passive: true });
 view.addEventListener("touchend", e => {
   if (ty === null || !panel.hidden) return;
   const dy = e.changedTouches[0].clientY - ty; ty = null;
-  if (dy < -40) go(idx + 1); else if (dy > 40) go(idx - 1);
+  if (dy < -40) step(1); else if (dy > 40) step(-1);
 }, { passive: true });
 addEventListener("keydown", e => {
   if (!panel.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
   const onControl = e.target.closest && e.target.closest("a, button, input, select, textarea");
-  if (["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !onControl)) { e.preventDefault(); go(idx + 1); }
-  if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+  if (["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !onControl)) { e.preventDefault(); step(1); }
+  if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); step(-1); }
 });
 addEventListener("resize", fit);
 
