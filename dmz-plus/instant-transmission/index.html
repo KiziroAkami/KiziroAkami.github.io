@@ -92,7 +92,6 @@ button { font: inherit; }
 .card .stag { justify-self: start; font-family: var(--f-screen); font-size: 0.68rem; background: var(--screen); color: var(--phosphor); border: 2px solid var(--outline); border-radius: 999px; padding: 2px 10px; }
 .card h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); margin-top: 2px; color: var(--ink); }
 .card p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; }
-.legal { display: grid; gap: 3px; font-size: 0.72rem; line-height: 1.45; color: var(--fg); text-shadow: 1px 1px 0 var(--shadow), 0 0 6px rgba(5, 10, 28, 0.7); }
 /* the dots: one per card, a jump straight to it */
 .dots { position: absolute; right: calc(var(--gutter-r) - 4px); top: 50%; transform: translateY(-50%); z-index: 5; display: grid; gap: 4px; }
 .dots button { cursor: pointer; padding: 5px; background: none; border: 0; }
@@ -145,10 +144,6 @@ button { font: inherit; }
   <div class="plate"><h1 class="eyebrow" id="plateTitle">Instant Transmission</h1><span class="vtag"><i>v</i><b id="plateV"></b></span></div>
   <div class="stage" id="stage">
     <article class="card" id="card" aria-live="polite"></article>
-    <div class="legal" id="legal" hidden>
-      <p>DragonMineZ Plus is a fan-made addon for DragonMineZ.</p>
-      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Dragon Ball belongs to Bird Studio, Shueisha and Toei Animation.</p>
-    </div>
   </div>
   <nav class="dots" id="dots" aria-label="The cards"></nav>
   <p class="hint" id="hint">Scroll to transmit ↓</p>
@@ -398,7 +393,7 @@ function streak(el, dir) {
 }
 
 // ---------- moving between cards ----------
-const card = $("card"), place = $("place"), hint = $("hint"), legal = $("legal"), dots = $("dots"), panel = $("casePanel");
+const card = $("card"), place = $("place"), hint = $("hint"), dots = $("dots"), panel = $("casePanel");
 const touch = matchMedia("(pointer: coarse)").matches;
 const dotBtns = STEPS.map((s, i) => {
   const b = document.createElement("button"); b.type = "button";
@@ -411,7 +406,6 @@ function show(i) {
   draw(STEPS[i].where);
   place.textContent = PLACE[STEPS[i].where];
   card.innerHTML = cardHTML(i);
-  legal.hidden = i !== STEPS.length - 1;
 }
 function ui() {
   dotBtns.forEach((b, i) => { if (i === idx) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
@@ -424,13 +418,11 @@ async function go(to) {
   busy = true; ui();
   if (arm.dataset.pose !== "up") { setArm("up"); await wait(480); }
   const flick = still ? Promise.resolve() : Promise.all([sc.animate(FLICK, { duration: 340 }).finished, arm.animate(FLICK, { duration: 340 }).finished]);
-  legal.hidden = true;
   await Promise.all([flick, streak(card, "out")]);
   await fxCover();
-  idx = to; show(to); card.style.visibility = "hidden"; legal.hidden = true;
+  idx = to; show(to); card.style.visibility = "hidden";
   await fxClear();
   await streak(card, "in");
-  legal.hidden = idx !== STEPS.length - 1;
   setArm("rest"); await wait(320);
   busy = false; coolUntil = performance.now() + 450; ui();
 }
