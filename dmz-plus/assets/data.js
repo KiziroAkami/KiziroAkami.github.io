@@ -45,7 +45,7 @@ const SPACE_UPDATES = [
   { v: "2.2.2", theme: "The sky as you walk", status: "testing", zone: "space",
     text: "Walk across Earth and the time of day changes a little with every step, the way it would on a round planet, instead of all at once at the edge of a side. Head toward a pole and the Sun hangs lower each day, until around the pole itself it only skims the horizon." },
   { v: "2.3.0", theme: "To the Moon", status: "next", zone: "space",
-    text: "The Moon you see is a place you can reach. Fly there and land on any of its six sides, each 7,168 blocks across." },
+    text: "The Moon you see is a place you can reach. Fly there and land on any of its six sides, each 7,168 blocks across, and walk the real Moon in blocks, made from NASA's maps: dark plains, bright highlands, deep craters with peaks in the middle, and ice hidden in polar craters the Sun never reaches. Nothing lives there. You jump five blocks high, a night lasts 80 minutes, shadows fall sharp and black, and Earth hangs in the black sky, slowly wobbling, high over the side that faces it. Mine its grey Moon blocks and take them home." },
   { v: "2.3.1", theme: "Natural clouds", status: "planned", zone: "climb",
     text: "Clouds seen from below look like real ones: soft and wispy, grey underneath and bright at their thin edges, with a shining rim when one passes in front of the Sun. While the Sun is low their undersides glow gold, orange and pink, and in rain they turn grey and flat. From above and from space they stay as they are." },
   { v: "2.4.0", theme: "Surviving space", status: "later", zone: "space",
