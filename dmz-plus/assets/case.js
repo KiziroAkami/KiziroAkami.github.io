@@ -57,7 +57,7 @@
       R(3, 6, 12, 10, "#4A5263"); R(3, 6, 12, 2, "#5E6778"); R(12, 8, 3, 8, "#3A4150");
       ["###", "#..", "#.#", "#.#", "###"].forEach((row, j) => [...row].forEach((c, i) => { if (c === "#") P(7 + i, 9 + j, "#FFD43A"); }));
     }),
-    // Dragon Balls: the four-star ball, square like a block, as on the space page
+    // Dragon Balls: the four-star ball, square like a block
     dragonball: pixelSprite(18, 18, ({ R, P }) => {
       R(2, 2, 14, 14, "#FF9A1F");
       R(2, 2, 14, 2, "#FFB347"); R(2, 2, 2, 14, "#FFB347");

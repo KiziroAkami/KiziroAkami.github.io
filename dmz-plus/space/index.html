@@ -326,7 +326,7 @@ button { font: inherit; }
     <div class="wrap rise">
       <div class="section-head">
         <h2 id="climbTitle">Every update on the way up</h2>
-        <p>Each update brings one theme. Its dragon ball's stars show its place in line.</p>
+        <p>Each update brings one theme, shown by the picture on its card.</p>
       </div>
       <div class="updates rise" data-zone="climb" id="first"></div>
       <p class="mark" data-y="864"><b>y 864</b> Kami's Lookout, the top of the world</p>
@@ -384,37 +384,113 @@ const UPDATES = SPACE_UPDATES;
 const STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned", later: "Later" };
 
 
-// A square pixel dragon ball, like a block: lit top and left edges, shaded bottom and right, red stars.
-const BALL_STARS = {
-  2: [[7, 10], [12, 10]],
-  3: [[10, 7], [7, 12], [13, 12]],
-  4: [[7, 7], [12, 7], [7, 12], [12, 12]],
-  5: [[10, 10], [7, 7], [13, 7], [7, 13], [13, 13]],
-  6: [[10, 10], [10, 6], [14, 8], [13, 14], [7, 14], [6, 8]],
-  7: [[10, 10], [10, 6], [14, 8], [14, 12], [10, 14], [6, 12], [6, 8]],
-  8: [[6, 6], [10, 6], [14, 6], [8, 10], [12, 10], [6, 14], [10, 14], [14, 14]],
-  9: [[6, 6], [10, 6], [14, 6], [6, 10], [10, 10], [14, 10], [6, 14], [10, 14], [14, 14]],
-  10: [[8, 5], [12, 5], [6, 8], [10, 8], [14, 8], [8, 11], [12, 11], [6, 14], [10, 14], [14, 14]]
-};
-function dragonBall(n) {
-  return pixelSprite(20, 20, ({ P, R }) => {
-    R(2, 2, 16, 16, "#FF9A1F");
-    R(2, 2, 16, 2, "#FFB347"); R(2, 2, 2, 16, "#FFB347");
-    R(2, 16, 16, 2, "#E0700F"); R(16, 2, 2, 16, "#E0700F");
-    P(16, 2, "#F08A1A"); P(17, 2, "#F08A1A"); P(2, 16, "#F08A1A"); P(2, 17, "#F08A1A");
-    const star = "#D7261E";
-    if (n === 1) {
-      ["..#..", ".###.", "#####", ".###.", ".#.#."].forEach((row, j) => [...row].forEach((ch, i) => { if (ch === "#") P(8 + i, 8 + j, star); }));
-    } else if (BALL_STARS[n]) {
-      for (const [x, y] of BALL_STARS[n]) { P(x, y, star); P(x - 1, y, star); P(x + 1, y, star); P(x, y - 1, star); P(x, y + 1, star); }
-    } else {
-      // Past ten, whole stars no longer fit: one-pixel stars in rows, still as many as the update's place in line.
-      const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), step = 9 / (cols - 1);
-      for (let k = 0; k < n; k++) P(Math.round(5 + (k % cols) * step), Math.round(9.5 + (Math.floor(k / cols) - (rows - 1) / 2) * step), star);
+// Each card shows a picture of what its update brings, named by its icon in SPACE_UPDATES and drawn here on a
+// 20 x 20 grid. A new update needs a new picture here; a card whose picture is missing shows none and the page carries on.
+const GREYS = ["#CDD0D8", "#C6C9D2", "#D3D6DD"];
+const UPDATE_ICONS = {
+  // Earth to space: Earth as a block-shaped planet, lit along the top and left, shaded along the bottom and right.
+  earth: () => pixelSprite(20, 20, ({ P }) => {
+    const map = ["...wwww.....g...", ".gg.......gggg..", "gggg.....gggggg.", "ggggg....ggggg..",
+                 ".gggg.....ggg...", "..gg.......g....", "...g..www.......", "........wwww....",
+                 ".....gg.........", "....gggg.....ww.", "....ggggg...www.", ".....gggg.......",
+                 "ww....gg........", "www...g....ggg..", "..........ggggg.", ".........gggggg."];
+    const COL = { ".": ["#5C98E6", "#3F7FD6", "#2E63B4"], g: ["#7CCB6A", "#4CAF50", "#38883C"], w: ["#FFFFFF", "#F4F6FA", "#C9D3E6"] };
+    map.forEach((row, j) => [...row].forEach((ch, i) => P(2 + i, 2 + j, COL[ch][i >= 14 || j >= 14 ? 2 : i < 2 || j < 2 ? 0 : 1])));
+  }),
+  // The sky of space: a square of black sky with the Milky Way across it and round stars.
+  sky: () => pixelSprite(20, 20, ({ P, pick }) => {
+    for (let y = 2; y < 18; y++) for (let x = 2; x < 18; x++) {
+      const band = Math.abs(x + y - 19);
+      P(x, y, band <= 1 ? pick(["#2C3566", "#343E73", "#2C3566"]) : band <= 3 ? "#1A2048" : "#0B1030");
     }
-    R(4, 4, 2, 1, "#FFFFFF"); P(4, 5, "#FFFFFF");
-  });
-}
+    const star = (x, y) => { P(x, y, "#FFFFFF"); P(x - 1, y, "#CFE0FF"); P(x + 1, y, "#CFE0FF"); P(x, y - 1, "#CFE0FF"); P(x, y + 1, "#CFE0FF"); };
+    star(6, 6); star(14, 13);
+    [[4, 13], [12, 4], [16, 8], [9, 16], [4, 3], [10, 10], [16, 16], [3, 9]].forEach(([x, y]) => P(x, y, "#FFFFFF"));
+  }),
+  // The Moon and the Sun: Minecraft's square sun, with the grey Moon in front of it.
+  moonsun: () => pixelSprite(20, 20, ({ P, R }) => {
+    for (let y = 2; y < 13; y++) for (let x = 2; x < 13; x++) {
+      const d = Math.max(Math.abs(x - 7), Math.abs(y - 7));
+      P(x, y, d > 4 ? "#FFA62B" : d > 3 ? "#FFC23C" : d > 1 ? "#FFDA55" : "#FFF3B0");
+    }
+    R(7, 7, 6, 1, "#0A0F24"); R(7, 7, 1, 6, "#0A0F24");
+    for (let y = 8; y < 18; y++) for (let x = 8; x < 18; x++) P(x, y, x === 17 || y === 17 ? "#A9AEB9" : x === 8 || y === 8 ? "#E2E4E9" : GREYS[(x * 7 + y * 3) % 3]);
+    R(10, 10, 2, 2, "#A3A8B4"); R(14, 11, 2, 2, "#A3A8B4"); R(11, 14, 3, 2, "#A3A8B4"); P(10, 10, "#8F95A2"); P(11, 14, "#8F95A2");
+  }),
+  // Back on Forge: an anvil.
+  anvil: () => pixelSprite(20, 20, ({ R }) => {
+    R(2, 4, 16, 3, "#5E6472"); R(2, 4, 16, 1, "#7E8594"); R(15, 5, 3, 2, "#4B505C");
+    R(5, 7, 10, 1, "#4B505C");
+    R(7, 8, 6, 4, "#555B68"); R(11, 8, 2, 4, "#454A55");
+    R(5, 12, 10, 2, "#5E6472"); R(5, 12, 10, 1, "#7E8594");
+    R(3, 14, 14, 3, "#555B68"); R(3, 14, 14, 1, "#6E7583"); R(14, 14, 3, 3, "#454A55");
+  }),
+  // The sky as you walk: an evening sky over the grass, the sun half set.
+  walk: () => pixelSprite(20, 20, ({ P, R, pick }) => {
+    const SKY = ["#3B5BA8", "#3B5BA8", "#5A63B0", "#7E6AB4", "#B070A8", "#E07C8C", "#F2926E", "#FBA75A", "#FFB347", "#FFC23C"];
+    for (let y = 2; y < 12; y++) R(2, y, 16, 1, SKY[y - 2]);
+    R(6, 7, 8, 5, "#FF9A1F"); R(7, 8, 6, 4, "#FFC23C"); R(8, 9, 4, 3, "#FFE08A");
+    R(2, 12, 16, 1, "#6DBE4F"); R(2, 13, 16, 1, "#559E3C");
+    for (let y = 14; y < 18; y++) for (let x = 2; x < 18; x++) P(x, y, pick(["#8A5A2B", "#7A4E24", "#966433"]));
+    [3, 6, 9, 12, 16].forEach(x => P(x, 14, "#559E3C"));
+  }),
+  // To the Moon: standing on the Moon's grey ground, with Earth in the black sky.
+  moon: () => pixelSprite(20, 20, ({ P, R, E }) => {
+    R(2, 2, 16, 16, "#0B1030");
+    [[4, 4], [8, 3], [5, 8], [9, 7], [16, 9]].forEach(([x, y]) => P(x, y, "#FFFFFF"));
+    R(11, 3, 5, 5, "#3F7FD6"); R(11, 3, 5, 1, "#5C98E6"); R(15, 3, 1, 5, "#2E63B4"); R(11, 7, 5, 1, "#2E63B4");
+    P(12, 4, "#4CAF50"); P(13, 4, "#4CAF50"); P(13, 5, "#4CAF50"); P(12, 6, "#FFFFFF"); P(14, 6, "#4CAF50");
+    const top = [11, 11, 10, 10, 11, 11, 11, 12, 12, 11, 11, 10, 10, 11, 11, 11];
+    top.forEach((t, i) => { for (let y = t; y < 18; y++) P(2 + i, y, y === t ? "#E2E4E9" : GREYS[(i * 5 + y) % 3]); });
+    E(8, 14.5, 3, 1.6, "#A3A8B4"); E(8, 14.5, 3, 1.6, "#8F95A2", (x, y) => y < 14); P(14, 15, "#A3A8B4"); P(15, 15, "#A3A8B4");
+  }),
+  // Natural clouds: a soft cloud, grey underneath, its lowest edge glowing in the low sun.
+  cloud: () => pixelSprite(20, 20, ({ P, D }) => {
+    const blob = (col, keep) => {
+      [[6, 11, 3.5], [11, 8, 4.5], [15, 10.5, 3.2]].forEach(([x, y, r]) => D(x, y, r, col, keep));
+      for (let y = 11; y < 15; y++) for (let x = 3; x < 18; x++) if (!keep || keep(x, y)) P(x, y, col);
+    };
+    blob("#FFFFFF"); blob("#D5DDEC", (x, y) => y >= 12); blob("#F6C3A0", (x, y) => y >= 14);
+  }),
+  // Surviving space: a space helmet with its blue visor.
+  helmet: () => pixelSprite(20, 20, ({ P, R, D, E }) => {
+    D(10, 9.5, 7.5, "#F4F6FA");
+    D(10, 9.5, 7.5, "#D3D9E4", (x, y) => (x + 0.5 - 10) + (y + 0.5 - 9.5) * 0.4 > 4);
+    E(10, 9.5, 5, 3.8, "#2A4FA6"); E(10, 9.5, 5, 3.8, "#1E3A78", (x, y) => y >= 10);
+    P(7, 7, "#BFD7FF"); P(8, 7, "#BFD7FF"); P(7, 8, "#BFD7FF");
+    R(5, 16, 10, 2, "#9AA3B5"); R(5, 16, 10, 1, "#C0C7D4");
+  }),
+  // Namek: the green planet, square like the Moon and the Sun, as beside its card.
+  namek: () => pixelSprite(20, 20, ({ P }) => {
+    for (let y = 2; y < 18; y++) for (let x = 2; x < 18; x++) {
+      const dx = (x + 0.5 - 10) * 2, dy = (y + 0.5 - 10) * 2, lit = (dx - dy) / 32;
+      const streak = Math.sin((dx * 0.78 - dy * 0.62) * 0.4 + Math.sin((dx + dy) * 0.18) * 0.9);
+      let col = lit > 0.3 ? "#3DBA5A" : lit > -0.15 ? "#2E9E4A" : lit > -0.5 ? "#237E3B" : "#1A5F2E";
+      if (streak > 0.7) col = lit > -0.1 ? "#B9E27A" : "#6FB058";
+      if (Math.max(Math.abs(x - 13), Math.abs(y - 6)) < 2) col = "#D3EFB0";
+      if (x === 2 || y === 2 || x === 17 || y === 17) col = lit > 0 ? "#7FC0F0" : "#4F8FD6";
+      P(x, y, col);
+    }
+  }),
+  // Block ships: a round white ship on four legs, with its band of portholes.
+  ship: () => pixelSprite(20, 20, ({ P, R, D }) => {
+    [[5, 12, -1], [15, 12, 1]].forEach(([x, y, s]) => { for (let k = 0; k < 5; k++) { P(x + s * Math.round(k * 0.6), y + k, "#7E879C"); } });
+    R(1, 17, 4, 1, "#9AA3B5"); R(16, 17, 4, 1, "#9AA3B5");
+    D(10, 8.5, 6.5, "#F4F6FA");
+    D(10, 8.5, 6.5, "#C3CAD7", (x, y) => y >= 11 || (x - 10) * 0.8 + (y - 8.5) > 4);
+    D(10, 8.5, 6.5, "#FFFFFF", (x, y) => (x - 10) + (y - 8.5) < -7);
+    D(10, 8.5, 6.5, "#1A1D26", (x, y) => y >= 8 && y <= 9);
+    [5, 9, 13].forEach(x => { R(x, 8, 2, 2, "#3F6FD6"); P(x, 8, "#BFD7FF"); });
+  }),
+  // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
+  blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
+    const disc = keep => { E(10, 10, 9, 2.2, "#E0700F", keep); E(10, 10, 6.5, 1.4, "#FFB347", keep); };
+    disc((x, y) => y < 10);
+    D(10, 10, 6, "#FFE08A");
+    D(10, 10, 5, "#05070F");
+    disc((x, y) => y >= 10);
+  })
+};
 
 // Minecraft-style pixel clouds, the same cloud as on the home page, tiled sideways (1,600 px) for the drift.
 function cloudStrip() {
@@ -448,14 +524,14 @@ function starTile() {
 }
 
 // ---------- the roadmap ----------
-function card(u, i) {
+function card(u) {
   const el = document.createElement("article");
   el.className = "card" + (u.status === "testing" ? " current" : "");
   el.dataset.v = u.v;
   el.innerHTML = '<img class="orb" width="60" height="60" alt="">' +
     '<div><div class="top"><span class="vtag"><i>No.</i><b></b></span><span class="chip ' + u.status + '"></span></div><h3></h3><p></p></div>';
-  const orb = el.querySelector(".orb");
-  orb.src = dragonBall(i + 1); orb.alt = (i + 1) + "-star dragon ball";
+  const orb = el.querySelector(".orb"), draw = UPDATE_ICONS[u.icon];
+  if (draw) orb.src = draw(); else { orb.style.visibility = "hidden"; console.warn("No picture for update " + u.v + ": add its icon to UPDATE_ICONS"); }
   el.querySelector(".vtag b").textContent = u.v;
   el.querySelector(".chip").textContent = STATUS[u.status];
   el.querySelector("h3").textContent = u.theme;
@@ -467,7 +543,7 @@ function card(u, i) {
   }
   return el;
 }
-UPDATES.forEach((u, i) => document.querySelector('[data-zone="' + u.zone + '"]').appendChild(card(u, i)));
+UPDATES.forEach(u => document.querySelector('[data-zone="' + u.zone + '"]').appendChild(card(u)));
 document.getElementById("clouds").style.backgroundImage = "url(" + cloudStrip() + ")";
 document.getElementById("space").style.backgroundImage = "url(" + starTile() + ")";
 

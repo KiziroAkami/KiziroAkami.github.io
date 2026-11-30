@@ -22,9 +22,10 @@ const FEATURES = [
     text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again." }
 ];
 
-// The space page's updates, lowest first; zone is where on the climb the card sits (climb, dusk or space).
+// The space page's updates, lowest first; zone is where on the climb the card sits (climb, dusk or space), and icon
+// the picture on its card (drawn in space/index.html, UPDATE_ICONS).
 const SPACE_UPDATES = [
-  { v: "2.0.0", theme: "Earth to space", status: "built", zone: "climb",
+  { v: "2.0.0", theme: "Earth to space", status: "built", zone: "climb", icon: "earth",
     text: "",
     list: [
       "The world is 864 blocks tall, with Kami's Lookout at the very top and a shaft down to the ground",
@@ -36,25 +37,25 @@ const SPACE_UPDATES = [
       "Fly around the whole planet and land on any of its six sides",
       "Made for servers: everyone sees the same planet, and players see each other on both sides of the switch"
     ] },
-  { v: "2.1.0", theme: "The sky of space", status: "built", zone: "space",
+  { v: "2.1.0", theme: "The sky of space", status: "built", zone: "space", icon: "sky",
     text: "Space gets its own sky: black, with the Milky Way across it as a clear band, and dense round stars, the way space looks in photos taken from a space station. You choose whether stars always show, or only far from planets, the way photos taken on the Moon show a black sky. With no light pollution in Minecraft, you see the Milky Way from the ground at night too. And in rain the clouds keep their gaps: it rains only where they are." },
-  { v: "2.2.0", theme: "The Moon and the Sun", status: "built", zone: "space",
+  { v: "2.2.0", theme: "The Moon and the Sun", status: "built", zone: "space", icon: "moonsun",
     text: "The Moon orbits Earth every 8 Minecraft days, so the phase in the overworld's night sky is where it really is. Its orbit is tilted a little and egg-shaped, so some nights bring a bigger supermoon, and eclipses happen whenever the Sun, Earth and the Moon line up. The Sun lights space and outshines the stars around it, and Earth spins once a day: from far out you watch it turn, and each side of Earth keeps its own time, so it can be noon on one side and midnight on another. The Moon and the Sun are cubes or balls like Earth, drawn in Minecraft pixels, and the Sun is plasma: in creative you can fly right through it. At sunrise and sunset the Sun turns orange and the sky glows orange and pink, pinkest when high clouds catch the light. Out in space you fly faster the farther you are from Earth, the Moon or the Sun, so the Moon is about a minute away." },
-  { v: "2.2.1", theme: "Back on Forge 1.20.1", status: "testing", zone: "space",
+  { v: "2.2.1", theme: "Back on Forge 1.20.1", status: "testing", zone: "space", icon: "anvil",
     text: "Everything above, now on Minecraft 1.20.1 with Forge, beside DragonMineZ 2.2.1 as you download it, so you can play it. When DragonMineZ comes out for 1.21.1, the mod follows it there." },
-  { v: "2.2.2", theme: "The sky as you walk", status: "testing", zone: "space",
+  { v: "2.2.2", theme: "The sky as you walk", status: "testing", zone: "space", icon: "walk",
     text: "Walk across Earth and the time of day changes a little with every step, the way it would on a round planet, instead of all at once at the edge of a side. Head toward a pole and the Sun hangs lower each day, until around the pole itself it only skims the horizon." },
-  { v: "2.3.0", theme: "To the Moon", status: "next", zone: "space",
+  { v: "2.3.0", theme: "To the Moon", status: "next", zone: "space", icon: "moon",
     text: "The Moon you see is a place you can reach. Fly there and land on any of its six sides, each 7,168 blocks across, and walk the real Moon in blocks, made from NASA's maps: dark plains, bright highlands, deep craters with peaks in the middle, and ice hidden in polar craters the Sun never reaches. Nothing lives there. You jump five blocks high, a night lasts 80 minutes, shadows fall sharp and black, and Earth hangs in the black sky, slowly wobbling, high over the side that faces it. Mine its grey Moon blocks and take them home." },
-  { v: "2.3.1", theme: "Natural clouds", status: "planned", zone: "climb",
+  { v: "2.3.1", theme: "Natural clouds", status: "planned", zone: "climb", icon: "cloud",
     text: "Clouds seen from below look like real ones: soft and wispy, grey underneath and bright at their thin edges, with a shining rim when one passes in front of the Sun. While the Sun is low their undersides glow gold, orange and pink, and in rain they turn grey and flat. From above and from space they stay as they are." },
-  { v: "2.4.0", theme: "Surviving space", status: "planned", zone: "space",
+  { v: "2.4.0", theme: "Surviving space", status: "planned", zone: "space", icon: "helmet",
     text: "Bio-Androids, Frost Demons, Majins, Glinds and Gero's androids breathe in space. Everyone else holds their breath once they leave the atmosphere or land on the Moon: 15 seconds at first, up to 5 minutes as your Vitality grows, and a space helmet carries 15 minutes more. Fly toward the Sun and it gets hotter, as it really does, until touching it burns anyone up; tough fighters can stand more. Far past Mars, frost slowly creeps in, unless you wear a space suit. Helmet and suit go on over your clothes and armour." },
-  { v: "2.5.0", theme: "Namek", status: "later", zone: "space",
+  { v: "2.5.0", theme: "Namek", status: "later", zone: "space", icon: "namek",
     text: "The long trip. Steer by hand or set a course with a navigation item, and arrive at Namek." },
-  { v: "2.6.0", theme: "Block ships", status: "later", zone: "space",
+  { v: "2.6.0", theme: "Block ships", status: "later", zone: "space", icon: "ship",
     text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels." },
-  { v: "2.7.0", theme: "Space hazards", status: "later", zone: "space",
+  { v: "2.7.0", theme: "Space hazards", status: "later", zone: "space", icon: "blackhole",
     text: "Space gets dangerous: black holes, asteroid belts and meteor showers. Ships wear down when hazards hit them or the Sun's heat gets to them, and if a hull breaks, the air inside is gone." }
 ];
 
