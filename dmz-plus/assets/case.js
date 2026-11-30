@@ -51,11 +51,19 @@
       D(9, 9, 5.5, "#FFFFFF", (x, y) => Math.abs(y + 0.5 - 9) < 3.2);
       D(9, 9, 2.6, "#1F9E8F"); R(8, 8, 2, 2, "#0A0F24"); P(10, 7, "#FFFFFF");
     }),
-    // Gravity training: a heavy weight marked G
+    // Training: a heavy weight marked G
     gravity: pixelSprite(18, 18, ({ R, P }) => {
       R(6, 1, 6, 2, "#8C95A8"); R(5, 3, 2, 3, "#8C95A8"); R(11, 3, 2, 3, "#8C95A8");
       R(3, 6, 12, 10, "#4A5263"); R(3, 6, 12, 2, "#5E6778"); R(12, 8, 3, 8, "#3A4150");
       ["###", "#..", "#.#", "#.#", "###"].forEach((row, j) => [...row].forEach((c, i) => { if (c === "#") P(7 + i, 9 + j, "#FFD43A"); }));
+    }),
+    // Dragon Balls: the four-star ball, square like a block, as on the space page
+    dragonball: pixelSprite(18, 18, ({ R, P }) => {
+      R(2, 2, 14, 14, "#FF9A1F");
+      R(2, 2, 14, 2, "#FFB347"); R(2, 2, 2, 14, "#FFB347");
+      R(2, 14, 14, 2, "#E0700F"); R(14, 2, 2, 14, "#E0700F");
+      for (const [x, y] of [[6, 6], [11, 6], [6, 11], [11, 11]]) { P(x, y, "#D7261E"); P(x - 1, y, "#D7261E"); P(x + 1, y, "#D7261E"); P(x, y - 1, "#D7261E"); P(x, y + 1, "#D7261E"); }
+      R(4, 4, 2, 1, "#FFFFFF"); P(4, 5, "#FFFFFF");
     })
   };
 

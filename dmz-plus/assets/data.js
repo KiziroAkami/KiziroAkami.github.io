@@ -15,9 +15,11 @@ const FEATURES = [
   { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed", locked: true,
     text: "Your character grows up and grows older." },
   { no: 5, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
-    text: "Live through the sagas on your server, one arc at a time." },
-  { no: 6, name: "Gravity training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
-    text: "Gravity training, reworked." }
+    text: "The story runs on its own calendar from Age 737, ready or not. Miss Namek and Frieza may come for Earth; fail a turning point and your server plays a what-if saga." },
+  { no: 6, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
+    text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, or earn your key to the Time Chamber and its 48 hours." },
+  { no: 7, name: "Dragon Balls", color: "#F08A3C", icon: "dragonball", status: "sealed", locked: true,
+    text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again." }
 ];
 
 // The space page's updates, lowest first; zone is where on the climb the card sits (climb, dusk or space).
