@@ -48,12 +48,14 @@ const SPACE_UPDATES = [
     text: "The Moon you see is a place you can reach. Fly there and land on any of its six sides, each 7,168 blocks across, and walk the real Moon in blocks, made from NASA's maps: dark plains, bright highlands, deep craters with peaks in the middle, and ice hidden in polar craters the Sun never reaches. Nothing lives there. You jump five blocks high, a night lasts 80 minutes, shadows fall sharp and black, and Earth hangs in the black sky, slowly wobbling, high over the side that faces it. Mine its grey Moon blocks and take them home." },
   { v: "2.3.1", theme: "Natural clouds", status: "planned", zone: "climb",
     text: "Clouds seen from below look like real ones: soft and wispy, grey underneath and bright at their thin edges, with a shining rim when one passes in front of the Sun. While the Sun is low their undersides glow gold, orange and pink, and in rain they turn grey and flat. From above and from space they stay as they are." },
-  { v: "2.4.0", theme: "Surviving space", status: "later", zone: "space",
-    text: "Past the edge of the atmosphere you can hold your breath only so long, and longer with better stats. Some races need no air at all. Fly too close to the Sun and it burns." },
+  { v: "2.4.0", theme: "Surviving space", status: "planned", zone: "space",
+    text: "Bio-Androids, Frost Demons, Majins, Glinds and Gero's androids breathe in space. Everyone else holds their breath once they leave the atmosphere or land on the Moon: 15 seconds at first, up to 5 minutes as your Vitality grows, and a space helmet carries 15 minutes more. Fly toward the Sun and it gets hotter, as it really does, until touching it burns anyone up; tough fighters can stand more. Far past Mars, frost slowly creeps in." },
   { v: "2.5.0", theme: "Namek", status: "later", zone: "space",
     text: "The long trip. Steer by hand or set a course with a navigation item, and arrive at Namek." },
   { v: "2.6.0", theme: "Block ships", status: "later", zone: "space",
-    text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels." }
+    text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels." },
+  { v: "2.7.0", theme: "Space hazards", status: "later", zone: "space",
+    text: "Space gets dangerous: black holes, asteroid belts and meteor showers. Ships wear down when hazards hit them or the Sun's heat gets to them, and if a hull breaks, the air inside is gone." }
 ];
 
 // The ki sense page's updates, lowest first: each card is played out in the same first-person scene at Mount Paozu.
