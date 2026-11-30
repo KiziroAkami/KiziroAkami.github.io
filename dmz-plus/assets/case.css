@@ -19,8 +19,8 @@ html.arriving body::after { content: ""; position: fixed; inset: 0; z-index: 100
 .box.small .slots > .slot:last-child:nth-child(odd) { width: calc(50% - 5px); }
 
 /* ---------- a Hoi-Poi capsule on its side: white rounded ends, a coloured label with its number, the neck and the ribbed knob ---------- */
-.capsule { position: relative; width: 100%; height: 80px; display: grid; grid-template-columns: 20px minmax(0, 1fr) 22px; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit;
-  background: linear-gradient(#FFFFFF 0%, #F1F4F8 55%, #D9DFE9 100%); border: 3px solid var(--outline); border-radius: 40px 32px 32px 40px; box-shadow: 3px 3px 0 var(--shadow); transition: transform 0.15s; }
+.capsule { position: relative; width: 100%; height: 86px; display: grid; grid-template-columns: 20px minmax(0, 1fr) 22px; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit;
+  background: linear-gradient(#FFFFFF 0%, #F1F4F8 55%, #D9DFE9 100%); border: 3px solid var(--outline); border-radius: 43px 34px 34px 43px; box-shadow: 3px 3px 0 var(--shadow); transition: transform 0.15s; }
 .capsule:hover { transform: translate(-1px, -2px); }
 .capsule[aria-current="page"] { box-shadow: 0 0 0 3px var(--gold), 3px 3px 0 var(--shadow); }
 .capsule .label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 4px 8px 4px 10px; min-width: 0;
