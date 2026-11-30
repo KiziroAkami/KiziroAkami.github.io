@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Changelog · DragonMineZ Plus</title>
+<meta name="description" content="DragonMineZ Plus changelog: what each version changes, newest first.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+
+/* Layout: the mod's changelog, one white casing per version, newest first, under the home page's sky.
+   The versions come from assets/changelog.js, made from the mod's CHANGELOG.md by tools/changelog.py. */
+:root {
+  color-scheme: dark;
+  --outline: #0A0F24;
+  --shadow: #050A1C;
+  --casing: #EEF2FA;
+  --casing-2: #D9E1F1;
+  --cc-blue: #2457B8;
+  --ink: #101833;
+  --ink-soft: #3E4A72;
+  --gold: #FFD43A;
+  --orb: #FF9A1F;
+  --orb-deep: #E0600C;
+  --screen: #003100;
+  --phosphor: #8CFF7A;
+  --sky-top: #2B5FB9;
+  --sky-low: #3E7AD0;
+  --fg: #F4F7FF;
+  --fg-soft: #C9D6F3;
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
+  --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step-2: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+[id] { scroll-margin-top: 96px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: linear-gradient(var(--sky-top), var(--sky-low)) fixed var(--sky-top); color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.narrow { max-width: 880px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- top bar: a floating capsule, as on the home page ---------- */
+.bar-outer { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
+.bar .home { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+.bar .hub { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+.bar .hub:hover { color: var(--cc-blue); }
+.bar .hub-sep { color: var(--ink-soft); margin-left: -6px; }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.nav { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
+.nav[aria-current="page"] { background: var(--cc-blue); color: #FFFFFF; }
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.bar-btn.ghost { margin-left: 8px; background: transparent; box-shadow: none; }
+.bar-btn.ghost:hover { transform: none; background: var(--casing-2); }
+
+/* ---------- the head of the page ---------- */
+.head { padding-block: 44px 28px; display: grid; gap: 10px; }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.head h1 { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); text-shadow: 3px 3px 0 var(--shadow); }
+.head .lead { color: var(--fg-soft); max-width: 40em; }
+/* a version tag per version, to jump to it */
+.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; padding: 0; list-style: none; }
+.jump a { text-decoration: none; }
+
+/* a version tag: blue cap, white body, as on the space page */
+.vtag { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--shadow); font-family: var(--f-display); font-size: 0.85rem; line-height: 1.5; white-space: nowrap; }
+.vtag i { font-style: normal; font-weight: 600; background: var(--cc-blue); color: #FFFFFF; padding: 1px 8px 1px 11px; }
+.vtag b { font-weight: 600; background: #FFFFFF; color: var(--ink); padding: 1px 11px 1px 8px; font-variant-numeric: tabular-nums; }
+a.vtag:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+
+/* ---------- a version: a white casing, as the space page's update cards ---------- */
+.versions { display: grid; gap: 30px; padding-bottom: 64px; }
+.card { padding: 20px 24px 24px; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 22px; box-shadow: 7px 7px 0 var(--shadow); }
+.card.current { box-shadow: 7px 7px 0 var(--orb-deep); }
+.card .top { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.card time { margin-left: auto; font-family: var(--f-display); font-weight: 600; font-size: 0.85rem; color: var(--ink-soft); }
+.card h2 { font-size: var(--step-2); margin-block: 10px 4px; color: var(--ink); }
+.chip { font-family: var(--f-display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--outline); }
+.chip.built { background: var(--phosphor); color: var(--screen); }
+.chip.testing { background: var(--screen); color: var(--phosphor); }
+.part h3 { margin-top: 16px; font-family: var(--f-screen); font-weight: 400; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cc-blue); }
+.feat { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.feat li { position: relative; padding-left: 20px; font-size: 0.95rem; line-height: 1.55; color: var(--ink-soft); max-width: 70ch; }
+.feat li b { color: var(--ink); font-weight: 600; }
+.feat li::before { content: ""; position: absolute; left: 1px; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--orb); border: 2px solid var(--outline); }
+.feat code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.88em; background: var(--casing-2); color: var(--ink); padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+
+footer { background: #1D4C95; border-top: 3px solid var(--outline); }
+footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--fg-soft); font-size: 0.8rem; }
+
+@media (max-width: 560px) {
+  .links { margin-left: 0; width: 100%; }
+  .bar-btn .long { display: none; }
+  .bar { border-radius: 22px; }
+  .card { padding: 16px 16px 18px; }
+  .card time { margin-left: 0; width: 100%; }
+  .feat code { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-btn:hover, a.vtag:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="bar-outer">
+  <nav class="wrap" aria-label="DragonMineZ Plus">
+    <div class="bar">
+      <a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="../">DragonMineZ Plus</a>
+      <div class="links">
+        <a class="nav" href="../">Features</a>
+        <a class="nav" href="./" aria-current="page">Changelog</a>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main class="wrap narrow">
+  <header class="head">
+    <p class="eyebrow">DragonMineZ Plus</p>
+    <h1>Changelog</h1>
+    <p class="lead">What each version changes, newest first. A version still in testing can change before it is done.</p>
+    <ul class="jump" id="jump" aria-label="Versions"></ul>
+  </header>
+  <div class="versions" id="versions"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>DragonMineZ Plus is a fan-made addon for DragonMineZ.</p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Dragon Ball belongs to Bird Studio, Shueisha and Toei Animation.</p>
+    <p><a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../assets/changelog.js"></script>
+<script>
+// Every version from assets/changelog.js, newest first; the words are the mod's own, so they are set as text.
+const STATUS = { built: "Built", testing: "In testing" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+const vtag = (v, tag) => { const t = el(tag, "vtag"); t.append(el("i", "", "No."), el("b", "", v)); return t; };
+// `code` in a line is drawn as code
+function rich(node, text) {
+  text.split("`").forEach((part, i) => { if (part) node.append(i % 2 ? el("code", "", part) : document.createTextNode(part)); });
+}
+const jump = document.getElementById("jump"), list = document.getElementById("versions");
+CHANGELOG.forEach(ver => {
+  const li = el("li"), a = vtag(ver.v, "a"); a.href = "#v" + ver.v; li.append(a); jump.append(li);
+  const card = el("article", "card" + (ver.status === "testing" ? " current" : "")); card.id = "v" + ver.v;
+  const top = el("div", "top");
+  top.append(vtag(ver.v, "span"), el("span", "chip " + ver.status, STATUS[ver.status]));
+  const [y, m, d] = ver.date.split("-"), time = el("time", "", Number(d) + " " + MONTHS[Number(m) - 1] + " " + y);
+  time.dateTime = ver.date; top.append(time);
+  card.append(top, el("h2", "", ver.theme));
+  ver.sections.forEach(s => {
+    const part = el("section", "part"), ul = el("ul", "feat");
+    part.append(el("h3", "", s.name));
+    s.items.forEach(it => {
+      const item = el("li");
+      if (it.lead) item.append(el("b", "", it.lead), " ");
+      rich(item, it.text); ul.append(item);
+    });
+    part.append(ul); card.append(part);
+  });
+  list.append(card);
+});
+</script>
+</body>
+</html>

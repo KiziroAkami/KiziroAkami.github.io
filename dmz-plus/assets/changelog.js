@@ -1,0 +1,183 @@
+// The changelog page's versions, newest first, made from the mod's CHANGELOG.md by tools/changelog.py.
+// Do not edit by hand: change the mod's changelog and run the tool again.
+const CHANGELOG = [
+  {
+    "v": "2.2.2",
+    "theme": "The sky as you walk",
+    "date": "2026-11-30",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "The sky as you walk.",
+            "text": "Every spot on Earth has its own sky, as on a round planet: the Sun, the Moon and the stars move a little with every step instead of swinging over at a side's edge, and toward the north and south the Sun stands lower, only skimming the horizon near each pole's middle, where the undead never burn."
+          },
+          {
+            "lead": "Day and night from space.",
+            "text": "Seen from space or high on the climb, a soft line between day and night now crosses Earth's sides, matching the sky on the ground below."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
+    "v": "2.2.1",
+    "theme": "Back on Forge 1.20.1",
+    "date": "2026-11-30",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Minecraft 1.20.1 and Forge.",
+            "text": "The mod runs on Minecraft 1.20.1 with Forge, beside DragonMineZ 2.2.1 as you download it, so you can play it; it moves to 1.21.1 when DragonMineZ comes out there. Worlds made on 1.21.1 cannot be opened on 1.20.1."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
+    "v": "2.2.0",
+    "theme": "The Moon and the Sun",
+    "date": "2026-11-30",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "The Moon and the Sun.",
+            "text": "The sky has a real Moon and Sun, as cubes or balls like the planet setting, at their true size and distance but drawn eight times wider, the way your eye sees them outdoors. The Moon has its real face in Minecraft pixels and its phases, on a tilted, egg-shaped orbit, so some nights bring a bigger supermoon; the Sun is a blinding white with a soft glare, its flowing plasma seen only up close."
+          },
+          {
+            "lead": "Sunrises and sunsets.",
+            "text": "A low Sun turns orange and the sky glows orange toward it and pink opposite, over Earth's blue-grey shadow, with sunbeams through the haze and a morning haze; on some days high clouds glow pink, and dusty deserts and savannas deepen the reds."
+          },
+          {
+            "lead": "Sun rays.",
+            "text": "The Sun has a camera's rays and lens flare; `/dmzplus sunrays on|off` turns them on or off."
+          },
+          {
+            "lead": "Each side of Earth keeps its own time.",
+            "text": "Earth spins: when it is noon round Kami's Lookout it is midnight on the bottom side, dusk on the east and dawn on the west, and the north and south sides are poles of endless twilight where the undead never burn. Sunlight, sleeping, burning mobs, spawning, crops and the Moon's phase follow the side you are on; a night is only skipped while nobody awake stands where it is day."
+          },
+          {
+            "lead": "Earth turns, with a day side and a night side.",
+            "text": "From space the Sun and the Moon are where they really are, Earth's day side is lit and its night side dark (each side of the cube by its own time, the ball with a soft line between), and the Sun's glare goes when Earth hides it. Far out Earth slowly turns under you while the Sun and the stars hold still, and it is drawn wider from afar as the Moon and the Sun are; near it you turn with it, as on the ground."
+          },
+          {
+            "lead": "Fly into the Sun in creative.",
+            "text": "`/dmzplus sun <height>` (operators, in creative or spectator, in space) puts you that high over the Sun, or inside it below 0. Up close its plasma boils in finer and finer pixels under a pearly corona, pink prominences rise and fall at its edge, its surface is a whole horizon, and inside it plasma fills the view down to the white-hot core."
+          },
+          {
+            "lead": "Eclipses.",
+            "text": "Now and then the Moon passes in front of the Sun: the light falls as it bites in, and in totality the land goes dark, stars come out, a warm glow rings the horizon and the Sun's corona and pink prominences outline the Moon; with the Moon at its farthest a ring of Sun stays. Solar eclipses come at the new moon, round the bottom side's noon. Now and then the full Moon turns copper in Earth's shadow."
+          },
+          {
+            "lead": "Faster flight in space.",
+            "text": "Above the switch you fly faster the farther you are from Earth, the Moon or the Sun, so the Moon is about a minute away; you slow down again as you come near, and no ground loads however fast you go."
+          },
+          {
+            "lead": "The Sun dims the stars",
+            "text": "with `/dmzplus stars away`: looking toward the Sun in space the stars fade, and they come back as you look away or when a planet hides it."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "2.1.0",
+    "theme": "The sky of space",
+    "date": "2026-11-29",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "The sky of space.",
+            "text": "Space and the top of the climb show the Milky Way and 45,000 round stars, the same for everyone."
+          },
+          {
+            "lead": "The Milky Way at night.",
+            "text": "With no light pollution in Minecraft, the night sky from the ground shows the Milky Way and the same stars as space, turning through the night."
+          },
+          {
+            "lead": "When the stars show.",
+            "text": "`/dmzplus stars always|away` shows the stars of space always, or only once you are far from a planet."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Rain only under clouds.",
+            "text": "In rain the clouds grow but leave gaps, and it rains only where a cloud is overhead: under a gap it stays dry and bright even in a storm, and from space the clouds are white on top over parts of Earth."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "2.0.0",
+    "theme": "Earth to space",
+    "date": "2026-11-29",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "A taller world.",
+            "text": "The overworld reaches up to y 864, and Kami's Lookout hangs from the very top, with a shaft and ladders from the ground up to it."
+          },
+          {
+            "lead": "Clouds to fly through.",
+            "text": "A layer of clouds lies between y 620 and 705, with their shadows on the ground and the rain and snow below them."
+          },
+          {
+            "lead": "The climb.",
+            "text": "Flying up, the sky turns black overhead, the horizon curves away, and the land too far for the world to draw shows as a map of the planet."
+          },
+          {
+            "lead": "Into space with no loading screen.",
+            "text": "At y 1,500 you are in space and nothing on screen changes, and you come back down the same way, with what you ride and everyone riding it."
+          },
+          {
+            "lead": "Earth as a planet.",
+            "text": "In space Earth is six real sides of the overworld around Kami's Lookout: fly past it, beside it and under it, and come down on any side."
+          },
+          {
+            "lead": "The Lookout from space.",
+            "text": "Kami's Lookout stays in view from the climb into space."
+          },
+          {
+            "lead": "The map bakes as you play.",
+            "text": "Each world's planet map is made in the background and saved, the side you are on first."
+          },
+          {
+            "lead": "Others across the switch.",
+            "text": "Players see each other on both sides of the switch and all round the planet."
+          },
+          {
+            "lead": "Your own view.",
+            "text": "`/dmzplus planet cube|sphere` draws the planet as a cube or a sphere, and `/dmzplus shadows on|off` turns the clouds' shadows on or off."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Minecraft 1.21.1 and NeoForge.",
+            "text": "DragonMineZ Plus now runs on NeoForge for Minecraft 1.21.1, beside DragonMineZ 2.1.3, and needs Distant Horizons 3.3.3."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  }
+];
