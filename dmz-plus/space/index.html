@@ -434,6 +434,18 @@ const UPDATE_ICONS = {
     for (let y = 14; y < 18; y++) for (let x = 2; x < 18; x++) P(x, y, pick(["#8A5A2B", "#7A4E24", "#966433"]));
     [3, 6, 9, 12, 16].forEach(x => P(x, 14, "#559E3C"));
   }),
+  // Sun rays and Moon blocks: the white Sun with its rays in the blue sky, a block of Moon dust below.
+  rays: () => pixelSprite(20, 20, ({ P, R }) => {
+    R(2, 2, 16, 16, "#5C98E6");
+    for (let k = 2; k <= 7; k++) {
+      const c = k < 5 ? "#E8F1FF" : "#A9C8F2";
+      P(9, 9 - k, c); P(10, 9 - k, c); P(9, 10 + k, c); P(10, 10 + k, c);
+      P(9 - k, 9, c); P(9 - k, 10, c); P(10 + k, 9, c); P(10 + k, 10, c);
+      if (k <= 5) { P(9 - k, 9 - k, c); P(10 + k, 9 - k, c); P(9 - k, 10 + k, c); P(10 + k, 10 + k, c); }
+    }
+    R(7, 7, 6, 6, "#CFE2FF"); R(8, 8, 4, 4, "#FFFFFF");
+    for (let y = 13; y < 18; y++) for (let x = 13; x < 18; x++) P(x, y, x === 17 || y === 17 ? "#A9AEB9" : x === 13 || y === 13 ? "#E2E4E9" : GREYS[(x * 7 + y * 3) % 3]);
+  }),
   // To the Moon: standing on the Moon's grey ground, with Earth in the black sky.
   moon: () => pixelSprite(20, 20, ({ P, R, E }) => {
     R(2, 2, 16, 16, "#0B1030");
