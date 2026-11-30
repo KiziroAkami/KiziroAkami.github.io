@@ -25,6 +25,17 @@ html.arriving body::after { content: ""; position: fixed; inset: 0; z-index: 100
 .capsule[aria-current="page"] { box-shadow: 0 0 0 3px var(--gold), 3px 3px 0 var(--shadow); }
 .capsule .label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 4px 8px 4px 10px; min-width: 0;
   background: linear-gradient(rgba(255, 255, 255, 0.22), transparent 45%, rgba(10, 15, 36, 0.12)), var(--c); border-inline: 3px solid var(--outline); }
+/* The label starts inside the capsule's rounded ends, so it is cut along their curve instead of sticking out square:
+   the left end's inner circle (40 px, its centre 20 px into the label), the right end's two (31 px, 9 px in), and the
+   straight middle between them. Each cut fades out over the outline's inner pixel, so no white seam shows, and the
+   layers overlap by a pixel; the top and bottom stay uncut. */
+.capsule .label {
+  --cut: radial-gradient(circle 40px at 20px 40px, #000 40px, #0000 41px) 0 0 / 21px 100% no-repeat,
+    linear-gradient(#000 0 0) 19px 0 / calc(100% - 27px) 100% no-repeat,
+    radial-gradient(circle 31px at 1px 31px, #000 31px, #0000 32px) 100% 0 / 10px 100% no-repeat,
+    radial-gradient(circle 31px at 1px 49px, #000 31px, #0000 32px) 100% 0 / 10px 100% no-repeat;
+  -webkit-mask: var(--cut); mask: var(--cut);
+}
 .capsule .txt { display: grid; gap: 1px; min-width: 0; }
 .capsule .num { font-family: var(--f-display); font-weight: 700; font-size: 1.45rem; line-height: 1; letter-spacing: 0.02em; color: var(--ink); }
 .capsule .name { font-family: var(--f-display); font-weight: 700; font-size: 0.9rem; line-height: 1.1; color: var(--ink); overflow-wrap: anywhere; }
@@ -43,6 +54,13 @@ html.arriving body::after { content: ""; position: fixed; inset: 0; z-index: 100
 .box.small .slots { gap: 10px; }
 .box.small .slot { padding: 6px 28px 6px 8px; }
 .capsule.small { height: 62px; grid-template-columns: 14px minmax(0, 1fr) 16px; border-radius: 31px 24px 24px 31px; }
+/* the same cut for the small capsule: the left end's 28 px circle 14 px in, the right end's 21 px circles 5 px in */
+.capsule.small .label {
+  --cut: radial-gradient(circle 28px at 14px 28px, #000 28px, #0000 29px) 0 0 / 15px 100% no-repeat,
+    linear-gradient(#000 0 0) 13px 0 / calc(100% - 17px) 100% no-repeat,
+    radial-gradient(circle 21px at 1px 21px, #000 21px, #0000 22px) 100% 0 / 6px 100% no-repeat,
+    radial-gradient(circle 21px at 1px 35px, #000 21px, #0000 22px) 100% 0 / 6px 100% no-repeat;
+}
 .capsule.small .num { font-size: 1.05rem; }
 .capsule.small .name { font-size: 0.78rem; }
 .capsule.small .st { font-size: 0.5rem; }
