@@ -49,7 +49,7 @@ const SPACE_UPDATES = [
   { v: "2.3.1", theme: "Natural clouds", status: "planned", zone: "climb",
     text: "Clouds seen from below look like real ones: soft and wispy, grey underneath and bright at their thin edges, with a shining rim when one passes in front of the Sun. While the Sun is low their undersides glow gold, orange and pink, and in rain they turn grey and flat. From above and from space they stay as they are." },
   { v: "2.4.0", theme: "Surviving space", status: "planned", zone: "space",
-    text: "Bio-Androids, Frost Demons, Majins, Glinds and Gero's androids breathe in space. Everyone else holds their breath once they leave the atmosphere or land on the Moon: 15 seconds at first, up to 5 minutes as your Vitality grows, and a space helmet carries 15 minutes more. Fly toward the Sun and it gets hotter, as it really does, until touching it burns anyone up; tough fighters can stand more. Far past Mars, frost slowly creeps in." },
+    text: "Bio-Androids, Frost Demons, Majins, Glinds and Gero's androids breathe in space. Everyone else holds their breath once they leave the atmosphere or land on the Moon: 15 seconds at first, up to 5 minutes as your Vitality grows, and a space helmet carries 15 minutes more. Fly toward the Sun and it gets hotter, as it really does, until touching it burns anyone up; tough fighters can stand more. Far past Mars, frost slowly creeps in, unless you wear a space suit. Helmet and suit go on over your clothes and armour." },
   { v: "2.5.0", theme: "Namek", status: "later", zone: "space",
     text: "The long trip. Steer by hand or set a course with a navigation item, and arrive at Namek." },
   { v: "2.6.0", theme: "Block ships", status: "later", zone: "space",
