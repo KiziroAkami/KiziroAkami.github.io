@@ -325,7 +325,7 @@ button { font: inherit; }
   <section class="climb" aria-labelledby="climbTitle">
     <div class="wrap rise">
       <div class="section-head">
-        <h2 id="climbTitle">Seven updates on the way up</h2>
+        <h2 id="climbTitle">Every update on the way up</h2>
         <p>Each update brings one theme. Its dragon ball's stars show its place in line.</p>
       </div>
       <div class="updates rise" data-zone="climb" id="first"></div>
@@ -387,7 +387,10 @@ const BALL_STARS = {
   4: [[7, 7], [12, 7], [7, 12], [12, 12]],
   5: [[10, 10], [7, 7], [13, 7], [7, 13], [13, 13]],
   6: [[10, 10], [10, 6], [14, 8], [13, 14], [7, 14], [6, 8]],
-  7: [[10, 10], [10, 6], [14, 8], [14, 12], [10, 14], [6, 12], [6, 8]]
+  7: [[10, 10], [10, 6], [14, 8], [14, 12], [10, 14], [6, 12], [6, 8]],
+  8: [[6, 6], [10, 6], [14, 6], [8, 10], [12, 10], [6, 14], [10, 14], [14, 14]],
+  9: [[6, 6], [10, 6], [14, 6], [6, 10], [10, 10], [14, 10], [6, 14], [10, 14], [14, 14]],
+  10: [[8, 5], [12, 5], [6, 8], [10, 8], [14, 8], [8, 11], [12, 11], [6, 14], [10, 14], [14, 14]]
 };
 function dragonBall(n) {
   return pixelSprite(20, 20, ({ P, R }) => {
@@ -398,8 +401,12 @@ function dragonBall(n) {
     const star = "#D7261E";
     if (n === 1) {
       ["..#..", ".###.", "#####", ".###.", ".#.#."].forEach((row, j) => [...row].forEach((ch, i) => { if (ch === "#") P(8 + i, 8 + j, star); }));
-    } else {
+    } else if (BALL_STARS[n]) {
       for (const [x, y] of BALL_STARS[n]) { P(x, y, star); P(x - 1, y, star); P(x + 1, y, star); P(x, y - 1, star); P(x, y + 1, star); }
+    } else {
+      // Past ten, whole stars no longer fit: one-pixel stars in rows, still as many as the update's place in line.
+      const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), step = 9 / (cols - 1);
+      for (let k = 0; k < n; k++) P(Math.round(5 + (k % cols) * step), Math.round(9.5 + (Math.floor(k / cols) - (rows - 1) / 2) * step), star);
     }
     R(4, 4, 2, 1, "#FFFFFF"); P(4, 5, "#FFFFFF");
   });
