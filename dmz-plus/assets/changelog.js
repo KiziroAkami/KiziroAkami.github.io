@@ -2,6 +2,40 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "2.2.3",
+    "theme": "Sun rays and Moon blocks",
+    "date": "2026-11-30",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Moon blocks.",
+            "text": "Moon dust in nine greys, from the darkest seas to the brightest crater rays, Moon basalt, Moon anorthosite and Moon ice, in the Natural Blocks tab."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Sun rays only when you look into it.",
+            "text": "The Sun's rays show only while you look into the Sun, and fade as you look away."
+          },
+          {
+            "lead": "The dragon night darkens our sky.",
+            "text": "When DragonMineZ's dragon darkens the sky, the mod's sky goes dark with it: the stars come out and the Sun and the Moon fade."
+          },
+          {
+            "lead": "The Moon rocks.",
+            "text": "Like the real Moon it does not keep quite the same face toward Earth: over its month its face turns a little from side to side and up and down."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.2.2",
     "theme": "The sky as you walk",
     "date": "2026-11-30",
@@ -20,7 +54,7 @@ const CHANGELOG = [
         ]
       }
     ],
-    "status": "testing"
+    "status": "built"
   },
   {
     "v": "2.2.1",
@@ -37,7 +71,7 @@ const CHANGELOG = [
         ]
       }
     ],
-    "status": "testing"
+    "status": "built"
   },
   {
     "v": "2.2.0",
