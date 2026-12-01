@@ -2,6 +2,65 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "2.3.0",
+    "theme": "To the Moon",
+    "date": "2026-12-01",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Fly to the Moon.",
+            "text": "Fly up from Earth and on to the Moon, about a minute away: near it you are carried along with it, a side turns until it is below you, and you land on the spot you see, in the Moon's own world, where you weigh a sixth as much; fly up past 800 to leave it again (the Moon being smaller, you get closer before you switch)."
+          },
+          {
+            "lead": "Real shadows on the Moon.",
+            "text": "The Moon's ground casts sharp, near-black shadows that grow long at sunrise and sunset, out to the far ground Distant Horizons draws, and the floors of the deepest polar craters stay dark for good."
+          },
+          {
+            "lead": "Earth's air in an eclipse.",
+            "text": "When Earth hides the Sun, seen from the Moon or far out in space, a thin copper ring of sunlight glows round Earth's edge, brightest where the Sun is about to come out."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "The Moon you see is the Moon you land on.",
+            "text": "From Earth and from space the Moon's face is drawn from the same map as its ground: in Minecraft pixels from afar, as before, finer as you come closer, and in full detail up close."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Round planets up close.",
+            "text": "With the sphere setting, Earth and the Moon no longer lose pieces at their edges or jump as you fly over an edge between two sides."
+          },
+          {
+            "lead": "Clouds from space.",
+            "text": "With the sphere setting, the clouds seen from far out stay over the land below them instead of sliding along as you fly."
+          },
+          {
+            "lead": "Flight trail in space.",
+            "text": "DragonMineZ's flight trail no longer shows up ahead of you while flying in space, or streaks off into the distance as you switch between space and a planet."
+          },
+          {
+            "lead": "No twitching in space.",
+            "text": "When the game's updates come a little late, what you see in space no longer jumps back and forth; near the Moon it jumped hundreds of blocks, which also made flying there look slow."
+          },
+          {
+            "lead": "Korin's pillar from afar.",
+            "text": "With Distant Horizons, the pillar under Korin's Tower no longer vanishes in the distance, leaving Korin's and the Lookout floating; it now reaches the ground from any distance."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.2.3",
     "theme": "Sun rays and Moon blocks",
     "date": "2026-11-30",
