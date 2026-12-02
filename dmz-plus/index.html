@@ -84,12 +84,15 @@ span.nav { color: var(--ink-soft); }
 
 /* the capsule box and the capsules themselves are in assets/case.css */
 
+/* eleven capsules: the pockets sit closer together here than in case.css, so the case still fits a 1280 × 800 screen */
+#slots { margin-top: 4px; row-gap: 4px; }
+#slots > .slot { padding-block: 4px; }
 /* the case's green screen shows what is inside */
 /* every capsule's contents sit in one cell, so the screen keeps the height of the longest and nothing below it moves */
 .ro-stack { display: grid; }
 .ro-item { grid-area: 1 / 1; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; visibility: hidden; }
 .ro-item.on { visibility: visible; }
-.readout { border-radius: 18px; padding: 12px 18px;
+.readout { border-radius: 18px; padding: 10px 18px;
   background-color: var(--screen); background-image: linear-gradient(var(--screen-line) 1px, transparent 1px), linear-gradient(90deg, var(--screen-line) 1px, transparent 1px); background-size: 14px 14px;
   border: 2px solid var(--outline); box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6); color: var(--phosphor); }
 .readout img { width: 72px; height: 72px; image-rendering: pixelated; }
@@ -168,7 +171,7 @@ footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--f
 const slots = document.getElementById("slots"), stack = document.getElementById("roStack");
 const screens = new Map();
 const show = f => screens.forEach((node, g) => node.classList.toggle("on", g === f));
-// The case uses the small capsule, as the bar's case does, so all nine and the green screen fit on the first screen.
+// The case uses the small capsule, as the bar's case does, so all eleven and the green screen fit on the first screen.
 FEATURES.forEach(f => {
   const b = CASE.capsule(f, true);
   slots.appendChild(CASE.slot(b));

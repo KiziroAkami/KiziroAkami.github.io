@@ -70,6 +70,22 @@
       R(2, 2, 14, 14, "#2F7A2F");
       for (let y = 3; y < 15; y++) for (let x = 3; x < 15; x++) P(x, y, pick(["#2F7A2F", "#2F7A2F", "#3E9A3A", "#D7261E", "#F3C24A", "#3D5BE8", "#1F5A22"]));
     }),
+    // More worlds: a ringed planet, its ring passing behind it and in front, and a small red planet beside it
+    worlds: pixelSprite(18, 18, ({ D, E, R, P }) => {
+      const band = (x, y) => ((x + 0.5 - 9) / 6.2) ** 2 + ((y + 0.5 - 10) / 1.1) ** 2 > 1;
+      E(9, 10, 7.8, 2.4, "#B98E52", (x, y) => y < 10 && band(x, y));
+      D(9, 9, 5.2, "#E39A55");
+      D(9, 9, 5.2, "#C77B3A", (x, y) => y === 6 || y === 11);
+      R(6, 5, 2, 1, "#F2BE84"); P(5, 6, "#F2BE84");
+      E(9, 10, 7.8, 2.4, "#F4DDA8", (x, y) => y >= 10 && band(x, y));
+      R(14, 1, 3, 3, "#D9583A"); P(14, 1, "#F08A6E");
+    }),
+    // Roles: a staff with an orb floating over it, as the story's Guardians and Angels carry
+    roles: pixelSprite(18, 18, ({ D, R, P }) => {
+      D(9, 4.5, 3.6, "#7FE0F5"); D(9.8, 5.3, 2, "#4FB8D8"); R(7, 2, 2, 1, "#FFFFFF"); P(7, 3, "#FFFFFF");
+      R(5, 9, 8, 1, "#E3B64A"); R(4, 7, 1, 2, "#E3B64A"); R(13, 7, 1, 2, "#E3B64A"); R(6, 10, 6, 1, "#B8892E");
+      R(8, 11, 2, 6, "#B8892E"); R(8, 11, 1, 6, "#E3B64A");
+    }),
     // Universes: the twelve universes, bubbles in a ring, two of each colour
     universes: pixelSprite(18, 18, ({ D, R, P }) => {
       D(9, 9, 8.8, "#0A0F24");
