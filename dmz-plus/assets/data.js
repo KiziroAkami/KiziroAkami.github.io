@@ -53,7 +53,7 @@ const SPACE_UPDATES = [
     text: "Clouds seen from below look like real ones: soft and wispy, grey underneath and bright at their thin edges, with a shining rim when one passes in front of the Sun. While the Sun is low their undersides glow gold, orange and pink, and in rain they turn grey and flat. From above and from space they stay as they are." },
   { v: "2.3.2", theme: "Settings", status: "testing", zone: "space", icon: "settings",
     text: "The mod gets a settings menu of its own. Choose whether planets are cubes or balls, whether the Sun has rays, when the stars show and whether clouds cast shadows. Open it with the Config button in the Mods list, from the title screen or the pause menu, or by typing /dmzplus." },
-  { v: "2.4.0", theme: "Vacuum", status: "planned", zone: "space", icon: "helmet",
+  { v: "2.4.0", theme: "Vacuum", status: "testing", zone: "space", icon: "helmet",
     text: "Bio-Androids, Frost Demons, Majins, Glinds and Gero's androids breathe in space. Everyone else holds their breath once they leave the atmosphere or land on the Moon: 15 seconds at first, up to 5 minutes as your Vitality grows, and a space helmet carries 15 minutes more. Fly toward the Sun and it gets hotter, as it really does, until touching it burns anyone up; tough fighters can stand more. Far past Mars, frost slowly creeps in, unless you wear a space suit. Helmet and suit go on over your clothes and armour." },
   { v: "2.5.0", theme: "Namek", status: "later", zone: "space", icon: "namek",
     text: "The long trip. Steer by hand or set a course with a navigation item, and arrive at Namek." },
