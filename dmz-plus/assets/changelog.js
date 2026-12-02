@@ -3,7 +3,7 @@
 const CHANGELOG = [
   {
     "v": "2.3.0",
-    "theme": "Liftoff",
+    "theme": "To the Moon",
     "date": "2026-12-01",
     "sections": [
       {
@@ -62,7 +62,7 @@ const CHANGELOG = [
   },
   {
     "v": "2.2.3",
-    "theme": "Liftoff",
+    "theme": "Sun rays and Moon blocks",
     "date": "2026-11-30",
     "sections": [
       {
@@ -96,7 +96,7 @@ const CHANGELOG = [
   },
   {
     "v": "2.2.2",
-    "theme": "Liftoff",
+    "theme": "The sky as you walk",
     "date": "2026-11-30",
     "sections": [
       {
@@ -117,7 +117,7 @@ const CHANGELOG = [
   },
   {
     "v": "2.2.1",
-    "theme": "Liftoff",
+    "theme": "Back on Forge 1.20.1",
     "date": "2026-11-30",
     "sections": [
       {
@@ -134,7 +134,7 @@ const CHANGELOG = [
   },
   {
     "v": "2.2.0",
-    "theme": "Liftoff",
+    "theme": "The Moon and the Sun",
     "date": "2026-11-30",
     "sections": [
       {
@@ -183,7 +183,7 @@ const CHANGELOG = [
   },
   {
     "v": "2.1.0",
-    "theme": "Liftoff",
+    "theme": "The sky of space",
     "date": "2026-11-29",
     "sections": [
       {
@@ -217,7 +217,7 @@ const CHANGELOG = [
   },
   {
     "v": "2.0.0",
-    "theme": "Liftoff",
+    "theme": "Earth to space",
     "date": "2026-11-29",
     "sections": [
       {

@@ -291,15 +291,15 @@ button { font: inherit; }
         <div class="screens">
           <div class="screen radar-main">
             <span class="blip now"></span>
-            <span class="blip-tag" style="left: calc(50% + 10px); top: calc(58% - 18px);">2.3.1</span>
+            <span class="blip-tag" style="left: calc(50% + 10px); top: calc(58% - 18px);">2.3.0</span>
             <span class="blip" style="left: 58%; top: 26%; opacity: 0.8;"></span>
-            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">2.4.0</span>
+            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">2.3.1</span>
             <span class="blip" style="left: 20%; top: 16%; opacity: 0.55;"></span>
-            <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">2.5.0</span>
+            <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">2.4.0</span>
           </div>
           <div class="side">
-            <div class="screen"><span class="dim">NOW</span><strong>2.3.1<br>Liftoff</strong><span>BUILDING</span></div>
-            <div class="screen"><span class="dim">NEXT</span><strong>2.4.0<br>Vacuum</strong><span>AIR</span></div>
+            <div class="screen"><span class="dim">NOW</span><strong>2.3.0<br>To the Moon</strong><span>BUILT</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>2.3.1<br>Natural clouds</strong><span>CLOUDS</span></div>
           </div>
         </div>
         <p class="label">UPDATE RADAR</p>
@@ -829,6 +829,7 @@ function placeScenery() {
   lk.style.left = rightX + "px"; lk.style.top = (lookTop - 13 * ln) + "px"; // the deck on the y 864 line
   // In space, beside their updates: the Moon, the Sun, Namek and a block ship.
   const card = v => document.querySelector('.card[data-v="' + v + '"]').getBoundingClientRect();
+  const between = (upper, lower) => ((card(upper).bottom + card(lower).top) / 2) - mr.top;
   const mid = v => { const b = card(v); return (b.top + b.bottom) / 2 - mr.top; };
   const pix = (el, src, x, y, gw, gh, base) => {
     if (!el.src) el.src = src;
@@ -836,8 +837,7 @@ function placeScenery() {
     el.style.width = gw * n + "px"; el.style.height = gh * n + "px";
     el.style.left = x + "px"; el.style.top = (y - gh * n / 2) + "px";
   };
-  // The Moon, nearest Earth, sits just above y 1,500, below the lowest card in space.
-  const moonY = ((card("2.4.0").bottom - mr.top) + top(document.querySelector(".edge"))) / 2, namekY = mid("2.5.0");
+  const moonY = between("2.3.0", "2.2.0"), namekY = mid("2.5.0");
   pix($("moon"), MOON, rightX, moonY, 18, 18, 6);
   pix($("sun"), SUN, rightX, mid("2.4.0"), 18, 18, 7);
   pix($("namek"), NAMEK, rightX, namekY, 36, 36, 4);
