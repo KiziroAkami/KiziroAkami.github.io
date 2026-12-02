@@ -19,7 +19,12 @@ const FEATURES = [
   { no: 6, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
     text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, or earn your key to the Time Chamber and its 48 hours." },
   { no: 7, name: "Dragon Balls", color: "#F08A3C", icon: "dragonball", status: "sealed", locked: true,
-    text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again." }
+    text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again." },
+  { no: 8, name: "Technology", color: "#8CCB5E", icon: "tech", status: "sealed", locked: true,
+    text: "Build the story's machines at a workbench and upgrade them: Hoi-Poi capsules that hold a whole build, gravity chambers that go higher with each tier, healing tanks, battle armor and scouters." },
+  // Universes stays the last capsule: a new feature goes in before it, and Universes takes the next number.
+  { no: 9, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
+    text: "Reach the other universes, gather the Super Dragon Balls, and at your strongest fly between universes on your own." }
 ];
 
 // The space page's updates, lowest first; zone is where on the climb the card sits (climb, dusk or space), and icon

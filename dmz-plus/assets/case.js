@@ -64,6 +64,23 @@
       R(2, 14, 14, 2, "#E0700F"); R(14, 2, 2, 14, "#E0700F");
       for (const [x, y] of [[6, 6], [11, 6], [6, 11], [11, 11]]) { P(x, y, "#D7261E"); P(x - 1, y, "#D7261E"); P(x + 1, y, "#D7261E"); P(x, y - 1, "#D7261E"); P(x, y + 1, "#D7261E"); }
       R(4, 4, 2, 1, "#FFFFFF"); P(4, 5, "#FFFFFF");
+    }),
+    // Technology: a gear
+    tech: pixelSprite(18, 18, ({ D, R }) => {
+      [[8, 1, 2, 3], [8, 14, 2, 3], [1, 8, 3, 2], [14, 8, 3, 2], [3, 3, 2, 2], [13, 3, 2, 2], [3, 13, 2, 2], [13, 13, 2, 2]].forEach(([x, y, w, h]) => R(x, y, w, h, "#8C95A8"));
+      D(9, 9, 5.6, "#A7B0C4"); D(9, 9, 5.6, "#C9D0DE", (x, y) => x + y < 15);
+      D(9, 9, 2.2, "#4A5263");
+    }),
+    // Universes: the twelve universes, bubbles in a ring, two of each colour
+    universes: pixelSprite(18, 18, ({ D, R, P }) => {
+      D(9, 9, 8.8, "#0A0F24");
+      const pairs = [["#7FE0F5", "#E6FBFF"], ["#C86DE8", "#F2D6FF"], ["#4FD08A", "#D8FFE8"], ["#3D5BE8", "#C9D4FF"], ["#F0607A", "#FFD9E0"], ["#F0D35A", "#FFF6C9"]];
+      for (let i = 0; i < 12; i++) {
+        const a = (-105 + 30 * i) * Math.PI / 180;
+        const x = Math.round(8 + 6.4 * Math.cos(a)), y = Math.round(8 + 6.4 * Math.sin(a));
+        const [col, hi] = pairs[Math.floor(i / 2)];
+        R(x, y, 2, 2, col); P(x, y, hi);
+      }
     })
   };
 

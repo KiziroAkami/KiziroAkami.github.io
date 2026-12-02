@@ -168,8 +168,9 @@ footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--f
 const slots = document.getElementById("slots"), stack = document.getElementById("roStack");
 const screens = new Map();
 const show = f => screens.forEach((node, g) => node.classList.toggle("on", g === f));
+// The case uses the small capsule, as the bar's case does, so all nine and the green screen fit on the first screen.
 FEATURES.forEach(f => {
-  const b = CASE.capsule(f, false);
+  const b = CASE.capsule(f, true);
   slots.appendChild(CASE.slot(b));
   const it = document.createElement("div"); it.className = "ro-item";
   it.innerHTML = '<img alt=""><div><p class="title"></p><p class="status"></p><p class="text"></p><p class="hint"></p></div>';
