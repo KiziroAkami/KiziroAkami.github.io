@@ -2,6 +2,52 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "2.3.1",
+    "theme": "Natural clouds",
+    "date": "2026-12-02",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Natural clouds from below.",
+            "text": "Seen from the ground, the clouds are soft with wispy edges instead of round puffs: grey bases and bright thin edges by day, a glowing rim in front of the Sun, undersides lit gold to pink at sunrise and sunset, silver by the Moon at night, and grey in rain; from the cloud tops and from space they look as before."
+          },
+          {
+            "lead": "Fair-weather clouds are separate.",
+            "text": "In fair weather the clouds are separate, a few hundred blocks across with open sky between them, from the ground, from above and from space; only rain gathers them into decks, closing up along large fronts."
+          },
+          {
+            "lead": "Lens flare behind clouds.",
+            "text": "The Sun's lens flare dims when a cloud passes in front of the Sun."
+          },
+          {
+            "lead": "Clouds follow the weather smoothly.",
+            "text": "When rain comes in or clears, the clouds grow and thin out gradually instead of changing in a few jumps."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "The Moon in front of the Sun from space.",
+            "text": "In an eclipse seen from space, the Moon now covers the Sun and its glare instead of seeming to pass behind it."
+          },
+          {
+            "lead": "The outline in a total eclipse.",
+            "text": "When the Moon covers the Sun, a thin white outline of the Sun shows round the Moon, as the Sun looks from afar, instead of its close-up corona and prominences."
+          },
+          {
+            "lead": "No dark film over the sky at dusk.",
+            "text": "At dusk and round a low Sun the sky no longer goes dim under a dark film, which from high up showed as a dark band at the horizon; nor does a column of the Sun's glow hang under a setting Sun."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
     "v": "2.3.0",
     "theme": "To the Moon",
     "date": "2026-12-01",
