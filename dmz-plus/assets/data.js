@@ -63,7 +63,7 @@ const SPACE_UPDATES = [
   { v: "2.5.0", theme: "Namek", status: "later", zone: "space", icon: "namek",
     text: "The long trip. Steer by hand or set a course with a navigation item, and arrive at Namek." },
   { v: "2.6.0", theme: "Shipyard", status: "later", zone: "space", icon: "ship",
-    text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels." },
+    text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels. The Flying Nimbus, the space pod and DragonMineZ's other flying vehicles go where you look, as your own flying does." },
   { v: "2.7.0", theme: "Hazards", status: "later", zone: "space", icon: "blackhole",
     text: "Space gets dangerous: black holes, asteroid belts and meteor showers. Ships wear down when hazards hit them or the Sun's heat gets to them, and if a hull breaks, the air inside is gone." }
 ];
