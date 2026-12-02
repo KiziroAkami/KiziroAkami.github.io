@@ -30,7 +30,7 @@ On the first-person pages, scrolling never waits for an animation: a new scroll,
 
 ## At a release
 
-Once the mod's tag is pushed (the code repo's `CLAUDE.md`, "A release"):
+Once the mod's tag is pushed (the code repo's rules file, "A release"):
 
 1. `git fetch` and pull: other sessions push here too.
 2. Mark the version released: its `status` in `SPACE_UPDATES`, a capsule's `status` in `FEATURES` if the release changes it, and the "NOW" and "NEXT" screens, which `space/index.html` writes out by hand. A released version is `built`, never "out" (the user, 2026-11-29: 2.0.0 was the first): its label is in `STATUS` and its look is `.chip.built` in `space/index.html`; a capsule that is done needs the same in `assets/case.js` and `index.html`'s status line.
