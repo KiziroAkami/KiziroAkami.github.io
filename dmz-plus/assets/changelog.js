@@ -45,7 +45,7 @@ const CHANGELOG = [
         ]
       }
     ],
-    "status": "testing"
+    "status": "built"
   },
   {
     "v": "2.3.0",

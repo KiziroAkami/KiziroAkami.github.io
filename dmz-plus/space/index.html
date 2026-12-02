@@ -291,15 +291,15 @@ button { font: inherit; }
         <div class="screens">
           <div class="screen radar-main">
             <span class="blip now"></span>
-            <span class="blip-tag" style="left: calc(50% + 10px); top: calc(58% - 18px);">2.3.0</span>
+            <span class="blip-tag" style="left: calc(50% + 10px); top: calc(58% - 18px);">2.3.1</span>
             <span class="blip" style="left: 58%; top: 26%; opacity: 0.8;"></span>
-            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">2.3.1</span>
+            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">2.3.2</span>
             <span class="blip" style="left: 20%; top: 16%; opacity: 0.55;"></span>
             <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">2.4.0</span>
           </div>
           <div class="side">
-            <div class="screen"><span class="dim">NOW</span><strong>2.3.0<br>To the Moon</strong><span>BUILT</span></div>
-            <div class="screen"><span class="dim">NEXT</span><strong>2.3.1<br>Natural clouds</strong><span>CLOUDS</span></div>
+            <div class="screen"><span class="dim">NOW</span><strong>2.3.1<br>Natural clouds</strong><span>BUILT</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>2.3.2<br>Settings</strong><span>MENU</span></div>
           </div>
         </div>
         <p class="label">UPDATE RADAR</p>
@@ -463,6 +463,15 @@ const UPDATE_ICONS = {
       for (let y = 11; y < 15; y++) for (let x = 3; x < 18; x++) if (!keep || keep(x, y)) P(x, y, col);
     };
     blob("#FFFFFF"); blob("#D5DDEC", (x, y) => y >= 12); blob("#F6C3A0", (x, y) => y >= 14);
+  }),
+  // Settings: a grey cog.
+  settings: () => pixelSprite(20, 20, ({ R, D }) => {
+    [[8, 1, 4, 3], [8, 16, 4, 3], [1, 8, 3, 4], [16, 8, 3, 4], [3, 3, 3, 3], [14, 3, 3, 3], [3, 14, 3, 3], [14, 14, 3, 3]]
+      .forEach(([x, y, w, h]) => R(x, y, w, h, x + y > 17 ? "#7E879C" : "#9AA3B5"));
+    D(10, 10, 6.5, "#C3CAD7");
+    D(10, 10, 6.5, "#9AA3B5", (x, y) => (x - 10) + (y - 10) > 3);
+    D(10, 10, 6.5, "#E2E6EE", (x, y) => (x - 10) + (y - 10) < -5);
+    D(10, 10, 2.6, "#3A4052");
   }),
   // Surviving space: a space helmet with its blue visor.
   helmet: () => pixelSprite(20, 20, ({ P, R, D, E }) => {
