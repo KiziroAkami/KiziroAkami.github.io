@@ -67,9 +67,9 @@ const SPACE_UPDATES = [
   { v: "2.4.0", theme: "Vacuum", status: "built", zone: "space", icon: "helmet",
     text: "Bio-Androids, Frost Demons, Majins, Glinds and Gero's androids breathe in space. Everyone else holds their breath once they leave the atmosphere or land on the Moon: 15 seconds at first, up to 5 minutes as your Vitality grows, and a space helmet carries 15 minutes more. Fly toward the Sun and it gets hotter, as it really does, until touching it burns anyone up; tough fighters can stand more. Far past Mars, frost slowly creeps in, unless you wear a space suit. Helmet and suit go on over your clothes and armour. Riding a space pod you need neither, and your own air comes back while you ride." },
   { v: "2.5.0", theme: "Namek", status: "next", zone: "space", icon: "namek",
-    text: "The long trip. Steer by hand or set a course with a navigation item, and arrive at Namek." },
+    text: "Namek becomes a planet you can fly to. It sits in a ring of three suns, white, gold and blue-white, so it is always day there under a green sky. Press Launch in a space pod and it climbs into space on its own. A space compass points the way: fly about 33 minutes, watch our Sun shrink to a star and three suns grow ahead, and come down anywhere on Namek. Choose the colour of Namek's clouds in the settings. The pod's teleport to Namek still works until the Shipyard." },
   { v: "2.6.0", theme: "Shipyard", status: "later", zone: "space", icon: "ship",
-    text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels. The Flying Nimbus, the space pod and DragonMineZ's other flying vehicles go where you look, as your own flying does." },
+    text: "Build your own ship and fly it with friends aboard. Walk around the ship while it travels. The Flying Nimbus, the space pod and DragonMineZ's other flying vehicles go where you look, as your own flying does. The space pod flies itself to any planet whose coordinates you know, and you can skip a trip down to a few seconds." },
   { v: "2.7.0", theme: "Hazards", status: "later", zone: "space", icon: "blackhole",
     text: "Space gets dangerous: black holes, asteroid belts and meteor showers. Ships wear down when hazards hit them or the Sun's heat gets to them, and if a hull breaks, the air inside is gone." }
 ];
