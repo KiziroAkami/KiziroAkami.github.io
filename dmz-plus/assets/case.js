@@ -86,6 +86,21 @@
       R(5, 9, 8, 1, "#E3B64A"); R(4, 7, 1, 2, "#E3B64A"); R(13, 7, 1, 2, "#E3B64A"); R(6, 10, 6, 1, "#B8892E");
       R(8, 11, 2, 6, "#B8892E"); R(8, 11, 1, 6, "#E3B64A");
     }),
+    // Techniques: a pane of glass shattered from one point, as when Hit stops time
+    techniques: pixelSprite(18, 18, ({ P }) => {
+      const cx = 9, cy = 8.5, rays = [-150, -95, -40, 5, 55, 100, 150].map(d => d * Math.PI / 180);
+      const cols = ["#7FD3EE", "#3F7FC4", "#A6E6F6", "#7FD9A0", "#2E5FA8", "#C9F0F8", "#5FB0E0"];
+      for (let y = 2; y < 16; y++) for (let x = 2; x < 16; x++) {
+        const w = rays.findIndex(r => Math.atan2(y + 0.5 - cy, x + 0.5 - cx) < r);
+        P(x, y, cols[Math.max(w, 0)]);
+      }
+      rays.forEach(r => {
+        for (let t = 0; t < 12; t += 0.5) {
+          const x = Math.floor(cx + t * Math.cos(r)), y = Math.floor(cy + t * Math.sin(r));
+          if (x >= 2 && x < 16 && y >= 2 && y < 16) P(x, y, "#F2FFF6");
+        }
+      });
+    }),
     // Universes: the twelve universes, bubbles in a ring, two of each colour
     universes: pixelSprite(18, 18, ({ D, R, P }) => {
       D(9, 9, 8.8, "#0A0F24");

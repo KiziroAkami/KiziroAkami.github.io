@@ -26,8 +26,10 @@ const FEATURES = [
     text: "Land on the Solar System's other planets and on new ones made for your world, build bases in space, and destroy planets." },
   { no: 10, name: "Roles", color: "#D6B85A", icon: "roles", status: "sealed", locked: true,
     text: "Become Earth's Guardian, a Kai, a God of Destruction or an Angel, with the duties and powers that come with it." },
+  { no: 11, name: "Techniques", color: "#8C8FE0", icon: "techniques", status: "sealed", locked: true,
+    text: "New techniques from the story: stop time like Hit, vanish with the zanzoken, and more." },
   // Universes stays the last capsule: a new feature goes in before it, and Universes takes the next number.
-  { no: 11, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
+  { no: 12, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
     text: "Reach the other universes, gather the Super Dragon Balls, and at your strongest fly between universes on your own." }
 ];
 
