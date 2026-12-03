@@ -2,6 +2,104 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "2.4.0",
+    "theme": "Vacuum",
+    "date": "2026-12-03",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "No air in space.",
+            "text": "Past y 1,500 and on the Moon your air bubbles drain: 15 seconds for a new character, up to 5 minutes as your Vitality grows; out of air you lose a tenth of your health each second, and the bubbles refill once you are back below y 1,500. Bio-Androids, Frost Demons, Majins, Glinds and androids upgraded by Dr. Gero breathe there, and so does anyone riding a space pod."
+          },
+          {
+            "lead": "Heat near the Sun.",
+            "text": "From Venus's distance the edges of your screen glow and the view shimmers; from Mercury's you take damage each second, more the closer you fly, up to all your health at the Sun's surface. A higher Vitality lets you stand more heat."
+          },
+          {
+            "lead": "Cold in deep space.",
+            "text": "Past Mars's distance frost slowly creeps over your screen, faster the farther out; frozen through, you lose health each second until you head back in."
+          },
+          {
+            "lead": "A space helmet and a space suit.",
+            "text": "Goku's space suit from the anime, each in a slot of its own over your clothes and armour. The helmet holds 15 more minutes of air, shown on the same bubble bar, and refills back below y 1,500 as your air does (riding a space pod refills your own air, not the helmet's); the suit keeps out the cold. The helmet is crafted like an iron helmet with glass in the middle, the suit like a chestplate of white wool with an iron ingot in the middle."
+          },
+          {
+            "lead": "A space setting for servers.",
+            "text": "Which races breathe in space is set by `breathingRaces` in `dmzplus-server.toml`."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Forge 47.2.0 or newer.",
+            "text": "The mod now needs Forge 47.2.0 or newer, for surviving space."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Each spot's own sky in the downloaded mod.",
+            "text": "Away from Kami's Lookout the Sun, the Moon, the stars and the daylight now follow the time of the spot you stand on; in the downloaded mod they had kept the Lookout's time of day since 2.2.1."
+          },
+          {
+            "lead": "No cloud fog in other worlds.",
+            "text": "Leaving the overworld from inside a cloud no longer leaves its thick fog on in the world you arrive in."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "2.3.2",
+    "theme": "Settings",
+    "date": "2026-12-03",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "A settings menu.",
+            "text": "The mod's options (planet shape, stars, Sun rays and cloud shadows) are in a menu of their own, opened with the Config button beside DragonMineZ Plus in the Mods list, on the title screen or in the pause menu, or by typing `/dmzplus`."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Earth's weather from space.",
+            "text": "From far out, Earth's clouds are soft weather systems, swirls and streaks of thin high cloud with clear land and sea between, with the fair-weather clouds a faint grain in them, instead of an even speckle of hard white clouds."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Earth is no longer white from the Moon.",
+            "text": "Seen from the Moon, or from far off to one side, the cube Earth shows its land and sea instead of a white haze over the sides in view."
+          },
+          {
+            "lead": "Earth's night side from space.",
+            "text": "Clouds and haze over Earth's night side are dark like the land under them instead of white."
+          },
+          {
+            "lead": "No clouds past Earth's edges.",
+            "text": "From far out the clouds lie on the land instead of standing out past the cube's edges, or off the ball's rim, as a ragged fringe."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.3.1",
     "theme": "Natural clouds",
     "date": "2026-12-02",
