@@ -493,6 +493,14 @@ const UPDATE_ICONS = {
       P(x, y, col);
     }
   }),
+  // Namek's land: a plateau of blue grass on its tan cliff with a ball tree, standing in the green sea.
+  plateau: () => pixelSprite(20, 20, ({ P, R, D }) => {
+    R(0, 15, 20, 5, "#6FC267"); R(0, 15, 20, 1, "#A5E58B"); R(1, 17, 4, 1, "#8BD877"); R(13, 18, 5, 1, "#8BD877");
+    R(4, 9, 12, 7, "#CF8552"); R(4, 11, 12, 1, "#B9733F"); R(4, 13, 12, 1, "#DB9562"); R(4, 15, 12, 1, "#A9683D");
+    R(3, 8, 14, 2, "#00717A"); R(3, 8, 14, 1, "#2A939B");
+    R(11, 4, 1, 4, "#DCC685"); D(11.5, 2.8, 2.4, "#3498AF"); P(10, 2, "#6FC0D2");
+    R(17, 13, 2, 3, "#CF8552"); R(17, 12, 2, 1, "#00717A");
+  }),
   // Block ships: a round white ship on four legs, with its band of portholes.
   ship: () => pixelSprite(20, 20, ({ P, R, D }) => {
     [[5, 12, -1], [15, 12, 1]].forEach(([x, y, s]) => { for (let k = 0; k < 5; k++) { P(x + s * Math.round(k * 0.6), y + k, "#7E879C"); } });
