@@ -1,6 +1,6 @@
 /* kiziro.com click effects: each mod tile opens its site with that mod's own moment. */
 
-/* DragonMineZ Plus: the dragon balls. */
+/* DragonMine Z Plus: the dragon balls. */
 .fx { position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
 
 /* The dragon balls: dusk falls, the balls arrive one by one, glow, and their light fills the screen. */

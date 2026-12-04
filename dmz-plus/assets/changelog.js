@@ -66,7 +66,7 @@ const CHANGELOG = [
         "items": [
           {
             "lead": "A settings menu.",
-            "text": "The mod's options (planet shape, stars, Sun rays and cloud shadows) are in a menu of their own, opened with the Config button beside DragonMineZ Plus in the Mods list, on the title screen or in the pause menu, or by typing `/dmzplus`."
+            "text": "The mod's options (planet shape, stars, Sun rays and cloud shadows) are in a menu of their own, opened with the Config button beside DragonMine Z Plus in the Mods list, on the title screen or in the pause menu, or by typing `/dmzplus`."
           }
         ]
       },
@@ -189,7 +189,7 @@ const CHANGELOG = [
           },
           {
             "lead": "Flight trail in space.",
-            "text": "DragonMineZ's flight trail no longer shows up ahead of you while flying in space, or streaks off into the distance as you switch between space and a planet."
+            "text": "DragonMine Z's flight trail no longer shows up ahead of you while flying in space, or streaks off into the distance as you switch between space and a planet."
           },
           {
             "lead": "No twitching in space.",
@@ -227,7 +227,7 @@ const CHANGELOG = [
           },
           {
             "lead": "The dragon night darkens our sky.",
-            "text": "When DragonMineZ's dragon darkens the sky, the mod's sky goes dark with it: the stars come out and the Sun and the Moon fade."
+            "text": "When DragonMine Z's dragon darkens the sky, the mod's sky goes dark with it: the stars come out and the Sun and the Moon fade."
           },
           {
             "lead": "The Moon rocks.",
@@ -269,7 +269,7 @@ const CHANGELOG = [
         "items": [
           {
             "lead": "Minecraft 1.20.1 and Forge.",
-            "text": "The mod runs on Minecraft 1.20.1 with Forge, beside DragonMineZ 2.2.1 as you download it, so you can play it; it moves to 1.21.1 when DragonMineZ comes out there. Worlds made on 1.21.1 cannot be opened on 1.20.1."
+            "text": "The mod runs on Minecraft 1.20.1 with Forge, beside DragonMine Z 2.2.1 as you download it, so you can play it; it moves to 1.21.1 when DragonMine Z comes out there. Worlds made on 1.21.1 cannot be opened on 1.20.1."
           }
         ]
       }
@@ -410,7 +410,7 @@ const CHANGELOG = [
         "items": [
           {
             "lead": "Minecraft 1.21.1 and NeoForge.",
-            "text": "DragonMineZ Plus now runs on NeoForge for Minecraft 1.21.1, beside DragonMineZ 2.1.3, and needs Distant Horizons 3.3.3."
+            "text": "DragonMine Z Plus now runs on NeoForge for Minecraft 1.21.1, beside DragonMine Z 2.1.3, and needs Distant Horizons 3.3.3."
           }
         ]
       }

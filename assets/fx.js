@@ -1,7 +1,7 @@
-// kiziro.com click effects: Aevum's tile draws a circle of mana, DragonMineZ Plus's gathers the dragon balls.
+// kiziro.com click effects: Aevum's tile draws a circle of mana, DragonMine Z Plus's gathers the dragon balls.
 
-// DragonMineZ Plus: its tile opens the site with the seven dragon balls.
-// The pixel art comes from the DragonMineZ Plus site itself (dmz-plus/assets/pixel.js, space/index.html),
+// DragonMine Z Plus: its tile opens the site with the seven dragon balls.
+// The pixel art comes from the DragonMine Z Plus site itself (dmz-plus/assets/pixel.js, space/index.html),
 // so the hub draws the same dragon balls.
 
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -54,7 +54,7 @@ function dragonBall(n) {
 }
 
 // The sky darkens, the seven balls gather in a ring, glow, and their light fills the screen white.
-// The DragonMineZ Plus page starts under the same light and lets it fade ("light": no smoke puffs).
+// The DragonMine Z Plus page starts under the same light and lets it fade ("light": no smoke puffs).
 function dragonBallsFx(tile) {
   const cx = innerWidth / 2, cy = innerHeight / 2;
   const fx = document.createElement("div");
@@ -234,7 +234,7 @@ function aevumFx(tile) {
 
   function play(kind, tile, href) {
     const res = (kind === "aevum" ? aevumFx : dragonBallsFx)(tile);
-    // the DragonMineZ Plus page clears its own arrival cover when it finds this (dmz-plus/assets/case.js)
+    // the DragonMine Z Plus page clears its own arrival cover when it finds this (dmz-plus/assets/case.js)
     if (res.arrive && !preview) { try { sessionStorage.setItem("dmzplus-arrive", res.arrive); } catch (e) { /* the page just loads */ } }
     const timer = setTimeout(() => land(kind, href), res.after);
     skip = () => { clearTimeout(timer); land(kind, href); };

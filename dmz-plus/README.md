@@ -1,8 +1,8 @@
-# DragonMineZ Plus website
+# DragonMine Z Plus website
 
 ## TL;DR
 
-The public site for the Minecraft mod DragonMineZ Plus, an addon for DragonMineZ. It is plain HTML, CSS and JavaScript with no build step, made to be served by GitHub Pages, where pushing is the whole deploy, like the Aevum site. The home page is a Capsule Corp capsule case with one capsule per feature. Each feature that has opened gets its own page; the first is space. Everything is written for players: no internal notes, no unreleased changes beyond the roadmap.
+The public site for the Minecraft mod DragonMine Z Plus, an addon for DragonMine Z. It is plain HTML, CSS and JavaScript with no build step, made to be served by GitHub Pages, where pushing is the whole deploy, like the Aevum site. The home page is a Capsule Corp capsule case with one capsule per feature. Each feature that has opened gets its own page; the first is space. Everything is written for players: no internal notes, no unreleased changes beyond the roadmap.
 
 ## Pages
 
