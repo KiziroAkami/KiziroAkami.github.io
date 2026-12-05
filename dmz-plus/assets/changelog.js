@@ -2,6 +2,111 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "2.5.1",
+    "theme": "Landfall",
+    "date": "2026-12-05",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Namek's land.",
+            "text": "Namek's land has the shape it has in the anime: about seven tenths green sea, flat plains of blue grass a few blocks over the water, plateaus with flat tops and straight sides 16 blocks high, some with a second step, shelves along some cliffs, caves under some plateaus that open at a cliff's foot, islands in up to three layers, small low islands dotted over the sea, and a few rock pillars, stout or tall, with grooved sides, buttresses and a low bank at the foot. No mountains, no lava lakes or springs on the surface, and fewer trees. DragonMine Z's blocks, villages, buildings and Dragon Balls stay. In a world you already have, Namek land that was already visited keeps its old shape, with a hard edge where new land begins; Namek's map from space is made again."
+          },
+          {
+            "lead": "Planet maps in a new world.",
+            "text": "The map of the planet you are at is made first, so at Namek you no longer wait for all six sides of Earth's."
+          },
+          {
+            "lead": "The mod's name.",
+            "text": "The mod is spelled DragonMine Z Plus, with a space, in the Mods list and the settings menu, as DragonMine Z is."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Riding in space.",
+            "text": "A space pod, or anything else you ride, no longer flickers after every 256 blocks of a straight flight in space, with the pod's door closing again and \"Press Left Shift to Dismount\" showing, and no longer stops there for good. Crossing y 1,500 the pod's door stays closed too. A Capsule Corp. 576 ridden across y 1,500 no longer plays its door sound."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "2.5.0",
+    "theme": "Namek",
+    "date": "2026-12-05",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Namek in space.",
+            "text": "DragonMine Z's Namek is a planet in space, in a star system of its own with three suns, 8 million light-years from Earth. Fly up past y 1,500 on Namek and you are in space above the spot you left; fly down to it from space and you land on the spot below you. From space it is a green ball with its own land under pale streaks of cloud, and far away its three suns are one point of light that splits into three as you come closer."
+          },
+          {
+            "lead": "Namek's sky.",
+            "text": "On Namek it is always day: a green sky with three suns, white, gold and blue-white, that go round the sky, and the mod's clouds in Namek's colours. DragonMine Z's dark sky while the dragon is summoned stays."
+          },
+          {
+            "lead": "The trip to Namek.",
+            "text": "A space pod held forward takes about 33 minutes from Earth to Namek. Only a space pod keeps speeding up past the edge of a star system, about 50 times Earth's distance from the Sun; flying on your own or in another vehicle you get no faster beyond it. DragonMine Z's pod menu still teleports you as before."
+          },
+          {
+            "lead": "A launch.",
+            "text": "A Launch button in the space pod's menu sends the pod straight up, speeding up like a rocket: from sea level to space in about 30 seconds. Any movement key, jump or sneak stops it. It works on Earth, the Moon and Namek."
+          },
+          {
+            "lead": "A space compass.",
+            "text": "Crafted from a compass and an Eye of Ender. In space its needle points to Earth or to Namek; use it to switch between the two. While you hold it in space the planet's name shows above the hotbar, with \"above\" or \"below\" when the planet lies well off your level. Outside space the needle spins."
+          },
+          {
+            "lead": "Space dust and streaks.",
+            "text": "Flying in space, faint dust streams past you. At a space pod's speed between the stars, streaks join it and the pod is wrapped in a white glow with a blue trail, which other players see too."
+          },
+          {
+            "lead": "A setting for Namek's clouds.",
+            "text": "In the settings menu: the anime's cream clouds (the default), the manga's orange ones, or DragonMine Z's green."
+          },
+          {
+            "lead": "A trip setting for servers.",
+            "text": "`tripTime` in `dmzplus-server.toml` shortens trips between the stars: 1.0 is the 33 minutes, 0.25 the least."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Suns from far away.",
+            "text": "A sun never looks smaller than a bright star, so the Sun stays in view as a point of light until far outside its star system."
+          },
+          {
+            "lead": "Heat near any sun.",
+            "text": "Heat now counts every sun of the star system you are in, so Namek's three suns burn as the Sun does."
+          },
+          {
+            "lead": "The space pod's Travel from space.",
+            "text": "Used in space, the pod's Travel lands you on the ground of the planet you picked, over the same spot as the land below you; from the ground it works as before."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Far colours with Distant Horizons.",
+            "text": "Far terrain built from saved chunks is coloured by its own biomes instead of as plains, so Namek's far water is green, not blue. Far terrain already saved keeps its old colours."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.4.0",
     "theme": "Vacuum",
     "date": "2026-12-03",
