@@ -293,13 +293,13 @@ button { font: inherit; }
             <span class="blip now"></span>
             <span class="blip-tag" style="left: calc(50% + 10px); top: calc(58% - 18px);">2.6.2</span>
             <span class="blip" style="left: 58%; top: 26%; opacity: 0.8;"></span>
-            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">3.0.0</span>
+            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">2.6.3</span>
             <span class="blip" style="left: 20%; top: 16%; opacity: 0.55;"></span>
-            <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">3.1.0</span>
+            <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">3.0.0</span>
           </div>
           <div class="side">
             <div class="screen"><span class="dim">NOW</span><strong>2.6.2<br>New Horizons</strong><span>BUILT</span></div>
-            <div class="screen"><span class="dim">NEXT</span><strong>3.0.0<br>Sense</strong><span>TESTING</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>2.6.3<br>All Clear</strong><span>TESTING</span></div>
           </div>
         </div>
         <p class="label">UPDATE RADAR</p>
@@ -528,6 +528,14 @@ const UPDATE_ICONS = {
     R(0, 14, 20, 6, "#4E9A46"); R(0, 14, 20, 1, "#7BC96B"); R(2, 12, 5, 2, "#4E9A46"); R(2, 12, 5, 1, "#7BC96B"); R(12, 13, 6, 1, "#7BC96B");
     R(6, 16, 8, 1, "#3F6FD6"); R(9, 17, 7, 1, "#3F6FD6"); P(7, 16, "#BFD7FF");
     R(1, 17, 3, 2, "#3C7A37"); R(16, 15, 3, 2, "#3C7A37");
+  }),
+  // Blocks in a ship's way: a block of dirt on a ship's deck beside its helm and seat, marked by a red square.
+  clear: () => pixelSprite(20, 20, ({ P, R }) => {
+    R(1, 13, 18, 2, "#F4F6FA"); R(1, 15, 18, 1, "#C3CAD7"); R(3, 16, 2, 2, "#7E879C"); R(15, 16, 2, 2, "#7E879C");
+    R(4, 8, 1, 5, "#F4F6FA"); R(3, 6, 3, 2, "#1A1D26"); P(4, 6, "#2BB3B0"); P(5, 7, "#BFD7FF");
+    R(6, 11, 3, 2, "#3F6FD6"); R(6, 9, 1, 2, "#3F6FD6");
+    R(11, 9, 4, 4, "#79553A"); P(12, 10, "#5E4029"); P(14, 11, "#5E4029"); P(11, 12, "#9B7653"); P(13, 9, "#9B7653");
+    R(10, 8, 6, 1, "#E0453A"); R(10, 13, 6, 1, "#E0453A"); R(10, 8, 1, 6, "#E0453A"); R(15, 8, 1, 6, "#E0453A");
   }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
