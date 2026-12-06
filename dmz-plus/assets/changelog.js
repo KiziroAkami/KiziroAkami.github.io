@@ -2,6 +2,60 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.0.0",
+    "theme": "Sense",
+    "date": "2026-12-06",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Searching for ki.",
+            "text": "With the Ki Sense skill, tap F4 to search: the world turns grey and every ki that carries to you glows on its owner, through walls and hills, small and dim for a ki weaker than yours, big and bright for a stronger one, and dimmer as its owner loses health and ki. Tap F4 again to stop."
+          },
+          {
+            "lead": "Reach.",
+            "text": "A tap reaches two fifths of your level's range. Hold F4 and it spreads to the whole range in 3 seconds and stays where you let go. The range is 100 blocks at Ki Sense 1 and 550 at 10 for a ki of 1,000. A stronger ki is felt from farther, up to ten times that range, and a weaker one from less far: a cow from a third of it. A ki that jumps by 15% or more is felt twice as far for 4 seconds."
+          },
+          {
+            "lead": "Hiding.",
+            "text": "A power release of 5% or less hides your ki from everyone, as the anti-ki cloak and an android's upgrade do. An invisibility potion does not hide it."
+          },
+          {
+            "lead": "Crowds.",
+            "text": "Ki within 8 blocks of each other show as one glow. Only the five strongest glows show at once, besides the one you follow, a crowd you opened and what focus reaches, and glows that overlap slide apart while your crosshair is on them."
+          },
+          {
+            "lead": "Picking and following.",
+            "text": "B picks the glow on your crosshair. A crowd opens into its four strongest. A person is followed: marked with a diamond that stays after you stop searching, until you pick them again, they hide or they leave your range."
+          },
+          {
+            "lead": "What you sense.",
+            "text": "A new entry in the Ki actions menu switches your search between everything, players and creatures."
+          },
+          {
+            "lead": "Focus.",
+            "text": "From Ki Sense 5, keeping your crosshair on one direction for 3 seconds while you search reaches far past your range that way, from twice your range at level 5 to ten times at level 10."
+          },
+          {
+            "lead": "A server setting for ki sense.",
+            "text": "`kiSense` in `dmzplus-server.toml`, on by default: off, F4 is DragonMine Z's own ki sense again."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "No numbers in ki sense.",
+            "text": "With the mod's ki sense on, F4 no longer opens DragonMine Z's combat mode with its bars, battle power label and damage numbers. A scouter still takes F4 while you wear one."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.6.3",
     "theme": "All Clear",
     "date": "2026-12-06",
