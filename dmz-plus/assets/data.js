@@ -83,15 +83,15 @@ const SPACE_UPDATES = [
 // The ki sense page's updates, lowest first: each card is played out in the same first-person scene at Mount Paozu.
 const KI_UPDATES = [
   { v: "3.0.0", theme: "Sense", title: "Feel for the ki around you",
-    text: "Hold the ki sense key and the world turns grey while your reach spreads out. Every ki strong enough to reach you glows on its owner, even through rock, and a whole village glows as one. No numbers, and anyone at 5% power or less stays hidden." },
+    text: "Hold the ki sense key and the world turns grey while your reach spreads out. Every ki strong enough to reach you glows on its owner, even through rock; a village glows as one. Sense everyone, only players or only creatures, and from level 5 look one way to sense far that way. No numbers, and anyone at 5% power or less stays hidden." },
   { v: "3.1.0", theme: "Bonds", title: "Know your friends by their ki",
-    text: "The more time you spend with someone, the better you know their ki. Friends glow in their own aura colour with their name, and you feel them from up to ten times as far. When you hide, you choose whether they still can." },
+    text: "The more time you spend with someone, the better you know their ki. Friends glow in their own aura colour with their name, and you feel them from up to ten times as far. You can choose to sense only your friends, and when you hide, you choose whether they still can." },
   { v: "3.2.0", theme: "Danger", title: "Feel danger from afar",
     text: "You don't have to search to feel it. When a strong ki shows up or powers up, the edge of your screen pulses from its side: gold for about your strength, orange for stronger, and red, beating like a heart, for far beyond you." },
   { v: "3.3.0", theme: "Scouter", title: "The scouter keeps the numbers",
     text: "Switch it on and it points to the nearest ki stronger than yours, even thousands of blocks away, and reads whoever you look at. Newer models read more, up to a visor that reads everyone in view. The old ones burst when a reading goes past what they can take. None of them can be crafted yet; recipes come later." },
   { v: "3.4.0", theme: "Afar", title: "Friends on other planets",
-    text: "Look up at night. A friend on Namek or the Moon glows where their world is in your sky, so the people you know are never out of reach." }
+    text: "Look up at night. A friend on Namek or the Moon glows where their world is in your sky, so the people you know are never out of reach. At Ki Sense level 10, look toward another planet to feel even strangers there." }
 ];
 
 // The Instant Transmission page: its update and the five cards you transmit through, in order. where is the place each
