@@ -520,6 +520,15 @@ const UPDATE_ICONS = {
     R(4, 10, 2, 2, "#F4F6FA"); R(8, 10, 2, 2, "#3F6FD6"); R(12, 10, 2, 2, "#C4302B"); R(16, 10, 2, 2, "#E8E8EE");
     R(4, 14, 2, 2, "#6E6E78"); R(8, 14, 2, 2, "#9A9AA2"); R(12, 14, 2, 2, "#2E2E36"); R(16, 14, 2, 2, "#BFE4F2");
   }),
+  // Distant Horizons 3.4.0: far land in paler and paler steps out to the horizon, under a low sun.
+  horizon: () => pixelSprite(20, 20, ({ P, R, D }) => {
+    D(14.5, 5.5, 2.6, "#FFE08A"); P(13, 4, "#FFF4C2");
+    R(0, 9, 20, 2, "#B7CDEB"); R(2, 8, 5, 1, "#B7CDEB"); R(3, 7, 2, 1, "#B7CDEB"); R(10, 8, 3, 1, "#B7CDEB");
+    R(0, 11, 20, 3, "#6FA7B5"); R(0, 10, 4, 1, "#6FA7B5"); R(7, 10, 5, 1, "#6FA7B5"); R(15, 9, 5, 2, "#6FA7B5"); R(16, 8, 2, 1, "#6FA7B5");
+    R(0, 14, 20, 6, "#4E9A46"); R(0, 14, 20, 1, "#7BC96B"); R(2, 12, 5, 2, "#4E9A46"); R(2, 12, 5, 1, "#7BC96B"); R(12, 13, 6, 1, "#7BC96B");
+    R(6, 16, 8, 1, "#3F6FD6"); R(9, 17, 7, 1, "#3F6FD6"); P(7, 16, "#BFD7FF");
+    R(1, 17, 3, 2, "#3C7A37"); R(16, 15, 3, 2, "#3C7A37");
+  }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
     const disc = keep => { E(10, 10, 9, 2.2, "#E0700F", keep); E(10, 10, 6.5, 1.4, "#FFB347", keep); };

@@ -2,6 +2,62 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "2.6.2",
+    "theme": "New Horizons",
+    "date": "2026-12-06",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Distant Horizons 3.4.0.",
+            "text": "The mod now runs with Distant Horizons 3.4.0 as well as 3.3.3; before, the game did not start with 3.4.0."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Far terrain on a Mac with Distant Horizons 3.4.0.",
+            "text": "On a Mac, Distant Horizons 3.4.0 stops drawing its far terrain when you join a world, with \"Renderer disabled\" in the chat; with the mod it keeps drawing."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
+    "v": "2.6.1",
+    "theme": "Shipshape",
+    "date": "2026-12-06",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Master structures stay put.",
+            "text": "A ship can no longer be made from DragonMine Z's master structures, such as Kami's Lookout, Frieza's ship or Vegeta's pod, nor land on or right beside one; `shipsInMasterStructures` in `dmzplus-server.toml` allows it."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "No craters in master structures.",
+            "text": "A space pod that comes down on autopilot onto or right beside one of DragonMine Z's master structures lands without a crater."
+          },
+          {
+            "lead": "A creative tab of its own.",
+            "text": "Every item of the mod is in its own DragonMine Z Plus tab, after DragonMine Z's tabs, instead of spread over Minecraft's."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
     "v": "2.6.0",
     "theme": "Shipyard",
     "date": "2026-12-06",
