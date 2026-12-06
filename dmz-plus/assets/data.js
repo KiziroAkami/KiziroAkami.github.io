@@ -85,7 +85,7 @@ const KI_UPDATES = [
   { v: "3.0.0", theme: "Sense", title: "Feel for the ki around you",
     text: "Hold the ki sense key and the world turns grey while your reach spreads out. Every ki strong enough to reach you glows on its owner, even through rock; a village glows as one. Sense everyone, only players or only creatures, and from level 5 look one way to sense far that way. No numbers, and anyone at 5% power or less stays hidden." },
   { v: "3.1.0", theme: "Bonds", title: "Know your friends by their ki",
-    text: "The more time you spend with someone, the better you know their ki. Friends glow in their own aura colour with their name, and you feel them from up to ten times as far. You can choose to sense only your friends, and when you hide, you choose whether they still can." },
+    text: "The more time you spend with someone, the better you know their ki, twice as fast in a party. Friends glow in their own aura colour with their name, and you feel them from up to ten times as far. You can choose to sense only your friends, and when you hide, you choose whether they still can. Mark someone as an enemy and they feel you no farther than a stranger would, and not at all while you hide." },
   { v: "3.2.0", theme: "Danger", title: "Feel danger from afar",
     text: "You don't have to search to feel it. When a strong ki shows up or powers up, the edge of your screen pulses from its side: gold for about your strength, orange for stronger, and red, beating like a heart, for far beyond you." },
   { v: "3.3.0", theme: "Scouter", title: "The scouter keeps the numbers",
