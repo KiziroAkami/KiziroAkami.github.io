@@ -2,6 +2,23 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "2.6.3",
+    "theme": "All Clear",
+    "date": "2026-12-06",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Blocks in a ship's way.",
+            "text": "A ship with blocks inside it that do not go along, such as dirt, crops, leaves or water, no longer lifts off and gets stuck on them: the take-off is stopped, the blocks are named above the hotbar and marked red in the helm's box."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.6.2",
     "theme": "New Horizons",
     "date": "2026-12-06",
