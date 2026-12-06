@@ -84,6 +84,14 @@ button { font: inherit; }
 @keyframes hover { from { margin-bottom: -4px; } to { margin-bottom: 4px; } }
 .card { position: relative; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 22px; box-shadow: 7px 7px 0 var(--shadow), 0 18px 40px rgba(0, 0, 0, 0.35); padding: 16px 20px 20px; display: grid; gap: 6px; }
 .card .stag { justify-self: start; font-family: var(--f-screen); font-size: 0.68rem; background: var(--screen); color: var(--phosphor); border: 2px solid var(--outline); border-radius: 999px; padding: 2px 10px; }
+.card .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* The status chip: the space page's, word for word. */
+.chip { font-family: var(--f-display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--outline); }
+.chip.built { background: var(--phosphor); color: var(--screen); }
+.chip.testing { background: var(--screen); color: var(--phosphor); }
+.chip.next { background: var(--orb); color: var(--ink); }
+.chip.planned { background: #FFFFFF; color: var(--cc-blue); }
+.chip.later { background: var(--casing-2); color: var(--ink-soft); border-color: #8C97B8; }
 .card h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); margin-top: 2px; color: var(--ink); }
 .card p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; }
 /* the scouter card's pickers, model and lettering: each choice replays the scene */
@@ -754,7 +762,8 @@ const LETTERING = [["regular", "Regular"], ["scouter", "Scouter"], ["mixed", "Pl
 const pick = (label, attr, items, cur) => '<div class="models" role="group" aria-label="Scouter ' + label.toLowerCase() + '"><span>' + label + '</span>' +
   items.map(([v, t, tip]) => '<button type="button" data-' + attr + '="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + t + '</button>').join("") + '</div>';
 const pickersHTML = () => pick("Model", "tier", MODELS, SC.tier) + pick("Lettering", "mode", LETTERING, SC.mode);
-const cardHTML = i => '<span class="stag">' + UPD[i].v + ' · ' + UPD[i].theme.toUpperCase() + '</span><h2>' + UPD[i].title + '</h2><p>' + UPD[i].text + '</p>' + (i === 3 ? pickersHTML() : '');
+const STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned", later: "Later" };
+const cardHTML = i => '<div class="top"><span class="stag">' + UPD[i].v + ' · ' + UPD[i].theme.toUpperCase() + '</span>' + (UPD[i].status ? '<span class="chip ' + UPD[i].status + '">' + STATUS[UPD[i].status] + '</span>' : '') + '</div><h2>' + UPD[i].title + '</h2><p>' + UPD[i].text + '</p>' + (i === 3 ? pickersHTML() : '');
 card.addEventListener("click", e => {
   const b = e.target.closest("button[data-tier], button[data-mode]"); if (!b) return;
   if (b.dataset.tier) SC.tier = Number(b.dataset.tier); else SC.mode = b.dataset.mode;

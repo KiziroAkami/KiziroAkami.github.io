@@ -83,16 +83,17 @@ const SPACE_UPDATES = [
 ];
 
 // The ki sense page's updates, lowest first: each card is played out in the same first-person scene at Mount Paozu.
+// status is as in SPACE_UPDATES (built, testing, next, planned or later), shown as a chip on the card.
 const KI_UPDATES = [
-  { v: "3.0.0", theme: "Sense", title: "Feel for the ki around you",
+  { v: "3.0.0", theme: "Sense", status: "built", title: "Feel for the ki around you",
     text: "Hold the ki sense key and the world turns grey while your reach spreads out. Every ki strong enough to reach you glows on its owner, even through rock; a village glows as one. Sense everyone, only players or only creatures, and from level 5 look one way to sense far that way. No numbers, and anyone at 5% power or less stays hidden." },
-  { v: "3.1.0", theme: "Bonds", title: "Know your friends by their ki",
+  { v: "3.1.0", theme: "Bonds", status: "next", title: "Know your friends by their ki",
     text: "The more time you spend with someone, the better you know their ki, twice as fast in a party. Friends glow in their own aura colour with their name, and you feel them from up to ten times as far. You can choose to sense only your friends, and when you hide, you choose whether they still can. Mark someone as an enemy and they feel you no farther than a stranger would, and not at all while you hide." },
-  { v: "3.2.0", theme: "Danger", title: "Feel danger from afar",
+  { v: "3.2.0", theme: "Danger", status: "planned", title: "Feel danger from afar",
     text: "You don't have to search to feel it. When a strong ki shows up or powers up, the edge of your screen pulses from its side: gold for about your strength, orange for stronger, and red, beating like a heart, for far beyond you. When that ki is stronger than yours, everything but people goes dark for a moment, a streak of light crosses your screen, the screen shakes and debris rises off the ground around you: orange when it arrives, red and longer when it powers up." },
-  { v: "3.3.0", theme: "Scouter", title: "The scouter keeps the numbers",
+  { v: "3.3.0", theme: "Scouter", status: "planned", title: "The scouter keeps the numbers",
     text: "Switch it on and it points to the nearest ki stronger than yours, even thousands of blocks away, and reads whoever you look at. Newer models read more, up to a visor that reads everyone in view. The old ones burst when a reading goes past what they can take. None of them can be crafted yet; recipes come later." },
-  { v: "3.4.0", theme: "Afar", title: "Friends on other planets",
+  { v: "3.4.0", theme: "Afar", status: "planned", title: "Friends on other planets",
     text: "Look up at night. A friend on Namek or the Moon glows where their world is in your sky, so the people you know are never out of reach. At Ki Sense level 10, look toward another planet to feel even strangers there." }
 ];
 
