@@ -2,6 +2,200 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "2.6.0",
+    "theme": "Shipyard",
+    "date": "2026-12-06",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Autopilot.",
+            "text": "In the space pod's menu, Travel to Earth, the Moon or Namek flies you there: from the ground the pod launches, in space it flies on as if held forward, round any planet in the way, and over the planet it drops straight down onto the land at full speed. Any movement key, jump or sneak takes the pod back. The pod glows white with a blue trail all the way, for everyone who sees it. The Moon is in the menu now; the menu's other places teleport you as before."
+          },
+          {
+            "lead": "The skip.",
+            "text": "On autopilot, a Skip button in the pod's menu counts down ten seconds, then takes you through a tunnel of blue light to 1,000 blocks above the planet. Any movement key, jump or sneak in the countdown stops it and the autopilot; nothing stops the tunnel."
+          },
+          {
+            "lead": "Landing pads.",
+            "text": "A Landing Pad, made from a slime block in the middle of 8 red terracotta, lays a round red mat 5 blocks across with a pale violet rim, flat as a carpet, in one go. Each pad you lay is a row in your space pod's menu under its planet, \"Earth: Kame House\", only for you: name it in the box that opens, rename it by right-clicking it with an empty hand, and shift-right-click anyone's pad to add it to your menu or take it off. Travel on a pad's row and the autopilot comes down on its middle, bounces twice with a puff of dust, and leaves no crater; Travel on the planet's own row lands on the pad you laid or added there last. Breaking any part takes up the whole pad and gives the item back."
+          },
+          {
+            "lead": "Craters.",
+            "text": "A space pod that comes down on autopilot hits the ground hard and leaves a crater 17 blocks across and 5 deep, lined with rocky dirt. Chests and other blocks that hold items stay. No crater on water or lava, or on land that is protected."
+          },
+          {
+            "lead": "Standing on a Nimbus.",
+            "text": "Stand on Nimbus, in DragonMine Z's Actions menu (X), puts you on your feet on a Flying Nimbus or Black Nimbus in a fighting stance instead of sitting: feet apart, one fist forward. Choose it again to sit. Other players see you stand."
+          },
+          {
+            "lead": "Your own Nimbus.",
+            "text": "The first player to ride a Nimbus owns it; others can still ride it, and shift-right-clicking your own Nimbus gives it up. Broken by a hit, its item can only be picked up by you and the Nimbus can still be called; if that item despawns, Master Korin gives you a new one."
+          },
+          {
+            "lead": "Calling your Nimbus.",
+            "text": "Call Nimbus, in the Actions menu, brings your Nimbus, even with someone on it, who rides along: it rises over the land, flies to you and comes down in front of you. From far away it comes out of the sky ahead of you; from another world it first sets anyone aboard down there."
+          },
+          {
+            "lead": "Sending your Nimbus away.",
+            "text": "Send Nimbus away, in the Actions menu, sets anyone aboard down, then your Nimbus flies off into the sky until you call it."
+          },
+          {
+            "lead": "Putting down a pod or a Nimbus anywhere.",
+            "text": "Use a space pod, Flying Nimbus or Black Nimbus with no block in reach and it appears in the air in front of you, in space too."
+          },
+          {
+            "lead": "Settings for skips and craters.",
+            "text": "`skipTrips` and `podCraters` in `dmzplus-server.toml` turn the skip and the craters off."
+          },
+          {
+            "lead": "A ship helm.",
+            "text": "Place it and everything linked to it is its ship: each block that touches the helm or another block of the ship, corners included. Natural ground such as dirt, stone, sand, water, leaves and plants is never taken. A box shows round the ship for ten seconds after you place the helm and whenever you look at it: green when the ship fits the size limit, red when it is too big."
+          },
+          {
+            "lead": "A ship size setting for servers.",
+            "text": "`shipLength`, `shipHeight` and `shipWidth` in `dmzplus-server.toml`: 118, 44 and 117 blocks by default, the size of DragonMine Z's Frieza's ship."
+          },
+          {
+            "lead": "A door width setting for servers.",
+            "text": "`shipDoorWidth` in `dmzplus-server.toml`: the widest gap a ship door fills, 5 blocks by default, from 1 to 8."
+          },
+          {
+            "lead": "A door stairs setting for servers.",
+            "text": "`shipRampDrop` in `dmzplus-server.toml`: how many blocks below a ship door its stairs look for ground, 8 by default, from 1 to 16."
+          },
+          {
+            "lead": "A ship seat.",
+            "text": "A white seat with blue cushions and a headrest. Use it to sit down; sneak to get up."
+          },
+          {
+            "lead": "A ship door.",
+            "text": "The Capsule Corp door, 3 blocks tall with an arched top. Placed in a gap in a wall up to 5 blocks wide it fills the gap from one side to the other; in a wider gap or in the open it is 2 blocks wide. Use it and it folds down outward into a ramp 3 blocks long, or lies flat where the ground is level with it; use it again and it folds back up. It needs the 3 blocks in front of it free. Where the ramp would end in the air, as on a ship that stands on legs, the door folds down further and stairs slide out of it down to the ground, one block down for each block out, so you can walk up into the ship. The stairs reach ground up to 8 blocks below the door; with none that near the door opens into its ramp. It plays a 2-second door sound as it opens and as it shuts."
+          },
+          {
+            "lead": "An ID block.",
+            "text": "A panel when placed on a wall, a small pedestal when placed on the ground. Whoever places it uses it to list up to 16 players by name."
+          },
+          {
+            "lead": "Recipes.",
+            "text": "The seat, the door, the ID block and the helm are crafted from iron ingots, quartz and redstone, the helm with a compass; all four are in the Functional Blocks tab."
+          },
+          {
+            "lead": "Taking off.",
+            "text": "Use the helm for its menu. Take off lifts the ship off the ground for you to fly; Launch then climbs straight up, as the space pod's does. The ship needs a ship seat right in front of the helm's panel: that is the pilot's seat. Everyone inside the ship's box is put in the nearest free seat, its doors shut and its blocks are packed up; whoever finds no seat stays behind. Animals, villagers, item frames and whatever else is inside go with the ship. With an ID block aboard, only the players it lists can take off or sit in the pilot's seat. While a ship is packed up or set down, a few seconds for the largest, its blocks cannot be broken and none can be placed in its way."
+          },
+          {
+            "lead": "Flying a ship.",
+            "text": "In the sky a ship is flown from the pilot's seat as DragonMine Z's Capsule Corp. 576 is, where you look and at its speed: about 14 blocks a second, about 22 sprinting. It turns toward where you look while you fly forward, a large ship more slowly. It stops at whatever it meets and breaks nothing. DragonMine Z's space pod menu key (H) opens the menu from the pilot's seat."
+          },
+          {
+            "lead": "Landing a ship.",
+            "text": "Fly a ship onto the ground and let it rest, or pick Land in the menu and it comes down by itself; jump takes it back. Where it settles it becomes blocks again, turned to the nearest quarter turn, with everyone in their seats. Only grass, flowers and snow give way under it. It does not land on water or lava, nor on land you may not build on: a line above the hotbar says so. With nobody in the pilot's seat for ten seconds it comes down by itself; with nobody aboard at all, over land it may not land on, it waits in the sky until one of its crew is back."
+          },
+          {
+            "lead": "A ship in space.",
+            "text": "Flown up into space, a ship is its blocks again and you walk its deck: aboard you breathe and stand as on Earth. Whoever sits in the seat at a helm flies it: hold forward and it flies along its nose, up or down as you look, and turns toward where you look. The ship's blocks stand still and space moves round it. It flies as fast as the space pod, and let go it stops and stays where it is. Only who is aboard goes along: whoever floats beside it stays behind when it flies off, and others come to it only while it stands still. Flown back down into a planet's sky it is one vehicle again, everyone aboard in a seat."
+          },
+          {
+            "lead": "The space compass's menu.",
+            "text": "Using the space compass opens a menu like the space pod's, with Set where the pod's has Travel: pick a row and press Set, and the compass points there. It lists Earth, Namek and the Moon, and under them every ship you have been aboard, the last one first. Earth can always be picked; Namek and the Moon once you have been there, and until then they are greyed out. In a world played before this update, the planets you come to from now on count. A ship's row reads \"Earth: Kame Cruiser\": where the ship is, then your name for it, or \"Ship at\" and where it stands if you have not named it. With a ship's row picked, Name opens the box a landing pad is named in, and Forget takes the ship off your list, which holds 16 ships."
+          },
+          {
+            "lead": "Finding your ship.",
+            "text": "Set to one of your ships, the space compass's needle points to where the ship is in space, also when it stands on a planet; in the world the ship is in, it points straight to it; in any other world it spins."
+          },
+          {
+            "lead": "A ship seen from outside.",
+            "text": "Players flying in space see a ship that is within 320 blocks of them: where it is, as it turns and flies, with what was built on it since it took off. The players aboard it and the players outside see each other within 128 blocks. A ship in space is lit as by day whatever the time on Earth, and so is everything within 160 blocks of it, fading out by 320. Flying in space slows down near the ship you last flew in, as it does near a planet, so you can fly up to it."
+          },
+          {
+            "lead": "Things left in space.",
+            "text": "An item dropped in space floats and stays where you dropped it, and a Flying Nimbus or space pod you get off stays where you left it: each keeps its place over the planet and is there when someone comes back, however far you flew meanwhile. An item thrown off a ship's deck floats beside the ship and is left behind when it flies on, and what lies loose on the deck when a ship flies down stays in space where the ship left it."
+          },
+          {
+            "lead": "Autopilot from the helm.",
+            "text": "Pick Earth, the Moon or Namek in the helm's menu and press Travel: from the ground the ship takes off and climbs to space, in space it turns its nose onto its course and flies there, going round a planet in the way, and over the place it comes down and lands by itself as with Land. The trip is the ship's: everyone aboard can leave their seats and walk about while it flies. Holding forward or back in the pilot's seat takes the ship back. With nobody aboard a ship in space stops. The menu's other places are greyed out at a helm: a ship you build does not teleport."
+          },
+          {
+            "lead": "A ship onto a landing pad.",
+            "text": "Your landing pads are rows in the helm's menu too, each under its planet. Travel on a pad's row and the ship flies to that planet on autopilot and comes down onto the pad's middle."
+          },
+          {
+            "lead": "The skip from the helm.",
+            "text": "On a ship's autopilot, Skip in the helm's menu counts down ten seconds, then takes everyone aboard through the tunnel of blue light to 1,000 blocks above where the ship comes down. In space the menu opens from the pilot's seat with DragonMine Z's pod menu key, or by using the helm."
+          },
+          {
+            "lead": "A ship's glow.",
+            "text": "A ship you built is drawn in the space pod's white and blue glow while it climbs in its launch and while it comes down on autopilot, with the blue trail behind it. In space a ship glows whenever it moves, flown by hand or on autopilot: for everyone who sees it from outside and, fainter, for everyone aboard. In a planet's sky the glow is not drawn in first person aboard."
+          },
+          {
+            "lead": "The seatbelt sign.",
+            "text": "Aboard a ship a small sign at the top of the screen is lit while you have to sit: from take-off until the ship is in space, and from when it sinks toward a planet from about 400 blocks above the height where space ends until it has landed. On autopilot it is lit on the way down only above the place the trip ends, not while the ship goes round a planet. It chimes and says \"Seatbelt sign on\" or \"Seatbelt sign off\" when it changes. While it is lit, pressing the sneak key once or holding it does not get you up from your seat; pressing it twice within a second does."
+          },
+          {
+            "lead": "Seats on the way down.",
+            "text": "When a ship leaves space for a planet, everyone aboard who stands is put in the nearest free seat. With nobody at the helm, the pilot's seat goes to the ship's last pilot, or to whoever stands nearest it and may steer. Whoever gets no seat is told so and stays in space."
+          },
+          {
+            "lead": "Doors shut by themselves.",
+            "text": "A ship's open doors shut when it takes off, when it starts to fly in space and when it leaves space for a planet."
+          },
+          {
+            "lead": "The helm's menu in the sky.",
+            "text": "The pilot of a ship in the sky opens the helm's menu by using the helm in front of their seat, as on the ground, or with DragonMine Z's space pod menu key."
+          },
+          {
+            "lead": "A ship's front.",
+            "text": "A helm's menu has two tabs to its left, Flight and Ship. Flight is the menu as it was. On Ship you pick which side of the ship is its front: ahead of the pilot's seat, to the pilot's right, behind the pilot, to the pilot's left or above the pilot, and press Set. The ship flies with that side first: in a planet's sky it turns that side to where the pilot looks, in space its engines push that way and that side turns toward the pilot's look, and on autopilot that side points along the course. The seats, the helm and the rest of the ship stay as built, so the pilot looks toward the front to fly straight on, and can turn their head that far in their seat. A helm that was never set, and every ship built before, leads with the side ahead of the pilot's seat as before. The tabs are there at a helm on the ground and in space; in a planet's sky there are none, so land to change the front. In space only a player who may steer the ship can set its front; on land a server protects, only a player who may break blocks there."
+          },
+          {
+            "lead": "The top as a ship's front.",
+            "text": "With Above the pilot picked, the ship stands upright in a planet's sky, as it climbs and as it comes down, and turns as a ship whose front is ahead of the pilot's seat. In space it flies where the pilot looks and its top swings round to point that way: the pilot looks straight up to fly straight on and can look all the way round, and holding back the ship backs straight down. Within 8,000 blocks of a planet the top does not swing, because the planet turns the ship's floor toward it. On autopilot the top points along the course out there, and the ship turns over on the way in and comes down on its base."
+          },
+          {
+            "lead": "The front on a ship's box.",
+            "text": "The box round a ship, shown when you place or look at its helm, has the ship's front side filled in."
+          },
+          {
+            "lead": "Building aboard in space.",
+            "text": "In space a ship is built on only inside the size it took off with."
+          },
+          {
+            "lead": "Ships and protected land.",
+            "text": "A ship does not take off from land where its pilot may not break blocks: the box round it turns red."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Flying vehicles go where you look.",
+            "text": "In flight the Flying Nimbus, the Black Nimbus, the space pod, the Capsule Corp. 576 and Frieza's capsule fly along where you look, up and down too: back goes the other way, left and right slide sideways and level, the dash goes where you look, and jump and sneak still climb and sink. Each keeps its own speed and pick-up; on the ground Frieza's capsule and the car drive as before."
+          },
+          {
+            "lead": "Your own flight in space.",
+            "text": "Flying on your own in space, you go as fast as your fly level allows: at level 10 as fast as before, at level 5 half as fast, at level 1 a tenth, and a faster fly speed adds nothing there. Riding a vehicle keeps the speed it had."
+          },
+          {
+            "lead": "The space pod points where it goes.",
+            "text": "In space a flying space pod turns the way it moves, not the way you look, and tips its nose up or down as it climbs or falls, and you lean with it. On a launch and coming down onto a planet it stays level. Its glow lies along the way it moves, the pod at its front, and goes the moment the pod hits the ground."
+          },
+          {
+            "lead": "No smoke from the space pod.",
+            "text": "A flying space pod leaves no trail of smoke behind it."
+          },
+          {
+            "lead": "A faster launch.",
+            "text": "The space pod's launch takes about 10 seconds from sea level to space instead of 30, in a white glow with a blue trail instead of flames and smoke."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.5.1",
     "theme": "Landfall",
     "date": "2026-12-05",
