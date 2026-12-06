@@ -21,6 +21,14 @@ const CHANGELOG = [
           {
             "lead": "Far terrain on a Mac with Distant Horizons 3.4.0.",
             "text": "On a Mac, Distant Horizons 3.4.0 stops drawing its far terrain when you join a world, with \"Renderer disabled\" in the chat; with the mod it keeps drawing."
+          },
+          {
+            "lead": "The seatbelt sign when you fly by yourself.",
+            "text": "After a ship had brought you down to a planet and landed, the seatbelt sign came on when you flew up into space on your own. It stays off now."
+          },
+          {
+            "lead": "The Moon's edges up close.",
+            "text": "Near the Moon as a cube, a strip of space showed between two of its sides. They meet now."
           }
         ]
       }
