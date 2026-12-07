@@ -16,9 +16,10 @@
 @font-face { font-family: "DBS Scouter"; src: url("../assets/fonts/dbs-scouter.woff") format("woff"); font-display: block; }
 /* Layout: the page is what the player sees, in first person, standing at Mount Paozu: a Minecraft view filling the
    window, the site's bar over it, one card in the lower left. Each scroll is the next update of ki sense, played out
-   in the same place: searching, friends, danger, the aura, the scouter, other worlds.
+   in the same place: searching, friends, danger, the aura, fighters, the scouter, other worlds.
    Look: the Instant Transmission page's bar, card and dots, over the site's pixel art; glows as in the ki sense design,
-   DragonMine Z's spiky sense auras from the aura card (3.2.1) on, with white streaks at the edges while searching. */
+   DragonMine Z's spiky sense auras from the aura card (3.2.1) on, with white streaks at the edges while searching; from the
+   fighters card (3.2.2) the dinosaur is a green outline and a strong ki pours dark smoke in its warning colour. */
 :root {
   color-scheme: dark;
   --outline: #0A0F24;
@@ -340,6 +341,7 @@ function fit() {
 
 // ---------- what the view is doing: every value the cards animate ----------
 const BASE = { ox: 0, grey: 0, reveal: 0, ringA: 0, friends: 0, sora: 0, danger: 0, night: 0, namek: 0, aura: 0, big: 0, streakT0: -9,
+  outline: 0, haze: 0, warnT0: -9,
   scouter: 0, scMode: "none", scDist: 2400, scRead: 0, burstT: -9, lockT0: -9, approach: 0, visitor: 0, landed: 0, pulseT0: -9, pulseSide: "right", shakeT0: -9 };
 const S = Object.assign({}, BASE);
 const dust = [];
@@ -406,9 +408,21 @@ const CARDS = [
     await w(T("aura", 1, 900));
     await w(T("big", 1, 1400, easeOut));
   },
+  // 3.2.2: you search, and the dinosaur, an animal, loses its aura for a green outline seen through the trees; a red pulse
+  // from the right; you turn, and dark red smoke pours from the strong ki's aura, pulsing since it just warned you.
+  async my => { const w = runner(my);
+    reset({ reveal: 1, friends: 1, sora: 1, danger: 1, aura: 1, big: 1 }); mode("FEELING");
+    await w(sleep(500));
+    mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
+    await w(sleep(500));
+    await w(T("outline", 1, 900));
+    await w(sleep(500));
+    pulse("right"); S.warnT0 = now(); await w(sleep(900));
+    S.haze = 1; await w(T("ox", OX2, 1400));
+  },
   // 3.3.0: the scouter on; it points to the strong ki, counts down as he comes, reads him, and bursts.
   async my => { const w = runner(my);
-    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, scMode: "find" }); mode("FEELING");
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, scMode: "find" }); mode("FEELING");
     await w(sleep(400));
     mode("SCOUTER ON"); await w(T("scouter", 1, 550, easeOut));
     await w(sleep(700));
@@ -421,7 +435,7 @@ const CARDS = [
   },
   // 3.4.0: night falls; you search, and a friend on Namek glows where Namek is in the sky.
   async my => { const w = runner(my);
-    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1 }); mode("FEELING");
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1 }); mode("FEELING");
     await w(sleep(400));
     await w(T("night", 1, 1700));
     mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
@@ -503,6 +517,62 @@ function burst(x, y, r, col, a, t, seed) {
   }
   f.restore();
 }
+// The ominous haze round a ki at least about as strong as yours (3.2.2): dark smoky streaks in its warning colour pour
+// out and swirl round its aura, in three layers a third of a round apart; it pulses while it is the one that just warned you.
+function haze(x, y, r, col, a, t, seed, warned) {
+  const c = hex(col), dark = c.map(v => Math.round(v * 0.3));
+  const beat = warned && !still ? 1.35 + 0.35 * Math.sin(t * Math.PI * 2 * 1.2) : 1;
+  f.save();
+  for (let layer = 0; layer < 3; layer++) {
+    const round = still ? 0.5 : (t / 2.4 + layer / 3) % 1;
+    const size = r * (0.85 + 0.45 * round), fade = Math.min(1, Math.sin(Math.PI * round) * a * beat);
+    const turn = seed + layer * 2.1 + (still ? 0 : t * 0.15 * (layer % 2 ? -1 : 1));
+    for (const [cc, al, op] of [[dark, 0.55, "source-over"], [c, 0.22, "lighter"]]) {
+      f.globalCompositeOperation = op;
+      const gr = f.createRadialGradient(x, y, 0, x, y, size);
+      gr.addColorStop(0.3, rgba(cc, 0)); gr.addColorStop(0.55, rgba(cc, al * fade)); gr.addColorStop(1, rgba(cc, 0));
+      f.fillStyle = gr; f.beginPath();
+      for (let i = 0, n = 24; i < n; i++) {
+        const ang = turn + i / n * Math.PI * 2 + 0.4 * Math.sin(i * 2.7 + seed), reach = 0.65 + 0.35 * Math.abs(Math.sin(i * 1.93 + seed + layer));
+        const left = [], right = [];
+        for (let k = 0; k <= 6; k++) {
+          const rho = size * (0.3 + (reach - 0.3) * k / 6), th = ang + 0.7 * rho / size, wd = size * 0.05 * (1 - k / 6) + size * 0.006;
+          const px = x + Math.cos(th) * rho, py = y + Math.sin(th) * rho, nx = -Math.sin(th) * wd, ny = Math.cos(th) * wd;
+          left.push([px + nx, py + ny]); right.push([px - nx, py - ny]);
+        }
+        f.moveTo(left[0][0], left[0][1]);
+        for (const p of left) f.lineTo(p[0], p[1]);
+        for (let k = right.length - 1; k >= 0; k--) f.lineTo(right[k][0], right[k][1]);
+        f.closePath();
+      }
+      f.fill();
+    }
+  }
+  f.restore();
+}
+// The dinosaur's outline (3.2.2): Minecraft's glowing outline, a ring of pixels round its shape in an animal's green,
+// drawn over everything, so it shows through the trees.
+let dinoEdge = null;
+function edgeOf(im, col) {
+  const w = im.naturalWidth + 2, h = im.naturalHeight + 2, c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d"); x.drawImage(im, 1, 1);
+  const d = x.getImageData(0, 0, w, h).data, o = x.createImageData(w, h), [cr, cg, cb] = hex(col);
+  const solid = (i, j) => i >= 0 && j >= 0 && i < w && j < h && d[(j * w + i) * 4 + 3] > 0;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    if (solid(i, j) || !(solid(i + 1, j) || solid(i - 1, j) || solid(i, j + 1) || solid(i, j - 1))) continue;
+    const k = (j * w + i) * 4; o.data[k] = cr; o.data[k + 1] = cg; o.data[k + 2] = cb; o.data[k + 3] = 255;
+  }
+  x.clearRect(0, 0, w, h); x.putImageData(o, 0, 0); return c;
+}
+function drawOutlines() {
+  if (S.outline <= 0) return;
+  const gl = GLOWS.find(q => q.id === "dino"); if (!gl) return;
+  const a = glowAlpha(gl) * S.outline; if (a <= 0.002) return;
+  if (!dinoEdge) { if (!SPR.dino.complete || !SPR.dino.naturalWidth) return; dinoEdge = edgeOf(SPR.dino, "#5BE36B"); }
+  const X = kx(), Y = ky(), left = Math.round(103 - SPR.dino.naturalWidth / 2) - 1, top = Math.round(hy + 7 - SPR.dino.naturalHeight) - 1;
+  f.save(); f.imageSmoothingEnabled = false; f.globalAlpha = a;
+  f.drawImage(dinoEdge, (left - S.ox) * X, top * Y, dinoEdge.width * X, dinoEdge.height * Y); f.restore();
+}
 // The white streaks at the screen's edges while searching (3.2.1): they rush in when a search starts, then stay faint.
 let streakPool = [], streakAt = -1;
 function drawStreaks(t) {
@@ -548,7 +618,10 @@ function drawGlows(t) {
     if (gl.kind === "friend") col = mixRGB("#FFFFFF", gl.col, S.friends);
     else if (gl.col) col = gl.col;
     if (gl.kind === "danger") { wild = 0.08; r *= (1 + (still ? 0 : 0.12 * Math.sin(t * 4.2))) * (1 + 1.3 * S.big); }
-    glow(x, y, r, col, gl.a * a, gl.seed, t, gl.sx || 1, wild);
+    // From 3.2.2 an animal has an outline, not an aura, and a strong ki pours smoke in its warning colour.
+    const ga = gl.kind === "mob" ? gl.a * a * (1 - S.outline) : gl.a * a;
+    if (gl.kind === "danger" && S.haze > 0) haze(x, y, r * 1.7 * 1.6, "#FF3550", ga * S.haze, t, gl.seed, now() - S.warnT0 < 10);
+    glow(x, y, r, col, ga, gl.seed, t, gl.sx || 1, wild);
     if (gl.name) label(x, y - r * 1.55 - 3 * dpr, gl.name, gl.col, a * (gl.kind === "friend" ? S.friends : 1));
   }
 }
@@ -808,7 +881,7 @@ function frame(ms) {
   const t = ms / 1000, dt = Math.min(0.05, (ms - last) / 1000); last = ms;
   compose(t, dt);
   f.clearRect(0, 0, W, H);
-  drawRing(); drawGlows(t); drawStreaks(t); drawScouter(t);
+  drawRing(); drawGlows(t); drawOutlines(); drawStreaks(t); drawScouter(t);
   shake(t, drawPulse(t));
   requestAnimationFrame(frame);
 }
