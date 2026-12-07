@@ -298,8 +298,8 @@ button { font: inherit; }
             <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">3.2.0</span>
           </div>
           <div class="side">
-            <div class="screen"><span class="dim">NOW</span><strong>3.0.0<br>Sense</strong><span>BUILT</span></div>
-            <div class="screen"><span class="dim">NEXT</span><strong>3.1.0<br>Bonds</strong><span>TESTING</span></div>
+            <div class="screen"><span class="dim">NOW</span><strong>3.2.2<br>Fighters</strong><span>BUILT</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>2.7.0<br>Shattered</strong><span>NEXT</span></div>
           </div>
         </div>
         <p class="label">UPDATE RADAR</p>
@@ -358,7 +358,7 @@ button { font: inherit; }
       <div class="updates rise" data-zone="space"></div>
       <div class="section-head">
         <h2>Space isn't finished</h2>
-        <p>Space's first stage ends with Shipshape; ki sense comes next. Later, space grows again: the hazards above, the Solar System's other planets to land on, new random planets, bases out there, a livelier night sky with shooting stars, and planets that can be destroyed and wished back with Earth's or Namek's Dragon Balls.</p>
+        <p>Space's first stage ends with Shipshape; ki sense comes next. Later, space grows again: the hazards above, the Solar System's other planets to land on, new random planets, bases out there, a livelier night sky with shooting stars, and your own way to destroy planets, wished back with Earth's or Namek's Dragon Balls.</p>
       </div>
       <div class="top-end"><button class="down" type="button" id="downBtn">Back to the ground ↓</button></div>
     </div>
@@ -553,6 +553,20 @@ const UPDATE_ICONS = {
     R(5, 10, 10, 4, "#F4F6FA"); R(5, 13, 10, 1, "#C3CAD7"); [7, 9, 11, 13].forEach(x => P(x, 11, "#3F6FD6"));
     R(4, 11, 1, 2, "#BFD7FF"); R(3, 11, 1, 2, "#2BB3B0");
     R(5, 14, 2, 1, "#7E879C"); R(13, 14, 2, 1, "#7E879C");
+  }),
+  // Shattered: the Moon broken into four pieces drifting apart, its middle glowing, debris round it.
+  shattered: () => pixelSprite(20, 20, ({ P, R, D }) => {
+    R(2, 2, 16, 16, "#0B1030");
+    [[4, 3], [15, 3], [3, 16], [16, 16]].forEach(([x, y]) => P(x, y, "#FFFFFF"));
+    R(9, 9, 2, 2, "#FFE08A"); P(8, 9, "#FF9A1F"); P(11, 10, "#FF9A1F"); P(9, 8, "#FF9A1F"); P(10, 11, "#FF9A1F");
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([dx, dy]) => {
+      const mine = (x, y) => (dx < 0 ? x - dx < 10 : x - dx >= 10) && (dy < 0 ? y - dy < 10 : y - dy >= 10);
+      D(10 + dx, 10 + dy, 6, "#C6C9D2", mine);
+      D(10 + dx, 10 + dy, 6, "#A3A8B4", (x, y) => mine(x, y) && (x - dx) + (y - dy) > 22);
+      D(10 + dx, 10 + dy, 6, "#E2E4E9", (x, y) => mine(x, y) && (x - dx) + (y - dy) < 13);
+    });
+    P(6, 7, "#8F95A2"); P(13, 6, "#8F95A2"); P(7, 13, "#8F95A2"); P(14, 13, "#8F95A2");
+    P(3, 9, "#A3A8B4"); P(16, 8, "#A3A8B4"); P(12, 17, "#A3A8B4");
   }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
