@@ -236,11 +236,25 @@
     document.querySelectorAll(".capsule.gone").forEach(n => n.classList.remove("gone"));
   });
 
+  // ---------- the hatch for modders, beside the case's name ----------
+  function hatch() {
+    const a = document.createElement("a");
+    a.className = "hatch"; a.href = base + "modders/";
+    a.setAttribute("aria-label", "For modders: how other mods and data packs work with DragonMine Z Plus");
+    a.innerHTML = '<span class="recess" aria-hidden="true">OPEN \u2192</span><span class="plate" aria-hidden="true">' +
+      '<span class="screw"></span><span class="screw"></span><span class="screw"></span><span class="screw"></span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12.8 11.2 5 19"/><path d="M19.2 4.8A4.5 4.5 0 1 0 19.2 11.2"/></svg>FOR MODDERS</span>';
+    return a;
+  }
+  const homeTitle = document.getElementById("boxTitle");
+  if (homeTitle) homeTitle.after(hatch());
+
   // ---------- the case in the bar, on a feature's own page ----------
   const btn = document.getElementById("caseBtn"), panel = document.getElementById("casePanel");
   if (btn && panel) {
     panel.innerHTML = '<div class="box small"><div class="box-top"><h2>ROADMAP CAPSULE CASE</h2><a class="all"></a></div><div class="slots"></div></div>';
     const all = panel.querySelector(".all"); all.href = base || "./"; all.textContent = "All features";
+    panel.querySelector(".box-top h2").after(hatch());
     const slots = panel.querySelector(".slots");
     FEATURES.forEach(f => slots.appendChild(slot(capsule(f, true))));
     const toggle = open => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };

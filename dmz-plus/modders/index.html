@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For modders · DragonMine Z Plus</title>
+<meta name="description" content="How other mods and data packs work with DragonMine Z Plus: its ids, tags and calls.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+
+/* Layout: Capsule Corp blueprints for modders, one sheet per part, on blue grid paper. The bar is the changelog
+   page's. A sheet is added when the version that brings it is built. */
+:root {
+  color-scheme: dark;
+  --outline: #0A0F24;
+  --shadow: #050A1C;
+  --casing: #EEF2FA;
+  --casing-2: #D9E1F1;
+  --cc-blue: #2457B8;
+  --ink: #101833;
+  --ink-soft: #3E4A72;
+  --gold: #FFD43A;
+  --orb: #FF9A1F;
+  --orb-deep: #E0600C;
+  --screen: #003100;
+  --phosphor: #8CFF7A;
+  --sky-top: #2B5FB9;
+  --sky-low: #3E7AD0;
+  --fg: #F4F7FF;
+  --fg-soft: #C9D6F3;
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
+  --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step-2: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+[id] { scroll-margin-top: 96px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: linear-gradient(var(--sky-top), var(--sky-low)) fixed var(--sky-top); color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.narrow { max-width: 880px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- top bar: a floating capsule, as on the home page ---------- */
+.bar-outer { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
+.bar .home { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+.bar .hub { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+.bar .hub:hover { color: var(--cc-blue); }
+.bar .hub-sep { color: var(--ink-soft); margin-left: -6px; }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.nav { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 5px 12px; border-radius: 999px; color: var(--ink); }
+.nav[aria-current="page"] { background: var(--cc-blue); color: #FFFFFF; }
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.bar-btn.ghost { margin-left: 8px; background: transparent; box-shadow: none; }
+.bar-btn.ghost:hover { transform: none; background: var(--casing-2); }
+
+/* ---------- the blueprint paper ---------- */
+.paper { margin-top: 24px; border-top: 3px solid var(--outline); background-color: #173F86;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px; }
+.head { padding-block: 44px 32px; display: grid; gap: 12px; max-width: 46em; }
+.eyebrow { font-family: var(--f-screen); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--gold); }
+.head h1 { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); color: #FFFFFF; text-shadow: 3px 3px 0 var(--shadow); }
+.head .lead { color: #DCE8FF; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+.tabs a { display: inline-block; font-family: var(--f-screen); font-size: 0.75rem; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 6px; padding: 8px 12px; }
+.tabs a:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* a sheet: a double-lined drawing frame, a line drawing, the words, and a title block in its corner */
+.sheets { display: grid; gap: 40px; padding-bottom: 72px; }
+.sheet { position: relative; display: flex; flex-wrap: wrap; gap: 28px 32px; padding: 32px; background: rgba(23, 63, 134, 0.75); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: inset 0 0 0 6px #173F86, inset 0 0 0 7px rgba(255, 255, 255, 0.55); }
+.sheet > svg { flex: 1 1 280px; max-width: 360px; height: auto; align-self: flex-start; }
+.sheet .body { flex: 999 1 420px; min-width: 0; display: grid; gap: 14px; align-content: start; }
+.sheet h2 { font-size: var(--step-2); color: #FFFFFF; }
+.sheet p, .names { color: #DCE8FF; }
+.sheet code, .sheet pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #FFFFFF; }
+.sheet code { font-size: 0.92em; }
+.sheet pre { margin: 0; overflow-x: auto; padding: 14px 16px; font-size: 0.88rem; line-height: 1.6; background: rgba(5, 10, 28, 0.38); border: 1px dashed rgba(255, 255, 255, 0.55); border-radius: 6px; }
+.names { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; }
+.names dt, .names dd { margin: 0; }
+.titleblock { margin-left: auto; align-self: flex-end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: min(300px, 100%); border: 1px solid rgba(255, 255, 255, 0.8); font-family: var(--f-screen); font-size: 0.7rem; letter-spacing: 0.06em; color: #FFFFFF; }
+.titleblock span { padding: 6px 10px; }
+.titleblock span:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.8); }
+.titleblock span:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, 0.8); }
+/* a sheet still to be drawn: dashed, with an orange stamp */
+.sheet.blank { border-style: dashed; background: rgba(23, 63, 134, 0.45); }
+.stamp { justify-self: start; margin-top: 4px; transform: rotate(-4deg); padding: 6px 12px; border: 3px solid var(--orb); border-radius: 6px; font-family: var(--f-screen); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--orb); }
+
+footer { background: #1D4C95; border-top: 3px solid var(--outline); }
+footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--fg-soft); font-size: 0.8rem; }
+footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
+
+@media (max-width: 560px) {
+  .links { margin-left: 0; width: 100%; }
+  .bar-btn .long { display: none; }
+  .bar { border-radius: 22px; }
+  .sheet { padding: 20px 18px; }
+  .names { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .names dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="bar-outer">
+  <nav class="wrap" aria-label="DragonMine Z Plus">
+    <div class="bar">
+      <a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="../">DragonMine Z Plus</a>
+      <div class="links">
+        <a class="nav" href="../">Features</a>
+        <a class="nav" href="../changelog/">Changelog</a>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main class="paper">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">CAPSULE CORP. · BLUEPRINTS</p>
+      <h1>For modders</h1>
+      <p class="lead">How your mod or data pack can work with DragonMine Z Plus. Each sheet says which version it arrived in, and its names stay the same from then on, so what you make keeps working when Plus updates.</p>
+      <ul class="tabs" aria-label="Sheets">
+        <li><a href="#ids">SHEET 1 · IDS</a></li>
+        <li><a href="#data-packs">SHEET 2 · DATA PACKS</a></li>
+        <li><a href="#api">SHEET 3 · API</a></li>
+      </ul>
+    </header>
+
+    <div class="sheets">
+      <section class="sheet" id="ids" aria-labelledby="ids-title">
+        <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: Earth as a cube, the Moon as a smaller cube on its dashed orbit, and space above" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+          <ellipse cx="175" cy="160" rx="165" ry="92" stroke-dasharray="6 6" stroke-opacity="0.6"/>
+          <path d="M85 140h90v90H85zM85 140l30-25h90l-30 25M175 230l30-25v-90"/>
+          <path d="M295 82h32v32h-32zM295 82l11-9h32l-11 9M327 114l11-9V73"/>
+          <path d="M311 73V40h-54" stroke-opacity="0.8"/>
+          <path d="M30 60h70" stroke-dasharray="2 5"/>
+          <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
+            <text x="160" y="36">DMZPLUS:MOON</text>
+            <text x="30" y="50">DMZPLUS:SPACE</text>
+            <text x="70" y="254">EARTH · THE OVERWORLD</text>
+          </g>
+        </svg>
+        <div class="body">
+          <h2 id="ids-title">IDs</h2>
+          <p>The mod's id is <code>dmzplus</code>. Check that Plus is installed before your mod calls anything in it, so your mod still runs without it:</p>
+<pre>if (ModList.get().isLoaded("dmzplus")) {
+    // only here, call DragonMine Z Plus
+}</pre>
+          <p>Its worlds:</p>
+          <dl class="names">
+            <dt><code>dmzplus:space</code></dt><dd>Space, past the switch at y 1,500. Since 2.0.0.</dd>
+            <dt><code>dmzplus:moon</code></dt><dd>The Moon. Since 2.3.0.</dd>
+          </dl>
+          <p>Namek is DragonMine Z's own world.</p>
+        </div>
+        <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 1 OF 3</span><span>TITLE: IDS</span><span>SINCE 2.0.0</span></div>
+      </section>
+
+      <section class="sheet" id="data-packs" aria-labelledby="packs-title">
+        <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a ship standing on hatched ground blocks; the ground is marked not_ship" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+          <path d="M130 120a50 50 0 0 1 100 0"/>
+          <ellipse cx="180" cy="140" rx="120" ry="32"/>
+          <path d="M90 160l-20 40M270 160l20 40M60 200h20M280 200h20"/>
+          <path d="M120 140h12M156 140h12M192 140h12M228 140h12"/>
+          <path d="M0 200h360M0 240h360M40 200v40M80 200v40M120 200v40M160 200v40M200 200v40M240 200v40M280 200v40M320 200v40"/>
+          <path d="M0 220l20-20M10 240l40-40M50 240l40-40M90 240l40-40M130 240l40-40M170 240l40-40M210 240l40-40M250 240l40-40M290 240l40-40M330 240l30-30" stroke-opacity="0.45" stroke-width="1.5"/>
+          <path d="M300 112V70h-36M330 210V40" stroke-opacity="0.8"/>
+          <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
+            <text x="210" y="66">SHIP</text>
+            <text x="196" y="34">DMZPLUS:NOT_SHIP</text>
+          </g>
+        </svg>
+        <div class="body">
+          <h2 id="packs-title">Data packs</h2>
+          <dl class="names">
+            <dt><code>dmzplus:not_ship</code></dt><dd>A block tag. Since 2.6.0.</dd>
+          </dl>
+          <p>Blocks a ship's helm never takes into a ship: natural ground, such as dirt, stone, sand, leaves, flowers and crops. A data pack or a mod adds its own blocks with a tag file of its own:</p>
+<pre>// data/dmzplus/tags/blocks/not_ship.json
+{
+  "replace": false,
+  "values": ["yourmod:moss_layer"]
+}</pre>
+        </div>
+        <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 3</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
+      </section>
+
+      <section class="sheet blank" id="api" aria-labelledby="api-title">
+        <div class="body">
+          <h2 id="api-title">API</h2>
+          <p>Nothing on this sheet yet. The first calls for other mods come with 2.7.0, Shattered: destroying and restoring the Moon and Namek, and asking Plus where the Moon is in the sky.</p>
+          <p class="stamp">FIRST CALLS · 2.7.0</p>
+        </div>
+        <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 3</span><span>TITLE: API</span><span>FROM 2.7.0</span></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>DragonMine Z Plus is a fan-made addon for DragonMine Z.</p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Dragon Ball belongs to Bird Studio, Shueisha and Toei Animation.</p>
+    <p><a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a> · <a href="./" aria-current="page">For modders</a></p>
+  </div>
+</footer>
+</body>
+</html>
