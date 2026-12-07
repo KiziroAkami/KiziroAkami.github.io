@@ -537,6 +537,13 @@ const UPDATE_ICONS = {
     R(11, 9, 4, 4, "#79553A"); P(12, 10, "#5E4029"); P(14, 11, "#5E4029"); P(11, 12, "#9B7653"); P(13, 9, "#9B7653");
     R(10, 8, 6, 1, "#E0453A"); R(10, 13, 6, 1, "#E0453A"); R(10, 8, 1, 6, "#E0453A"); R(15, 8, 1, 6, "#E0453A");
   }),
+  // Beds in space: a red bed among the stars.
+  bed: () => pixelSprite(20, 20, ({ P, R }) => {
+    P(2, 3, "#FFFFFF"); P(8, 1, "#BFD7FF"); P(14, 4, "#FFFFFF"); P(18, 1, "#BFD7FF"); P(1, 8, "#BFD7FF"); P(18, 7, "#FFFFFF");
+    R(2, 13, 16, 2, "#9B7653"); R(2, 15, 16, 1, "#79553A"); R(2, 16, 2, 2, "#5E4029"); R(16, 16, 2, 2, "#5E4029");
+    R(2, 10, 5, 3, "#F4F6FA"); R(2, 12, 5, 1, "#C3CAD7");
+    R(7, 10, 11, 3, "#C4302B"); R(7, 10, 11, 1, "#E0453A"); R(7, 12, 11, 1, "#8E1F1B");
+  }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
     const disc = keep => { E(10, 10, 9, 2.2, "#E0700F", keep); E(10, 10, 6.5, 1.4, "#FFB347", keep); };
