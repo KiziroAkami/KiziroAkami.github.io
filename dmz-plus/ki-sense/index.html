@@ -16,8 +16,9 @@
 @font-face { font-family: "DBS Scouter"; src: url("../assets/fonts/dbs-scouter.woff") format("woff"); font-display: block; }
 /* Layout: the page is what the player sees, in first person, standing at Mount Paozu: a Minecraft view filling the
    window, the site's bar over it, one card in the lower left. Each scroll is the next update of ki sense, played out
-   in the same place: searching, friends, danger, the scouter, other worlds.
-   Look: the Instant Transmission page's bar, card and dots, over the site's pixel art; glows as in the ki sense design. */
+   in the same place: searching, friends, danger, the aura, the scouter, other worlds.
+   Look: the Instant Transmission page's bar, card and dots, over the site's pixel art; glows as in the ki sense design,
+   DragonMine Z's spiky sense auras from the aura card (3.2.1) on, with white streaks at the edges while searching. */
 :root {
   color-scheme: dark;
   --outline: #0A0F24;
@@ -338,7 +339,7 @@ function fit() {
 }
 
 // ---------- what the view is doing: every value the cards animate ----------
-const BASE = { ox: 0, grey: 0, reveal: 0, ringA: 0, friends: 0, sora: 0, danger: 0, night: 0, namek: 0,
+const BASE = { ox: 0, grey: 0, reveal: 0, ringA: 0, friends: 0, sora: 0, danger: 0, night: 0, namek: 0, aura: 0, big: 0, streakT0: -9,
   scouter: 0, scMode: "none", scDist: 2400, scRead: 0, burstT: -9, lockT0: -9, approach: 0, visitor: 0, landed: 0, pulseT0: -9, pulseSide: "right", shakeT0: -9 };
 const S = Object.assign({}, BASE);
 const dust = [];
@@ -361,7 +362,7 @@ function landDust() {
   for (let i = 0; i < 22; i++) dust.push({ x: LAND.x + (r() - 0.5) * 10, y: LAND.y - r() * 2, vx: (r() - 0.5) * 34, vy: -8 - r() * 16, t0: now(), life: 0.5 + r() * 0.4 });
 }
 
-// ---------- the five cards, each played out from its own start ----------
+// ---------- the cards, each played out from its own start, one for each entry in KI_UPDATES ----------
 let gen = 0;
 const STOP = {};
 const runner = my => p => p.then(v => { if (my !== gen) throw STOP; return v; });
@@ -395,9 +396,19 @@ const CARDS = [
     mode("SEARCHING"); T("grey", 1, 400);
     await w(T("danger", 1, 900, easeOut));
   },
+  // 3.2.1: you search again, and the glows become DragonMine Z's spiky auras, the strong one's growing as wide as its ki
+  // is strong; white streaks rush in from the edges, then stay faint.
+  async my => { const w = runner(my);
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, danger: 1 }); mode("FEELING");
+    await w(sleep(500));
+    mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
+    await w(sleep(350));
+    await w(T("aura", 1, 900));
+    await w(T("big", 1, 1400, easeOut));
+  },
   // 3.3.0: the scouter on; it points to the strong ki, counts down as he comes, reads him, and bursts.
   async my => { const w = runner(my);
-    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, scMode: "find" }); mode("FEELING");
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, scMode: "find" }); mode("FEELING");
     await w(sleep(400));
     mode("SCOUTER ON"); await w(T("scouter", 1, 550, easeOut));
     await w(sleep(700));
@@ -410,10 +421,10 @@ const CARDS = [
   },
   // 3.4.0: night falls; you search, and a friend on Namek glows where Namek is in the sky.
   async my => { const w = runner(my);
-    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1 }); mode("FEELING");
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1 }); mode("FEELING");
     await w(sleep(400));
     await w(T("night", 1, 1700));
-    mode("SEARCHING"); T("grey", 1, 450);
+    mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
     await w(T("namek", 1, 1100, easeOut));
   }
 ];
@@ -453,6 +464,8 @@ function glowAlpha(gl) {
   return k;
 }
 function glow(x, y, r, col, a, seed, t, sx = 1, wild = 0) {
+  if (S.aura > 0) burst(x, y, r * 1.7 * (0.75 + 0.25 * sx), col, a * S.aura, t, seed);
+  a *= 1 - S.aura; if (a <= 0.002) return;
   const fl = still ? 1 : 1 + (0.07 + wild) * Math.sin(t * 7 + seed * 3.1) + 0.04 * Math.sin(t * 13 + seed);
   r *= fl;
   f.save(); f.globalCompositeOperation = "lighter"; f.translate(x, y); f.scale(sx, 1.55);
@@ -463,6 +476,54 @@ function glow(x, y, r, col, a, seed, t, sx = 1, wild = 0) {
   gr.addColorStop(0, "rgba(255,255,255," + a * 0.9 + ")"); gr.addColorStop(1, "rgba(255,255,255,0)");
   f.fillStyle = gr; f.beginPath(); f.arc(0, 0, r * 0.3, 0, Math.PI * 2); f.fill();
   f.restore();
+}
+// DragonMine Z's sense aura (3.2.1): a soft haze and three layers of flickering spikes, turning at their own speeds,
+// the outer in the glow's colour and the inner two paler.
+function burst(x, y, r, col, a, t, seed) {
+  const c = Array.isArray(col) ? col : hex(col), inner = c.map(v => Math.round(v + (255 - v) * 0.45));
+  f.save(); f.globalCompositeOperation = "lighter";
+  let gr = f.createRadialGradient(x, y, 0, x, y, r * 0.75);
+  gr.addColorStop(0, rgba(c, a * 0.1)); gr.addColorStop(0.75, rgba(c, a * 0.22)); gr.addColorStop(1, rgba(c, 0));
+  f.fillStyle = gr; f.beginPath(); f.arc(x, y, r * 0.75, 0, Math.PI * 2); f.fill();
+  for (const [k, al, sp, cc, n, off] of [[1, 0.6, 1, c, 30, 0], [0.8, 0.32, 1.45, inner, 24, 0.4], [0.66, 0.36, 1.2, inner, 20, 1.1]]) {
+    const rr = r * k, half = Math.PI / n * 0.9, base = rr * 0.42;
+    f.beginPath();
+    for (let i = 0; i < n; i++) {
+      const ang = i / n * Math.PI * 2 + (still ? 0 : t * 0.12 * sp) + seed + off;
+      const wv = still ? 0.5 : 0.5 + 0.5 * Math.sin(t * 5 * sp + i * 2.39 + seed * 1.7) * Math.sin(t * 2.1 + i * 1.31 + off);
+      const tip = rr * (0.7 + 0.3 * wv);
+      f.moveTo(x + Math.cos(ang - half) * base, y + Math.sin(ang - half) * base);
+      f.lineTo(x + Math.cos(ang) * tip, y + Math.sin(ang) * tip);
+      f.lineTo(x + Math.cos(ang + half) * base, y + Math.sin(ang + half) * base);
+      f.closePath();
+    }
+    gr = f.createRadialGradient(x, y, 0, x, y, rr);
+    gr.addColorStop(0.4, rgba(cc, a * al * 0.3)); gr.addColorStop(0.68, rgba(cc, a * al)); gr.addColorStop(1, rgba(cc, 0));
+    f.fillStyle = gr; f.fill();
+  }
+  f.restore();
+}
+// The white streaks at the screen's edges while searching (3.2.1): they rush in when a search starts, then stay faint.
+let streakPool = [], streakAt = -1;
+function drawStreaks(t) {
+  if (S.grey <= 0.01 || S.aura <= 0) return;
+  if (!streakPool.length || (!still && t - streakAt > 0.07)) {
+    streakAt = t; streakPool = [];
+    for (let i = 0; i < 80; i++) streakPool.push([Math.random() * Math.PI * 2, Math.random(), Math.random()]);
+  }
+  const rush = still ? 0 : clamp(1 - (now() - S.streakT0) / 0.9, 0, 1);
+  const cx = W / 2, cy = H / 2, hd = Math.hypot(W, H) / 2, u = H / 540;
+  for (const [n, from, to, w0, w1, al] of [[80, 0.14, 0.38, 2, 5, 0.85 * rush], [16, 0.025, 0.07, 1, 2.5, 0.24 * (1 - rush)]]) {
+    const alpha = al * S.grey * S.aura; if (alpha <= 0.01) continue;
+    f.fillStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")"; f.beginPath();
+    for (let i = 0; i < n; i++) {
+      const [th, r1, r2] = streakPool[i], c = Math.cos(th), s = Math.sin(th);
+      const edge = Math.min(Math.abs(c) > 1e-4 ? W / 2 / Math.abs(c) : 1e9, Math.abs(s) > 1e-4 ? H / 2 / Math.abs(s) : 1e9);
+      const tip = Math.max(edge - (from + (to - from) * r1) * hd, 0), wd = (w0 + (w1 - w0) * r2) * u * dpr, bx = cx + c * edge * 1.03, by = cy + s * edge * 1.03;
+      f.moveTo(bx - s * wd / 2, by + c * wd / 2); f.lineTo(cx + c * tip, cy + s * tip); f.lineTo(bx + s * wd / 2, by - c * wd / 2); f.closePath();
+    }
+    f.fill();
+  }
 }
 function label(x, y, text, col, a) {
   f.save(); f.globalAlpha = a; f.font = "600 " + Math.round(13 * dpr) + "px Fredoka, Rubik, system-ui, sans-serif"; f.textAlign = "center"; f.textBaseline = "bottom";
@@ -486,7 +547,7 @@ function drawGlows(t) {
     let col = "#FFFFFF", r = gl.s * K, wild = 0;
     if (gl.kind === "friend") col = mixRGB("#FFFFFF", gl.col, S.friends);
     else if (gl.col) col = gl.col;
-    if (gl.kind === "danger") { wild = 0.08; r *= 1 + (still ? 0 : 0.12 * Math.sin(t * 4.2)); }
+    if (gl.kind === "danger") { wild = 0.08; r *= (1 + (still ? 0 : 0.12 * Math.sin(t * 4.2))) * (1 + 1.3 * S.big); }
     glow(x, y, r, col, gl.a * a, gl.seed, t, gl.sx || 1, wild);
     if (gl.name) label(x, y - r * 1.55 - 3 * dpr, gl.name, gl.col, a * (gl.kind === "friend" ? S.friends : 1));
   }
@@ -747,7 +808,7 @@ function frame(ms) {
   const t = ms / 1000, dt = Math.min(0.05, (ms - last) / 1000); last = ms;
   compose(t, dt);
   f.clearRect(0, 0, W, H);
-  drawRing(); drawGlows(t); drawScouter(t);
+  drawRing(); drawGlows(t); drawStreaks(t); drawScouter(t);
   shake(t, drawPulse(t));
   requestAnimationFrame(frame);
 }
@@ -763,12 +824,14 @@ const pick = (label, attr, items, cur) => '<div class="models" role="group" aria
   items.map(([v, t, tip]) => '<button type="button" data-' + attr + '="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + t + '</button>').join("") + '</div>';
 const pickersHTML = () => pick("Model", "tier", MODELS, SC.tier) + pick("Lettering", "mode", LETTERING, SC.mode);
 const STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned", later: "Later" };
-const cardHTML = i => '<div class="top"><span class="stag">' + UPD[i].v + ' · ' + UPD[i].theme.toUpperCase() + '</span>' + (UPD[i].status ? '<span class="chip ' + UPD[i].status + '">' + STATUS[UPD[i].status] + '</span>' : '') + '</div><h2>' + UPD[i].title + '</h2><p>' + UPD[i].text + '</p>' + (i === 3 ? pickersHTML() : '');
+// The scouter's card, found by its version: the cards before it grew (3.2.1).
+const SCOUTER_CARD = UPD.findIndex(u => u.v === "3.3.0");
+const cardHTML = i => '<div class="top"><span class="stag">' + UPD[i].v + ' · ' + UPD[i].theme.toUpperCase() + '</span>' + (UPD[i].status ? '<span class="chip ' + UPD[i].status + '">' + STATUS[UPD[i].status] + '</span>' : '') + '</div><h2>' + UPD[i].title + '</h2><p>' + UPD[i].text + '</p>' + (i === SCOUTER_CARD ? pickersHTML() : '');
 card.addEventListener("click", e => {
   const b = e.target.closest("button[data-tier], button[data-mode]"); if (!b) return;
   if (b.dataset.tier) SC.tier = Number(b.dataset.tier); else SC.mode = b.dataset.mode;
   b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  play(3);
+  play(SCOUTER_CARD);
 });
 const dotBtns = UPD.map((u, i) => {
   const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Update " + u.v + ": " + u.theme);
