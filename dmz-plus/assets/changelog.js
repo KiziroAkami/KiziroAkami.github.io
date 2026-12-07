@@ -24,7 +24,7 @@ const CHANGELOG = [
           },
           {
             "lead": "Danger in a search.",
-            "text": "A ki at least about as strong as yours always shows while you search, as far as you can feel, whatever you chose to sense, and never in a crowd. A dark haze pours from its aura in the warnings' colour: gold about as strong, orange stronger, red ten times or more, and the air in it shimmers like heat over a road, more the stronger the ki. The one that just warned you pulses for ten seconds. Minecraft's Distortion Effects setting scales the shimmer."
+            "text": "A ki at least about as strong as yours always shows while you search, as far as you can feel, whatever you chose to sense, and never in a crowd. A dark haze pours from its aura in the warnings' colour: gold about as strong, orange stronger, red ten times or more, and the air in it swirls round with the smoke, more the stronger the ki. The one that just warned you pulses for ten seconds. Minecraft's Distortion Effects setting scales the swirl, and Haze distortion in the mod's settings menu makes the air shimmer like heat over a road instead."
           },
           {
             "lead": "Holding back.",
