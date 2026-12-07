@@ -2,6 +2,73 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.2.2",
+    "theme": "Fighters",
+    "date": "2026-12-07",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Outlines.",
+            "text": "While you search, the animals and monsters you sense glow with Minecraft's outline through walls instead of an aura: red for monsters, yellow for those that fight only when provoked, green for animals. Players and fighters past the five auras shown are outlined in white. A new entry in the Ki actions menu turns outlines off and on."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Auras for fighters.",
+            "text": "Only players and DragonMine Z's own people, its masters, saga enemies and villagers, show as auras. Only a player can be \"Unknown ki\": anyone else shows their name."
+          },
+          {
+            "lead": "Danger in a search.",
+            "text": "A ki at least about as strong as yours always shows while you search, as far as you can feel, whatever you chose to sense, and never in a crowd. A dark haze pours from its aura in the warnings' colour: gold about as strong, orange stronger, red ten times or more. The one that just warned you pulses for ten seconds."
+          },
+          {
+            "lead": "Holding back.",
+            "text": "How strong someone looks goes by what they show now, their release included, against your full power: their aura's size, the haze, the warnings and whether they always show. Someone holding back looks smaller and gives no warning until they power up. From Ki Sense 5, a faint ghost round their aura shows how big it would be at full power."
+          },
+          {
+            "lead": "Focus by standing still.",
+            "text": "From Ki Sense 5, standing still for three seconds while you search focuses your sense, in place of holding your look still. You can look around freely: it reaches far the way you look. Moving ends it; hovering and riding count as standing still."
+          },
+          {
+            "lead": "Sensing: Fighters.",
+            "text": "\"Sensing\" in the Ki actions menu goes Everything, Players, Fighters and Friends: Fighters, in place of Creatures, leaves animals and monsters out."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
+    "v": "3.2.1",
+    "theme": "Aura",
+    "date": "2026-12-07",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Ki sense's aura.",
+            "text": "While you search, each ki you sense shows as DragonMine Z's own sense aura instead of a glow, still through walls: white for a stranger, in their aura colour for someone you know. An aura is as big as it is in the world, with no limit: a ki a hundred times yours has an aura ten times as wide, so a very strong ki is seen from far off, and standing inside its aura tints your screen. An aura flares when its ki powers up, shrinks to a flicker and goes out when its owner hides, and flickers when its owner is hurt."
+          },
+          {
+            "lead": "Streaks at the edges.",
+            "text": "White streaks rush in from the edges of the screen when a search starts and while its reach spreads, then stay faint. Focusing one way draws them in toward the middle instead of darkening the edges."
+          },
+          {
+            "lead": "Crowds up close.",
+            "text": "Ki near each other show as one aura only when they also look close together from where you stand: up close each has its own, and a group far off is still one."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.2.0",
     "theme": "Danger",
     "date": "2026-12-07",
@@ -119,6 +186,23 @@ const CHANGELOG = [
           {
             "lead": "No numbers in ki sense.",
             "text": "With the mod's ki sense on, F4 no longer opens DragonMine Z's combat mode with its bars, battle power label and damage numbers. A scouter still takes F4 while you wear one."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "2.6.5",
+    "theme": "Wide Shot",
+    "date": "2026-12-07",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "The whole ship in third person.",
+            "text": "Sitting at a helm in space, third person shows the whole ship from outside, as it already does while a ship flies in a planet's sky."
           }
         ]
       }
