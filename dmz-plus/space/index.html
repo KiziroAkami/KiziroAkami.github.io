@@ -544,6 +544,16 @@ const UPDATE_ICONS = {
     R(2, 10, 5, 3, "#F4F6FA"); R(2, 12, 5, 1, "#C3CAD7");
     R(7, 10, 11, 3, "#C4302B"); R(7, 10, 11, 1, "#E0453A"); R(7, 12, 11, 1, "#8E1F1B");
   }),
+  // The whole ship in third person: a ship among the stars inside a camera's frame.
+  wideshot: () => pixelSprite(20, 20, ({ P, R }) => {
+    P(3, 1, "#FFFFFF"); P(10, 0, "#BFD7FF"); P(16, 2, "#FFFFFF"); P(7, 6, "#BFD7FF"); P(15, 16, "#FFFFFF");
+    R(1, 4, 4, 1, "#FFE08A"); R(1, 4, 1, 4, "#FFE08A"); R(15, 4, 4, 1, "#FFE08A"); R(18, 4, 1, 4, "#FFE08A");
+    R(1, 18, 4, 1, "#FFE08A"); R(1, 15, 1, 4, "#FFE08A"); R(15, 18, 4, 1, "#FFE08A"); R(18, 15, 1, 4, "#FFE08A");
+    R(8, 8, 4, 2, "#F4F6FA"); R(9, 8, 2, 1, "#3F6FD6");
+    R(5, 10, 10, 4, "#F4F6FA"); R(5, 13, 10, 1, "#C3CAD7"); [7, 9, 11, 13].forEach(x => P(x, 11, "#3F6FD6"));
+    R(4, 11, 1, 2, "#BFD7FF"); R(3, 11, 1, 2, "#2BB3B0");
+    R(5, 14, 2, 1, "#7E879C"); R(13, 14, 2, 1, "#7E879C");
+  }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
     const disc = keep => { E(10, 10, 9, 2.2, "#E0700F", keep); E(10, 10, 6.5, 1.4, "#FFB347", keep); };
