@@ -2,6 +2,76 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.2.0",
+    "theme": "Danger",
+    "date": "2026-12-07",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Feeling ki.",
+            "text": "With the Ki Sense skill you are warned without searching, once a second, of three things: a ki coming into your reach, a ki that jumps by 15% or more, and the ki of someone you know or follow that is gone. A jump carries a ki twice as far for 4 seconds, so a power-up farther off is felt as well. A ki weaker than yours warns only if you know its owner, and a creature that spawns inside your reach does not warn. A glow shows at the edge of your screen on the side the ki is on and stays on that side as you turn: blue for a weaker ki, gold for one about as strong as yours, orange for a stronger one, a red double beat for one ten times yours or more, pale grey for one that is gone. The glow is broad at Ki Sense 1 and narrow at 10. Feeling reaches as far as your level's whole range, and a bond carries it farther as it does a search. Each ki warns you once in 10 seconds."
+          },
+          {
+            "lead": "A stronger ki.",
+            "text": "When a ki stronger than yours arrives or surges, everything but players and creatures goes dark for a moment, a streak of light crosses the screen (orange for an arrival, red for a surge), the view shakes, debris lifts off the ground round you and a sound plays. Minecraft's Distortion Effects setting scales the shake and Darkness Pulsing the dark."
+          },
+          {
+            "lead": "Warnings on or off.",
+            "text": "A new entry in the Ki actions menu turns these warnings off and on. They are on by default."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
+    "v": "3.1.0",
+    "theme": "Bonds",
+    "date": "2026-12-06",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Bonds.",
+            "text": "Players who spend time within 32 blocks of each other build a bond: after about an hour together you know each other, and after ten hours the bond is full. Time counts double while both are in the same DragonMine Z party. Time spent idle, with nothing done and the view not turned for a minute, does not count."
+          },
+          {
+            "lead": "Bonds fade.",
+            "text": "Apart for more than a day, a bond fades: a full bond is down to a tenth after a month. A bond that once reached half keeps that tenth. After 60 days without meeting nothing is left."
+          },
+          {
+            "lead": "People you know.",
+            "text": "While you search, the ki of someone you know glows in the aura colour they picked, with their name on it while your crosshair is on it or it is slid apart from others. It never joins a crowd, always shows besides the five strongest, and is drawn over other glows, with a ring in its colour while it overlaps one."
+          },
+          {
+            "lead": "A bond carries ki farther.",
+            "text": "The ki of someone you have a bond with reaches you from farther away: up to ten times as far at a full bond."
+          },
+          {
+            "lead": "Friends.",
+            "text": "\"Sensing\" in the Ki actions menu has a fourth choice, Friends: only the players you know."
+          },
+          {
+            "lead": "Suppression.",
+            "text": "A new entry in the Ki actions menu, for while you hide at a power release of 5% or less. Partial: the people who know you still sense you. Complete: no one does. Partial is the default."
+          },
+          {
+            "lead": "Mark as enemy.",
+            "text": "A new entry in the Ki actions menu marks the player on your crosshair as an enemy: their glow while you search, if you know them, or the player in sight within 64 blocks, glass in between or not; a stranger only where their name tag shows. Choose it again to unmark. Someone you marked senses you no farther than a stranger would, and not at all while you hide. They are not told."
+          },
+          {
+            "lead": "A command to set a bond.",
+            "text": "`/kibond <player> <player>` shows an operator the bond between two players who are online, and `/kibond <player> <player> <0 to 1>` sets it: 0.1 is knowing each other, 1 a full bond, 0 none."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
     "v": "3.0.0",
     "theme": "Sense",
     "date": "2026-12-06",
