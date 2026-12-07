@@ -126,6 +126,36 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "2.6.4",
+    "theme": "Sleep Tight",
+    "date": "2026-12-07",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Sleeping pods.",
+            "text": "Beds for your ship in three looks, Med, Bunk and Capsule Corp, two blocks long and open on top: you lie down in one and it sets your spawn point, as a bed does."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Beds in space.",
+            "text": "A bed in space no longer explodes: you lie down at any time and stay in bed until you get up, and it sets your spawn point, without a night passing."
+          },
+          {
+            "lead": "Beds aboard a ship.",
+            "text": "A ship's bed keeps your spawn point wherever the ship flies or lands; you come back in it on the ground, in space or on another planet, and aboard in a seat while it flies."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.6.3",
     "theme": "All Clear",
     "date": "2026-12-06",
