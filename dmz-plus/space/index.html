@@ -299,7 +299,7 @@ button { font: inherit; }
           </div>
           <div class="side">
             <div class="screen"><span class="dim">NOW</span><strong>2.7.0<br>Shattered</strong><span>BUILT</span></div>
-            <div class="screen"><span class="dim">NEXT</span><strong>3.3.0<br>Scouter</strong><span>NEXT</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>2.7.1<br>Charted</strong><span>NEXT</span></div>
           </div>
         </div>
         <p class="label">UPDATE RADAR</p>
@@ -567,6 +567,15 @@ const UPDATE_ICONS = {
     });
     P(6, 7, "#8F95A2"); P(13, 6, "#8F95A2"); P(7, 13, "#8F95A2"); P(14, 13, "#8F95A2");
     P(3, 9, "#A3A8B4"); P(16, 8, "#A3A8B4"); P(12, 17, "#A3A8B4");
+  }),
+  // Charted: a data file with a new planet beside it, a block-shaped world among the stars.
+  charted: () => pixelSprite(20, 20, ({ P, R }) => {
+    P(2, 2, "#FFFFFF"); P(17, 18, "#BFD7FF"); P(18, 13, "#FFFFFF"); P(12, 1, "#BFD7FF");
+    R(8, 2, 10, 10, "#E0703A"); R(8, 2, 10, 1, "#F2945E"); R(8, 2, 1, 10, "#F2945E");
+    R(8, 11, 10, 1, "#A8471F"); R(17, 2, 1, 10, "#A8471F");
+    R(11, 4, 3, 2, "#C4582A"); R(14, 7, 2, 2, "#C4582A"); R(10, 8, 2, 1, "#C4582A");
+    R(2, 8, 8, 10, "#F4F6FA"); R(7, 8, 3, 3, "#0B1030"); R(7, 8, 1, 3, "#C3CAD7"); R(7, 10, 3, 1, "#C3CAD7");
+    R(3, 11, 5, 1, "#7E879C"); R(3, 13, 6, 1, "#7E879C"); R(3, 15, 4, 1, "#3F6FD6");
   }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
