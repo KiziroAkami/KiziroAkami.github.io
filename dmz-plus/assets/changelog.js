@@ -193,6 +193,27 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "2.7.0",
+    "theme": "Shattered",
+    "date": "2026-12-08",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Destroyed planets.",
+            "text": "Another mod, or an operator with `/dmzplus planet destroy`, can destroy the Moon or Namek, and `/dmzplus planet restore` brings it back as it was: a destroyed planet is gone from every sky, with its eclipses and the full moon, nobody can travel to it, and anyone on it dies. A server can protect a planet with `protectedPlanets` in its settings."
+          },
+          {
+            "lead": "For mod makers.",
+            "text": "Other mods can find the Moon in the sky, destroy and restore planets, and hear when it happens: the page for modders, https://kiziro.com/dmz-plus/docs/, has the calls."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.6.5",
     "theme": "Wide Shot",
     "date": "2026-12-07",

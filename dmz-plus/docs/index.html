@@ -204,13 +204,45 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
         <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 3</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
       </section>
 
-      <section class="sheet blank" id="api" aria-labelledby="api-title">
+      <section class="sheet" id="api" aria-labelledby="api-title">
+        <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a dashed line from the ground to the Moon, which is broken into four pieces drifting apart" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+          <path d="M0 230h360"/>
+          <path d="M50 228L230 104" stroke-dasharray="6 6"/>
+          <path d="M214 54h30v30h-30zM256 54h30v30h-30zM214 96h30v30h-30zM256 96h30v30h-30z"/>
+          <path d="M200 44h5v5h-5zM296 40h4v4h-4zM302 134h5v5h-5zM204 138h4v4h-4z" stroke-width="1.5"/>
+          <path d="M286 54l12-14h20" stroke-opacity="0.8"/>
+          <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
+            <text x="226" y="30">DMZPLUS:MOON</text>
+            <text x="62" y="150">AIMEDAT</text>
+            <text x="110" y="254">EARTH · THE OVERWORLD</text>
+          </g>
+        </svg>
         <div class="body">
           <h2 id="api-title">API</h2>
-          <p>Nothing on this sheet yet. The first calls for other mods come with 2.7.0, Shattered: destroying and restoring the Moon and Namek, and asking Plus where the Moon is in the sky.</p>
-          <p class="stamp">FIRST CALLS · 2.7.0</p>
+          <p>Call these on the server's thread, and only when Plus is loaded. Only the package <code>dev.dmzplus.api</code> keeps its names; everything else in the mod can change in any version.</p>
+          <p>Planets are named by their ids:</p>
+          <dl class="names">
+            <dt><code>dmzplus:earth</code></dt><dd>Earth, the overworld. Never destroyed.</dd>
+            <dt><code>dmzplus:moon</code></dt><dd>The Moon.</dd>
+            <dt><code>dmzplus:namek</code></dt><dd>Namek, DragonMine Z's own world.</dd>
+          </dl>
+          <p><code>PlusPlanets</code>, since 2.7.0:</p>
+          <dl class="names">
+            <dt><code>planets()</code></dt><dd>Every planet's id, Earth's first.</dd>
+            <dt><code>isDestroyed(server, id)</code></dt><dd>Whether a planet is destroyed.</dd>
+            <dt><code>destroy(server, id)</code></dt><dd>Destroys a planet for every player, saved with the world: it is gone from every sky, nobody can travel to it, and every player in its world dies. What is built there is kept. False for Earth, for a planet the server protects (its setting <code>protectedPlanets</code>) and for one already destroyed.</dd>
+            <dt><code>restore(server, id)</code></dt><dd>Brings a destroyed planet back as it was left.</dd>
+            <dt><code>aimedAt(level, eye, look)</code></dt><dd>The planet a ray from <code>eye</code> along <code>look</code> hits in the sky, at the size players see it: the Moon, seen from the overworld. Blocks in the way are not checked.</dd>
+            <dt><code>inSky(level, pos, id)</code></dt><dd>Where a planet is in the sky from a spot, as a <code>PlanetInSky</code>: its direction and its angular radius in radians. The Moon, seen from the overworld.</dd>
+          </dl>
+          <p>Two events on <code>MinecraftForge.EVENT_BUS</code>, posted once it is done: <code>PlanetDestroyedEvent</code> and <code>PlanetRestoredEvent</code>, each with <code>getServer()</code> and <code>getPlanet()</code>.</p>
+<pre>// a beam fired at the sky
+ResourceLocation moon = new ResourceLocation("dmzplus", "moon");
+if (PlusPlanets.aimedAt(level, eye, look).equals(Optional.of(moon))) {
+    PlusPlanets.destroy(level.getServer(), moon);
+}</pre>
         </div>
-        <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 3</span><span>TITLE: API</span><span>FROM 2.7.0</span></div>
+        <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 3</span><span>TITLE: API</span><span>SINCE 2.7.0</span></div>
       </section>
     </div>
   </div>
