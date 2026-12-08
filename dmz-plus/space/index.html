@@ -601,6 +601,18 @@ const UPDATE_ICONS = {
       .forEach(([x, y]) => P(x, y, "#FF9A1F"));
     [[9, 10], [11, 13], [10, 15]].forEach(([x, y]) => P(x, y, "#FFE08A"));
   }),
+  // Switchboard: a panel of three switches, two up with green lights and one down with a red light.
+  switchboard: () => pixelSprite(20, 20, ({ P, R }) => {
+    P(1, 1, "#FFFFFF"); P(18, 2, "#BFD7FF"); P(1, 18, "#BFD7FF"); P(18, 18, "#FFFFFF");
+    R(3, 3, 14, 14, "#C6C9D2"); R(3, 3, 14, 1, "#E2E4E9"); R(3, 3, 1, 14, "#E2E4E9");
+    R(3, 16, 14, 1, "#8F95A2"); R(16, 3, 1, 14, "#8F95A2");
+    [[5, true], [9, true], [13, false]].forEach(([x, on]) => {
+      R(x, 5, 2, 1, on ? "#4CD964" : "#FF5A4F");
+      R(x, 7, 2, 6, "#3A4150");
+      R(x, on ? 7 : 11, 2, 2, "#F4F6FA"); P(x + 1, on ? 8 : 12, "#A3A8B4");
+      R(x, 14, 2, 1, "#7E879C");
+    });
+  }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
     const disc = keep => { E(10, 10, 9, 2.2, "#E0700F", keep); E(10, 10, 6.5, 1.4, "#FFB347", keep); };
