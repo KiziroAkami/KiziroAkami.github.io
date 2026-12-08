@@ -193,6 +193,27 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "2.7.3",
+    "theme": "Check-In",
+    "date": "2026-12-08",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Earth can be destroyed.",
+            "text": "Another mod, or an operator with `/dmzplus planet destroy earth`, can destroy Earth like the Moon and Namek, unless the server lists it in `protectedPlanets`; while it is destroyed nobody can be on it."
+          },
+          {
+            "lead": "Back in the Otherworld.",
+            "text": "A player whose spawn point is on a destroyed planet now comes back to life in DragonMine Z's Otherworld, where it puts the dead, instead of at Earth's spawn."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.7.2",
     "theme": "Greenhouse",
     "date": "2026-12-08",
