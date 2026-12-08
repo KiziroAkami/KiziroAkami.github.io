@@ -94,10 +94,12 @@ a { color: inherit; }
 .sheet > svg { flex: 1 1 280px; max-width: 360px; height: auto; align-self: flex-start; }
 .sheet .body { flex: 999 1 420px; min-width: 0; display: grid; gap: 14px; align-content: start; }
 .sheet h2 { font-size: var(--step-2); color: #FFFFFF; }
+.sheet h3 { margin-top: 8px; font-family: var(--f-screen); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--gold); }
 .sheet p, .names { color: #DCE8FF; }
 .sheet code, .sheet pre { font-family: var(--f-code); color: #FFFFFF; }
 .sheet code { font-size: 0.92em; }
-.sheet pre { margin: 0; overflow-x: auto; padding: 14px 16px; font-size: 0.88rem; line-height: 1.6; background: rgba(5, 10, 28, 0.38); border: 1px dashed rgba(255, 255, 255, 0.55); border-radius: 6px; }
+.sheet .sig { display: block; margin-bottom: 4px; }
+.sheet pre { margin: 0; overflow-x: auto; padding: 14px; font-size: 0.8rem; line-height: 1.6; background: rgba(5, 10, 28, 0.38); border: 1px dashed rgba(255, 255, 255, 0.55); border-radius: 6px; }
 .names { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; }
 .names dt, .names dd { margin: 0; }
 .titleblock { margin-left: auto; align-self: flex-end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: min(300px, 100%); border: 1px solid rgba(255, 255, 255, 0.8); font-family: var(--f-screen); font-size: 0.7rem; letter-spacing: 0.06em; color: #FFFFFF; }
@@ -206,26 +208,35 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
     <header class="head">
       <p class="eyebrow">CAPSULE CORP. · BLUEPRINTS</p>
       <h1>For modders</h1>
-      <p class="lead">How your mod or data pack can work with DragonMine Z Plus. Each sheet says which version it arrived in, and its names stay the same from then on, so what you make keeps working when Plus updates.</p>
+      <p class="lead">How your mod or data pack can work with DragonMine Z Plus. Each sheet says which version it arrived in. Like everything in Plus, any of it can change in a later update.</p>
     </header>
 
     <div class="layout">
       <nav class="index" id="index" aria-label="Drawing index">
         <div class="ix-head"><span>DRAWING INDEX</span><button type="button" class="ix-close" aria-label="Close the index">×</button></div>
         <ol>
-          <li data-sheet="ids"><a class="ix-sheet" href="#ids"><span>1</span><span>IDS</span><span class="v">2.0.0</span></a>
+          <li data-sheet="setup"><a class="ix-sheet" href="#setup"><span>1</span><span>SETUP</span><span class="v">1.20.1</span></a>
+            <ul>
+              <li><a href="#gradle">Gradle</a></li>
+              <li><a href="#mods-toml">mods.toml</a></li>
+              <li><a href="#test-game">Test game</a></li>
+              <li><a href="#without-plus">Without Plus</a></li>
+            </ul>
+          </li>
+          <li data-sheet="ids"><a class="ix-sheet" href="#ids"><span>2</span><span>IDS</span><span class="v">2.0.0</span></a>
             <ul>
               <li><a href="#mod-id">dmzplus <small>mod id</small></a></li>
               <li><a href="#space">dmzplus:space</a></li>
               <li><a href="#moon">dmzplus:moon</a></li>
             </ul>
           </li>
-          <li data-sheet="data-packs"><a class="ix-sheet" href="#data-packs"><span>2</span><span>DATA PACKS</span><span class="v">2.6.0</span></a>
+          <li data-sheet="data-packs"><a class="ix-sheet" href="#data-packs"><span>3</span><span>DATA PACKS</span><span class="v">2.6.0</span></a>
             <ul>
               <li><a href="#not-ship">dmzplus:not_ship</a></li>
+              <li><a href="#planet-command">/dmzplus planet</a></li>
             </ul>
           </li>
-          <li data-sheet="api"><a class="ix-sheet" href="#api"><span>3</span><span>API</span><span class="v">2.7.0</span></a>
+          <li data-sheet="api"><a class="ix-sheet" href="#api"><span>4</span><span>API</span><span class="v">2.7.0</span></a>
             <ul>
               <li><a href="#planet-ids">Planet ids</a></li>
               <li class="sub">PLUSPLANETS</li>
@@ -235,6 +246,7 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li class="in"><a href="#restore">restore()</a></li>
               <li class="in"><a href="#aimed-at">aimedAt()</a></li>
               <li class="in"><a href="#in-sky">inSky()</a></li>
+              <li><a href="#planet-in-sky">PlanetInSky</a></li>
               <li><a href="#events">Events</a></li>
               <li><a href="#example">Example</a></li>
             </ul>
@@ -244,7 +256,64 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
 
       <div class="col">
         <div class="sheets">
-          <div class="slot" data-id="ids" data-label="SHEET 1 OF 3 · IDS">
+          <div class="slot" data-id="setup" data-label="SHEET 1 OF 4 · SETUP">
+            <section class="sheet" id="setup" aria-labelledby="setup-title">
+              <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a block marked your mod, joined by a dashed line marked optional to a capsule marked dmzplus.jar" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+                <path d="M40 140h90v90H40zM40 140l30-25h90l-30 25M130 230l30-25v-90"/>
+                <path d="M232 96h68a22 22 0 0 1 0 44h-68a22 22 0 0 1 0-44zM266 96v44M288 90h12v6h-12z"/>
+                <path d="M160 170C196 170 196 118 210 118" stroke-dasharray="6 6" stroke-opacity="0.8"/>
+                <path d="M0 242h360"/>
+                <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
+                  <text x="222" y="78">DMZPLUS.JAR</text>
+                  <text x="176" y="196">OPTIONAL</text>
+                  <text x="50" y="190">YOUR MOD</text>
+                </g>
+              </svg>
+              <div class="body">
+                <h2 id="setup-title">Setup</h2>
+                <p>Plus runs on Minecraft 1.20.1 with Forge 47.2 or newer, on Java 17. Use only the package <code>dev.dmzplus.api</code> and the ids, tags and commands on these sheets. Everything else in the mod is internal: calls into it and mixins on it can break with any update.</p>
+                <h3 id="gradle">GRADLE</h3>
+                <p>From CurseForge through Curse Maven, project 1609542. <code>&lt;file&gt;</code> is the file's id, the number at the end of its address on CurseForge.</p>
+<pre>repositories {
+    maven {
+        url = "https://cursemaven.com"
+        content { includeGroup "curse.maven" }
+    }
+}
+dependencies {
+    compileOnly fg.deobf("curse.maven:" +
+        "dragon-mine-z-plus-1609542:&lt;file&gt;")
+}</pre>
+                <p>To have Plus in your dev game too, add it as <code>runtimeOnly</code> as well, with what it needs below.</p>
+                <h3 id="mods-toml">MODS.TOML</h3>
+<pre>[[dependencies.yourmod]]
+    modId="dmzplus"
+    mandatory=false
+    versionRange="[2.7.0,)"
+    ordering="NONE"
+    side="BOTH"</pre>
+                <p>The lowest version is the oldest one with everything you use: each sheet's title block names it.</p>
+                <h3 id="test-game">TEST GAME</h3>
+                <p>Plus needs these mods, in your dev game too:</p>
+                <dl class="names">
+                  <dt><code>dragonminez</code></dt><dd>DragonMine Z 2.2.1, exactly.</dd>
+                  <dt><code>distanthorizons</code></dt><dd>Distant Horizons 3.3.3 or 3.4.0, no other.</dd>
+                  <dt><code>geckolib</code></dt><dd>GeckoLib 4.8.3 or newer.</dd>
+                  <dt><code>curios</code></dt><dd>Curios 5.14.1 or newer.</dd>
+                  <dt><code>terrablender</code></dt><dd>TerraBlender 3.0.1.10 or newer, for DragonMine Z.</dd>
+                </dl>
+                <h3 id="without-plus">WITHOUT PLUS</h3>
+                <p>Keep what touches Plus in classes loaded only once Plus is there, and register listeners for its events by hand behind the same check. An <code>@Mod.EventBusSubscriber</code> class with a Plus event in a method fails to load without Plus.</p>
+<pre>if (ModList.get().isLoaded("dmzplus")) {
+    MinecraftForge.EVENT_BUS
+            .register(PlusCompat.class);
+}</pre>
+              </div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 1 OF 4</span><span>TITLE: SETUP</span><span>FORGE 1.20.1</span></div>
+            </section>
+          </div>
+
+          <div class="slot" data-id="ids" data-label="SHEET 2 OF 4 · IDS">
             <section class="sheet" id="ids" aria-labelledby="ids-title">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: Earth as a cube, the Moon as a smaller cube on its dashed orbit, and space above" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
                 <ellipse cx="175" cy="160" rx="165" ry="92" stroke-dasharray="6 6" stroke-opacity="0.6"/>
@@ -260,22 +329,21 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               </svg>
               <div class="body">
                 <h2 id="ids-title">IDs</h2>
-                <p id="mod-id">The mod's id is <code>dmzplus</code>. Check that Plus is installed before your mod calls anything in it, so your mod still runs without it:</p>
-<pre>if (ModList.get().isLoaded("dmzplus")) {
-    // only here, call DragonMine Z Plus
-}</pre>
-                <p>Its worlds:</p>
                 <dl class="names">
-                  <dt id="space"><code>dmzplus:space</code></dt><dd>Space, past the switch at y 1,500. Since 2.0.0.</dd>
+                  <dt id="mod-id"><code>dmzplus</code></dt><dd>The mod id.</dd>
+                </dl>
+                <p>Its dimensions:</p>
+                <dl class="names">
+                  <dt id="space"><code>dmzplus:space</code></dt><dd>Space. A player flying up off a planet is moved into it, out of the overworld at y 1,500. Since 2.0.0.</dd>
                   <dt id="moon"><code>dmzplus:moon</code></dt><dd>The Moon. Since 2.3.0.</dd>
                 </dl>
-                <p>Namek is DragonMine Z's own world.</p>
+                <p>Earth is the overworld, and Namek is DragonMine Z's own dimension, <code>dragonminez:namek</code>.</p>
               </div>
-              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 1 OF 3</span><span>TITLE: IDS</span><span>SINCE 2.0.0</span></div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 4</span><span>TITLE: IDS</span><span>SINCE 2.0.0</span></div>
             </section>
           </div>
 
-          <div class="slot" data-id="data-packs" data-label="SHEET 2 OF 3 · DATA PACKS">
+          <div class="slot" data-id="data-packs" data-label="SHEET 3 OF 4 · DATA PACKS">
             <section class="sheet" id="data-packs" aria-labelledby="packs-title">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a ship standing on hatched ground blocks; the ground is marked not_ship" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
                 <path d="M130 120a50 50 0 0 1 100 0"/>
@@ -295,18 +363,25 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
                 <dl class="names">
                   <dt id="not-ship"><code>dmzplus:not_ship</code></dt><dd>A block tag. Since 2.6.0.</dd>
                 </dl>
-                <p>Blocks a ship's helm never takes into a ship: natural ground, such as dirt, stone, sand, leaves, flowers and crops. A data pack or a mod adds its own blocks with a tag file of its own:</p>
+                <p>A ship is made by its helm block, from every block connected to it by a face, an edge or a corner. The blocks in this tag are natural ground, such as dirt, stone, sand, leaves, flowers and crops, and the helm leaves them behind; from 2.7.2 only on a ship's outside, so a farm closed in inside it flies along. A data pack or a mod adds its own blocks with a tag file of its own:</p>
 <pre>// data/dmzplus/tags/blocks/not_ship.json
 {
   "replace": false,
   "values": ["yourmod:moss_layer"]
 }</pre>
+                <dl class="names">
+                  <dt id="planet-command"><code>/dmzplus planet</code></dt><dd>Commands, permission level 2, so functions and command blocks can run them. Since 2.7.0.</dd>
+                </dl>
+<pre>/dmzplus planet destroy &lt;planet&gt;
+/dmzplus planet restore &lt;planet&gt;
+/dmzplus planet list</pre>
+                <p>A planet is named by its id, <code>dmzplus:moon</code>, or by its name alone, <code>moon</code>. Destroying and restoring work as the API's <a href="#destroy"><code>destroy()</code></a> and <a href="#restore"><code>restore()</code></a> do, and refuse the same planets. For <code>execute store</code>, <code>destroy</code> and <code>restore</code> give 1 when done and 0 when refused; <code>list</code> gives the number of planets, and names each one with whether it is destroyed or protected.</p>
               </div>
-              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 3</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 4</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
             </section>
           </div>
 
-          <div class="slot" data-id="api" data-label="SHEET 3 OF 3 · API">
+          <div class="slot" data-id="api" data-label="SHEET 4 OF 4 · API">
             <section class="sheet" id="api" aria-labelledby="api-title">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a dashed line from the ground to the Moon, which is broken into four pieces drifting apart" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
                 <path d="M0 230h360"/>
@@ -322,30 +397,44 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               </svg>
               <div class="body">
                 <h2 id="api-title">API</h2>
-                <p>Call these on the server's thread, and only when Plus is loaded. Only the package <code>dev.dmzplus.api</code> keeps its names; everything else in the mod can change in any version.</p>
-                <p id="planet-ids">Planets are named by their ids:</p>
+                <p>Server side only: call these on the server's thread, once Plus is loaded (<a href="#without-plus">Setup</a>). Everything is in <code>dev.dmzplus.api</code>, since 2.7.0.</p>
+                <p id="planet-ids">A planet is named by its id, which is not its dimension's: only the Moon's are the same. An id that is no planet gives false or empty.</p>
                 <dl class="names">
-                  <dt><code>dmzplus:earth</code></dt><dd>Earth, the overworld. Never destroyed.</dd>
-                  <dt><code>dmzplus:moon</code></dt><dd>The Moon.</dd>
-                  <dt><code>dmzplus:namek</code></dt><dd>Namek, DragonMine Z's own world.</dd>
+                  <dt><code>dmzplus:earth</code></dt><dd>Earth, in <code>minecraft:overworld</code>. Never destroyed.</dd>
+                  <dt><code>dmzplus:moon</code></dt><dd>The Moon, in <code>dmzplus:moon</code>.</dd>
+                  <dt><code>dmzplus:namek</code></dt><dd>Namek, in DragonMine Z's <code>dragonminez:namek</code>.</dd>
                 </dl>
-                <p><code>PlusPlanets</code>, since 2.7.0:</p>
+                <p><code>PlusPlanets</code>, all static:</p>
                 <dl class="names">
-                  <dt id="planets"><code>planets()</code></dt><dd>Every planet's id, Earth's first.</dd>
-                  <dt id="is-destroyed"><code>isDestroyed(server, id)</code></dt><dd>Whether a planet is destroyed.</dd>
-                  <dt id="destroy"><code>destroy(server, id)</code></dt><dd>Destroys a planet for every player, saved with the world: it is gone from every sky, nobody can travel to it, and every player in its world dies. What is built there is kept. False for Earth, for a planet the server protects (its setting <code>protectedPlanets</code>) and for one already destroyed.</dd>
-                  <dt id="restore"><code>restore(server, id)</code></dt><dd>Brings a destroyed planet back as it was left.</dd>
-                  <dt id="aimed-at"><code>aimedAt(level, eye, look)</code></dt><dd>The planet a ray from <code>eye</code> along <code>look</code> hits in the sky, at the size players see it: the Moon, seen from the overworld. Blocks in the way are not checked.</dd>
-                  <dt id="in-sky"><code>inSky(level, pos, id)</code></dt><dd>Where a planet is in the sky from a spot, as a <code>PlanetInSky</code>: its direction and its angular radius in radians. The Moon, seen from the overworld.</dd>
+                  <dt id="planets"><code>planets()</code></dt><dd><code class="sig">List&lt;ResourceLocation&gt; planets()</code>Every planet's id, Earth's first, as an unmodifiable list.</dd>
+                  <dt id="is-destroyed"><code>isDestroyed()</code></dt><dd><code class="sig">boolean isDestroyed(MinecraftServer server, ResourceLocation planet)</code>Whether a planet is destroyed.</dd>
+                  <dt id="destroy"><code>destroy()</code></dt><dd><code class="sig">boolean destroy(MinecraftServer server, ResourceLocation planet)</code>Destroys a planet for every player, saved with the world. It is gone from every sky, nothing travels to it, its dimension is closed to all but operators in creative or spectator, and every other player in it dies. What is built there is kept. True when destroyed; false for Earth, for one already destroyed, and for one the server lists in <code>protectedPlanets</code> under <code>[planets]</code> in <code>dmzplus-server.toml</code>. Throws <code>IllegalStateException</code> off the server's thread.</dd>
+                  <dt id="restore"><code>restore()</code></dt><dd><code class="sig">boolean restore(MinecraftServer server, ResourceLocation planet)</code>Brings a destroyed planet back as it was left, where its orbit has taken it by now. True when restored, false when it was not destroyed. Throws <code>IllegalStateException</code> off the server's thread.</dd>
+                  <dt id="aimed-at"><code>aimedAt()</code></dt><dd><code class="sig">Optional&lt;ResourceLocation&gt; aimedAt(ServerLevel level, Vec3 eye, Vec3 look)</code>The planet a ray from <code>eye</code> along <code>look</code> hits in <code>level</code>'s sky, at the size it is drawn; for a player, <code>getEyePosition()</code> and <code>getLookAngle()</code>. <code>look</code> need not be normalised. A ray level with the horizon or below it hits nothing, and blocks in the way are not checked. In 2.7.0 only the Moon, from the overworld.</dd>
+                  <dt id="in-sky"><code>inSky()</code></dt><dd><code class="sig">Optional&lt;PlanetInSky&gt; inSky(ServerLevel level, Vec3 pos, ResourceLocation planet)</code>Where a planet is drawn in <code>level</code>'s sky, seen from <code>pos</code>. Empty for a destroyed planet and for one not in that sky. In 2.7.0 only the Moon, from the overworld.</dd>
                 </dl>
-                <p id="events">Two events on <code>MinecraftForge.EVENT_BUS</code>, posted once it is done: <code>PlanetDestroyedEvent</code> and <code>PlanetRestoredEvent</code>, each with <code>getServer()</code> and <code>getPlanet()</code>.</p>
-<pre id="example">// a beam fired at the sky
-ResourceLocation moon = new ResourceLocation("dmzplus", "moon");
-if (PlusPlanets.aimedAt(level, eye, look).equals(Optional.of(moon))) {
-    PlusPlanets.destroy(level.getServer(), moon);
+                <p id="planet-in-sky"><code class="sig">record PlanetInSky(Vec3 direction, double angularRadius)</code><code>direction()</code> is a unit vector from <code>pos</code> to the planet's middle, in world axes (x east, y up, z south), pointing down while the planet is below the horizon. <code>angularRadius()</code> is half its drawn width, in radians.</p>
+                <p id="events"><code class="sig">PlanetDestroyedEvent, PlanetRestoredEvent extends Event</code>Each with <code>MinecraftServer getServer()</code> and <code>ResourceLocation getPlanet()</code>. Posted on <code>MinecraftForge.EVENT_BUS</code>, on the server's thread, once the change is done, whatever made it: a mod, the API or the command. They cannot be cancelled.</p>
+<pre id="example">// a player's beam fired at the sky, on the server
+if (player.level() instanceof ServerLevel level) {
+    Vec3 eye = player.getEyePosition();
+    Vec3 look = player.getLookAngle();
+    var moon = new ResourceLocation("dmzplus:moon");
+    var hit = PlusPlanets.aimedAt(level, eye, look);
+    if (hit.equals(Optional.of(moon))) {
+        PlusPlanets.destroy(level.getServer(), moon);
+    }
+}
+
+// registered only when Plus is loaded
+public final class PlusCompat {
+    @SubscribeEvent
+    public static void on(PlanetDestroyedEvent e) {
+        ResourceLocation planet = e.getPlanet();
+    }
 }</pre>
               </div>
-              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 3</span><span>TITLE: API</span><span>SINCE 2.7.0</span></div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 4 OF 4</span><span>TITLE: API</span><span>SINCE 2.7.0</span></div>
             </section>
           </div>
         </div>
@@ -582,6 +671,7 @@ if (PlusPlanets.aimedAt(level, eye, look).equals(Optional.of(moon))) {
   };
   index.addEventListener('click', pick);
   pager.addEventListener('click', pick);
+  $('.sheets').addEventListener('click', pick);
   addEventListener('hashchange', () => show(location.hash.slice(1) || slots[0].dataset.id));
   slots.forEach(s => s.addEventListener('beforematch', () => show(s.dataset.id, { find: true })));
 
