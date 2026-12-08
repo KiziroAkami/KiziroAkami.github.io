@@ -193,6 +193,27 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "2.7.1",
+    "theme": "Charted",
+    "date": "2026-12-08",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Planets from data packs (experimental).",
+            "text": "A data pack can make any of its worlds a planet with a file in `dmzplus/planets/`: it goes round the Sun or another planet, or has a star system of its own, with its own size, pull and air, and you fly up out of it into space and land on it as on Earth. The page for modders, https://kiziro.com/dmz-plus/docs/, shows the file; its format may still change."
+          },
+          {
+            "lead": "Every planet in the sky.",
+            "text": "Space draws every planet in view, from the farthest in, not only the main one of a star system, and you see the others from a planet's ground too."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.7.0",
     "theme": "Shattered",
     "date": "2026-12-08",

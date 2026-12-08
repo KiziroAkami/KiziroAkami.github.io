@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>For modders · DragonMine Z Plus</title>
-<meta name="description" content="How other mods and data packs work with DragonMine Z Plus: its ids, tags and calls.">
+<meta name="description" content="How other mods and data packs work with DragonMine Z Plus: its ids, tags, planet files and calls.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -255,7 +255,19 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li><a href="#planet-command">/dmzplus planet</a></li>
             </ul>
           </li>
-          <li data-sheet="api"><a class="ix-sheet" href="#api"><span>4</span><span>API</span><span class="v">2.7.0</span></a>
+          <li data-sheet="custom-planets"><a class="ix-sheet" href="#custom-planets"><span>4</span><span>PLANETS</span><span class="v">2.7.1</span></a>
+            <ul>
+              <li><a href="#planet-files">Files</a></li>
+              <li><a href="#planet-example">Example</a></li>
+              <li><a href="#planet-file">The planet file</a></li>
+              <li><a href="#planet-orbit">An orbit</a></li>
+              <li><a href="#planet-own-system">A star system of its own</a></li>
+              <li><a href="#planet-what-plus-does">What Plus does with it</a></li>
+              <li><a href="#planet-skipped">When a file is skipped</a></li>
+              <li><a href="#planet-limits">Limits</a></li>
+            </ul>
+          </li>
+          <li data-sheet="api"><a class="ix-sheet" href="#api"><span>5</span><span>API</span><span class="v">2.7.0</span></a>
             <ul>
               <li><a href="#planet-ids">Planet ids</a></li>
               <li class="sub">PLUSPLANETS</li>
@@ -275,7 +287,7 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
 
       <div class="col">
         <div class="sheets">
-          <div class="slot" data-id="setup" data-label="SHEET 1 OF 4 · SETUP">
+          <div class="slot" data-id="setup" data-label="SHEET 1 OF 5 · SETUP">
             <section class="sheet" id="setup" aria-labelledby="setup-title">
               <div class="top">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a block marked your mod, joined by a dashed line marked optional to a capsule marked dmzplus.jar" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
@@ -333,11 +345,11 @@ dependencies {
     MinecraftForge.EVENT_BUS.register(PlusCompat.class);
 }</pre>
               </div>
-              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 1 OF 4</span><span>TITLE: SETUP</span><span>FORGE 1.20.1</span></div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 1 OF 5</span><span>TITLE: SETUP</span><span>FORGE 1.20.1</span></div>
             </section>
           </div>
 
-          <div class="slot" data-id="ids" data-label="SHEET 2 OF 4 · IDS">
+          <div class="slot" data-id="ids" data-label="SHEET 2 OF 5 · IDS">
             <section class="sheet" id="ids" aria-labelledby="ids-title">
               <div class="top">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: Earth as a cube, the Moon as a smaller cube on its dashed orbit, and space above" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
@@ -367,11 +379,11 @@ dependencies {
                   </tbody>
                 </table>
               </div>
-              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 4</span><span>TITLE: IDS</span><span>SINCE 2.0.0</span></div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 5</span><span>TITLE: IDS</span><span>SINCE 2.0.0</span></div>
             </section>
           </div>
 
-          <div class="slot" data-id="data-packs" data-label="SHEET 3 OF 4 · DATA PACKS">
+          <div class="slot" data-id="data-packs" data-label="SHEET 3 OF 5 · DATA PACKS">
             <section class="sheet" id="data-packs" aria-labelledby="packs-title">
               <div class="top">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a ship standing on hatched ground blocks; the ground is marked not_ship" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
@@ -417,11 +429,148 @@ dependencies {
                 </table>
                 <p>Permission level 2, so functions and command blocks can run them. Since 2.7.0. A planet is named by its id, <code>dmzplus:moon</code>, or by its name alone, <code>moon</code>.</p>
               </div>
-              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 4</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 5</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
             </section>
           </div>
 
-          <div class="slot" data-id="api" data-label="SHEET 4 OF 4 · API">
+          <div class="slot" data-id="custom-planets" data-label="SHEET 4 OF 5 · PLANETS">
+            <section class="sheet" id="custom-planets" aria-labelledby="custom-planets-title">
+              <div class="top">
+              <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a planet with a moon on a dashed orbit, joined by a dashed line to a file marked twin.json" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+                <circle cx="120" cy="140" r="56"/>
+                <path d="M84 112c14 6 26 4 38-4M76 152c20-4 34 4 52 0M100 182c12-6 30-6 44 2" stroke-opacity="0.6" stroke-width="1.5"/>
+                <ellipse cx="120" cy="140" rx="112" ry="34" stroke-dasharray="6 6" stroke-opacity="0.8"/>
+                <circle cx="223" cy="152" r="12"/>
+                <path d="M262 40h52l18 18v70h-70zM314 40v18h18M274 74h46M274 90h46M274 106h30"/>
+                <path d="M262 100C230 100 214 112 176 128" stroke-dasharray="6 6" stroke-opacity="0.8"/>
+                <path d="M0 242h360"/>
+                <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
+                  <text x="258" y="30">TWIN.JSON</text>
+                  <text x="14" y="200">ORBITS</text>
+                </g>
+              </svg>
+              <div class="intro">
+                <h2 id="custom-planets-title">Planets</h2>
+                <p>A planet file turns a world from a data pack into a planet: drawn in space and from other planets, flown to and landed on, with a sky of its own. Since 2.7.1. Experimental: this is format 1, and a pack made for it may stop working in a later update.</p>
+              </div>
+              </div>
+              <div class="body">
+                <h3 id="planet-files">FILES</h3>
+                <table>
+                  <thead><tr><th>File</th><th>Where</th><th>Format</th></tr></thead>
+                  <tbody>
+                    <tr><td>The world</td><td data-h="Where"><code>data/<wbr>&lt;namespace&gt;/<wbr>dimension/<wbr>&lt;name&gt;.json</code></td><td data-h="Format">Minecraft's dimension file</td></tr>
+                    <tr><td>The planet</td><td data-h="Where"><code>data/<wbr>&lt;namespace&gt;/<wbr>dmzplus/<wbr>planets/<wbr>&lt;name&gt;.json</code></td><td data-h="Format">The planet file, below</td></tr>
+                    <tr><td>A pod row, if wanted</td><td data-h="Where"><code>data/<wbr>&lt;namespace&gt;/<wbr>spacepod/<wbr>&lt;name&gt;.json</code></td><td data-h="Format">DragonMine Z's own</td></tr>
+                  </tbody>
+                </table>
+                <p>The planet's id is its planet file's: <code>data/<wbr>mypack/<wbr>dmzplus/<wbr>planets/<wbr>twin.json</code> is the planet <code>mypack:twin</code>, which commands and the API name it by. A planet file goes directly in <code>dmzplus/planets</code>, not in a folder inside it. A mod's jar can hold the same files: Forge reads it as a data pack.</p>
+                <h3 id="planet-example">EXAMPLE</h3>
+                <p>A planet half Earth's size going round Earth, with a row in the space pod's menu. Put the pack in a world's <code>datapacks</code> folder before the world opens: Minecraft adds a data pack's worlds only then, so <code>/reload</code> is not enough.</p>
+<pre>// data/mypack/dimension/twin.json
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:overworld",
+    "biome_source": { "type": "minecraft:fixed", "biome": "minecraft:badlands" }
+  }
+}
+
+// data/mypack/dmzplus/planets/twin.json
+{
+  "format": 1,
+  "world": "mypack:twin",
+  "size": 12800,
+  "gravity": 0.6,
+  "orbits": "dmzplus:earth",
+  "distance": 1500000,
+  "days": 30
+}
+
+// data/mypack/spacepod/rows.json
+{
+  "destinations": [
+    { "id": "mypack_twin", "name": "Twin", "translate": false, "dimension": "mypack:twin",
+      "icon_index": 4, "unlock_rules": "ALWAYS" }
+  ]
+}</pre>
+                <p>The pod row is DragonMine Z's format: <code>translate</code> false shows the name as written, <code>icon_index</code> or <code>icon_texture</code> is its picture, and <code>unlock_rules</code> <code>"ALWAYS"</code> opens it from the start.</p>
+                <h3 id="planet-file">THE PLANET FILE</h3>
+                <table>
+                  <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>format</code></td><td data-h="What it is">The file's format. Needed.</td><td data-h="Range"><code>1</code>, the only one read</td></tr>
+                    <tr><td><code>world</code></td><td data-h="What it is">The dimension that becomes the planet. Needed. It must be on the server, have no ceiling, and be no other planet's.</td><td data-h="Range">Not <code>minecraft:overworld</code>, <code>dmzplus:moon</code>, <code>dmzplus:space</code> or <code>dragonminez:namek</code></td></tr>
+                    <tr><td><code>size</code></td><td data-h="What it is">One side of the planet's cube, in blocks.</td><td data-h="Range">25,600, Earth's. From 3,200 to 25,600, rounded down to a multiple of 800</td></tr>
+                    <tr><td><code>gravity</code></td><td data-h="What it is">Its pull: Earth's is 1.</td><td data-h="Range">1. From 0.05 to 10</td></tr>
+                    <tr><td><code>air</code></td><td data-h="What it is"><code>false</code>: a black sky, no clouds and no air to breathe, as on the Moon.</td><td data-h="Range"><code>true</code></td></tr>
+                    <tr><td><code>centre</code> or <code>center</code></td><td data-h="What it is"><code>[x, z]</code>: where the middle of the planet's top side is in its world. Either spelling, not both.</td><td data-h="Range"><code>[0, 0]</code></td></tr>
+                    <tr><td><code>orbits</code> or <code>own_system</code></td><td data-h="What it is">Where the planet is: going round something, or at the centre of a star system of its own. Exactly one of the two.</td><td data-h="Range">Below</td></tr>
+                  </tbody>
+                </table>
+                <h3 id="planet-orbit">AN ORBIT</h3>
+                <p>With <code>orbits</code> the planet goes round and round a circle, in the star system of what it goes round.</p>
+                <table>
+                  <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>orbits</code></td><td data-h="What it is">What it goes round: <code>dmzplus:earth</code>, <code>dmzplus:moon</code>, <code>dmzplus:namek</code>, another planet file's id, or <code>dmzplus:sun</code>, our Sun.</td><td data-h="Range">Needed</td></tr>
+                    <tr><td><code>distance</code></td><td data-h="What it is">Blocks from the middle of what it goes round to its own middle.</td><td data-h="Range">Needed. At least 4 times their two half sides added: 76,800 for a planet of 12,800 round Earth. At most 40 times Earth's distance from the Sun, about 12 billion</td></tr>
+                    <tr><td><code>days</code></td><td data-h="What it is">Minecraft days for one time round; below 0 it goes the other way. At 0 it holds still among the stars, so it rises and sets once a day, as Namek does from Earth.</td><td data-h="Range">0. Otherwise at least 1, either way round</td></tr>
+                    <tr><td><code>start</code></td><td data-h="What it is">Where on its circle it is on day 0, in degrees, like a clock's hand: 90 a quarter of the way round, 180 the far side. Two moons with the same <code>distance</code> and <code>days</code>, one at 0 and one at 180, stay on opposite sides of their planet.</td><td data-h="Range">0</td></tr>
+                    <tr><td><code>tilt</code></td><td data-h="What it is">How far its circle is tipped, in degrees, as a hoop is tipped. At 0 the circle is level with its star system's suns, so from the ground it crosses the sky along the Sun's path; tipped, it passes to one side of that path for half its trip and to the other side for the rest; at 90 the circle stands upright.</td><td data-h="Range">0. From -90 to 90</td></tr>
+                  </tbody>
+                </table>
+                <h3 id="planet-own-system">A STAR SYSTEM OF ITS OWN</h3>
+                <p>With <code>own_system</code> the planet is the centre of a new star system, as Namek is of Namek's. Its suns go round it, and other planet files join its system by going round it: <code>"orbits": "mypack:far"</code>. <code>dmzplus:sun</code> is always our own Sun.</p>
+<pre>"own_system": {
+  "light_years": 3000000,
+  "direction": 200,
+  "above": 20,
+  "suns": ["#FFC870", "#BFD8FF"]
+}</pre>
+                <table>
+                  <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>light_years</code></td><td data-h="What it is">How far the system is from ours.</td><td data-h="Range">Needed. From 1 to 40,000,000, about the width of Universe 7</td></tr>
+                    <tr><td><code>direction</code></td><td data-h="What it is">Which way it lies from us on Universe 7's map seen from above, in degrees, as on a compass: 0 East, 90 North, 180 West, -90 South. Namek's is -45, south-east: Earth is in the North Area and Namek in the East.</td><td data-h="Range">0</td></tr>
+                    <tr><td><code>above</code></td><td data-h="What it is">How far above the map's flat plane it lies, in degrees; below 0 it lies under it, and 90 is straight up. Namek's is 8.</td><td data-h="Range">0. From -90 to 90</td></tr>
+                    <tr><td><code>suns</code></td><td data-h="What it is">Its suns' colours, as <code>#RRGGBB</code>. Each is our Sun's size; they go round the planet on one ring, evenly spaced, and together light it as the Sun lights Earth.</td><td data-h="Range">One white sun. From 1 to 3</td></tr>
+                  </tbody>
+                </table>
+                <p>A light-year is far: at Plus's scale of 500 m a block it is about 18.9 trillion blocks. Flying on your own or in a ship stops speeding up at a star system's edge, so only DragonMine Z's space pod reaches another system. Held forward, a pod keeps speeding up the farther it is from every planet, so a longer trip takes only a little longer:</p>
+                <table>
+                  <thead><tr><th>Light-years</th><th>A pod held forward</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td data-h="Pod">About 4.5 minutes</td></tr>
+                    <tr><td>10,000</td><td data-h="Pod">About 13 minutes</td></tr>
+                    <tr><td>1,000,000</td><td data-h="Pod">About 25 minutes</td></tr>
+                    <tr><td>8,000,000, Namek</td><td data-h="Pod">33 minutes</td></tr>
+                    <tr><td>40,000,000</td><td data-h="Pod">About 42 minutes</td></tr>
+                  </tbody>
+                </table>
+                <p>Those are at <code>tripTime</code> 1, under <code>[travel]</code> in <code>dmzplus-server.toml</code>; at its least, 0.25, Namek takes about 8 minutes. Choosing the planet in the pod's menu takes you there at once.</p>
+                <h3 id="planet-what-plus-does">WHAT PLUS DOES WITH IT</h3>
+                <table>
+                  <thead><tr><th>What</th><th>How</th></tr></thead>
+                  <tbody>
+                    <tr><td>Going up and down</td><td data-h="How">Fly up past the planet's switch and space takes over, with the planet below; fly down into it and you land in its world, as on Earth. The switch is the higher of 1,500 &times; <code>size</code> &divide; 25,600 and 480 above its world's top. Plus makes the type <code>minecraft:overworld</code> 928 blocks tall, up to y 864, so a world of that type switches at y 1,344 up to 22,400 blocks a side, and higher for a bigger planet, up to 1,500 at 25,600.</td></tr>
+                    <tr><td>Its sky</td><td data-h="How">With air, a blue sky with clouds and rain, lit by its star system's suns. Without air, black, with the stars, the suns and the other planets, as on the Moon, and players need air there.</td></tr>
+                    <tr><td>Its look from afar</td><td data-h="How">The server bakes a map of each of its six sides once per world, about a minute and a half a side, one side at a time, and saves it with the world. A side not baked yet shows as plain haze.</td></tr>
+                    <tr><td>Its land</td><td data-h="How">Its world's land is used as six squares of <code>size</code> blocks laid out as an unfolded box: the top centred on <code>centre</code>, the east, west, north and south sides round it, and the bottom past the east side. The land lines up across the top's four edges and from the east side to the bottom. Plus takes y 63 as the planet's surface, as on Earth.</td></tr>
+                    <tr><td>Lists</td><td data-h="How">It is on the space compass, a ship's helm, <a href="#planet-command"><code>/dmzplus planet</code></a> and the API's <a href="#planets"><code>planets()</code></a>, and can be destroyed and restored.</td></tr>
+                  </tbody>
+                </table>
+                <h3 id="planet-skipped">WHEN A FILE IS SKIPPED</h3>
+                <p>The server starts without that planet and says why in one line of its log, as <code>the planet file mypack:twin is skipped: ...</code> A file is skipped when a field is missing or out of range; when its world is not on the server, has a ceiling as the Nether has, or is a planet or space already; when its id is <code>dmzplus:earth</code>, <code>dmzplus:moon</code> or <code>dmzplus:namek</code>; when what it goes round is no planet, or is itself, or goes round it in turn; and when it is too close to what it goes round.</p>
+                <h3 id="planet-limits">LIMITS</h3>
+                <p>A planet more than about 8 million blocks from you is not drawn: one going round our Sun is at least about 5.6 million blocks from the Sun, and Earth is 299 million, so it cannot be seen from Earth, though it can be flown to. With two or three suns, day and night follow the first. <code>tilt</code> tips the orbit but not the light on the planet's ground. A planet's day is Minecraft's, 20 minutes. Every planet has the same pattern of far clouds.</p>
+              </div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 4 OF 5</span><span>TITLE: PLANETS</span><span>SINCE 2.7.1</span></div>
+            </section>
+          </div>
+
+          <div class="slot" data-id="api" data-label="SHEET 5 OF 5 · API">
             <section class="sheet" id="api" aria-labelledby="api-title">
               <div class="top">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a dashed line from the ground to the Moon, which is broken into four pieces drifting apart" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
@@ -443,13 +592,14 @@ dependencies {
               </div>
               <div class="body">
                 <h3 id="planet-ids">PLANET IDS</h3>
-                <p>A planet is named by its id, which is not its dimension's: only the Moon's are the same. An id that is no planet gives false or empty.</p>
+                <p>A planet is named by its id, which need not be its dimension's: of the three built in, only the Moon's are the same. An id that is no planet gives false or empty.</p>
                 <table>
                   <thead><tr><th>Planet id</th><th>Planet</th><th>Dimension</th></tr></thead>
                   <tbody>
                     <tr><td><code>dmzplus:earth</code></td><td>Earth, never destroyed</td><td><code>minecraft:overworld</code></td></tr>
                     <tr><td><code>dmzplus:moon</code></td><td>The Moon</td><td><code>dmzplus:moon</code></td></tr>
                     <tr><td><code>dmzplus:namek</code></td><td>Namek</td><td><code>dragonminez:namek</code>, DragonMine Z's</td></tr>
+                    <tr><td>Its planet file's id</td><td>A planet from a data pack (<a href="#custom-planets">Planets</a>), since 2.7.1</td><td>The world its file names</td></tr>
                   </tbody>
                 </table>
                 <h3>PLUSPLANETS</h3>
@@ -503,7 +653,7 @@ public final class PlusCompat {
     }
 }</pre>
               </div>
-              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 4 OF 4</span><span>TITLE: API</span><span>SINCE 2.7.0</span></div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 5 OF 5</span><span>TITLE: API</span><span>SINCE 2.7.0</span></div>
             </section>
           </div>
         </div>
