@@ -193,6 +193,36 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "2.7.2",
+    "theme": "Greenhouse",
+    "date": "2026-12-08",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Natural blocks in ships, by server setting.",
+            "text": "A server can list natural blocks such as terracotta in `allowedBlocks`, under `ships` in its settings, and a helm then takes them into a ship like any other block, on its outside too."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Farms aboard ships.",
+            "text": "Dirt, farmland, crops, water, leaves and other natural blocks inside a ship now fly with it; on the ship's outside, such as a garden on an open deck or a wall of plain stone, they still stay behind and stop the take-off."
+          },
+          {
+            "lead": "Ships must be closed in.",
+            "text": "A ship takes off only when a roof, walls, glass or doors close in all its seats; an open ship, such as one with no roof, is turned away and the helm's box marks its gaps."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.7.1",
     "theme": "Charted",
     "date": "2026-12-08",
