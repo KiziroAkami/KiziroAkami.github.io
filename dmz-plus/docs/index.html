@@ -12,8 +12,9 @@
 body { margin: 0; }
 img { max-width: 100%; }
 
-/* Layout: Capsule Corp blueprints for modders, one sheet per part, on blue grid paper. The bar is the changelog
-   page's. A sheet is added when the version that brings it is built. */
+/* Layout: Capsule Corp blueprints for modders on blue grid paper, one sheet per part, one sheet on the page at a time.
+   A drawing index beside the sheets picks one; the sheet you had rolls up and the one you picked unrolls.
+   The bar is the changelog page's. A sheet is added when the version that brings it is built. */
 :root {
   color-scheme: dark;
   --outline: #0A0F24;
@@ -35,15 +36,17 @@ img { max-width: 100%; }
   --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
   --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --step-2: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 }
 * { box-sizing: border-box; }
-[id] { scroll-margin-top: 96px; }
-html { scroll-behavior: smooth; }
+/* --bar-h is the bar's real height, measured by the script: on a phone it wraps to three rows */
+[id] { scroll-margin-top: calc(var(--bar-h, 76px) + 20px); }
+html { scroll-behavior: smooth; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: linear-gradient(var(--sky-top), var(--sky-low)) fixed var(--sky-top); color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; }
+body { background: linear-gradient(var(--sky-top), var(--sky-low)) fixed var(--sky-top); color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; overflow-x: clip; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
 .wrap { max-width: 1120px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 .narrow { max-width: 880px; }
@@ -76,18 +79,23 @@ a { color: inherit; }
 .eyebrow { font-family: var(--f-screen); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--gold); }
 .head h1 { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); color: #FFFFFF; text-shadow: 3px 3px 0 var(--shadow); }
 .head .lead { color: #DCE8FF; }
-.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
-.tabs a { display: inline-block; font-family: var(--f-screen); font-size: 0.75rem; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 6px; padding: 8px 12px; }
-.tabs a:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* the drawing index on the left, the sheet shown and the buttons to its neighbours on the right */
+.layout { display: grid; gap: 28px; align-items: start; padding-bottom: 72px; }
+.col { display: grid; gap: 22px; min-width: 0; }
+.sheets { display: grid; }
+.pager { display: flex; flex-wrap: wrap; gap: 10px; }
+.pager a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f-screen); font-size: 0.75rem; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 6px; padding: 8px 14px; }
+.pager a:hover { background: rgba(255, 255, 255, 0.12); }
+.pager .next { margin-left: auto; }
 
 /* a sheet: a double-lined drawing frame, a line drawing, the words, and a title block in its corner */
-.sheets { display: grid; gap: 40px; padding-bottom: 72px; }
 .sheet { position: relative; display: flex; flex-wrap: wrap; gap: 28px 32px; padding: 32px; background: rgba(23, 63, 134, 0.75); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: inset 0 0 0 6px #173F86, inset 0 0 0 7px rgba(255, 255, 255, 0.55); }
 .sheet > svg { flex: 1 1 280px; max-width: 360px; height: auto; align-self: flex-start; }
 .sheet .body { flex: 999 1 420px; min-width: 0; display: grid; gap: 14px; align-content: start; }
 .sheet h2 { font-size: var(--step-2); color: #FFFFFF; }
 .sheet p, .names { color: #DCE8FF; }
-.sheet code, .sheet pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #FFFFFF; }
+.sheet code, .sheet pre { font-family: var(--f-code); color: #FFFFFF; }
 .sheet code { font-size: 0.92em; }
 .sheet pre { margin: 0; overflow-x: auto; padding: 14px 16px; font-size: 0.88rem; line-height: 1.6; background: rgba(5, 10, 28, 0.38); border: 1px dashed rgba(255, 255, 255, 0.55); border-radius: 6px; }
 .names { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; }
@@ -99,6 +107,66 @@ a { color: inherit; }
 /* a sheet still to be drawn: dashed, with an orange stamp */
 .sheet.blank { border-style: dashed; background: rgba(23, 63, 134, 0.45); }
 .stamp { justify-self: start; margin-top: 4px; transform: rotate(-4deg); padding: 6px 12px; border: 3px solid var(--orb); border-radius: 6px; font-family: var(--f-screen); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--orb); }
+
+/* a name jumped to from the index glows gold for a moment */
+.hit { animation: hit 1.8s 0.35s ease-out both; border-radius: 4px; }
+@keyframes hit { 0% { background: rgba(255, 212, 58, 0); } 15% { background: rgba(255, 212, 58, 0.3); } 100% { background: rgba(255, 212, 58, 0); } }
+
+/* ---------- the drawing index: every sheet with its version, and every name on it ---------- */
+.index { font-family: var(--f-screen); font-size: 0.72rem; letter-spacing: 0.06em; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.8); background: #173F86; }
+.ix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.8); color: var(--gold); }
+.ix-close { display: none; }
+.index ol, .index ul { list-style: none; margin: 0; padding: 0; }
+.index ol > li + li { border-top: 1px solid rgba(255, 255, 255, 0.35); }
+.ix-sheet { display: grid; grid-template-columns: 1.4em minmax(0, 1fr) auto; gap: 6px; padding: 9px 12px; text-decoration: none; }
+.ix-sheet .v { color: var(--fg-soft); }
+.index li.on > .ix-sheet { background: #FFFFFF; color: var(--ink); }
+.index li.on > .ix-sheet .v { color: var(--ink-soft); }
+.index ul { padding-bottom: 8px; }
+.index ul a { display: block; padding: 3px 12px 3px calc(12px + 1.4em + 6px); font-family: var(--f-code); font-size: 0.8rem; letter-spacing: 0; color: #DCE8FF; text-decoration: none; overflow-wrap: anywhere; }
+.index ul .sub { padding: 6px 12px 2px calc(12px + 1.4em + 6px); color: var(--fg-soft); font-size: 0.66rem; }
+.index ul .in a { padding-left: calc(24px + 1.4em + 6px); }
+.index ul small { color: var(--fg-soft); font-size: 0.72rem; }
+.index a:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+.ix-btn, .ix-shade { display: none; }
+@media (min-width: 1000px) {
+  .layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .index { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+}
+/* narrower: the index waits behind an Index button and comes up from the bottom of the screen */
+@media (max-width: 999px) {
+  .ix-btn { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: var(--gutter-r); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 12; min-height: 44px; padding: 8px 18px; font-family: var(--f-display); font-weight: 700; font-size: 1rem; color: var(--ink); background: var(--orb); border: 2px solid var(--outline); border-radius: 999px; box-shadow: 3px 3px 0 var(--shadow); cursor: pointer; }
+  .ix-shade { display: block; position: fixed; inset: 0; z-index: 12; background: rgba(5, 10, 28, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .index { position: fixed; left: var(--gutter-l); right: var(--gutter-r); bottom: 0; z-index: 13; max-height: 74vh; overflow: auto; padding-bottom: env(safe-area-inset-bottom, 0px); border-bottom: 0; transform: translateY(105%); visibility: hidden; transition: transform 0.25s ease, visibility 0s 0.25s; }
+  .ix-open .index { transform: none; visibility: visible; transition: transform 0.25s ease; }
+  .ix-open .ix-shade { opacity: 1; pointer-events: auto; }
+  .ix-close { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -8px -10px -8px 0; font: 700 1.4rem/1 var(--f-display); color: #FFFFFF; background: none; border: 0; cursor: pointer; }
+  .ix-sheet { padding-block: 12px; }
+  .index ul a { padding-block: 9px; }
+}
+
+/* ---------- a sheet unrolling: the script moves --y (how far down the paper is unrolled) and --d (the roll's thickness) ---------- */
+.slot { position: relative; }
+.roll { position: absolute; left: -10px; right: -10px; top: 0; height: var(--d, 36px); transform: translateY(calc(var(--y, 0px) - 50%)); z-index: 3; pointer-events: none; display: grid; place-items: center; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.7);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 16px),
+    linear-gradient(#0C2350 0%, #2A5CB4 20%, #9CBCF0 36%, #3A6CC2 52%, #173F86 74%, #08183C 100%);
+  box-shadow: 0 12px 16px -6px rgba(5, 10, 28, 0.6); opacity: 0; transition: opacity 0.25s ease; }
+.roll::before, .roll::after { content: ""; position: absolute; top: -1px; bottom: -1px; width: calc(var(--d, 36px) * 0.45); border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.85); background: repeating-radial-gradient(circle, #EEF2FA 0 1px, #2457B8 1px 3.5px); }
+.roll::before { left: -2px; }
+.roll::after { right: -2px; }
+.roll b { font: 400 10px/1 var(--f-screen); letter-spacing: 0.1em; color: #FFFFFF; text-shadow: 1px 1px 0 var(--shadow); white-space: nowrap; transition: opacity 0.15s; }
+.slot.rolled .roll, .slot.going .roll { opacity: 1; }
+.slot.going .roll b { opacity: 0; }
+.curl { position: absolute; left: 0; right: 0; top: 0; height: 30px; transform: translateY(calc(var(--y, 0px) - 100%)); background: linear-gradient(rgba(5, 10, 28, 0), rgba(5, 10, 28, 0.4)); pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.2s; }
+.going > .curl { opacity: 1; }
+.pin { position: absolute; width: 14px; height: 14px; border-radius: 50%; z-index: 4; pointer-events: none; background: radial-gradient(circle at 35% 30%, #FFF6C8 0 18%, #FFD43A 42%, #B07A00 100%); box-shadow: 2px 3px 0 rgba(5, 10, 28, 0.55); opacity: 0; transform: translateY(-8px) scale(0.4); }
+.pin.tl { top: -5px; left: 14px; }
+.pin.tr { top: -5px; right: 14px; }
+.pin.bl { bottom: -5px; left: 14px; }
+.pin.br { bottom: -5px; right: 14px; }
+.slot.done .pin { opacity: 1; transform: none; transition: opacity 0.15s, transform 0.4s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.slot.done .pin.bl, .slot.done .pin.br { transition-delay: 0.12s; }
+.slot.still .pin { transition: none; }
 
 footer { background: #1D4C95; border-top: 3px solid var(--outline); }
 footer .wrap { padding-block: 16px 20px; display: grid; gap: 4px; color: var(--fg-soft); font-size: 0.8rem; }
@@ -114,6 +182,7 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bar-btn:hover { transform: none; }
+  .hit { animation: none; }
 }
 </style>
 </head>
@@ -138,115 +207,158 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
       <p class="eyebrow">CAPSULE CORP. · BLUEPRINTS</p>
       <h1>For modders</h1>
       <p class="lead">How your mod or data pack can work with DragonMine Z Plus. Each sheet says which version it arrived in, and its names stay the same from then on, so what you make keeps working when Plus updates.</p>
-      <ul class="tabs" aria-label="Sheets">
-        <li><a href="#ids">SHEET 1 · IDS</a></li>
-        <li><a href="#data-packs">SHEET 2 · DATA PACKS</a></li>
-        <li><a href="#api">SHEET 3 · API</a></li>
-      </ul>
     </header>
 
-    <div class="sheets">
-      <section class="sheet" id="ids" aria-labelledby="ids-title">
-        <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: Earth as a cube, the Moon as a smaller cube on its dashed orbit, and space above" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
-          <ellipse cx="175" cy="160" rx="165" ry="92" stroke-dasharray="6 6" stroke-opacity="0.6"/>
-          <path d="M85 140h90v90H85zM85 140l30-25h90l-30 25M175 230l30-25v-90"/>
-          <path d="M295 82h32v32h-32zM295 82l11-9h32l-11 9M327 114l11-9V73"/>
-          <path d="M311 73V40h-54" stroke-opacity="0.8"/>
-          <path d="M30 60h70" stroke-dasharray="2 5"/>
-          <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
-            <text x="160" y="36">DMZPLUS:MOON</text>
-            <text x="30" y="50">DMZPLUS:SPACE</text>
-            <text x="70" y="254">EARTH · THE OVERWORLD</text>
-          </g>
-        </svg>
-        <div class="body">
-          <h2 id="ids-title">IDs</h2>
-          <p>The mod's id is <code>dmzplus</code>. Check that Plus is installed before your mod calls anything in it, so your mod still runs without it:</p>
+    <div class="layout">
+      <nav class="index" id="index" aria-label="Drawing index">
+        <div class="ix-head"><span>DRAWING INDEX</span><button type="button" class="ix-close" aria-label="Close the index">×</button></div>
+        <ol>
+          <li data-sheet="ids"><a class="ix-sheet" href="#ids"><span>1</span><span>IDS</span><span class="v">2.0.0</span></a>
+            <ul>
+              <li><a href="#mod-id">dmzplus <small>mod id</small></a></li>
+              <li><a href="#space">dmzplus:space</a></li>
+              <li><a href="#moon">dmzplus:moon</a></li>
+            </ul>
+          </li>
+          <li data-sheet="data-packs"><a class="ix-sheet" href="#data-packs"><span>2</span><span>DATA PACKS</span><span class="v">2.6.0</span></a>
+            <ul>
+              <li><a href="#not-ship">dmzplus:not_ship</a></li>
+            </ul>
+          </li>
+          <li data-sheet="api"><a class="ix-sheet" href="#api"><span>3</span><span>API</span><span class="v">2.7.0</span></a>
+            <ul>
+              <li><a href="#planet-ids">Planet ids</a></li>
+              <li class="sub">PLUSPLANETS</li>
+              <li class="in"><a href="#planets">planets()</a></li>
+              <li class="in"><a href="#is-destroyed">isDestroyed()</a></li>
+              <li class="in"><a href="#destroy">destroy()</a></li>
+              <li class="in"><a href="#restore">restore()</a></li>
+              <li class="in"><a href="#aimed-at">aimedAt()</a></li>
+              <li class="in"><a href="#in-sky">inSky()</a></li>
+              <li><a href="#events">Events</a></li>
+              <li><a href="#example">Example</a></li>
+            </ul>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="col">
+        <div class="sheets">
+          <div class="slot" data-id="ids" data-label="SHEET 1 OF 3 · IDS">
+            <section class="sheet" id="ids" aria-labelledby="ids-title">
+              <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: Earth as a cube, the Moon as a smaller cube on its dashed orbit, and space above" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+                <ellipse cx="175" cy="160" rx="165" ry="92" stroke-dasharray="6 6" stroke-opacity="0.6"/>
+                <path d="M85 140h90v90H85zM85 140l30-25h90l-30 25M175 230l30-25v-90"/>
+                <path d="M295 82h32v32h-32zM295 82l11-9h32l-11 9M327 114l11-9V73"/>
+                <path d="M311 73V40h-54" stroke-opacity="0.8"/>
+                <path d="M30 60h70" stroke-dasharray="2 5"/>
+                <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
+                  <text x="160" y="36">DMZPLUS:MOON</text>
+                  <text x="30" y="50">DMZPLUS:SPACE</text>
+                  <text x="70" y="254">EARTH · THE OVERWORLD</text>
+                </g>
+              </svg>
+              <div class="body">
+                <h2 id="ids-title">IDs</h2>
+                <p id="mod-id">The mod's id is <code>dmzplus</code>. Check that Plus is installed before your mod calls anything in it, so your mod still runs without it:</p>
 <pre>if (ModList.get().isLoaded("dmzplus")) {
     // only here, call DragonMine Z Plus
 }</pre>
-          <p>Its worlds:</p>
-          <dl class="names">
-            <dt><code>dmzplus:space</code></dt><dd>Space, past the switch at y 1,500. Since 2.0.0.</dd>
-            <dt><code>dmzplus:moon</code></dt><dd>The Moon. Since 2.3.0.</dd>
-          </dl>
-          <p>Namek is DragonMine Z's own world.</p>
-        </div>
-        <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 1 OF 3</span><span>TITLE: IDS</span><span>SINCE 2.0.0</span></div>
-      </section>
+                <p>Its worlds:</p>
+                <dl class="names">
+                  <dt id="space"><code>dmzplus:space</code></dt><dd>Space, past the switch at y 1,500. Since 2.0.0.</dd>
+                  <dt id="moon"><code>dmzplus:moon</code></dt><dd>The Moon. Since 2.3.0.</dd>
+                </dl>
+                <p>Namek is DragonMine Z's own world.</p>
+              </div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 1 OF 3</span><span>TITLE: IDS</span><span>SINCE 2.0.0</span></div>
+            </section>
+          </div>
 
-      <section class="sheet" id="data-packs" aria-labelledby="packs-title">
-        <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a ship standing on hatched ground blocks; the ground is marked not_ship" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
-          <path d="M130 120a50 50 0 0 1 100 0"/>
-          <ellipse cx="180" cy="140" rx="120" ry="32"/>
-          <path d="M90 160l-20 40M270 160l20 40M60 200h20M280 200h20"/>
-          <path d="M120 140h12M156 140h12M192 140h12M228 140h12"/>
-          <path d="M0 200h360M0 240h360M40 200v40M80 200v40M120 200v40M160 200v40M200 200v40M240 200v40M280 200v40M320 200v40"/>
-          <path d="M0 220l20-20M10 240l40-40M50 240l40-40M90 240l40-40M130 240l40-40M170 240l40-40M210 240l40-40M250 240l40-40M290 240l40-40M330 240l30-30" stroke-opacity="0.45" stroke-width="1.5"/>
-          <path d="M300 112V70h-36M330 210V40" stroke-opacity="0.8"/>
-          <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
-            <text x="210" y="66">SHIP</text>
-            <text x="196" y="34">DMZPLUS:NOT_SHIP</text>
-          </g>
-        </svg>
-        <div class="body">
-          <h2 id="packs-title">Data packs</h2>
-          <dl class="names">
-            <dt><code>dmzplus:not_ship</code></dt><dd>A block tag. Since 2.6.0.</dd>
-          </dl>
-          <p>Blocks a ship's helm never takes into a ship: natural ground, such as dirt, stone, sand, leaves, flowers and crops. A data pack or a mod adds its own blocks with a tag file of its own:</p>
+          <div class="slot" data-id="data-packs" data-label="SHEET 2 OF 3 · DATA PACKS">
+            <section class="sheet" id="data-packs" aria-labelledby="packs-title">
+              <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a ship standing on hatched ground blocks; the ground is marked not_ship" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+                <path d="M130 120a50 50 0 0 1 100 0"/>
+                <ellipse cx="180" cy="140" rx="120" ry="32"/>
+                <path d="M90 160l-20 40M270 160l20 40M60 200h20M280 200h20"/>
+                <path d="M120 140h12M156 140h12M192 140h12M228 140h12"/>
+                <path d="M0 200h360M0 240h360M40 200v40M80 200v40M120 200v40M160 200v40M200 200v40M240 200v40M280 200v40M320 200v40"/>
+                <path d="M0 220l20-20M10 240l40-40M50 240l40-40M90 240l40-40M130 240l40-40M170 240l40-40M210 240l40-40M250 240l40-40M290 240l40-40M330 240l30-30" stroke-opacity="0.45" stroke-width="1.5"/>
+                <path d="M300 112V70h-36M330 210V40" stroke-opacity="0.8"/>
+                <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
+                  <text x="210" y="66">SHIP</text>
+                  <text x="196" y="34">DMZPLUS:NOT_SHIP</text>
+                </g>
+              </svg>
+              <div class="body">
+                <h2 id="packs-title">Data packs</h2>
+                <dl class="names">
+                  <dt id="not-ship"><code>dmzplus:not_ship</code></dt><dd>A block tag. Since 2.6.0.</dd>
+                </dl>
+                <p>Blocks a ship's helm never takes into a ship: natural ground, such as dirt, stone, sand, leaves, flowers and crops. A data pack or a mod adds its own blocks with a tag file of its own:</p>
 <pre>// data/dmzplus/tags/blocks/not_ship.json
 {
   "replace": false,
   "values": ["yourmod:moss_layer"]
 }</pre>
-        </div>
-        <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 3</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
-      </section>
+              </div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 3</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
+            </section>
+          </div>
 
-      <section class="sheet" id="api" aria-labelledby="api-title">
-        <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a dashed line from the ground to the Moon, which is broken into four pieces drifting apart" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
-          <path d="M0 230h360"/>
-          <path d="M50 228L230 104" stroke-dasharray="6 6"/>
-          <path d="M214 54h30v30h-30zM256 54h30v30h-30zM214 96h30v30h-30zM256 96h30v30h-30z"/>
-          <path d="M200 44h5v5h-5zM296 40h4v4h-4zM302 134h5v5h-5zM204 138h4v4h-4z" stroke-width="1.5"/>
-          <path d="M286 54l12-14h20" stroke-opacity="0.8"/>
-          <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
-            <text x="226" y="30">DMZPLUS:MOON</text>
-            <text x="62" y="150">AIMEDAT</text>
-            <text x="110" y="254">EARTH · THE OVERWORLD</text>
-          </g>
-        </svg>
-        <div class="body">
-          <h2 id="api-title">API</h2>
-          <p>Call these on the server's thread, and only when Plus is loaded. Only the package <code>dev.dmzplus.api</code> keeps its names; everything else in the mod can change in any version.</p>
-          <p>Planets are named by their ids:</p>
-          <dl class="names">
-            <dt><code>dmzplus:earth</code></dt><dd>Earth, the overworld. Never destroyed.</dd>
-            <dt><code>dmzplus:moon</code></dt><dd>The Moon.</dd>
-            <dt><code>dmzplus:namek</code></dt><dd>Namek, DragonMine Z's own world.</dd>
-          </dl>
-          <p><code>PlusPlanets</code>, since 2.7.0:</p>
-          <dl class="names">
-            <dt><code>planets()</code></dt><dd>Every planet's id, Earth's first.</dd>
-            <dt><code>isDestroyed(server, id)</code></dt><dd>Whether a planet is destroyed.</dd>
-            <dt><code>destroy(server, id)</code></dt><dd>Destroys a planet for every player, saved with the world: it is gone from every sky, nobody can travel to it, and every player in its world dies. What is built there is kept. False for Earth, for a planet the server protects (its setting <code>protectedPlanets</code>) and for one already destroyed.</dd>
-            <dt><code>restore(server, id)</code></dt><dd>Brings a destroyed planet back as it was left.</dd>
-            <dt><code>aimedAt(level, eye, look)</code></dt><dd>The planet a ray from <code>eye</code> along <code>look</code> hits in the sky, at the size players see it: the Moon, seen from the overworld. Blocks in the way are not checked.</dd>
-            <dt><code>inSky(level, pos, id)</code></dt><dd>Where a planet is in the sky from a spot, as a <code>PlanetInSky</code>: its direction and its angular radius in radians. The Moon, seen from the overworld.</dd>
-          </dl>
-          <p>Two events on <code>MinecraftForge.EVENT_BUS</code>, posted once it is done: <code>PlanetDestroyedEvent</code> and <code>PlanetRestoredEvent</code>, each with <code>getServer()</code> and <code>getPlanet()</code>.</p>
-<pre>// a beam fired at the sky
+          <div class="slot" data-id="api" data-label="SHEET 3 OF 3 · API">
+            <section class="sheet" id="api" aria-labelledby="api-title">
+              <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a dashed line from the ground to the Moon, which is broken into four pieces drifting apart" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+                <path d="M0 230h360"/>
+                <path d="M50 228L230 104" stroke-dasharray="6 6"/>
+                <path d="M214 54h30v30h-30zM256 54h30v30h-30zM214 96h30v30h-30zM256 96h30v30h-30z"/>
+                <path d="M200 44h5v5h-5zM296 40h4v4h-4zM302 134h5v5h-5zM204 138h4v4h-4z" stroke-width="1.5"/>
+                <path d="M286 54l12-14h20" stroke-opacity="0.8"/>
+                <g fill="#FFFFFF" stroke="none" font-family="Silkscreen, monospace" font-size="11">
+                  <text x="226" y="30">DMZPLUS:MOON</text>
+                  <text x="62" y="150">AIMEDAT</text>
+                  <text x="110" y="254">EARTH · THE OVERWORLD</text>
+                </g>
+              </svg>
+              <div class="body">
+                <h2 id="api-title">API</h2>
+                <p>Call these on the server's thread, and only when Plus is loaded. Only the package <code>dev.dmzplus.api</code> keeps its names; everything else in the mod can change in any version.</p>
+                <p id="planet-ids">Planets are named by their ids:</p>
+                <dl class="names">
+                  <dt><code>dmzplus:earth</code></dt><dd>Earth, the overworld. Never destroyed.</dd>
+                  <dt><code>dmzplus:moon</code></dt><dd>The Moon.</dd>
+                  <dt><code>dmzplus:namek</code></dt><dd>Namek, DragonMine Z's own world.</dd>
+                </dl>
+                <p><code>PlusPlanets</code>, since 2.7.0:</p>
+                <dl class="names">
+                  <dt id="planets"><code>planets()</code></dt><dd>Every planet's id, Earth's first.</dd>
+                  <dt id="is-destroyed"><code>isDestroyed(server, id)</code></dt><dd>Whether a planet is destroyed.</dd>
+                  <dt id="destroy"><code>destroy(server, id)</code></dt><dd>Destroys a planet for every player, saved with the world: it is gone from every sky, nobody can travel to it, and every player in its world dies. What is built there is kept. False for Earth, for a planet the server protects (its setting <code>protectedPlanets</code>) and for one already destroyed.</dd>
+                  <dt id="restore"><code>restore(server, id)</code></dt><dd>Brings a destroyed planet back as it was left.</dd>
+                  <dt id="aimed-at"><code>aimedAt(level, eye, look)</code></dt><dd>The planet a ray from <code>eye</code> along <code>look</code> hits in the sky, at the size players see it: the Moon, seen from the overworld. Blocks in the way are not checked.</dd>
+                  <dt id="in-sky"><code>inSky(level, pos, id)</code></dt><dd>Where a planet is in the sky from a spot, as a <code>PlanetInSky</code>: its direction and its angular radius in radians. The Moon, seen from the overworld.</dd>
+                </dl>
+                <p id="events">Two events on <code>MinecraftForge.EVENT_BUS</code>, posted once it is done: <code>PlanetDestroyedEvent</code> and <code>PlanetRestoredEvent</code>, each with <code>getServer()</code> and <code>getPlanet()</code>.</p>
+<pre id="example">// a beam fired at the sky
 ResourceLocation moon = new ResourceLocation("dmzplus", "moon");
 if (PlusPlanets.aimedAt(level, eye, look).equals(Optional.of(moon))) {
     PlusPlanets.destroy(level.getServer(), moon);
 }</pre>
+              </div>
+              <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 3</span><span>TITLE: API</span><span>SINCE 2.7.0</span></div>
+            </section>
+          </div>
         </div>
-        <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 3</span><span>TITLE: API</span><span>SINCE 2.7.0</span></div>
-      </section>
+        <nav class="pager" id="pager" aria-label="Other sheets"></nav>
+      </div>
     </div>
   </div>
 </main>
+
+<button type="button" class="ix-btn" id="ixBtn" aria-controls="index" aria-expanded="false">
+  <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="20" height="6" rx="3"/><path d="M4 7v8h14V7M7 11h8"/></svg>Index
+</button>
+<div class="ix-shade" id="ixShade"></div>
 
 <footer>
   <div class="wrap">
@@ -255,5 +367,233 @@ if (PlusPlanets.aimedAt(level, eye, look).equals(Optional.of(moon))) {
     <p><a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a> · <a href="./" aria-current="page">For modders</a></p>
   </div>
 </footer>
+
+<script>
+// One sheet on the page at a time. Picking a sheet or a name in the drawing index, or a button under the sheet,
+// rolls the shown sheet up and unrolls the picked one, its line drawing tracing itself in. Without the script
+// every sheet simply shows, one under the other.
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const index = $('#index'), ixBtn = $('#ixBtn'), pager = $('#pager'), barOuter = $('.bar-outer');
+  const slots = $$('.slot');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // slow at both ends, like paper leaving and settling on a roll
+  const ease = t => 0.5 - Math.cos(Math.PI * t) / 2;
+  // gen counts picks: an animation from an older pick stops at its next frame
+  let gen = 0, current = null, waiting = null;
+
+  slots.forEach(s => {
+    s.insertAdjacentHTML('beforeend', '<div class="curl"></div><div class="roll"><b></b></div><i class="pin tl"></i><i class="pin tr"></i><i class="pin bl"></i><i class="pin br"></i>');
+    $('.roll b', s).textContent = s.dataset.label;
+    s._svg = $('svg', s).innerHTML;
+  });
+
+  // The bar's height in pixels plus a little air: where a jump puts the top of what it jumps to.
+  const barH = () => barOuter.offsetHeight + 20;
+  const barSize = new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', barOuter.offsetHeight + 'px'));
+  barSize.observe(barOuter);
+
+  // Readies a sheet's drawing to be traced: every line hidden behind a dash as long as itself.
+  // A path of several pieces is split so the pen draws each piece in turn; dashed lines and labels fade in instead.
+  function prep(s) {
+    const svg = $('svg', s);
+    $$('path', svg).forEach(p => {
+      const parts = p.getAttribute('d').split(/(?=M)/).filter(Boolean);
+      if (parts.length < 2) return;
+      parts.forEach(d => { const q = p.cloneNode(false); q.setAttribute('d', d); p.before(q); });
+      p.remove();
+    });
+    const draw = [], fade = [];
+    $$('path, ellipse', svg).forEach(e => (e.hasAttribute('stroke-dasharray') ? fade : draw).push(e));
+    fade.push(...$$('g', svg));
+    const lens = draw.map(e => e.getTotalLength());
+    draw.forEach((e, i) => { e.style.strokeDasharray = lens[i] + 'px ' + lens[i] + 'px'; e.style.strokeDashoffset = lens[i] + 'px'; });
+    fade.forEach(e => { e.style.opacity = 0; });
+    s._t = { draw, lens, fade };
+  }
+  // Traces a readied drawing in about a second, each line's share of it by its length.
+  function trace(s) {
+    const t = s._t;
+    if (!t) return;
+    s._t = null;
+    const total = t.lens.reduce((a, b) => a + b, 0) || 1;
+    let at = 0;
+    t.draw.forEach((e, i) => {
+      const L = t.lens[i], d = Math.max(60, 1100 * L / total);
+      e.animate([{ strokeDashoffset: L + 'px' }, { strokeDashoffset: '0px' }], { duration: d, delay: at, easing: 'ease-out', fill: 'forwards' });
+      at += d * 0.75;
+    });
+    t.fade.forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: at * 0.6, fill: 'forwards' }));
+  }
+
+  // Back to a plain, fully drawn sheet. _y is how far down the sheet is unrolled, in pixels.
+  function reset(s) {
+    s.className = 'slot';
+    s._y = Infinity;
+    $('.sheet', s).style.clipPath = '';
+    $('svg', s).innerHTML = s._svg;
+    s._t = null;
+  }
+  // Rolled up at the top of its place, its drawing readied.
+  function roll(s) {
+    s.classList.add('rolled');
+    s._y = 0;
+    s.style.setProperty('--y', '0px');
+    s.style.setProperty('--d', '36px');
+    $('.sheet', s).style.clipPath = 'inset(0 0 100% 0)';
+    prep(s);
+  }
+  // hidden="until-found" lets the browser's find in page still reach a sheet that is put away
+  function putAway(s) { reset(s); s.setAttribute('hidden', 'until-found'); }
+
+  // Unrolls a sheet in 0.9 to 1.5 s, by its height. The part above the screen is unrolled at once,
+  // so a jump to a name low on a long sheet has the roll coming in at the top of the screen, not out of sight.
+  function unroll(s, g, then) {
+    const sh = $('.sheet', s), h = sh.offsetHeight, top = sh.getBoundingClientRect().top;
+    const y0 = Math.min(h, Math.max(0, barOuter.offsetHeight - top));
+    const svgBottom = $('svg', s).getBoundingClientRect().bottom - top;
+    const dur = Math.min(1500, Math.max(900, 600 + (h - y0) * 0.6));
+    const t0 = performance.now();
+    s.classList.replace('rolled', 'going');
+    const step = now => {
+      if (g !== gen) return;
+      const p = Math.min(1, (now - t0) / dur), e = ease(p), y = y0 + e * (h - y0);
+      sh.style.clipPath = 'inset(0 0 ' + (h - y) + 'px 0)';
+      s._y = y;
+      s.style.setProperty('--y', y + 'px');
+      s.style.setProperty('--d', (36 - 22 * e) + 'px');
+      if (y >= svgBottom) trace(s);
+      if (p < 1) { requestAnimationFrame(step); return; }
+      sh.style.clipPath = '';
+      s.classList.replace('going', 'done');
+      trace(s);
+      if (then) then();
+    };
+    requestAnimationFrame(step);
+  }
+  // Rolls up only the part of the shown sheet that is on screen, in 0.32 s, so a pick never waits long.
+  function rollUp(s, g, then) {
+    const sh = $('.sheet', s), h = sh.offsetHeight, top = sh.getBoundingClientRect().top;
+    const yA = Math.min(h, s._y, Math.max(0, innerHeight - top));
+    const yB = Math.min(yA, Math.max(0, barOuter.offsetHeight - top));
+    if (yA - yB < 40) { then(); return; }
+    s.classList.remove('done');
+    s.classList.add('going');
+    const t0 = performance.now(), dur = 320;
+    const step = now => {
+      if (g !== gen) return;
+      const p = Math.min(1, (now - t0) / dur), e = p * p, y = yA + (yB - yA) * e;
+      sh.style.clipPath = 'inset(0 0 ' + (h - y) + 'px 0)';
+      s.style.setProperty('--y', y + 'px');
+      s.style.setProperty('--d', (14 + 22 * e) + 'px');
+      if (p < 1) requestAnimationFrame(step); else then();
+    };
+    requestAnimationFrame(step);
+  }
+
+  // A name's line, with its description beside it, glows gold.
+  function glow(el) {
+    const els = [el];
+    if (el.tagName === 'DT' && el.nextElementSibling) els.push(el.nextElementSibling);
+    els.forEach(x => { x.classList.remove('hit'); void x.offsetWidth; x.classList.add('hit'); });
+  }
+
+  // Lights the shown sheet's row in the index and points the buttons under the sheet at its neighbours.
+  function mark(slot) {
+    $$('#index li[data-sheet]').forEach(r => {
+      const on = r.dataset.sheet === slot.dataset.id;
+      r.classList.toggle('on', on);
+      const a = $('.ix-sheet', r);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    const i = slots.indexOf(slot);
+    const link = (s, cls, text) => {
+      const a = document.createElement('a');
+      a.className = cls;
+      a.href = '#' + s.dataset.id;
+      a.textContent = text;
+      return a;
+    };
+    const name = s => s.dataset.label.split(' · ')[1];
+    pager.replaceChildren();
+    if (i > 0) pager.append(link(slots[i - 1], 'prev', '← SHEET ' + i + ' · ' + name(slots[i - 1])));
+    if (i < slots.length - 1) pager.append(link(slots[i + 1], 'next', 'SHEET ' + (i + 2) + ' · ' + name(slots[i + 1]) + ' →'));
+  }
+
+  // Shows the sheet holding an id: a sheet's own id shows it from its top, a name's id jumps to that name.
+  // how.first: the page has just opened; how.find: the browser's find in page is opening the sheet itself.
+  function show(id, how = {}) {
+    const el = document.getElementById(id), slot = el && el.closest('.slot');
+    if (!slot) return;
+    const isSheet = el.classList.contains('sheet'), still = reduced.matches;
+    mark(slot);
+    if (slot === current && !slot.hidden && !slot.classList.contains('rolled')) {
+      window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - barH(), behavior: still ? 'auto' : 'smooth' });
+      if (!isSheet) glow(el);
+      return;
+    }
+    const g = ++gen, old = current;
+    current = slot;
+    if (waiting) { waiting.disconnect(); waiting = null; }
+    const swap = () => {
+      if (g !== gen) return;
+      slots.forEach(s => { if (s !== slot) putAway(s); });
+      slot.removeAttribute('hidden');
+      reset(slot);
+      if (!how.find && !(isSheet && how.first)) {
+        const top = el.getBoundingClientRect().top;
+        if (!isSheet || top < barH() || top > innerHeight - 140) window.scrollTo({ top: top + scrollY - barH(), behavior: 'instant' });
+      }
+      if (still || how.find) {
+        slot.classList.add('done', 'still');
+        if (!isSheet) glow(el);
+        return;
+      }
+      roll(slot);
+      const go = () => unroll(slot, g, () => { if (!isSheet) glow(el); });
+      if ($('.sheet', slot).getBoundingClientRect().top < innerHeight - 60) { setTimeout(() => { if (g === gen) go(); }, how.first ? 300 : 120); return; }
+      // a sheet below the screen, as in a very short window, waits to unroll until it is seen
+      waiting = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { waiting.disconnect(); waiting = null; if (g === gen) go(); } }, { rootMargin: '0px 0px -25% 0px' });
+      waiting.observe(slot);
+    };
+    if (old && old !== slot && !old.hidden && !still && !how.find) rollUp(old, g, swap); else swap();
+  }
+
+  function setOpen(open) {
+    document.body.classList.toggle('ix-open', open);
+    ixBtn.setAttribute('aria-expanded', String(open));
+    if (open) $('a', index).focus({ preventScroll: true });
+  }
+  ixBtn.addEventListener('click', () => setOpen(!document.body.classList.contains('ix-open')));
+  $('#ixShade').addEventListener('click', () => setOpen(false));
+  $('.ix-close', index).addEventListener('click', () => { setOpen(false); ixBtn.focus(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('ix-open')) { setOpen(false); ixBtn.focus(); } });
+
+  // A pick changes the address too, so a sheet or a name can be linked to and Back returns to the sheet before.
+  const pick = e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    setOpen(false);
+    const id = a.hash.slice(1);
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    show(id);
+  };
+  index.addEventListener('click', pick);
+  pager.addEventListener('click', pick);
+  addEventListener('hashchange', () => show(location.hash.slice(1) || slots[0].dataset.id));
+  slots.forEach(s => s.addEventListener('beforematch', () => show(s.dataset.id, { find: true })));
+
+  const start = location.hash.slice(1);
+  const first = document.getElementById(start) && document.getElementById(start).closest('.slot') ? start : slots[0].dataset.id;
+  slots.forEach(s => {
+    if (!s.contains(document.getElementById(first))) s.setAttribute('hidden', 'until-found');
+    else if (!reduced.matches) { s.classList.add('rolled'); $('.sheet', s).style.clipPath = 'inset(0 0 100% 0)'; }
+  });
+  // the drawings' labels and the sheet's height wait on the fonts
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => show(first, { first: true }));
+}
+</script>
 </body>
 </html>
