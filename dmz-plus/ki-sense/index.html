@@ -16,10 +16,11 @@
 @font-face { font-family: "DBS Scouter"; src: url("../assets/fonts/dbs-scouter.woff") format("woff"); font-display: block; }
 /* Layout: the page is what the player sees, in first person, standing at Mount Paozu: a Minecraft view filling the
    window, the site's bar over it, one card in the lower left. Each scroll is the next update of ki sense, played out
-   in the same place: searching, friends, danger, the aura, fighters, the scouter, other worlds.
+   in the same place: searching, friends, danger, the aura, fighters, the flame, the scouter, other worlds.
    Look: the Instant Transmission page's bar, card and dots, over the site's pixel art; glows as in the ki sense design,
    DragonMine Z's spiky sense auras from the aura card (3.2.1) on, with white streaks at the edges while searching; from the
-   fighters card (3.2.2) the dinosaur is a green outline and a strong ki pours dark smoke in its warning colour. */
+   fighters card (3.2.2) the dinosaur is a green outline and a strong ki pours dark smoke in its warning colour; from the
+   flame card (3.2.3) the dinosaur wears DragonMine Z's surge flame in green instead of the outline. */
 :root {
   color-scheme: dark;
   --outline: #0A0F24;
@@ -341,7 +342,7 @@ function fit() {
 
 // ---------- what the view is doing: every value the cards animate ----------
 const BASE = { ox: 0, grey: 0, reveal: 0, ringA: 0, friends: 0, sora: 0, danger: 0, night: 0, namek: 0, aura: 0, big: 0, streakT0: -9,
-  outline: 0, haze: 0, warnT0: -9,
+  outline: 0, haze: 0, warnT0: -9, flame: 0,
   scouter: 0, scMode: "none", scDist: 2400, scRead: 0, burstT: -9, lockT0: -9, approach: 0, visitor: 0, landed: 0, pulseT0: -9, pulseSide: "right", shakeT0: -9 };
 const S = Object.assign({}, BASE);
 const dust = [];
@@ -420,9 +421,18 @@ const CARDS = [
     pulse("right"); S.warnT0 = now(); await w(sleep(900));
     S.haze = 1; await w(T("ox", OX2, 1400));
   },
+  // 3.2.3: you search, and the dinosaur's thin green line catches fire: DragonMine Z's surge flame, still in an animal's
+  // green, its tongues licking up through the trees.
+  async my => { const w = runner(my);
+    reset({ reveal: 1, friends: 1, sora: 1, danger: 1, aura: 1, big: 1, outline: 1 }); mode("FEELING");
+    await w(sleep(500));
+    mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
+    await w(sleep(900));
+    await w(T("flame", 1, 1100));
+  },
   // 3.3.0: the scouter on; it points to the strong ki, counts down as he comes, reads him, and bursts.
   async my => { const w = runner(my);
-    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, scMode: "find" }); mode("FEELING");
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, flame: 1, scMode: "find" }); mode("FEELING");
     await w(sleep(400));
     mode("SCOUTER ON"); await w(T("scouter", 1, 550, easeOut));
     await w(sleep(700));
@@ -435,7 +445,7 @@ const CARDS = [
   },
   // 3.4.0: night falls; you search, and a friend on Namek glows where Namek is in the sky.
   async my => { const w = runner(my);
-    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1 }); mode("FEELING");
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, flame: 1 }); mode("FEELING");
     await w(sleep(400));
     await w(T("night", 1, 1700));
     mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
@@ -567,11 +577,53 @@ function edgeOf(im, col) {
 function drawOutlines() {
   if (S.outline <= 0) return;
   const gl = GLOWS.find(q => q.id === "dino"); if (!gl) return;
-  const a = glowAlpha(gl) * S.outline; if (a <= 0.002) return;
+  const a = glowAlpha(gl) * S.outline * (1 - S.flame); if (a <= 0.002) return;
   if (!dinoEdge) { if (!SPR.dino.complete || !SPR.dino.naturalWidth) return; dinoEdge = edgeOf(SPR.dino, "#5BE36B"); }
   const X = kx(), Y = ky(), left = Math.round(103 - SPR.dino.naturalWidth / 2) - 1, top = Math.round(hy + 7 - SPR.dino.naturalHeight) - 1;
   f.save(); f.imageSmoothingEnabled = false; f.globalAlpha = a;
   f.drawImage(dinoEdge, (left - S.ox) * X, top * Y, dinoEdge.width * X, dinoEdge.height * Y); f.restore();
+}
+// The surge flame (3.2.3): DragonMine Z's fiery border round a body at full charge, here round the dinosaur in an
+// animal's green in place of its outline. Each pixel near the shape knows how far it is from it and whether the shape
+// is below it, so the band hugs the body and only its top grows tall tongues; the flicker scrolls upward.
+let dinoFlame = null;
+function flameField(im) {
+  const P = 6, w = im.naturalWidth + P * 2, h = im.naturalHeight + P * 2, c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d"); x.drawImage(im, P, P);
+  const d = x.getImageData(0, 0, w, h).data, solid = (i, j) => i >= 0 && j >= 0 && i < w && j < h && d[(j * w + i) * 4 + 3] > 0;
+  const cells = [];
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    if (solid(i, j)) continue;
+    let best = 99, up = false;
+    for (let v = -P; v <= P; v++) for (let u = -P; u <= P; u++) {
+      if (!solid(i + u, j + v)) continue;
+      const e = Math.hypot(u, v); if (e < best) { best = e; up = v > 0; }
+    }
+    if (best <= P) cells.push([i, j, best, up]);
+  }
+  x.clearRect(0, 0, w, h);
+  return { c, x, w, h, P, cells };
+}
+function drawFlame(t) {
+  if (S.flame <= 0) return;
+  const gl = GLOWS.find(q => q.id === "dino"); if (!gl) return;
+  const a = glowAlpha(gl) * S.flame; if (a <= 0.002) return;
+  if (!dinoFlame) { if (!SPR.dino.complete || !SPR.dino.naturalWidth) return; dinoFlame = flameField(SPR.dino); }
+  const F = dinoFlame, [gr, gg, gb] = hex("#5BE36B"), pale = mixRGB("#5BE36B", "#FFFFFF", 0.4), tt = still ? 0 : t;
+  const im = F.x.createImageData(F.w, F.h);
+  for (const [i, j, e, up] of F.cells) {
+    const n = 0.5 + 0.25 * Math.sin(i * 1.3 + j * 0.9 + tt * 9) + 0.25 * Math.sin(i * 0.7 + (j + tt * 14) * 1.1);
+    const reach = 1.3 + (up ? 4.2 : 1.4) * n;
+    if (e > reach) continue;
+    const k = (j * F.w + i) * 4, [r, g, b] = e <= 1 ? pale : [gr, gg, gb];
+    im.data[k] = r; im.data[k + 1] = g; im.data[k + 2] = b;
+    im.data[k + 3] = Math.round(255 * clamp(1 - 0.6 * (e - 1) / reach, 0.3, 1));
+  }
+  F.x.putImageData(im, 0, 0);
+  const X = kx(), Y = ky(), left = Math.round(103 - SPR.dino.naturalWidth / 2) - F.P, top = Math.round(hy + 7 - SPR.dino.naturalHeight) - F.P;
+  f.save(); f.imageSmoothingEnabled = false; f.globalAlpha = a; f.globalCompositeOperation = "lighter";
+  f.shadowColor = rgba([gr, gg, gb], 0.9); f.shadowBlur = 8 * dpr;
+  f.drawImage(F.c, (left - S.ox) * X, top * Y, F.w * X, F.h * Y); f.restore();
 }
 // The white streaks at the screen's edges while searching (3.2.1): they rush in when a search starts, then stay faint.
 let streakPool = [], streakAt = -1;
@@ -881,7 +933,7 @@ function frame(ms) {
   const t = ms / 1000, dt = Math.min(0.05, (ms - last) / 1000); last = ms;
   compose(t, dt);
   f.clearRect(0, 0, W, H);
-  drawRing(); drawGlows(t); drawOutlines(); drawStreaks(t); drawScouter(t);
+  drawRing(); drawGlows(t); drawOutlines(); drawFlame(t); drawStreaks(t); drawScouter(t);
   shake(t, drawPulse(t));
   requestAnimationFrame(frame);
 }
