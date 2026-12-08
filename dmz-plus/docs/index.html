@@ -89,20 +89,30 @@ a { color: inherit; }
 .pager a:hover { background: rgba(255, 255, 255, 0.12); }
 .pager .next { margin-left: auto; }
 
-/* a sheet: a double-lined drawing frame, a line drawing, the words, and a title block in its corner */
-.sheet { position: relative; display: flex; flex-wrap: wrap; gap: 28px 32px; padding: 32px; background: rgba(23, 63, 134, 0.75); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: inset 0 0 0 6px #173F86, inset 0 0 0 7px rgba(255, 255, 255, 0.55); }
-.sheet > svg { flex: 1 1 280px; max-width: 360px; height: auto; align-self: flex-start; }
-.sheet .body { flex: 999 1 420px; min-width: 0; display: grid; gap: 14px; align-content: start; }
+/* a sheet: a double-lined drawing frame, its line drawing beside its title and first words, the rest across the whole sheet below, and a title block in its corner */
+.sheet { position: relative; display: grid; gap: 24px; padding: 32px; background: rgba(23, 63, 134, 0.75); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: inset 0 0 0 6px #173F86, inset 0 0 0 7px rgba(255, 255, 255, 0.55); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+.top > svg { flex: 0 1 300px; height: auto; }
+.intro { flex: 1 1 300px; min-width: 0; display: grid; gap: 14px; }
+.sheet .body { min-width: 0; display: grid; gap: 14px; align-content: start; }
 .sheet h2 { font-size: var(--step-2); color: #FFFFFF; }
-.sheet h3 { margin-top: 8px; font-family: var(--f-screen); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--gold); }
-.sheet p, .names { color: #DCE8FF; }
+.sheet h3 { margin-top: 10px; font-family: var(--f-screen); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--gold); }
+.sheet p, .sheet table { color: #DCE8FF; }
 .sheet code, .sheet pre { font-family: var(--f-code); color: #FFFFFF; }
 .sheet code { font-size: 0.92em; }
-.sheet .sig { display: block; margin-bottom: 4px; }
 .sheet pre { margin: 0; overflow-x: auto; padding: 14px; font-size: 0.8rem; line-height: 1.6; background: rgba(5, 10, 28, 0.38); border: 1px dashed rgba(255, 255, 255, 0.55); border-radius: 6px; }
-.names { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; }
-.names dt, .names dd { margin: 0; }
-.titleblock { margin-left: auto; align-self: flex-end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: min(300px, 100%); border: 1px solid rgba(255, 255, 255, 0.8); font-family: var(--f-screen); font-size: 0.7rem; letter-spacing: 0.06em; color: #FFFFFF; }
+/* tables ruled like the title block: a name in the first column, what it is beside it */
+.sheet table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; border: 1px solid rgba(255, 255, 255, 0.8); }
+.sheet th { padding: 7px 12px; text-align: left; white-space: nowrap; font-family: var(--f-screen); font-weight: 400; font-size: 0.68rem; letter-spacing: 0.08em; color: #FFFFFF; background: rgba(5, 10, 28, 0.3); border-bottom: 1px solid rgba(255, 255, 255, 0.8); }
+.sheet td { padding: 9px 12px; vertical-align: top; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.sheet th + th, .sheet td + td { border-left: 1px solid rgba(255, 255, 255, 0.3); }
+.sheet td:first-child { white-space: nowrap; }
+/* a method: its return type over its name, the parameters wrapping one whole parameter at a time under a hanging indent */
+.calls td:first-child { width: 36%; white-space: normal; }
+.sheet .ret { display: block; font-size: 0.85em; color: var(--fg-soft); }
+.sheet .sig { display: block; padding-left: 2ch; text-indent: -2ch; }
+.sheet .sig span { white-space: nowrap; }
+.titleblock { justify-self: end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: min(300px, 100%); border: 1px solid rgba(255, 255, 255, 0.8); font-family: var(--f-screen); font-size: 0.7rem; letter-spacing: 0.06em; color: #FFFFFF; }
 .titleblock span { padding: 6px 10px; }
 .titleblock span:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.8); }
 .titleblock span:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, 0.8); }
@@ -179,8 +189,17 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
   .bar-btn .long { display: none; }
   .bar { border-radius: 22px; }
   .sheet { padding: 20px 18px; }
-  .names { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .names dd { margin-bottom: 8px; }
+}
+/* narrower than the commands table needs, a table's rows stack, each name over what it is; a cell whose column says what it means names it */
+@media (max-width: 680px) {
+  .sheet table, .sheet tbody, .sheet tr, .sheet td { display: block; }
+  .sheet thead { display: none; }
+  .sheet tr { padding: 9px 12px; }
+  .sheet tr + tr { border-top: 1px solid rgba(255, 255, 255, 0.3); }
+  .sheet td, .sheet td + td { padding: 0; border: 0; }
+  .sheet td:first-child { margin-bottom: 2px; white-space: normal; }
+  .calls td:first-child { width: auto; }
+  .sheet td[data-h]::before { content: attr(data-h) ": "; color: var(--fg-soft); }
 }
 @media (prefers-reduced-motion: reduce) {
   .bar-btn:hover { transform: none; }
@@ -258,6 +277,7 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
         <div class="sheets">
           <div class="slot" data-id="setup" data-label="SHEET 1 OF 4 · SETUP">
             <section class="sheet" id="setup" aria-labelledby="setup-title">
+              <div class="top">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a block marked your mod, joined by a dashed line marked optional to a capsule marked dmzplus.jar" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
                 <path d="M40 140h90v90H40zM40 140l30-25h90l-30 25M130 230l30-25v-90"/>
                 <path d="M232 96h68a22 22 0 0 1 0 44h-68a22 22 0 0 1 0-44zM266 96v44M288 90h12v6h-12z"/>
@@ -269,9 +289,12 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
                   <text x="50" y="190">YOUR MOD</text>
                 </g>
               </svg>
-              <div class="body">
+              <div class="intro">
                 <h2 id="setup-title">Setup</h2>
                 <p>Plus runs on Minecraft 1.20.1 with Forge 47.2 or newer, on Java 17. Use only the package <code>dev.dmzplus.api</code> and the ids, tags and commands on these sheets. Everything else in the mod is internal: calls into it and mixins on it can break with any update.</p>
+              </div>
+              </div>
+              <div class="body">
                 <h3 id="gradle">GRADLE</h3>
                 <p>From CurseForge through Curse Maven, project 1609542. <code>&lt;file&gt;</code> is the file's id, the number at the end of its address on CurseForge.</p>
 <pre>repositories {
@@ -281,8 +304,7 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
     }
 }
 dependencies {
-    compileOnly fg.deobf("curse.maven:" +
-        "dragon-mine-z-plus-1609542:&lt;file&gt;")
+    compileOnly fg.deobf("curse.maven:dragon-mine-z-plus-1609542:&lt;file&gt;")
 }</pre>
                 <p>To have Plus in your dev game too, add it as <code>runtimeOnly</code> as well, with what it needs below.</p>
                 <h3 id="mods-toml">MODS.TOML</h3>
@@ -295,18 +317,20 @@ dependencies {
                 <p>The lowest version is the oldest one with everything you use: each sheet's title block names it.</p>
                 <h3 id="test-game">TEST GAME</h3>
                 <p>Plus needs these mods, in your dev game too:</p>
-                <dl class="names">
-                  <dt><code>dragonminez</code></dt><dd>DragonMine Z 2.2.1, exactly.</dd>
-                  <dt><code>distanthorizons</code></dt><dd>Distant Horizons 3.3.3 or 3.4.0, no other.</dd>
-                  <dt><code>geckolib</code></dt><dd>GeckoLib 4.8.3 or newer.</dd>
-                  <dt><code>curios</code></dt><dd>Curios 5.14.1 or newer.</dd>
-                  <dt><code>terrablender</code></dt><dd>TerraBlender 3.0.1.10 or newer, for DragonMine Z.</dd>
-                </dl>
+                <table>
+                  <thead><tr><th>Mod id</th><th>Mod</th><th>Version</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>dragonminez</code></td><td>DragonMine Z</td><td>2.2.1, exactly</td></tr>
+                    <tr><td><code>distanthorizons</code></td><td>Distant Horizons</td><td>3.3.3 or 3.4.0, no other</td></tr>
+                    <tr><td><code>geckolib</code></td><td>GeckoLib</td><td>4.8.3 or newer</td></tr>
+                    <tr><td><code>curios</code></td><td>Curios</td><td>5.14.1 or newer</td></tr>
+                    <tr><td><code>terrablender</code></td><td>TerraBlender, for DragonMine Z</td><td>3.0.1.10 or newer</td></tr>
+                  </tbody>
+                </table>
                 <h3 id="without-plus">WITHOUT PLUS</h3>
                 <p>Keep what touches Plus in classes loaded only once Plus is there, and register listeners for its events by hand behind the same check. An <code>@Mod.EventBusSubscriber</code> class with a Plus event in a method fails to load without Plus.</p>
 <pre>if (ModList.get().isLoaded("dmzplus")) {
-    MinecraftForge.EVENT_BUS
-            .register(PlusCompat.class);
+    MinecraftForge.EVENT_BUS.register(PlusCompat.class);
 }</pre>
               </div>
               <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 1 OF 4</span><span>TITLE: SETUP</span><span>FORGE 1.20.1</span></div>
@@ -315,6 +339,7 @@ dependencies {
 
           <div class="slot" data-id="ids" data-label="SHEET 2 OF 4 · IDS">
             <section class="sheet" id="ids" aria-labelledby="ids-title">
+              <div class="top">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: Earth as a cube, the Moon as a smaller cube on its dashed orbit, and space above" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
                 <ellipse cx="175" cy="160" rx="165" ry="92" stroke-dasharray="6 6" stroke-opacity="0.6"/>
                 <path d="M85 140h90v90H85zM85 140l30-25h90l-30 25M175 230l30-25v-90"/>
@@ -327,17 +352,20 @@ dependencies {
                   <text x="70" y="254">EARTH · THE OVERWORLD</text>
                 </g>
               </svg>
-              <div class="body">
+              <div class="intro">
                 <h2 id="ids-title">IDs</h2>
-                <dl class="names">
-                  <dt id="mod-id"><code>dmzplus</code></dt><dd>The mod id.</dd>
-                </dl>
-                <p>Its dimensions:</p>
-                <dl class="names">
-                  <dt id="space"><code>dmzplus:space</code></dt><dd>Space. A player flying up off a planet is moved into it, out of the overworld at y 1,500. Since 2.0.0.</dd>
-                  <dt id="moon"><code>dmzplus:moon</code></dt><dd>The Moon. Since 2.3.0.</dd>
-                </dl>
-                <p>Earth is the overworld, and Namek is DragonMine Z's own dimension, <code>dragonminez:namek</code>.</p>
+                <p id="mod-id">The mod id is <code>dmzplus</code>.</p>
+                <p>Earth is the overworld, and Namek is DragonMine Z's own dimension, <code>dragonminez:namek</code>. Plus adds the dimensions below.</p>
+              </div>
+              </div>
+              <div class="body">
+                <table>
+                  <thead><tr><th>Dimension</th><th>What it is</th><th>Since</th></tr></thead>
+                  <tbody>
+                    <tr id="space"><td><code>dmzplus:space</code></td><td>Space. A player flying up off a planet is moved into it, out of the overworld at y&nbsp;1,500.</td><td data-h="Since">2.0.0</td></tr>
+                    <tr id="moon"><td><code>dmzplus:moon</code></td><td>The Moon.</td><td data-h="Since">2.3.0</td></tr>
+                  </tbody>
+                </table>
               </div>
               <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 2 OF 4</span><span>TITLE: IDS</span><span>SINCE 2.0.0</span></div>
             </section>
@@ -345,6 +373,7 @@ dependencies {
 
           <div class="slot" data-id="data-packs" data-label="SHEET 3 OF 4 · DATA PACKS">
             <section class="sheet" id="data-packs" aria-labelledby="packs-title">
+              <div class="top">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a ship standing on hatched ground blocks; the ground is marked not_ship" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
                 <path d="M130 120a50 50 0 0 1 100 0"/>
                 <ellipse cx="180" cy="140" rx="120" ry="32"/>
@@ -358,24 +387,35 @@ dependencies {
                   <text x="196" y="34">DMZPLUS:NOT_SHIP</text>
                 </g>
               </svg>
-              <div class="body">
+              <div class="intro">
                 <h2 id="packs-title">Data packs</h2>
-                <dl class="names">
-                  <dt id="not-ship"><code>dmzplus:not_ship</code></dt><dd>A block tag. Since 2.6.0.</dd>
-                </dl>
-                <p>A ship is made by its helm block, from every block connected to it by a face, an edge or a corner. The blocks in this tag are natural ground, such as dirt, stone, sand, leaves, flowers and crops, and the helm leaves them behind; from 2.7.2 only on a ship's outside, so a farm closed in inside it flies along. A data pack or a mod adds its own blocks with a tag file of its own:</p>
+                <p>A block tag that keeps blocks out of ships, and commands that destroy and restore planets.</p>
+              </div>
+              </div>
+              <div class="body">
+                <h3>BLOCK TAG</h3>
+                <table>
+                  <thead><tr><th>Tag</th><th>What it holds</th><th>Since</th></tr></thead>
+                  <tbody>
+                    <tr id="not-ship"><td><code>dmzplus:not_ship</code></td><td>Natural ground, which a ship's helm leaves behind.</td><td data-h="Since">2.6.0</td></tr>
+                  </tbody>
+                </table>
+                <p>A ship is made by its helm block, from every block connected to it by a face, an edge or a corner, but not the natural ground in this tag, such as dirt, stone, sand, leaves, flowers and crops. From 2.7.2 the helm leaves those behind only on a ship's outside, so a farm closed in inside a ship flies along. A data pack or a mod adds its own blocks with a tag file of its own:</p>
 <pre>// data/dmzplus/tags/blocks/not_ship.json
 {
   "replace": false,
   "values": ["yourmod:moss_layer"]
 }</pre>
-                <dl class="names">
-                  <dt id="planet-command"><code>/dmzplus planet</code></dt><dd>Commands, permission level 2, so functions and command blocks can run them. Since 2.7.0.</dd>
-                </dl>
-<pre>/dmzplus planet destroy &lt;planet&gt;
-/dmzplus planet restore &lt;planet&gt;
-/dmzplus planet list</pre>
-                <p>A planet is named by its id, <code>dmzplus:moon</code>, or by its name alone, <code>moon</code>. Destroying and restoring work as the API's <a href="#destroy"><code>destroy()</code></a> and <a href="#restore"><code>restore()</code></a> do, and refuse the same planets. For <code>execute store</code>, <code>destroy</code> and <code>restore</code> give 1 when done and 0 when refused; <code>list</code> gives the number of planets, and names each one with whether it is destroyed or protected.</p>
+                <h3 id="planet-command">COMMANDS</h3>
+                <table>
+                  <thead><tr><th>Command</th><th>What it does</th><th>execute store gets</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>/dmzplus planet destroy &lt;planet&gt;</code></td><td>Destroys a planet, as the API's <a href="#destroy"><code>destroy()</code></a> does, and refuses the same planets.</td><td data-h="execute store">1 when done, 0 when refused</td></tr>
+                    <tr><td><code>/dmzplus planet restore &lt;planet&gt;</code></td><td>Restores a destroyed planet, as <a href="#restore"><code>restore()</code></a> does.</td><td data-h="execute store">1 when done, 0 when refused</td></tr>
+                    <tr><td><code>/dmzplus planet list</code></td><td>Names each planet, with whether it is destroyed or protected.</td><td data-h="execute store">The number of planets</td></tr>
+                  </tbody>
+                </table>
+                <p>Permission level 2, so functions and command blocks can run them. Since 2.7.0. A planet is named by its id, <code>dmzplus:moon</code>, or by its name alone, <code>moon</code>.</p>
               </div>
               <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 4</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
             </section>
@@ -383,6 +423,7 @@ dependencies {
 
           <div class="slot" data-id="api" data-label="SHEET 4 OF 4 · API">
             <section class="sheet" id="api" aria-labelledby="api-title">
+              <div class="top">
               <svg viewBox="0 0 360 260" role="img" aria-label="Line drawing: a dashed line from the ground to the Moon, which is broken into four pieces drifting apart" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
                 <path d="M0 230h360"/>
                 <path d="M50 228L230 104" stroke-dasharray="6 6"/>
@@ -395,27 +436,55 @@ dependencies {
                   <text x="110" y="254">EARTH · THE OVERWORLD</text>
                 </g>
               </svg>
-              <div class="body">
+              <div class="intro">
                 <h2 id="api-title">API</h2>
                 <p>Server side only: call these on the server's thread, once Plus is loaded (<a href="#without-plus">Setup</a>). Everything is in <code>dev.dmzplus.api</code>, since 2.7.0.</p>
-                <p id="planet-ids">A planet is named by its id, which is not its dimension's: only the Moon's are the same. An id that is no planet gives false or empty.</p>
-                <dl class="names">
-                  <dt><code>dmzplus:earth</code></dt><dd>Earth, in <code>minecraft:overworld</code>. Never destroyed.</dd>
-                  <dt><code>dmzplus:moon</code></dt><dd>The Moon, in <code>dmzplus:moon</code>.</dd>
-                  <dt><code>dmzplus:namek</code></dt><dd>Namek, in DragonMine Z's <code>dragonminez:namek</code>.</dd>
-                </dl>
-                <p><code>PlusPlanets</code>, all static:</p>
-                <dl class="names">
-                  <dt id="planets"><code>planets()</code></dt><dd><code class="sig">List&lt;ResourceLocation&gt; planets()</code>Every planet's id, Earth's first, as an unmodifiable list.</dd>
-                  <dt id="is-destroyed"><code>isDestroyed()</code></dt><dd><code class="sig">boolean isDestroyed(MinecraftServer server, ResourceLocation planet)</code>Whether a planet is destroyed.</dd>
-                  <dt id="destroy"><code>destroy()</code></dt><dd><code class="sig">boolean destroy(MinecraftServer server, ResourceLocation planet)</code>Destroys a planet for every player, saved with the world. It is gone from every sky, nothing travels to it, its dimension is closed to all but operators in creative or spectator, and every other player in it dies. What is built there is kept. True when destroyed; false for Earth, for one already destroyed, and for one the server lists in <code>protectedPlanets</code> under <code>[planets]</code> in <code>dmzplus-server.toml</code>. Throws <code>IllegalStateException</code> off the server's thread.</dd>
-                  <dt id="restore"><code>restore()</code></dt><dd><code class="sig">boolean restore(MinecraftServer server, ResourceLocation planet)</code>Brings a destroyed planet back as it was left, where its orbit has taken it by now. True when restored, false when it was not destroyed. Throws <code>IllegalStateException</code> off the server's thread.</dd>
-                  <dt id="aimed-at"><code>aimedAt()</code></dt><dd><code class="sig">Optional&lt;ResourceLocation&gt; aimedAt(ServerLevel level, Vec3 eye, Vec3 look)</code>The planet a ray from <code>eye</code> along <code>look</code> hits in <code>level</code>'s sky, at the size it is drawn; for a player, <code>getEyePosition()</code> and <code>getLookAngle()</code>. <code>look</code> need not be normalised. A ray level with the horizon or below it hits nothing, and blocks in the way are not checked. In 2.7.0 only the Moon, from the overworld.</dd>
-                  <dt id="in-sky"><code>inSky()</code></dt><dd><code class="sig">Optional&lt;PlanetInSky&gt; inSky(ServerLevel level, Vec3 pos, ResourceLocation planet)</code>Where a planet is drawn in <code>level</code>'s sky, seen from <code>pos</code>. Empty for a destroyed planet and for one not in that sky. In 2.7.0 only the Moon, from the overworld.</dd>
-                </dl>
-                <p id="planet-in-sky"><code class="sig">record PlanetInSky(Vec3 direction, double angularRadius)</code><code>direction()</code> is a unit vector from <code>pos</code> to the planet's middle, in world axes (x east, y up, z south), pointing down while the planet is below the horizon. <code>angularRadius()</code> is half its drawn width, in radians.</p>
-                <p id="events"><code class="sig">PlanetDestroyedEvent, PlanetRestoredEvent extends Event</code>Each with <code>MinecraftServer getServer()</code> and <code>ResourceLocation getPlanet()</code>. Posted on <code>MinecraftForge.EVENT_BUS</code>, on the server's thread, once the change is done, whatever made it: a mod, the API or the command. They cannot be cancelled.</p>
-<pre id="example">// a player's beam fired at the sky, on the server
+              </div>
+              </div>
+              <div class="body">
+                <h3 id="planet-ids">PLANET IDS</h3>
+                <p>A planet is named by its id, which is not its dimension's: only the Moon's are the same. An id that is no planet gives false or empty.</p>
+                <table>
+                  <thead><tr><th>Planet id</th><th>Planet</th><th>Dimension</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>dmzplus:earth</code></td><td>Earth, never destroyed</td><td><code>minecraft:overworld</code></td></tr>
+                    <tr><td><code>dmzplus:moon</code></td><td>The Moon</td><td><code>dmzplus:moon</code></td></tr>
+                    <tr><td><code>dmzplus:namek</code></td><td>Namek</td><td><code>dragonminez:namek</code>, DragonMine Z's</td></tr>
+                  </tbody>
+                </table>
+                <h3>PLUSPLANETS</h3>
+                <p>Every method of <code>PlusPlanets</code> is static.</p>
+                <table class="calls">
+                  <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+                  <tbody>
+                    <tr id="planets"><td><code class="ret">List&lt;ResourceLocation&gt;</code><code class="sig">planets()</code></td><td>Every planet's id, Earth's first, as an unmodifiable list.</td></tr>
+                    <tr id="is-destroyed"><td><code class="ret">boolean</code><code class="sig">isDestroyed(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Whether a planet is destroyed.</td></tr>
+                    <tr id="destroy"><td><code class="ret">boolean</code><code class="sig">destroy(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Destroys a planet for every player, saved with the world. It is gone from every sky, nothing travels to it, its dimension is closed to all but operators in creative or spectator, and every other player in it dies. What is built there is kept. True when destroyed; false for Earth, for one already destroyed, and for one the server lists in <code>protectedPlanets</code> under <code>[planets]</code> in <code>dmzplus-server.toml</code>. Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
+                    <tr id="restore"><td><code class="ret">boolean</code><code class="sig">restore(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Brings a destroyed planet back as it was left, where its orbit has taken it by now. True when restored, false when it was not destroyed. Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
+                    <tr id="aimed-at"><td><code class="ret">Optional&lt;ResourceLocation&gt;</code><code class="sig">aimedAt(<span>ServerLevel level,</span> <span>Vec3 eye,</span> <span>Vec3 look)</span></code></td><td>The planet a ray from <code>eye</code> along <code>look</code> hits in <code>level</code>'s sky, at the size it is drawn; for a player, <code>getEyePosition()</code> and <code>getLookAngle()</code>. <code>look</code> need not be normalised. A ray level with the horizon or below it hits nothing, and blocks in the way are not checked. In 2.7.0 only the Moon, from the overworld.</td></tr>
+                    <tr id="in-sky"><td><code class="ret">Optional&lt;PlanetInSky&gt;</code><code class="sig">inSky(<span>ServerLevel level,</span> <span>Vec3 pos,</span> <span>ResourceLocation planet)</span></code></td><td>Where a planet is drawn in <code>level</code>'s sky, seen from <code>pos</code>. Empty for a destroyed planet and for one not in that sky. In 2.7.0 only the Moon, from the overworld.</td></tr>
+                  </tbody>
+                </table>
+                <h3 id="planet-in-sky">PLANETINSKY</h3>
+                <p><code>record PlanetInSky(Vec3 direction, double angularRadius)</code>, what <a href="#in-sky"><code>inSky()</code></a> gives.</p>
+                <table class="calls">
+                  <thead><tr><th>Method</th><th>What it gives</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="ret">Vec3</code><code class="sig">direction()</code></td><td>A unit vector from <code>pos</code> to the planet's middle, in world axes (x east, y up, z south), pointing down while the planet is below the horizon.</td></tr>
+                    <tr><td><code class="ret">double</code><code class="sig">angularRadius()</code></td><td>Half the planet's drawn width, in radians.</td></tr>
+                  </tbody>
+                </table>
+                <h3 id="events">EVENTS</h3>
+                <table>
+                  <thead><tr><th>Event</th><th>Posted</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>PlanetDestroyedEvent</code></td><td>Once a planet is destroyed.</td></tr>
+                    <tr><td><code>PlanetRestoredEvent</code></td><td>Once a destroyed planet is restored.</td></tr>
+                  </tbody>
+                </table>
+                <p>Both extend Forge's <code>Event</code>, with <code>MinecraftServer&nbsp;getServer()</code> and <code>ResourceLocation&nbsp;getPlanet()</code>. They are posted on <code>MinecraftForge.EVENT_BUS</code>, on the server's thread, whatever made the change: a mod, the API or the command. They cannot be cancelled.</p>
+                <h3 id="example">EXAMPLE</h3>
+<pre>// a player's beam fired at the sky, on the server
 if (player.level() instanceof ServerLevel level) {
     Vec3 eye = player.getEyePosition();
     Vec3 look = player.getLookAngle();
@@ -581,11 +650,11 @@ public final class PlusCompat {
     requestAnimationFrame(step);
   }
 
-  // A name's line, with its description beside it, glows gold.
+  // A name's table row, heading or line glows gold.
   function glow(el) {
-    const els = [el];
-    if (el.tagName === 'DT' && el.nextElementSibling) els.push(el.nextElementSibling);
-    els.forEach(x => { x.classList.remove('hit'); void x.offsetWidth; x.classList.add('hit'); });
+    el.classList.remove('hit');
+    void el.offsetWidth;
+    el.classList.add('hit');
   }
 
   // Lights the shown sheet's row in the index and points the buttons under the sheet at its neighbours.
