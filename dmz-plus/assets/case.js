@@ -239,7 +239,7 @@
   // ---------- the hatch for modders, beside the case's name ----------
   function hatch() {
     const a = document.createElement("a");
-    a.className = "hatch"; a.href = base + "modders/";
+    a.className = "hatch"; a.href = base + "docs/";
     a.setAttribute("aria-label", "For modders: how other mods and data packs work with DragonMine Z Plus");
     a.innerHTML = '<span class="recess" aria-hidden="true">OPEN \u2192</span><span class="plate" aria-hidden="true">' +
       '<span class="screw"></span><span class="screw"></span><span class="screw"></span><span class="screw"></span>' +

@@ -7,7 +7,7 @@
 <script>
 // Sites that moved: an old address forwards to the same page at the new one.
 (function () {
-  var moved = { "/dmz-plus-site": "/dmz-plus" };
+  var moved = { "/dmz-plus-site": "/dmz-plus", "/dmz-plus/modders": "/dmz-plus/docs" };
   var path = location.pathname;
   for (var from in moved) {
     if (path === from || path.indexOf(from + "/") === 0) {
