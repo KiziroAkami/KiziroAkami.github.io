@@ -280,6 +280,9 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li><a href="#planet-in-sky">PlanetInSky</a></li>
               <li><a href="#events">Events</a></li>
               <li><a href="#example">Example</a></li>
+              <li class="sub">PLUSPARTS</li>
+              <li class="in"><a href="#is-on">isOn()</a></li>
+              <li><a href="#part">Part</a></li>
             </ul>
           </li>
         </ol>
@@ -587,7 +590,7 @@ dependencies {
               </svg>
               <div class="intro">
                 <h2 id="api-title">API</h2>
-                <p>Server side only: call these on the server's thread, once Plus is loaded (<a href="#without-plus">Setup</a>). Everything is in <code>dev.dmzplus.api</code>, since 2.7.0.</p>
+                <p>Everything is in <code>dev.dmzplus.api</code>, since 2.7.0, for when Plus is loaded (<a href="#without-plus">Setup</a>). <code>PlusPlanets</code> is server side only: call it on the server's thread. <a href="#plus-parts"><code>PlusParts</code></a>, since 2.8.0, answers on either side.</p>
               </div>
               </div>
               <div class="body">
@@ -609,10 +612,10 @@ dependencies {
                   <tbody>
                     <tr id="planets"><td><code class="ret">List&lt;ResourceLocation&gt;</code><code class="sig">planets()</code></td><td>Every planet's id, Earth's first, as an unmodifiable list.</td></tr>
                     <tr id="is-destroyed"><td><code class="ret">boolean</code><code class="sig">isDestroyed(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Whether a planet is destroyed.</td></tr>
-                    <tr id="destroy"><td><code class="ret">boolean</code><code class="sig">destroy(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Destroys a planet for every player, saved with the world. It is gone from every sky, nothing travels to it, its dimension is closed to all but operators in creative or spectator, and every other player in it dies; one no hit can reach is put down at Earth's spawn, or in DragonMine Z's Otherworld when Earth is destroyed. A player whose spawn point is there comes back to life in the Otherworld. What is built there is kept. True when destroyed; false for one already destroyed and for one the server lists in <code>protectedPlanets</code> under <code>[planets]</code> in <code>dmzplus-server.toml</code>, and before 2.7.3 for Earth. Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
-                    <tr id="restore"><td><code class="ret">boolean</code><code class="sig">restore(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Brings a destroyed planet back as it was left, where its orbit has taken it by now. True when restored, false when it was not destroyed. Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
-                    <tr id="aimed-at"><td><code class="ret">Optional&lt;ResourceLocation&gt;</code><code class="sig">aimedAt(<span>ServerLevel level,</span> <span>Vec3 eye,</span> <span>Vec3 look)</span></code></td><td>The planet a ray from <code>eye</code> along <code>look</code> hits in <code>level</code>'s sky, at the size it is drawn; for a player, <code>getEyePosition()</code> and <code>getLookAngle()</code>. <code>look</code> need not be normalised. A ray level with the horizon or below it hits nothing, and blocks in the way are not checked. In 2.7.0 only the Moon, from the overworld.</td></tr>
-                    <tr id="in-sky"><td><code class="ret">Optional&lt;PlanetInSky&gt;</code><code class="sig">inSky(<span>ServerLevel level,</span> <span>Vec3 pos,</span> <span>ResourceLocation planet)</span></code></td><td>Where a planet is drawn in <code>level</code>'s sky, seen from <code>pos</code>. Empty for a destroyed planet and for one not in that sky. In 2.7.0 only the Moon, from the overworld.</td></tr>
+                    <tr id="destroy"><td><code class="ret">boolean</code><code class="sig">destroy(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Destroys a planet for every player, saved with the world. It is gone from every sky, nothing travels to it, its dimension is closed to all but operators in creative or spectator, and every other player in it dies; one no hit can reach is put down at Earth's spawn, or in DragonMine Z's Otherworld when Earth is destroyed. A player whose spawn point is there comes back to life in the Otherworld. What is built there is kept. True when destroyed; false for one already destroyed and for one the server lists in <code>protectedPlanets</code> under <code>[planets]</code> in <code>dmzplus-server.toml</code>, before 2.7.3 for Earth, and since 2.8.0 while space is off (<a href="#plus-parts"><code>PlusParts</code></a>). Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
+                    <tr id="restore"><td><code class="ret">boolean</code><code class="sig">restore(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Brings a destroyed planet back as it was left, where its orbit has taken it by now. True when restored; false when it was not destroyed, and since 2.8.0 while space is off. Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
+                    <tr id="aimed-at"><td><code class="ret">Optional&lt;ResourceLocation&gt;</code><code class="sig">aimedAt(<span>ServerLevel level,</span> <span>Vec3 eye,</span> <span>Vec3 look)</span></code></td><td>The planet a ray from <code>eye</code> along <code>look</code> hits in <code>level</code>'s sky, at the size it is drawn; for a player, <code>getEyePosition()</code> and <code>getLookAngle()</code>. <code>look</code> need not be normalised. A ray level with the horizon or below it hits nothing, and blocks in the way are not checked. In 2.7.0 only the Moon, from the overworld. Empty while space is off.</td></tr>
+                    <tr id="in-sky"><td><code class="ret">Optional&lt;PlanetInSky&gt;</code><code class="sig">inSky(<span>ServerLevel level,</span> <span>Vec3 pos,</span> <span>ResourceLocation planet)</span></code></td><td>Where a planet is drawn in <code>level</code>'s sky, seen from <code>pos</code>. Empty for a destroyed planet, for one not in that sky and while space is off. In 2.7.0 only the Moon, from the overworld.</td></tr>
                   </tbody>
                 </table>
                 <h3 id="planet-in-sky">PLANETINSKY</h3>
@@ -651,6 +654,27 @@ public final class PlusCompat {
     public static void on(PlanetDestroyedEvent e) {
         ResourceLocation planet = e.getPlanet();
     }
+}</pre>
+                <h3 id="plus-parts">PLUSPARTS</h3>
+                <p>Whether a part of Plus is on in this world, since 2.8.0. A server turns a part off under <code>[parts]</code> in <code>dmzplus-server.toml</code>: a part that is off does nothing of its own, and what DragonMine Z and Minecraft do without it comes back. Its items and blocks stay. A server reads its parts as it starts and keeps them until it stops. Asked on the server's thread, <code>isOn</code> answers what the running server holds; asked on a player's game's own thread, what their server told them as they joined. Before any world, every part is on.</p>
+                <table class="calls">
+                  <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+                  <tbody>
+                    <tr id="is-on"><td><code class="ret">boolean</code><code class="sig">isOn(<span>PlusParts.Part part)</span></code></td><td>Whether the part is on, for the side whose thread asks. Static.</td></tr>
+                  </tbody>
+                </table>
+                <h3 id="part">PART</h3>
+                <table>
+                  <thead><tr><th>Value</th><th>The part</th><th>Off, and its setting</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>SPACE</code></td><td>Space: the climb out of the overworld, the Moon, travel between planets, ships, the sky, clouds and weather.</td><td>DragonMine Z's space pods go straight to the planet, its sky is back with Minecraft's clouds and weather, and planets cannot be destroyed or restored. <code>space</code></td></tr>
+                    <tr><td><code>TIME_OF_DAY</code></td><td>Each spot of the overworld having its own time of day.</td><td>The overworld has Minecraft's one clock. <code>timeOfDayPerSpot</code></td></tr>
+                    <tr><td><code>NIMBUS</code></td><td>Plus's Nimbus: owning one, calling it, standing on it.</td><td>The Nimbus is DragonMine Z's own. <code>nimbus</code></td></tr>
+                  </tbody>
+                </table>
+<pre>// step aside where Plus draws the sky
+if (!PlusParts.isOn(PlusParts.Part.SPACE)) {
+    // ours
 }</pre>
               </div>
               <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 5 OF 5</span><span>TITLE: API</span><span>SINCE 2.7.0</span></div>

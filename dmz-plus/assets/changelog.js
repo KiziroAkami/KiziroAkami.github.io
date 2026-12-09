@@ -210,6 +210,44 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "2.8.0",
+    "theme": "Switchboard",
+    "date": "2026-12-09",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Parts a server can turn off.",
+            "text": "Under `[parts]` in a world's `dmzplus-server.toml`, a server can turn off space, the time of day per spot or the Nimbus, and what DragonMine Z and Minecraft do comes back; items and blocks stay, and a change counts from the server's next start."
+          },
+          {
+            "lead": "Space off.",
+            "text": "DragonMine Z's space pods take you straight to the planet with their own menu, flying up never leaves the overworld, the sky, clouds and weather are DragonMine Z's and Minecraft's, there is air everywhere, helms do not take off and planets cannot be destroyed or restored; whoever joins in space or on the Moon is moved to their spawn point."
+          },
+          {
+            "lead": "Time of day per spot off.",
+            "text": "The overworld has Minecraft's one clock for sleeping, phantoms, mob spawning and the sky."
+          },
+          {
+            "lead": "Nimbus off.",
+            "text": "The Nimbus is DragonMine Z's own, with no owning it, calling it, standing on it or putting it down in the air; owners count again once it is back on."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Seats facing you.",
+            "text": "A seat placed while sneaking faces you, instead of the way you look."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "2.7.3",
     "theme": "Check-In",
     "date": "2026-12-08",
