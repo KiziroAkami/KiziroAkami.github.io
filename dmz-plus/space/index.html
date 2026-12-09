@@ -298,8 +298,8 @@ button { font: inherit; }
             <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">3.2.0</span>
           </div>
           <div class="side">
-            <div class="screen"><span class="dim">NOW</span><strong>3.2.3<br>Flame</strong><span>BUILT</span></div>
-            <div class="screen"><span class="dim">NEXT</span><strong>2.8.0<br>Switchboard</strong><span>PLANNED</span></div>
+            <div class="screen"><span class="dim">NOW</span><strong>3.2.5<br>Touchdown</strong><span>BUILT</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>3.3.0<br>Scouter</strong><span>PLANNED</span></div>
           </div>
         </div>
         <p class="label">UPDATE RADAR</p>
@@ -612,6 +612,14 @@ const UPDATE_ICONS = {
       R(x, on ? 7 : 11, 2, 2, "#F4F6FA"); P(x + 1, on ? 8 : 12, "#A3A8B4");
       R(x, 14, 2, 1, "#7E879C");
     });
+  }),
+  // Soft Landing: a grey Moon block, and a dotted path from over its corner down onto its top, where a figure lands.
+  softlanding: () => pixelSprite(20, 20, ({ P, R }) => {
+    P(1, 2, "#FFFFFF"); P(18, 1, "#BFD7FF"); P(1, 9, "#BFD7FF"); P(18, 18, "#FFFFFF");
+    R(2, 11, 13, 8, "#A3A8B4"); R(2, 11, 13, 1, "#E2E4E9"); R(14, 11, 1, 8, "#7E879C"); R(2, 18, 13, 1, "#8F95A2");
+    R(5, 14, 2, 1, "#8F95A2"); R(9, 16, 2, 1, "#8F95A2"); P(11, 13, "#8F95A2"); P(4, 16, "#8F95A2");
+    [[18, 4], [17, 6], [15, 7], [13, 8]].forEach(([x, y]) => P(x, y, "#FFE08A"));
+    P(9, 7, "#F2C9A0"); R(9, 8, 1, 2, "#FF9A1F"); P(8, 8, "#FF9A1F"); P(10, 8, "#FF9A1F"); P(8, 10, "#3A4150"); P(10, 10, "#3A4150");
   }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {

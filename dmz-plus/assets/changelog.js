@@ -2,6 +2,23 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.2.5",
+    "theme": "Touchdown",
+    "date": "2026-12-09",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Everything in 2.8.1, Soft Landing.",
+            "text": "Coming down over an edge or a corner of the Moon, Earth or Namek, you and your ship are pushed gently onto the nearest side and come down there, instead of sinking into the planet."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.2.4",
     "theme": "Rewired",
     "date": "2026-12-09",
@@ -220,6 +237,23 @@ const CHANGELOG = [
           {
             "lead": "No numbers in ki sense.",
             "text": "With the mod's ki sense on, F4 no longer opens DragonMine Z's combat mode with its bars, battle power label and damage numbers. A scouter still takes F4 while you wear one."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "2.8.1",
+    "theme": "Soft Landing",
+    "date": "2026-12-09",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Landing over a planet's edge.",
+            "text": "Coming down over an edge or a corner of the Moon, Earth or Namek, you and your ship are pushed gently onto the nearest side and come down there, instead of sinking into the planet and coming out high above its ground."
           }
         ]
       }
