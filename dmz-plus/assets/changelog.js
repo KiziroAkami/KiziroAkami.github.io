@@ -2,6 +2,23 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.2.3",
+    "theme": "Flame",
+    "date": "2026-12-09",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "The surge flame.",
+            "text": "While you search, everyone you sense wears DragonMine Z's surge flame, the fiery border of a full charge, instead of Minecraft's outline: animals and monsters in the same colours, people in white until you know them and then in their own aura colour, with their aura still round it. It burns thin and calm on something far weaker than you and thick and wild on something far stronger, still through walls and on far ones too. Someone already burning with their own flame, at a full charge or as a supervillain, still wears only one: it keeps its own colours and is sized like the rest. With a shader pack, animals and monsters keep the outline."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.2.2",
     "theme": "Fighters",
     "date": "2026-12-07",
