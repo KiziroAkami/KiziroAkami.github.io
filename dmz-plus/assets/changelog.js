@@ -2,6 +2,23 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.2.4",
+    "theme": "Rewired",
+    "date": "2026-12-09",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Everything in 2.8.0, Switchboard.",
+            "text": "Space, the time of day per spot and the Nimbus can be turned off under `[parts]` in a world's `dmzplus-server.toml`, beside ki sense's own setting, and a seat placed while sneaking faces you."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.2.3",
     "theme": "Flame",
     "date": "2026-12-09",

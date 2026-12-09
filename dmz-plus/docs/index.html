@@ -656,7 +656,7 @@ public final class PlusCompat {
     }
 }</pre>
                 <h3 id="plus-parts">PLUSPARTS</h3>
-                <p>Whether a part of Plus is on in this world, since 2.8.0. A server turns a part off under <code>[parts]</code> in <code>dmzplus-server.toml</code>: a part that is off does nothing of its own, and what DragonMine Z and Minecraft do without it comes back. Its items and blocks stay. A server reads its parts as it starts and keeps them until it stops. Asked on the server's thread, <code>isOn</code> answers what the running server holds; asked on a player's game's own thread, what their server told them as they joined. Before any world, every part is on.</p>
+                <p>Whether a part of Plus is on in this world, since 2.8.0. A server turns a part off under <code>[parts]</code> in <code>dmzplus-server.toml</code>: a part that is off does nothing of its own, and what DragonMine Z and Minecraft do without it comes back. Its items and blocks stay. A server reads its parts as it starts and keeps them until it stops; ki sense alone follows its setting while the server runs. Asked on the server's thread, <code>isOn</code> answers what the running server holds; asked on a player's game's own thread, what their server told them as they joined. Before any world, every part is on.</p>
                 <table class="calls">
                   <thead><tr><th>Method</th><th>What it does</th></tr></thead>
                   <tbody>
@@ -670,6 +670,7 @@ public final class PlusCompat {
                     <tr><td><code>SPACE</code></td><td>Space: the climb out of the overworld, the Moon, travel between planets, ships, the sky, clouds and weather.</td><td>DragonMine Z's space pods go straight to the planet, its sky is back with Minecraft's clouds and weather, and planets cannot be destroyed or restored. <code>space</code></td></tr>
                     <tr><td><code>TIME_OF_DAY</code></td><td>Each spot of the overworld having its own time of day.</td><td>The overworld has Minecraft's one clock. <code>timeOfDayPerSpot</code></td></tr>
                     <tr><td><code>NIMBUS</code></td><td>Plus's Nimbus: owning one, calling it, standing on it.</td><td>The Nimbus is DragonMine Z's own. <code>nimbus</code></td></tr>
+                    <tr><td><code>KI_SENSE</code></td><td>Plus's ki sense: F4's search and what it shows. Since 3.2.4.</td><td>F4 is DragonMine Z's own. <code>kiSense</code> under <code>[kisense]</code></td></tr>
                   </tbody>
                 </table>
 <pre>// step aside where Plus draws the sky
