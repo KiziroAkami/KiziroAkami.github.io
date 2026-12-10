@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ki Sense · DragonMine Z Plus</title>
-<meta name="description" content="DragonMine Z Plus, feature 2: ki sense, reworked in 3.0.0 to 3.4.0. See it in first person at Mount Paozu, from searching to the scouter to friends on other planets.">
+<meta name="description" content="DragonMine Z Plus, feature 2: ki sense, reworked in 3.0.0 to 3.4.0. See it in first person at Mount Paozu, from searching to friends on other planets to the scouter.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -16,7 +16,7 @@
 @font-face { font-family: "DBS Scouter"; src: url("../assets/fonts/dbs-scouter.woff") format("woff"); font-display: block; }
 /* Layout: the page is what the player sees, in first person, standing at Mount Paozu: a Minecraft view filling the
    window, the site's bar over it, one card in the lower left. Each scroll is the next update of ki sense, played out
-   in the same place: searching, friends, danger, the aura, fighters, the flame, the scouter, other worlds.
+   in the same place: searching, friends, danger, the aura, fighters, the flame, other worlds, the scouter.
    Look: the Instant Transmission page's bar, card and dots, over the site's pixel art; glows as in the ki sense design,
    DragonMine Z's spiky sense auras from the aura card (3.2.1) on, with white streaks at the edges while searching; from the
    fighters card (3.2.2) the dinosaur is a green outline and a strong ki pours dark smoke in its warning colour; from the
@@ -430,7 +430,15 @@ const CARDS = [
     await w(sleep(900));
     await w(T("flame", 1, 1100));
   },
-  // 3.3.0: the scouter on; it points to the strong ki, counts down as he comes, reads him, and bursts.
+  // 3.3.0: night falls; you search, and a friend on Namek glows where Namek is in the sky.
+  async my => { const w = runner(my);
+    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, flame: 1 }); mode("FEELING");
+    await w(sleep(400));
+    await w(T("night", 1, 1700));
+    mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
+    await w(T("namek", 1, 1100, easeOut));
+  },
+  // 3.4.0: the scouter on; it points to the strong ki, counts down as he comes, reads him, and bursts.
   async my => { const w = runner(my);
     reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, flame: 1, scMode: "find" }); mode("FEELING");
     await w(sleep(400));
@@ -442,14 +450,6 @@ const CARDS = [
     await w(sleep(750));
     await w(T("scRead", SC.tier === 1 ? LIMIT : VIS_BP, 2100, easeIn));
     if (SC.tier === 1) { S.scMode = "burst"; S.burstT = now(); S.shakeT0 = now(); mode("SCOUTER BURST"); }
-  },
-  // 3.4.0: night falls; you search, and a friend on Namek glows where Namek is in the sky.
-  async my => { const w = runner(my);
-    reset({ ox: OX2, reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, flame: 1 }); mode("FEELING");
-    await w(sleep(400));
-    await w(T("night", 1, 1700));
-    mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
-    await w(T("namek", 1, 1100, easeOut));
   }
 ];
 
@@ -941,7 +941,7 @@ function frame(ms) {
 // ---------- moving between cards ----------
 const card = $("card"), hint = $("hint"), dots = $("dots"), panel = $("casePanel");
 const touch = matchMedia("(pointer: coarse)").matches;
-// The scouter card (3.3.0) carries two pickers, the model and the lettering, the mod's client option; each choice replays
+// The scouter card (3.4.0) carries two pickers, the model and the lettering, the mod's client option; each choice replays
 // the scene. The other cards are words only.
 const MODELS = [[1, "Old"], [2, "Newer"], [3, "Visor"]];
 const LETTERING = [["regular", "Regular"], ["scouter", "Scouter"], ["mixed", "Plain numbers", "Scouter lettering with plain numbers"]];
@@ -950,7 +950,7 @@ const pick = (label, attr, items, cur) => '<div class="models" role="group" aria
 const pickersHTML = () => pick("Model", "tier", MODELS, SC.tier) + pick("Lettering", "mode", LETTERING, SC.mode);
 const STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned", later: "Later" };
 // The scouter's card, found by its version: the cards before it grew (3.2.1).
-const SCOUTER_CARD = UPD.findIndex(u => u.v === "3.3.0");
+const SCOUTER_CARD = UPD.findIndex(u => u.v === "3.4.0");
 const cardHTML = i => '<div class="top"><span class="stag">' + UPD[i].v + ' · ' + UPD[i].theme.toUpperCase() + '</span>' + (UPD[i].status ? '<span class="chip ' + UPD[i].status + '">' + STATUS[UPD[i].status] + '</span>' : '') + '</div><h2>' + UPD[i].title + '</h2><p>' + UPD[i].text + '</p>' + (i === SCOUTER_CARD ? pickersHTML() : '');
 card.addEventListener("click", e => {
   const b = e.target.closest("button[data-tier], button[data-mode]"); if (!b) return;
