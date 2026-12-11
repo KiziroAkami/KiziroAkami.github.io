@@ -10,7 +10,6 @@
 // scene:  a lit floor's picture, by name (SCENES in index.html); a lit floor without one shows its card alone.
 const FLOORS = [
   { no: 1, name: "The first version", status: "built", scene: "kiBlast",
-    download: "https://www.nexusmods.com/stardewvalley/mods/56827",
     list: [
       ["The ability slot", "beside Stardew’s own health and energy bars, it holds the attack you fire, as in The Legacy of Goku II."],
       ["Ki blast", "fired from the ability slot. It costs energy, hits monsters, and breaks trees and rocks as well as your best axe and pickaxe."],

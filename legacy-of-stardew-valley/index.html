@@ -62,6 +62,9 @@ a:focus-visible { outline: 3px solid #5fd3ff; outline-offset: 3px; }
 .crumb a { color: #fff3dc; text-decoration: none; }
 .crumb a:hover { color: #fff3dc; text-decoration: underline; }
 .crumb .hub-sep { color: #ffd9a0; margin-left: -6px; }
+/* The download, at the sign's end as on the site's other pages: a green board set into it. */
+.crumb a.get { margin-left: 8px; padding: 2px 12px; background: #2f8a3e; box-shadow: inset 0 0 0 2px #6cc46a, 0 0 0 3px #123d1a; }
+.crumb a.get:hover { background: #3aa24b; text-decoration: none; }
 .title-wrap { position: relative; z-index: 2; display: flex; justify-content: center; padding: 84px 16px 420px; }
 .title { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 640px; padding: 24px 32px 28px;
   text-align: center; background: #ffe2a8;
@@ -91,8 +94,6 @@ h1 { margin: 0; display: flex; flex-direction: column; align-items: center; }
 .card h2 { margin: 12px 0 14px; font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.05; color: #5a2a0c; }
 .card ul { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.chip.get { background: #1f7a3a; box-shadow: 0 0 0 2px #0c3318; text-decoration: none; }
-.chip.get:hover { background: #2a9a4a; color: #fff3dc; }
 
 /* A floor still dark: the same wall and floor, unlit, with a dim card. */
 .level.dark { display: flex; align-items: center; justify-content: center; min-height: 360px; padding: 168px 24px 64px; }
@@ -190,7 +191,9 @@ footer a { color: #ffe2a8; }
   .hud { bottom: 116px; right: 8px; transform: scale(.62); transform-origin: bottom right; }
   footer { padding-bottom: 240px; }
   .enter { left: 50%; transform: translateX(-50%); bottom: 16px; }
-  .crumb { left: 14px; }
+  .crumb { left: 14px; font-size: 15px; }
+  .crumb .long { display: none; }
+  .title-wrap { padding-top: 104px; }
   .lift { top: auto; bottom: 0; left: 0; right: 0; transform: none; flex-direction: row; flex-wrap: wrap; justify-content: center; }
 }
 </style>
@@ -201,7 +204,7 @@ footer a { color: #ffe2a8; }
   <span data-sprite="slotKiBlast"></span><span data-sprite="healthBar"></span><span data-sprite="energyBar"></span>
 </div>
 
-<nav class="crumb" aria-label="Legacy of Stardew Valley"><a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="#surface">Legacy of Stardew Valley</a></nav>
+<nav class="crumb" aria-label="Legacy of Stardew Valley"><a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="#surface">Legacy of Stardew Valley</a><a class="get" href="https://www.nexusmods.com/stardewvalley/mods/56827" target="_blank" rel="noopener">Download<span class="long"> on Nexus Mods</span></a></nav>
 
 <nav class="lift" aria-label="Lift"><span>LIFT</span><a href="#surface" class="lit" aria-label="Up to the surface">UP</a></nav>
 
@@ -292,7 +295,7 @@ function litFloor(f) {
     <div class="wall"></div><div class="ground"></div>
     ${f.scene ? `<div class="scene">${scene}</div>` : ""}
     <div class="card"><span class="tag">FLOOR ${f.no}</span><h2 id="f${f.no}">${esc(f.name)}</h2><ul>${items}</ul>
-      <div class="chips"><span class="chip" style="background: ${bg}; box-shadow: 0 0 0 2px ${edge}">${label}</span>${f.download ? `<a class="chip get" href="${esc(f.download)}">Download on Nexus Mods</a>` : ""}</div></div>
+      <div class="chips"><span class="chip" style="background: ${bg}; box-shadow: 0 0 0 2px ${edge}">${label}</span></div></div>
   </section>`;
 }
 
