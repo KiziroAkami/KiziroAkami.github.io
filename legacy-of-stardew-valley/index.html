@@ -109,6 +109,30 @@ footer p { margin: 0; max-width: 640px; }
 footer .links { display: flex; gap: 18px; }
 footer a { color: #ffe2a8; }
 
+/* Turning Super Saiyan on floor 1, before the first blast. The frames stand on top of each other and each shows
+   only in its slice of one 3.92 s run: standing, crouching, the yell, the two gold frames (each with its dust)
+   swapping eight times so the hair swings from side to side, then standing as a Super Saiyan; at its end the farmer
+   turns to fire, and every part of the blast waits out the run (its 3.92 s delay) before the first one. Each frame
+   lasts 0.28 s, the pace of the GBA games' sprite animations, or a multiple of it. step-end holds each frame until
+   the next one, as a sprite animation does, instead of fading between them. The swap runs on visibility because
+   the run already drives opacity. */
+@keyframes tfStand { 0% { opacity: 1; } 14.2857%, 100% { opacity: 0; } }
+@keyframes tfCrouch { 0% { opacity: 0; } 14.2857% { opacity: 1; } 21.4286%, 100% { opacity: 0; } }
+@keyframes tfYell { 0% { opacity: 0; } 21.4286% { opacity: 1; } 28.5714%, 100% { opacity: 0; } }
+@keyframes tfGold { 0% { opacity: 0; } 28.5714% { opacity: 1; } 85.7143%, 100% { opacity: 0; } }
+@keyframes tfSsj { 0% { opacity: 0; } 85.7143% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tfFire { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes tfSwapA { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
+@keyframes tfSwapB { 0% { visibility: hidden; } 50%, 100% { visibility: visible; } }
+.tf { opacity: 0; }
+.tf-stand { animation: tfStand 3.92s step-end both; }
+.tf-crouch { animation: tfCrouch 3.92s step-end both; }
+.tf-yell { animation: tfYell 3.92s step-end both; }
+.tf-gold-a { animation: tfGold 3.92s step-end both, tfSwapA .56s step-end infinite; }
+.tf-gold-b { animation: tfGold 3.92s step-end both, tfSwapB .56s step-end infinite; }
+.tf-ssj { animation: tfSsj 3.92s step-end both; }
+.tf-fire { animation: tfFire 3.92s step-end both; }
+
 /* Firing a ki blast on floor 1: the blast grows out of the palm and flies to the slime; where it lands it is gone
    at once, a violet splash bursts and the slime flashes red. "-E" rises from the farmer and the energy it cost
    flashes and goes dark in the bar. All five share one 2.8 s loop, so they stay together; they run only while the
@@ -121,15 +145,15 @@ footer a { color: #ffe2a8; }
 @keyframes kiCost { 0%, 14% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; transform: translateY(0); }
   64% { opacity: 1; transform: translateY(-14px); } 78%, 100% { opacity: 0; transform: translateY(-18px); } }
 @keyframes kiSpent { 0%, 14% { fill: #5fd13a; } 17%, 25%, 33%, 41% { fill: #f4ffe0; } 21%, 29%, 37% { fill: #5fd13a; } 49%, 100% { fill: #2b1206; } }
-.ki-blast { z-index: 2; transform-origin: 73% 50%; animation: kiFire 2.8s linear infinite; }
-.ki-hit { z-index: 3; opacity: 0; animation: kiHit 2.8s linear infinite; }
-.ki-hurt { opacity: 0; animation: kiHurt 2.8s linear infinite; }
-.ki-cost { animation: kiCost 2.8s infinite; }
-.ki-spent { animation: kiSpent 2.8s steps(1, end) infinite; }
-body:not(.firing) :is(.ki-blast, .ki-hit, .ki-hurt, .ki-cost, .ki-spent) { animation-play-state: paused; }
+.ki-blast { z-index: 2; transform-origin: 73% 50%; animation: kiFire 2.8s linear 3.92s infinite backwards; }
+.ki-hit { z-index: 3; opacity: 0; animation: kiHit 2.8s linear 3.92s infinite backwards; }
+.ki-hurt { opacity: 0; animation: kiHurt 2.8s linear 3.92s infinite backwards; }
+.ki-cost { animation: kiCost 2.8s 3.92s infinite backwards; }
+.ki-spent { animation: kiSpent 2.8s steps(1, end) 3.92s infinite backwards; }
+body:not(.firing) :is(.tf, .tf-fire, .ki-blast, .ki-hit, .ki-hurt, .ki-cost, .ki-spent) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   html.arriving::after { display: none; }
-  .ki-blast, .ki-hit, .ki-hurt, .ki-cost, .ki-spent { animation: none; }
+  .tf, .tf-fire, .ki-blast, .ki-hit, .ki-hurt, .ki-cost, .ki-spent { animation: none; }
   .ki-spent { fill: #f4ffe0; }
 }
 
@@ -209,7 +233,15 @@ const SCENES = {
     ["rock", "70%", "10px"],
     ["rock", "82%", "300px"],
     ["energyCost", "calc(2% + 18px)", "78px", { cls: "ki-cost" }],
-    ["farmerFiring", "2%", "124px", { label: "The farmer as a Super Saiyan, firing a ki blast" }],
+    ["farmer", "2%", "124px", { cls: "tf tf-stand" }],
+    ["farmerCrouch", "2%", "120px", { cls: "tf tf-crouch" }],
+    ["farmerYell", "2%", "120px", { cls: "tf tf-yell" }],
+    ["farmerGoldA", "2%", "120px", { cls: "tf tf-gold-a" }],
+    ["farmerGoldB", "2%", "120px", { cls: "tf tf-gold-b" }],
+    ["dustA", "calc(2% - 16px)", "240px", { cls: "tf tf-gold-a" }],
+    ["dustB", "calc(2% - 16px)", "240px", { cls: "tf tf-gold-b" }],
+    ["farmerSsj", "2%", "120px", { cls: "tf tf-ssj" }],
+    ["farmerFiring", "2%", "124px", { cls: "tf-fire", label: "The farmer turns Super Saiyan and fires a ki blast" }],
     ["kiBlast", "calc(2% + 110px)", "150px", { cls: "ki-blast" }],
     ["shadow", "calc(66% + 8px)", "272px"],
     ["slime", "66%", "222px", { label: "A slime" }],
@@ -280,11 +312,20 @@ function darkFloor(f, firstDark, lastNo) {
   }), { rootMargin: "-50% 0px -50% 0px" });
   document.querySelectorAll("#surface, .level").forEach(s => watch.observe(s));
 
-  // The blast, its "-E" and the bar's drain play only while the floor with the blast is on screen, so the bar
-  // never drains on a floor where nothing fires.
+  // Turning Super Saiyan, the blast and the bar's drain play only while floor 1's picture is on screen, so the bar
+  // never drains on a floor where nothing fires. They start once half the picture shows, so the change is seen
+  // from its first frame, and rewind once it is gone, so coming back plays the change again.
   const firing = document.querySelector(".ki-blast");
-  if (firing) new IntersectionObserver(([e]) => document.body.classList.toggle("firing", e.isIntersecting))
-    .observe(firing.closest(".level"));
+  if (firing) {
+    const scene = firing.closest(".scene"), hud = document.querySelector(".hud");
+    new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio >= .5) document.body.classList.add("firing");
+      else if (!e.isIntersecting) {
+        document.body.classList.remove("firing");
+        [scene, hud].flatMap(el => el.getAnimations({ subtree: true })).forEach(a => { a.currentTime = 0; });
+      }
+    }, { threshold: [0, .5] }).observe(scene);
+  }
 })();
 </script>
 </body>
