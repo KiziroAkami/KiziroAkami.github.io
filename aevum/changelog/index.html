@@ -40,7 +40,7 @@
 .toc a.on{border-color:var(--star)}
 .toc a.on .v{color:var(--star)}
 @media (min-width:960px){
-  .toc{position:sticky;top:24px;align-self:start;display:grid;gap:2px;overflow:visible;padding:0}
+  .toc{position:sticky;top:calc(var(--bar-h) + 24px);align-self:start;display:grid;gap:2px;overflow:visible;padding:0}
   .toc a{border-color:transparent;grid-template-columns:44px minmax(0,1fr)}
   .toc .d{grid-column:2}
   .toc a:hover{background:var(--deep);border-color:transparent}

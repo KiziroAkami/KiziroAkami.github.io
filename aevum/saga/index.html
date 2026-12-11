@@ -47,7 +47,7 @@
 
 /* Contents: ribbon bookmarks */
 .toc{align-self:start;display:grid;gap:20px}
-@media (min-width:980px){.toc{position:sticky;top:24px}}
+@media (min-width:980px){.toc{position:sticky;top:calc(var(--bar-h) + 24px)}}
 .toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #unveil{background:transparent;color:var(--star);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
 #unveil:hover{border-color:var(--star)}

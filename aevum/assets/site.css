@@ -16,10 +16,13 @@
   --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-pixel:"Silkscreen",ui-monospace,"SF Mono",Menlo,monospace;
   --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* the top bar's height in px: a jump to a heading and a sticky side list stop below it */
+  --bar-h:79px;
 }
+@media (max-width:760px){:root{--bar-h:131px}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--night)}
+html{background:var(--night);scroll-padding-top:var(--bar-h)}
 body{margin:0;background:var(--night);color:var(--text);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -32,8 +35,9 @@ a{color:var(--star)}
 button,input{font:inherit}
 :focus-visible{outline:2px solid var(--star);outline-offset:3px}
 
-/* Top bar: brand, the site's pages, Discord and download */
-.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand nav links";align-items:center;gap:12px 20px;padding-block:18px}
+/* Top bar: brand, the site's pages, Discord and download. It stays at the top of the screen while the page scrolls,
+   on a band of the night that runs the full width of the screen (the shadow) without spilling above or below it (the clip). */
+.bar{position:sticky;top:0;z-index:10;background:rgba(13,11,40,.9);box-shadow:0 0 0 100vmax rgba(13,11,40,.9);clip-path:inset(0 -100vmax);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand nav links";align-items:center;gap:12px 20px;padding-block:18px}
 .brand{grid-area:brand;display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:600 1.6rem/1 var(--f-display);letter-spacing:.02em}
 .brand img{width:34px;height:34px;border-radius:50%}
 .crumb{grid-area:brand;display:inline-flex;align-items:center;gap:10px;min-width:0}
