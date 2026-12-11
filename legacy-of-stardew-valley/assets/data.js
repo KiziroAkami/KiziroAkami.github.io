@@ -14,6 +14,7 @@ const FLOORS = [
       ["The ability slot", "beside Stardew’s own health and energy bars, it holds the attack you fire, as in The Legacy of Goku II."],
       ["Ki blast", "fired from the ability slot. It costs energy, hits monsters, and breaks trees and rocks as well as your best axe and pickaxe."],
       ["Ki trains you", "a monster beaten with a ki blast gives Combat experience."],
+      ["Punching", "click with nothing in your hand to throw a quick combo, as in The Legacy of Goku II. It costs no energy, but hits softer than a sword."],
       ["Super Saiyan", "rage wakes it the first time your health would hit 0, once you’ve reached Combat 5. You turn faster and stronger, with five more Combat levels, while it drains your energy."]
     ] },
   { no: 2, name: "The pod", status: "dark",
