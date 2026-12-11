@@ -13,6 +13,8 @@ The public page for Legacy of Stardew Valley, a Stardew Valley mod that adds Dra
 | A dark floor | The same floor unlit, with the version's name and a one-line teaser. The first dark floor also says the rest light up as they come. |
 | The lift | A button per floor down the left side (a bar along the bottom on phones). The floor on screen is lit blue, lit floors are cream, dark ones brown. |
 | The bars | Stardew's health and energy bars and the ability slot, fixed in the corner of the screen on every floor. |
+| The sign | "『Kiziro』 / Legacy of Stardew Valley" on a wooden sign, fixed at the top left on every floor: the way back to kiziro.com, as on the site's other pages. |
+| Arriving | Opened from its tile on kiziro.com's start page, the farmer walks into the Mines there, and this page fades in out of the black the walk ends on. |
 
 ## How to update
 
@@ -21,6 +23,8 @@ The public page for Legacy of Stardew Valley, a Stardew Valley mod that adds Dra
 - **A floor's picture** is its `scene`, which names an entry in `SCENES` in `index.html`: the sprites standing on that floor, each with where it stands. A lit floor without a scene shows its card alone.
 - **Sprites and tiles** are text in `assets/sprites.js`: rows of letters, one per pixel, and a palette. They are drawn in the browser at four times their size, the scale Stardew draws at; the logo is drawn at eight. The farmer and its Super Saiyan form are Stardew Valley's own farmer, built from the game's farmer sheets; every other sprite is drawn new. To swap a sprite for new art, replace its rows and palette and keep its size.
 - **The ki blast** on floor 1 is five CSS animations on one 2.8 s loop (`kiFire`, `kiHit`, `kiHurt`, `kiCost`, `kiSpent` in `index.html`): the blast, the violet splash where it lands (the `kiHit` sprite), the slime's red flash (`slimeHit`, a red copy of the slime laid over it), the "-E" that rises from the farmer, and the energy bar's spent pixels (the letter marked `ki-spent` in the energy bar's sprite). They play only while floor 1 is on screen; with reduced motion they stand still mid-blast.
+- **The tile's effect on the start page** is `lsvMinesFx` in the root's `assets/fx.js`, with its styles in `assets/fx.css`; the tile's links carry `data-fx="legacy-of-stardew-valley"`. It draws the surface's cliff, door and tiles and the farmer walking away from you, copied into `LSV_ART` there, so a change to those sprites here is copied there too. This page's side is the script at the top of `index.html` and `html.arriving` in its styles.
+- **A second effect, the crop,** is kept in the root's `assets/fx-crop.js` and `assets/fx-crop.css`, which no page loads: the Star Ball grows like a crop and jumps out of the soil. To use it, load both on the start page after `fx.js` and `fx.css`, and set the tile's `data-fx` to `lsv-crop`.
 - **The favicons** (`favicon.png`, 64 px, and `apple-touch-icon.png`, 180 px) are the logo's Star Ball; redraw them from its sprite if it changes.
 
 ## Files
@@ -36,4 +40,4 @@ From the repo's root: `python3 -m http.server 8000`, then open <http://localhost
 
 ## Where it is served
 
-Live at <https://kiziro.com/legacy-of-stardew-valley/>, by GitHub Pages from the `legacy-of-stardew-valley/` folder of the kiziro.com repo (`KiziroAkami/KiziroAkami.github.io`), branch `dev`. Every push to `dev` deploys. The page keeps nothing in the browser and loads nothing from other servers, so the privacy page needs nothing for it.
+Live at <https://kiziro.com/legacy-of-stardew-valley/>, by GitHub Pages from the `legacy-of-stardew-valley/` folder of the kiziro.com repo (`KiziroAkami/KiziroAkami.github.io`), branch `dev`. Every push to `dev` deploys. The page loads nothing from other servers. Opened from the start page's tile, it reads and deletes one note in session storage, `lsv-arrive`, which the privacy page lists.

@@ -9,9 +9,14 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
+<script>try { if (sessionStorage.getItem("lsv-arrive")) { sessionStorage.removeItem("lsv-arrive"); document.documentElement.classList.add("arriving"); } } catch (e) {}</script>
 <style>
 html { background: #1a0f0a; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Arriving from the tile on kiziro.com: the page fades in out of the black the tile's scene ends on. */
+html.arriving::after { content: ""; position: fixed; inset: 0; z-index: 100; background: #000; pointer-events: none;
+  animation: arrive 0.5s ease-out 0.1s forwards; }
+@keyframes arrive { to { opacity: 0; visibility: hidden; } }
 body { margin: 0; background: #1a0f0a; font-family: 'Rubik', system-ui, sans-serif; overflow-x: hidden; }
 svg { display: block; }
 /* Pixelify Sans joins "fi" into one glyph that reads as an A; letters stay apart. */
@@ -123,6 +128,7 @@ footer a { color: #ffe2a8; }
 .ki-spent { animation: kiSpent 2.8s steps(1, end) infinite; }
 body:not(.firing) :is(.ki-blast, .ki-hit, .ki-hurt, .ki-cost, .ki-spent) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
+  html.arriving::after { display: none; }
   .ki-blast, .ki-hit, .ki-hurt, .ki-cost, .ki-spent { animation: none; }
   .ki-spent { fill: #f4ffe0; }
 }

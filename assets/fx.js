@@ -1,4 +1,5 @@
-// kiziro.com click effects: Aevum's tile draws a circle of mana, DragonMine Z Plus's gathers the dragon balls.
+// kiziro.com click effects: Aevum's tile draws a circle of mana, DragonMine Z Plus's gathers the dragon balls,
+// Legacy of Stardew Valley's walks the farmer into the Mines.
 
 // DragonMine Z Plus: its tile opens the site with the seven dragon balls.
 // The pixel art comes from the DragonMine Z Plus site itself (dmz-plus/assets/pixel.js, space/index.html),
@@ -219,6 +220,295 @@ function aevumFx(tile) {
   return { arrive: null, after: cast + 420 };
 }
 
+// Legacy of Stardew Valley: its tile opens the site out of Stardew's fade to black, after the farmer walks into the Mines.
+// The sprites and tiles are the ones drawn for the Legacy of Stardew Valley page (legacy-of-stardew-valley/assets/sprites.js),
+// so the hub draws the same farm; the farmer seen from behind, walking, is made the same way as the page's farmer.
+const LSV_ART = {
+  grass: { pal: {"a":"#6cc43c","b":"#59ad33","c":"#3f8f2a","d":"#86d856"},
+    rows: [
+      "aaaaaabacdaaaaaaaaaaaaaaaaaaaaaa",
+      "aaaaaaaacbaaaaaaaadaaabaaaabbdaa",
+      "cdbaaadabaabaaaaaaaacaadadaaabaa",
+      "caaaaaaaaaaaaaaaaabacaaaaaabaaaa",
+      "aaaaaaaaaadaaaababaaaaaaaabcaaaa",
+      "aaaaaabbbaacaaaacaaaaaadabacaaaa",
+      "aaaaaaaaaaacadaacaabaaaaaaaaaaaa",
+      "aacaadaaaaaaaaaaababaaaaaaaaaaaa",
+      "aacbaaaabdaaaadaaaaaaaaaaaaaaaaa",
+      "aaaaaaabadaaadaaaaaaaaaaaaadaaca",
+      "aaaaaaaaaaaaadaaaadaadaaaaaaadca",
+      "aaaaadabaaaaaaaaaaaaaaaaaadaaaaa",
+      "baabaaaaaabaaaacabaaaaaaaaaaaaaa",
+      "aaaaaadaaaaaaaacaabdaaaaabaaaaaa",
+      "adaaaaaaaaaaadaaaaaaaaaaaadaaaca",
+      "aaaaaaabdaaaaaaaaaaadadaadaaaaca"
+    ] },
+  cliff: { pal: {"a":"#bfb19a","b":"#8b7d6c","c":"#a3957f","d":"#6c6052"},
+    rows: [
+      "aaaaaaaaaaaaaaaa",
+      "bbbbbbbcbbbbbbbb",
+      "bcbbbbbbbbbbbbcb",
+      "bbbbbbbbcbbbbbbb",
+      "bbdbbbbbbbbbbbbd",
+      "bbbbbbbbbcbbbbbb",
+      "bbbcbbbbbbbbbbbb",
+      "bbbbbbbbbbcbbbbb",
+      "bbbbdbbbbbbbbbbb",
+      "bbbbbbbbbbbcbbbb",
+      "bbbbbcbbbbbbbbbb",
+      "bbbbbbbbbbbbcbbb",
+      "bbbbbbdbbbbbbbbb",
+      "cbbbbbbbbbbbbcbb",
+      "bbbbbbbcbbbbbbbb",
+      "bcbbbbbbbbbbbbcb"
+    ] },
+  lip: { pal: {"a":"#4e9e3a","b":"#6fbf4e","c":"#2a5a22"},
+    rows: [
+      "aaaaaaaaaaaaaaaa",
+      "baaabaaaabaaaaab",
+      "abaaaaabaaaaabaa",
+      "cacaacaaacaacaac",
+      ".c.cc.cc.c.cc.c.",
+      "........c......."
+    ] },
+  dirt: { pal: {"a":"#c18d58","b":"#a8743f","c":"#d6a874"},
+    rows: [
+      "aaaaaaaaaaaaaaaa",
+      "aaabaaaaaaaacaaa",
+      "aaaaaaacaaaaaaaa",
+      "acaaaaaaaaaabaaa",
+      "aaaaabaaaaaaaaaa",
+      "aaaaaaaaaacaaaaa",
+      "aabaaaaaaaaaaaba",
+      "aaaaaaacaaaaaaaa",
+      "aaaaaaaaaaabaaaa",
+      "acaaaaaaaaaaaaaa",
+      "aaaaaabaaaaaacaa",
+      "aaaaaaaaaaaaaaaa",
+      "aaacaaaaabaaaaaa",
+      "aaaaaaaaaaaaaaba",
+      "abaaaaacaaaaaaaa",
+      "aaaaaaaaaaaaaaaa"
+    ] },
+  entrance: { pal: {"a":"#0d0705","b":"#160c08","c":"#4a2a12","d":"#8a5524","e":"#b7793a"},
+    rows: [
+      "eeeeeeeeeeeeeeeeeeeeeeee",
+      "eeeeeeeeeeeeeeeeeeeeeeee",
+      "dddddddddddddddddddddddd",
+      "cccccccccccccccccccccccc",
+      "dedcbbbbbbbbbbbbbbbbcded",
+      "dedcbbbbbbbbbbbbbbbbcded",
+      "dedcbbbbbbbbbbbbbbbbcded",
+      "dedcbbbbbbbbbbbbbbbbcded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcbbbbbbbbbbbbbbbbcded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcbbbbbbbbbbbbbbbbcded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcbbbbbbbbbbbbbbbbcded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded",
+      "dedcaaaaaaaaaaaaaaaacded"
+    ] },
+  walk12: { pal: {"a":"#0a1335","b":"#0f0c49","c":"#152a65","d":"#221dad","e":"#234397","f":"#2b140b","g":"#2e54b4","h":"#2e55b7","i":"#3d1c0f","j":"#3f151c","k":"#431600","l":"#4a0c06","m":"#532615","n":"#5b2010","o":"#692c00","p":"#6b003a","q":"#701718","r":"#7c3a20","s":"#8e1f0c","t":"#8e4200","u":"#a44c2a","v":"#b35500","w":"#c05931","x":"#e06b65","y":"#f9ae89","z":"#00000042"},
+    rows: [
+      "................",
+      "................",
+      "................",
+      "......ffffff....",
+      ".....fmruuf.....",
+      "....frruwrmfff..",
+      "...fuwwurmruf...",
+      "..furmrwmrurf...",
+      "..frmmrururuuf..",
+      "...ffrmrurrmff..",
+      "....fmrrrmif.f..",
+      "....ffmrmimf....",
+      ".....fimimif....",
+      ".....ffifif.....",
+      "....lfififfl....",
+      "...lsbddddbsl...",
+      "...lsbhddhbsl...",
+      "..lqqbhhhhbqql..",
+      "..lsbdhhhhdbsl..",
+      "..lsbddhhddbsl..",
+      "..pxjddddddjxp..",
+      ".pyyajnnnnjayyp.",
+      ".pyxaeeeeeeaxyp.",
+      "..ppaegacgeapp..",
+      "....agcaacga....",
+      "....aeeaaeea....",
+      "....aggccgga....",
+      "....aegaaeea....",
+      "...koooaaoook...",
+      "...kottkkttok...",
+      "....kookkook....",
+      "..zzzkkzzkkzzz..",
+      "...zzzzzzzzzz...",
+      "................"
+    ] },
+  walk13: { pal: {"a":"#0a1335","b":"#0f0c49","c":"#152a65","d":"#221dad","e":"#234397","f":"#2b140b","g":"#2e54b4","h":"#2e55b7","i":"#3d1c0f","j":"#3f151c","k":"#431600","l":"#4a0c06","m":"#532615","n":"#5b2010","o":"#692c00","p":"#6b003a","q":"#701718","r":"#7c3a20","s":"#8e1f0c","t":"#8e4200","u":"#a44c2a","v":"#b35500","w":"#c05931","x":"#e06b65","y":"#f9ae89","z":"#00000042"},
+    rows: [
+      "................",
+      "................",
+      "................",
+      "................",
+      "......ffffff....",
+      ".....fmruuf.....",
+      "....frruwrmfff..",
+      "...fuwwurmruf...",
+      "..furmrwmrurf...",
+      "..frmmrururuuf..",
+      "...ffrmrurrmff..",
+      "....fmrrrmif.f..",
+      "....ffmrmimf....",
+      ".....fimimif....",
+      ".....ffifif.....",
+      "....lfififfl....",
+      "...lsbddddbsl...",
+      "...lsbhddhbssl..",
+      "..lqqbhhhhbqsl..",
+      "..lsbdhhhhdbsl..",
+      "..pxbddhhddbxp..",
+      "...pjddddddjyxp.",
+      "....ajnnnnjayyp.",
+      "....acegeeeaxyp.",
+      "....aegacegapp..",
+      "....aagaaega....",
+      "....kkoaaeea....",
+      "....ktvtkeak....",
+      "....kkokkotk....",
+      "...kotvvkkk.....",
+      "...kooook.......",
+      "..zzkkkkzzzzzz..",
+      "...zzzzzzzzzz...",
+      "................"
+    ] },
+  walk14: { pal: {"a":"#0a1335","b":"#0f0c49","c":"#152a65","d":"#221dad","e":"#234397","f":"#2b140b","g":"#2e54b4","h":"#2e55b7","i":"#3d1c0f","j":"#3f151c","k":"#431600","l":"#4a0c06","m":"#532615","n":"#5b2010","o":"#692c00","p":"#6b003a","q":"#701718","r":"#7c3a20","s":"#8e1f0c","t":"#8e4200","u":"#a44c2a","v":"#b35500","w":"#c05931","x":"#e06b65","y":"#f9ae89","z":"#00000042"},
+    rows: [
+      "................",
+      "................",
+      "................",
+      "................",
+      "......ffffff....",
+      ".....fmruuf.....",
+      "....frruwrmfff..",
+      "...fuwwurmruf...",
+      "..furmrwmrurf...",
+      "..frmmrururuuf..",
+      "...ffrmrurrmff..",
+      "....fmrrrmif.f..",
+      "....ffmrmimf....",
+      ".....fimimif....",
+      ".....ffifif.....",
+      "....lfififfl....",
+      "...lsbddddbsl...",
+      "..lssbhddhbsl...",
+      "..lsqbhhhhbqql..",
+      "..lsbdhhhhdbsl..",
+      "..pxbddhhddbxp..",
+      ".pxyjddddddjp...",
+      ".pyyajnnnnja....",
+      ".pyxaceeeeca....",
+      "..ppaeegcega....",
+      "....aegeaeea....",
+      "....acgaaokk....",
+      "....kaektvvk....",
+      "....ktokkokk....",
+      ".....kkkvvtok...",
+      ".......kooook...",
+      "..zzzzzzkkkkzz..",
+      "...zzzzzzzzzz...",
+      "................"
+    ] }
+};
+
+// A sprite from rows of palette letters ("." is empty), as an image address; the CSS enlarges it with
+// image-rendering: pixelated, so it stays sharp.
+function rowsSprite({ pal, rows }) {
+  const c = document.createElement("canvas"); c.width = rows[0].length; c.height = rows.length;
+  const g = c.getContext("2d");
+  rows.forEach((row, y) => [...row].forEach((k, x) => { if (k !== ".") { g.fillStyle = pal[k]; g.fillRect(x, y, 1, 1); } }));
+  return c.toDataURL();
+}
+const lsvUrls = {};
+const lsvUrl = name => lsvUrls[name] || (lsvUrls[name] = rowsSprite(LSV_ART[name]));
+
+// The size of one sprite pixel on screen, in screen pixels: as big as the screen allows, from 4 to 12.
+const lsvScale = () => Math.max(4, Math.min(12, Math.floor(Math.min(innerWidth, innerHeight) / 48)));
+
+// An image of a sprite, placed in screen pixels by its top-left corner.
+function lsvImg(parent, name, left, top, S, cls) {
+  const im = document.createElement("img");
+  im.src = lsvUrl(name); im.alt = ""; im.className = "lsv-px" + (cls ? " " + cls : "");
+  const { rows } = LSV_ART[name];
+  Object.assign(im.style, { left: left + "px", top: top + "px", width: rows[0].length * S + "px", height: rows.length * S + "px" });
+  parent.appendChild(im);
+  return im;
+}
+
+// The farm's grass fills the screen from the tile; the scenes play on it.
+function lsvFarm(tile, kind, S) {
+  const r = tile.querySelector(".art").getBoundingClientRect();
+  const fx = document.createElement("div");
+  fx.className = "fx lsv " + kind;
+  fx.style.setProperty("--x", (r.left + r.width / 2) + "px"); fx.style.setProperty("--y", (r.top + r.height / 2) + "px");
+  fx.style.setProperty("--s", S + "px");
+  fx.style.backgroundImage = `url(${lsvUrl("grass")})`;
+  return fx;
+}
+
+// Stardew's fade to black on the way to a new place; the Legacy of Stardew Valley page fades in out of it.
+function lsvBlack(fx, at) {
+  const black = document.createElement("div"); black.className = "lsv-black";
+  fx.appendChild(black);
+  setTimeout(() => black.classList.add("on"), at);
+}
+
+// Into the Mines: the farmer walks up the path to the door of the Mines, as on the page's surface, in
+// Stardew's walk (four steps of 150 ms: frames 13, 12, 14, 12), and the fade to black starts as he steps into
+// the doorway, as Stardew's does when you step onto a door.
+function lsvMinesFx(tile) {
+  const S = lsvScale(), fx = lsvFarm(tile, "lsv-mines", S);
+  const cx = innerWidth / 2, doorBottom = Math.round(innerHeight / 2 + 8 * S);
+  const band = (cls, top, height) => {
+    const b = document.createElement("div"); b.className = "lsv-band " + cls;
+    Object.assign(b.style, { top: top + "px", height: height + "px" });
+    fx.appendChild(b);
+  };
+  band("lsv-cliff", doorBottom - 34 * S, 34 * S);
+  band("lsv-lip", doorBottom - 40 * S, 6 * S);
+  const path = document.createElement("div"); path.className = "lsv-path";
+  Object.assign(path.style, { left: cx - 12 * S + "px", top: doorBottom + "px", width: 24 * S + "px" });
+  fx.appendChild(path);
+  fx.style.setProperty("--cliff", `url(${lsvUrl("cliff")})`);
+  fx.style.setProperty("--lip", `url(${lsvUrl("lip")})`);
+  fx.style.setProperty("--dirt", `url(${lsvUrl("dirt")})`);
+  lsvImg(fx, "entrance", cx - 12 * S, doorBottom - 26 * S, S);
+  // the farmer's feet are at row 31 of his sprite; he starts 18 pixels below the door and stops 2 below it
+  const farmer = lsvImg(fx, "walk12", cx - 8 * S, doorBottom + 18 * S - 31 * S, S, "lsv-farmer");
+  farmer.style.setProperty("--walk", -16 * S + "px");
+  document.body.appendChild(fx);
+
+  const steps = ["walk13", "walk12", "walk14", "walk12"];
+  setTimeout(() => farmer.classList.add("walking"), 420);
+  steps.forEach((name, i) => setTimeout(() => { farmer.src = lsvUrl(name); }, 420 + i * 150));
+  lsvBlack(fx, 860);
+  return { arrive: "black", arriveKey: "lsv-arrive", after: 1260 };
+}
+
+// Each tile's effect, by its links' data-fx; a file loaded after this one can add its own (assets/fx-crop.js).
+const TILE_FX = { aevum: aevumFx, "dmz-plus": dragonBallsFx, "legacy-of-stardew-valley": lsvMinesFx };
+
 // Plays a mod's effect when its tile is clicked, then opens its site. A click on the effect, or Esc, skips
 // straight to the site. With reduced motion, or a click meant for a new tab, the links are plain links.
 (function () {
@@ -233,9 +523,10 @@ function aevumFx(tile) {
   }
 
   function play(kind, tile, href) {
-    const res = (kind === "aevum" ? aevumFx : dragonBallsFx)(tile);
-    // the DragonMine Z Plus page clears its own arrival cover when it finds this (dmz-plus/assets/case.js)
-    if (res.arrive && !preview) { try { sessionStorage.setItem("dmzplus-arrive", res.arrive); } catch (e) { /* the page just loads */ } }
+    const res = (TILE_FX[kind] || dragonBallsFx)(tile);
+    // the DragonMine Z Plus page clears its own arrival cover when it finds this (dmz-plus/assets/case.js),
+    // and the Legacy of Stardew Valley page fades in out of black (its head script)
+    if (res.arrive && !preview) { try { sessionStorage.setItem(res.arriveKey || "dmzplus-arrive", res.arrive); } catch (e) { /* the page just loads */ } }
     const timer = setTimeout(() => land(kind, href), res.after);
     skip = () => { clearTimeout(timer); land(kind, href); };
   }
