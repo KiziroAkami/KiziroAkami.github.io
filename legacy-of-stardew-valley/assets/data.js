@@ -17,10 +17,17 @@ const FLOORS = [
       ["Punching", "click with nothing in your hand to throw a quick combo, as in The Legacy of Goku II. It costs no energy, but hits softer than a sword."],
       ["Super Saiyan", "rage wakes it the first time your health would hit 0, once you’ve reached Combat 5. You turn faster and stronger, with five more Combat levels, while it drains your energy."]
     ] },
-  { no: 2, name: "The pod", status: "dark",
-    text: "One night something falls on your farm, and it isn't a meteorite." },
-  { no: 3, name: "The Star Ball hunt", status: "dark",
-    text: "Seven balls with stars inside, a radar to find them, and Joja wants them too." },
+  { no: 2, name: "The pod and the Star Balls", status: "design",
+    list: [
+      ["Your ki wakes", "you don’t start with it any more: an event early in the story wakes it."],
+      ["The pod", "one night something falls on your farm, and it isn’t a meteorite. Dragon Ball Z starts on the TV."],
+      ["Mr. Qi’s letters", "he noticed what you can do."],
+      ["The Star Balls", "a stone ball with four stars in Grandpa’s cave, and old legends to piece together."],
+      ["Waking them", "find a way to bring the seven back to life, then find them all with a radar."],
+      ["The first wish", "make it, then watch the shooting stars."]
+    ] },
+  { no: 3, name: "Joja’s hunt", status: "dark",
+    text: "The shooting stars made the news, and now Joja wants the Star Balls too." },
   { no: 4, name: "More attacks", status: "dark",
     text: "The Kamehameha and more, learned as you level up, from scrolls and from Mr. Qi." },
   { no: 5, name: "Flying", status: "dark",
