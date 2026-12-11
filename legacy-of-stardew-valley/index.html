@@ -48,15 +48,16 @@ a:focus-visible { outline: 3px solid #5fd3ff; outline-offset: 3px; }
 /* The surface: the valley seen from above, the cliff and the door into the Mines. */
 #surface { position: relative; min-height: 900px; overflow: hidden; }
 .place { position: absolute; }
-/* The way back to kiziro.com, as on the site's other pages: the hub, then this page, on a wooden sign. */
-.crumb { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: fit-content;
-  margin: 20px 0 0 max(120px, 9vw); padding: 8px 16px; background: #b8662a;
+/* The way back to kiziro.com, as on the site's other pages: the hub, then this page, on a wooden sign that stays
+   at the top of the screen on every floor. */
+.crumb { position: fixed; top: 20px; left: max(120px, 9vw); z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  margin-right: 14px; padding: 8px 16px; background: #b8662a;
   box-shadow: inset 0 0 0 3px #e9a25a, 0 0 0 3px #5a2a0c, 0 0 0 6px #1a0c05, 6px 8px 0 6px rgba(0,0,0,.3);
   font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: 17px; }
 .crumb a { color: #fff3dc; text-decoration: none; }
 .crumb a:hover { color: #fff3dc; text-decoration: underline; }
 .crumb .hub-sep { color: #ffd9a0; margin-left: -6px; }
-.title-wrap { position: relative; z-index: 2; display: flex; justify-content: center; padding: 24px 16px 420px; }
+.title-wrap { position: relative; z-index: 2; display: flex; justify-content: center; padding: 84px 16px 420px; }
 .title { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 640px; padding: 24px 32px 28px;
   text-align: center; background: #ffe2a8;
   box-shadow: inset 0 0 0 4px #f8c070, inset 0 0 0 8px #d9842e, 0 0 0 4px #7a3b16, 0 0 0 8px #2b1206, 10px 14px 0 8px rgba(0,0,0,.35); }
@@ -131,7 +132,7 @@ body:not(.firing) .ki-blast, body:not(.firing) .ki-cost, body:not(.firing) .ki-s
   .hud { bottom: 116px; right: 8px; transform: scale(.62); transform-origin: bottom right; }
   footer { padding-bottom: 240px; }
   .enter { left: 50%; transform: translateX(-50%); bottom: 16px; }
-  .crumb { margin-left: 14px; }
+  .crumb { left: 14px; }
   .lift { top: auto; bottom: 0; left: 0; right: 0; transform: none; flex-direction: row; flex-wrap: wrap; justify-content: center; }
 }
 </style>
@@ -142,11 +143,12 @@ body:not(.firing) .ki-blast, body:not(.firing) .ki-cost, body:not(.firing) .ki-s
   <span data-sprite="slotKiBlast"></span><span data-sprite="healthBar"></span><span data-sprite="energyBar"></span>
 </div>
 
+<nav class="crumb" aria-label="Legacy of Stardew Valley"><a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="#surface">Legacy of Stardew Valley</a></nav>
+
 <nav class="lift" aria-label="Lift"><span>LIFT</span><a href="#surface" class="lit" aria-label="Up to the surface">UP</a></nav>
 
 <main>
 <section id="surface" class="grass">
-  <nav class="crumb" aria-label="Legacy of Stardew Valley"><a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="#surface">Legacy of Stardew Valley</a></nav>
   <span class="place" style="left: 5%; top: 56px" data-sprite="bush"></span>
   <span class="place" style="left: 11%; top: 300px" data-sprite="bush"></span>
   <span class="place" style="right: 7%; top: 96px" data-sprite="bush"></span>
