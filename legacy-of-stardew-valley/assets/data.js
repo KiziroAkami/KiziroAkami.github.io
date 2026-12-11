@@ -12,7 +12,7 @@ const FLOORS = [
   { no: 1, name: "The first version", status: "design", scene: "kiBlast",
     list: [
       ["Ki blast", "fired from the ability slot. It costs energy and hits monsters, trees and rocks."],
-      ["Super Saiyan", "rage wakes it the first time your health would hit 0. Every skill gains five levels while it drains your energy."],
+      ["Super Saiyan", "rage wakes it the first time your health would hit 0. You turn faster and stronger, with five more Combat levels, while it drains your energy."],
       ["The ability slot", "beside Stardew’s own health and energy bars, it holds the attack you fire, as in The Legacy of Goku II."],
       ["Ki trains you", "a monster beaten with a ki blast gives Combat experience."]
     ] },
