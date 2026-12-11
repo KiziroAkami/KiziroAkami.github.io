@@ -41,7 +41,7 @@ const FLOORS = [
   { no: 6, name: "The world map", status: "dark",
     text: "Fly to places from Dragon Ball on a map of the world, or to a friend in an instant." },
   { no: 7, name: "Monsters and bosses", status: "dark",
-    text: "Something grows from the pod's seeds, and bosses wait in the Mines." },
+    text: "Something grows from the pod's seeds, and bosses wait in the Mines. Grandpa's Power Pole, the Z-Sword, and a sword like Trunks's." },
   { no: 8, name: "Training", status: "dark",
     text: "A Ki skill to raise, a gravity room with training robots, Korin's Tower, ki on the farm, and a choice of Human or Saiyan." },
   { no: 9, name: "Together", status: "dark",
