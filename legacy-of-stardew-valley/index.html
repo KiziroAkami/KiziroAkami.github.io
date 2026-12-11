@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="darkreader-lock">
 <title>Legacy of Stardew Valley</title>
 <meta name="description" content="A Stardew Valley mod: ki blasts, Super Saiyan and a Dragon Ball story of your own, added to the valley you know. Farming stays farming. Made for co-op.">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -19,13 +20,15 @@ a { color: #5a2a0c; }
 a:hover { color: #2b1206; }
 a:focus-visible { outline: 3px solid #5fd3ff; outline-offset: 3px; }
 
-/* The tiles are drawn by the script into these variables; the colours under them show until then. */
-.grass { background: #5aa83e var(--tile-grass) 0 0 / 128px 64px repeat; image-rendering: pixelated; }
-.cliff { background: #8a8079 var(--tile-cliff) 0 0 / 64px 64px repeat; image-rendering: pixelated; }
-.lip { background: var(--tile-lip) 0 0 / 64px 24px repeat-x; image-rendering: pixelated; }
-.dirt { background: #c18d58 var(--tile-dirt) 0 0 / 64px 64px repeat; image-rendering: pixelated; }
-.wall { background: #6b4226 var(--tile-wall) 0 0 / 64px 128px repeat-x; image-rendering: pixelated; }
-.ground { background: #a8743f var(--tile-floor) 0 0 / 128px 128px repeat; image-rendering: pixelated; }
+/* The tiles are drawn by the script into these variables; the colours under them show until then. Each variable
+   sits in its own background-image line: inside the shorthand, a variable that is not set yet voids the whole
+   line, colour included. */
+.grass { background: #5aa83e 0 0 / 128px 64px repeat; background-image: var(--tile-grass); image-rendering: pixelated; }
+.cliff { background: #8a8079 0 0 / 64px 64px repeat; background-image: var(--tile-cliff); image-rendering: pixelated; }
+.lip { background: 0 0 / 64px 24px repeat-x; background-image: var(--tile-lip); image-rendering: pixelated; }
+.dirt { background: #c18d58 0 0 / 64px 64px repeat; background-image: var(--tile-dirt); image-rendering: pixelated; }
+.wall { background: #6b4226 0 0 / 64px 128px repeat-x; background-image: var(--tile-wall); image-rendering: pixelated; }
+.ground { background: #a8743f 0 0 / 128px 128px repeat; background-image: var(--tile-floor); image-rendering: pixelated; }
 
 /* Stardew's bars and the ability slot, in the corner of the screen on every floor. */
 .hud { position: fixed; right: 20px; bottom: 20px; z-index: 5; display: flex; align-items: flex-end; gap: 12px;
