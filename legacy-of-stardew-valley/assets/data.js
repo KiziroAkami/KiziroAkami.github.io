@@ -43,7 +43,7 @@ const FLOORS = [
   { no: 7, name: "Monsters and bosses", status: "dark",
     text: "Something grows from the pod's seeds, and bosses wait in the Mines." },
   { no: 8, name: "Training", status: "dark",
-    text: "A Ki skill to raise, a gravity room, Korin's Tower, and ki on the farm." },
+    text: "A Ki skill to raise, a gravity room with training robots, Korin's Tower, ki on the farm, and a choice of Human or Saiyan." },
   { no: 9, name: "Together", status: "dark",
     text: "Spar with your friends, share your ki, and the Fusion Dance at the Flower Dance." },
   { no: 10, name: "The tyrant", status: "dark",
