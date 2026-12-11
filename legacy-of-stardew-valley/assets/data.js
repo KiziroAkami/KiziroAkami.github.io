@@ -1,0 +1,35 @@
+// The mod's roadmap, one floor of the Mines per version, top to bottom in the order they come. Keep it in step with
+// the mod's roadmap: a roadmap change is an edit here, and the page, the lift and the dark floors' line follow.
+//
+// no:     the floor's number, which is the version's number on the roadmap.
+// name:   the version's name.
+// status: "dark" until work on the version starts; then "design", "building", "testing" or "built" (their labels
+//         and colours are STATUS in index.html).
+// text:   a dark floor's one-line teaser. Keep it a teaser: its design can still change.
+// list:   a lit floor's card, as [what, what it does] pairs.
+// scene:  a lit floor's picture, by name (SCENES in index.html); a lit floor without one shows its card alone.
+const FLOORS = [
+  { no: 1, name: "The first version", status: "design", scene: "kiBlast",
+    list: [
+      ["Ki blast", "fired from the ability slot. It costs energy and hits monsters, trees and rocks."],
+      ["Super Saiyan", "rage wakes it the first time your health would hit 0. Every skill gains five levels while it drains your energy."],
+      ["The ability slot", "beside Stardew’s own health and energy bars, it holds the attack you fire, as in The Legacy of Goku II."],
+      ["Ki trains you", "a monster beaten with a ki blast gives Combat experience."]
+    ] },
+  { no: 2, name: "The pod", status: "dark",
+    text: "One night something falls on your farm, and it isn't a meteorite." },
+  { no: 3, name: "The Star Ball hunt", status: "dark",
+    text: "Seven balls with stars inside, a radar to find them, and Joja wants them too." },
+  { no: 4, name: "More attacks", status: "dark",
+    text: "The Kamehameha and more, learned as you level up, from scrolls and from Mr. Qi." },
+  { no: 5, name: "The world map", status: "dark",
+    text: "A map of the world, and places from Dragon Ball to fly to." },
+  { no: 6, name: "Monsters and bosses", status: "dark",
+    text: "Something grows from the pod's seeds, and bosses wait in the Mines." },
+  { no: 7, name: "Training", status: "dark",
+    text: "A Ki skill to raise, a gravity room, and ki on the farm." },
+  { no: 8, name: "Together", status: "dark",
+    text: "Spar with your friends, and the Fusion Dance at the Flower Dance." },
+  { no: 9, name: "The tyrant", status: "dark",
+    text: "Everything leads to him. The Martial Arts Tournament comes to the valley." }
+];

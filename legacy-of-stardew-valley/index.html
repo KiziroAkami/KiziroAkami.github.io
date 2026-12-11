@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legacy of Stardew Valley</title>
+<meta name="description" content="A Stardew Valley mod: ki blasts, Super Saiyan and a Dragon Ball story of your own, added to the valley you know. Farming stays farming. Made for co-op.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+html { background: #1a0f0a; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: #1a0f0a; font-family: 'Rubik', system-ui, sans-serif; overflow-x: hidden; }
+svg { display: block; }
+/* Pixelify Sans joins "fi" into one glyph that reads as an A; letters stay apart. */
+body { font-variant-ligatures: none; }
+a { color: #5a2a0c; }
+a:hover { color: #2b1206; }
+a:focus-visible { outline: 3px solid #5fd3ff; outline-offset: 3px; }
+
+/* The tiles are drawn by the script into these variables; the colours under them show until then. */
+.grass { background: #5aa83e var(--tile-grass) 0 0 / 128px 64px repeat; image-rendering: pixelated; }
+.cliff { background: #8a8079 var(--tile-cliff) 0 0 / 64px 64px repeat; image-rendering: pixelated; }
+.lip { background: var(--tile-lip) 0 0 / 64px 24px repeat-x; image-rendering: pixelated; }
+.dirt { background: #c18d58 var(--tile-dirt) 0 0 / 64px 64px repeat; image-rendering: pixelated; }
+.wall { background: #6b4226 var(--tile-wall) 0 0 / 64px 128px repeat-x; image-rendering: pixelated; }
+.ground { background: #a8743f var(--tile-floor) 0 0 / 128px 128px repeat; image-rendering: pixelated; }
+
+/* Stardew's bars and the ability slot, in the corner of the screen on every floor. */
+.hud { position: fixed; right: 20px; bottom: 20px; z-index: 5; display: flex; align-items: flex-end; gap: 12px;
+  filter: drop-shadow(6px 8px 0 rgba(0,0,0,.3)); }
+
+/* The lift: a button per floor, down the left side; the floor on screen is lit blue. */
+.lift { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column;
+  align-items: center; gap: 6px; padding: 12px 10px; background: #b8662a;
+  box-shadow: inset 0 0 0 4px #e9a25a, 0 0 0 4px #5a2a0c, 0 0 0 8px #1a0c05, 8px 10px 0 8px rgba(0,0,0,.3); }
+.lift span { font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: 15px; color: #fff3dc; }
+.lift a { display: flex; align-items: center; justify-content: center; width: 44px; height: 36px; text-decoration: none;
+  font-family: 'Silkscreen', monospace; font-size: 15px; background: #4a2a14; color: #c9a27a;
+  box-shadow: inset 0 -4px 0 #2b170b, 0 0 0 2px #1a0c05; }
+.lift a.lit { background: #ffe2a8; color: #5a2a0c; box-shadow: inset 0 -4px 0 #d9a35d, 0 0 0 2px #5a2a0c; }
+.lift a[aria-current] { background: #5fd3ff; color: #0b2c40; box-shadow: inset 0 -4px 0 #2a8fc0, 0 0 0 2px #0b2c40; }
+
+/* The surface: the valley seen from above, the cliff and the door into the Mines. */
+#surface { position: relative; min-height: 900px; overflow: hidden; }
+.place { position: absolute; }
+.title-wrap { position: relative; z-index: 2; display: flex; justify-content: center; padding: 36px 16px 420px; }
+.title { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 640px; padding: 24px 32px 28px;
+  text-align: center; background: #ffe2a8;
+  box-shadow: inset 0 0 0 4px #f8c070, inset 0 0 0 8px #d9842e, 0 0 0 4px #7a3b16, 0 0 0 8px #2b1206, 10px 14px 0 8px rgba(0,0,0,.35); }
+h1 { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.h1-pre { margin: 8px 0 0; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 28px; letter-spacing: 6px; color: #fff3d6;
+  filter: drop-shadow(3px 0 0 #5b2a0e) drop-shadow(-3px 0 0 #5b2a0e) drop-shadow(0 3px 0 #5b2a0e) drop-shadow(0 -3px 0 #5b2a0e) drop-shadow(4px 5px 0 rgba(43,18,6,.45)); }
+.h1-name { font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: clamp(44px, 7vw, 80px); line-height: 1; letter-spacing: 2px;
+  background: linear-gradient(#ffd877 0 34%, #f0a447 34% 66%, #c4682a 66%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(5px 0 0 #4a2209) drop-shadow(-5px 0 0 #4a2209) drop-shadow(0 5px 0 #4a2209) drop-shadow(0 -5px 0 #4a2209) drop-shadow(6px 7px 0 rgba(43,18,6,.45)); }
+.tagline { max-width: 560px; margin: 18px 0 0; font-size: 18px; line-height: 1.5; font-weight: 500; color: #3b1d0b; }
+.enter { position: absolute; left: calc(50% + 96px); bottom: 84px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px;
+  text-decoration: none; font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: 20px; color: #fff7e6; background: #e07b2a;
+  box-shadow: inset 0 -4px 0 #9c4a12, 0 0 0 4px #4a1f08, 6px 8px 0 4px rgba(0,0,0,.3); }
+.enter:hover { color: #fff7e6; background: #ef8a37; }
+
+/* A floor of the Mines: the wall along the top, the floor below, and its card. */
+.level { position: relative; border-top: 8px solid #0d0705; }
+.level > .wall { position: absolute; left: 0; right: 0; top: 0; height: 128px; }
+.level > .ground { position: absolute; left: 0; right: 0; top: 128px; bottom: 0; }
+.level.lit { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 168px clamp(16px, 18vw, 240px) 72px clamp(16px, 9vw, 120px); }
+.scene { position: relative; flex: 999 1 440px; min-height: 420px; }
+.card { position: relative; flex: 1 1 380px; max-width: 470px; padding: 28px 30px 26px; background: #ffe2a8; color: #3b1d0b;
+  box-shadow: inset 0 0 0 4px #f8c070, inset 0 0 0 8px #d9842e, 0 0 0 4px #7a3b16, 0 0 0 8px #2b1206, 10px 14px 0 8px rgba(0,0,0,.35); }
+.tag, .chip { display: inline-block; font-family: 'Pixelify Sans', sans-serif; font-size: 15px; padding: 2px 10px; color: #fff3dc; }
+.tag { background: #7a3b16; box-shadow: 0 0 0 2px #2b1206; }
+.card h2 { margin: 12px 0 14px; font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.05; color: #5a2a0c; }
+.card ul { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* A floor still dark: the same wall and floor, unlit, with a dim card. */
+.level.dark { display: flex; align-items: center; justify-content: center; min-height: 360px; padding: 168px 24px 64px; }
+.level.dark > .wall { filter: brightness(.3); }
+.level.dark > .ground { filter: brightness(.22); }
+.dark-card { position: relative; max-width: 420px; padding: 22px 26px; text-align: center; background: #2b1a10; color: #e6cfa8;
+  box-shadow: inset 0 0 0 4px #4a2a14, 0 0 0 4px #120806, 0 0 48px 6px rgba(255,190,90,.12); }
+.dark-card .tag { background: #4a2a14; box-shadow: 0 0 0 2px #120806; color: #e6cfa8; }
+.dark-card h2 { margin: 10px 0 6px; font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: 28px; color: #ffe2a8; }
+.dark-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.dark-card .still { margin-top: 10px; font-family: 'Pixelify Sans', sans-serif; font-size: 15px; color: #b0926a; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 32px clamp(16px, 18vw, 240px) 40px clamp(16px, 9vw, 120px);
+  background: #120806; color: #d9c29a; font-size: 14px; line-height: 1.5; }
+footer p { margin: 0; max-width: 640px; }
+footer .links { display: flex; gap: 18px; }
+footer a { color: #ffe2a8; }
+
+/* Firing a ki blast on floor 1: the blast grows out of the palm, flies to the slime and bursts on it; "-E" rises
+   from the farmer and the energy it cost flashes and goes dark in the bar. All three share one 2.8 s loop, so they
+   stay together; they run only while the floor is on screen (the script sets .firing). */
+@keyframes kiFire { 0%, 11% { opacity: 0; left: calc(2% + 18px); transform: scale(.35); } 14% { opacity: 1; left: calc(2% + 76px); transform: scale(1); }
+  44% { opacity: 1; left: calc(80% - 58px); transform: scale(1); } 48% { opacity: .85; left: calc(80% - 58px); transform: scale(1.3); }
+  53%, 100% { opacity: 0; left: calc(80% - 58px); transform: scale(1.5); } }
+@keyframes kiCost { 0%, 14% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; transform: translateY(0); }
+  64% { opacity: 1; transform: translateY(-14px); } 78%, 100% { opacity: 0; transform: translateY(-18px); } }
+@keyframes kiSpent { 0%, 14% { fill: #5fd13a; } 17%, 25%, 33%, 41% { fill: #f4ffe0; } 21%, 29%, 37% { fill: #5fd13a; } 49%, 100% { fill: #2b1206; } }
+.ki-blast { z-index: 2; transform-origin: 73% 50%; animation: kiFire 2.8s linear infinite; }
+.ki-cost { animation: kiCost 2.8s infinite; }
+.ki-spent { animation: kiSpent 2.8s steps(1, end) infinite; }
+body:not(.firing) .ki-blast, body:not(.firing) .ki-cost, body:not(.firing) .ki-spent { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ki-blast, .ki-cost, .ki-spent { animation: none; }
+  .ki-spent { fill: #f4ffe0; }
+}
+
+/* Clear of the lift on wide screens. */
+@media (min-width: 701px) {
+  .level.lit, footer { padding-left: max(120px, 9vw); }
+}
+/* Phones: the lift becomes a bar along the bottom, the bars sit smaller above it. */
+@media (max-width: 700px) {
+  .wide-only { display: none !important; }
+  .hud { bottom: 116px; right: 8px; transform: scale(.62); transform-origin: bottom right; }
+  footer { padding-bottom: 240px; }
+  .enter { left: 50%; transform: translateX(-50%); bottom: 16px; }
+  .lift { top: auto; bottom: 0; left: 0; right: 0; transform: none; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="hud" aria-hidden="true">
+  <span data-sprite="slotKiBlast"></span><span data-sprite="healthBar"></span><span data-sprite="energyBar"></span>
+</div>
+
+<nav class="lift" aria-label="Lift"><span>LIFT</span><a href="#surface" class="lit" aria-label="Up to the surface">UP</a></nav>
+
+<main>
+<section id="surface" class="grass">
+  <span class="place" style="left: 5%; top: 56px" data-sprite="bush"></span>
+  <span class="place" style="left: 11%; top: 300px" data-sprite="bush"></span>
+  <span class="place" style="right: 7%; top: 96px" data-sprite="bush"></span>
+  <span class="place" style="right: 13%; top: 352px" data-sprite="bush"></span>
+  <span class="place wide-only" style="left: 4%; bottom: 36px" data-sprite="bush"></span>
+  <span class="place wide-only" style="right: 6%; bottom: 48px" data-sprite="bush"></span>
+  <div class="title-wrap">
+    <div class="title">
+      <span data-sprite="logo" data-scale="8" data-label="The four-star Star Ball with a sprout"></span>
+      <h1><span class="h1-pre">LEGACY OF</span><span class="h1-name">STARDEW VALLEY</span></h1>
+      <p class="tagline">A Stardew Valley mod: ki blasts, Super Saiyan and a Dragon Ball story of your own, added to the valley you know. Farming stays farming. Made for co-op.</p>
+    </div>
+  </div>
+  <div class="place cliff" style="left: 0; right: 0; bottom: 176px; height: 172px; box-shadow: inset 0 -8px 0 rgba(0,0,0,.25)"></div>
+  <div class="place lip" style="left: 0; right: 0; bottom: 336px; height: 24px"></div>
+  <div class="place dirt" style="left: 50%; bottom: 0; width: 128px; height: 176px; transform: translateX(-50%); box-shadow: inset 4px 0 0 #9c6a38, inset -4px 0 0 #9c6a38"></div>
+  <div class="place" style="left: 0; right: 0; bottom: 164px; height: 12px; background: rgba(0,0,0,.18)"></div>
+  <span class="place" style="left: 50%; bottom: 176px; transform: translateX(-50%)" data-sprite="minesEntrance" data-label="The entrance to the Mines"></span>
+  <span class="place" style="left: calc(50% - 170px); bottom: 60px" data-sprite="farmer" data-label="The farmer"></span>
+  <a href="#floor-1" class="enter">Enter the Mines</a>
+</section>
+<div id="floors"></div>
+</main>
+
+<footer>
+  <p>Legacy of Stardew Valley is a fan-made mod, not affiliated with ConcernedApe or with the owners of Dragon Ball.</p>
+  <p class="links"><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a><a href="/">kiziro.com</a></p>
+</footer>
+
+<script src="assets/sprites.js"></script>
+<script src="assets/data.js"></script>
+<script>
+// A lit floor's status: its label and its chip's colour and edge.
+const STATUS = {
+  design: ["In design", "#1f7a3a", "#0c3318"],
+  building: ["Being built", "#b8662a", "#4a1f08"],
+  testing: ["In testing", "#2a6fa8", "#0b2c40"],
+  built: ["Built", "#7a3b16", "#2b1206"]
+};
+
+// What stands on a lit floor, in drawing order, later ones in front: [sprite, left, top] and its options.
+// label names it for screen readers, flip mirrors it, cls gives it one of the CSS animations. Lefts in % are of
+// the floor's picture, which narrows on phones; the ki blast's flight in the CSS uses the same lefts.
+const SCENES = {
+  kiBlast: [
+    ["rock", "16%", "336px"],
+    ["rock", "70%", "10px"],
+    ["rock", "82%", "300px"],
+    ["energyCost", "calc(2% + 18px)", "78px", { cls: "ki-cost" }],
+    ["farmerFiring", "2%", "124px", { label: "The farmer as a Super Saiyan, firing a ki blast" }],
+    ["kiBlast", "calc(2% + 110px)", "150px", { cls: "ki-blast" }],
+    ["shadow", "calc(66% + 8px)", "272px"],
+    ["slime", "66%", "222px", { label: "A slime" }],
+    ["shadow", "calc(80% + 8px)", "200px"],
+    ["slime", "80%", "150px", { flip: true }],
+    ["ladder", "38%", "340px", { label: "The ladder down" }]
+  ]
+};
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// One lit floor: its picture, if it has one, and its card with what the version brings.
+function litFloor(f) {
+  const scene = (SCENES[f.scene] || []).map(([name, left, top, o = {}]) =>
+    `<div${o.cls ? ` class="${o.cls}"` : ""} style="position: absolute; left: ${left}; top: ${top}">${spriteSvg(name, o)}</div>`).join("");
+  const [label, bg, edge] = STATUS[f.status] || STATUS.design;
+  const items = (f.list || []).map(([what, text]) => `<li><b>${esc(what)}:</b> ${esc(text)}</li>`).join("");
+  return `<section id="floor-${f.no}" class="level lit" aria-labelledby="f${f.no}">
+    <div class="wall"></div><div class="ground"></div>
+    ${f.scene ? `<div class="scene">${scene}</div>` : ""}
+    <div class="card"><span class="tag">FLOOR ${f.no}</span><h2 id="f${f.no}">${esc(f.name)}</h2><ul>${items}</ul>
+      <div class="chips"><span class="chip" style="background: ${bg}; box-shadow: 0 0 0 2px ${edge}">${label}</span></div></div>
+  </section>`;
+}
+
+// One dark floor: its name and teaser. The first dark one also says that the rest light up as they come.
+function darkFloor(f, firstDark, lastNo) {
+  const still = f.no !== firstDark ? "" : firstDark === lastNo
+    ? `<p class="still">Still dark: floor ${firstDark} lights up when it comes.</p>`
+    : `<p class="still">Still dark: floors ${firstDark} to ${lastNo} light up as they come.</p>`;
+  return `<section id="floor-${f.no}" class="level dark" aria-labelledby="f${f.no}">
+    <div class="wall"></div><div class="ground"></div>
+    <div class="dark-card"><span class="tag">FLOOR ${f.no}</span><h2 id="f${f.no}">${esc(f.name)}</h2><p>${esc(f.text || "")}</p>${still}</div>
+  </section>`;
+}
+
+// The floors, the lift's buttons and the sprites, then the lift following the floor on screen.
+(function build() {
+  const dark = FLOORS.filter(f => f.status === "dark");
+  const firstDark = dark.length ? dark[0].no : 0, lastNo = FLOORS[FLOORS.length - 1].no;
+  document.getElementById("floors").innerHTML =
+    FLOORS.map(f => f.status === "dark" ? darkFloor(f, firstDark, lastNo) : litFloor(f)).join("");
+
+  const lift = document.querySelector(".lift");
+  FLOORS.forEach(f => {
+    const a = document.createElement("a");
+    a.href = `#floor-${f.no}`;
+    a.textContent = f.no;
+    a.setAttribute("aria-label", `Floor ${f.no}: ${f.name}`);
+    if (f.status !== "dark") a.classList.add("lit");
+    lift.appendChild(a);
+  });
+
+  document.querySelectorAll("[data-sprite]").forEach(el => {
+    el.innerHTML = spriteSvg(el.dataset.sprite, { label: el.dataset.label || "", scale: +el.dataset.scale || SCALE });
+  });
+  for (const name of Object.keys(TILES)) document.documentElement.style.setProperty(`--tile-${name}`, `url(${tileUrl(name)})`);
+
+  // The floor crossing the middle of the screen is the one the lift lights.
+  const links = new Map([...lift.querySelectorAll("a")].map(a => [a.getAttribute("href").slice(1), a]));
+  const watch = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.removeAttribute("aria-current"));
+    const a = links.get(e.target.id);
+    if (a) a.setAttribute("aria-current", "location");
+  }), { rootMargin: "-50% 0px -50% 0px" });
+  document.querySelectorAll("#surface, .level").forEach(s => watch.observe(s));
+
+  // The blast, its "-E" and the bar's drain play only while the floor with the blast is on screen, so the bar
+  // never drains on a floor where nothing fires.
+  const firing = document.querySelector(".ki-blast");
+  if (firing) new IntersectionObserver(([e]) => document.body.classList.toggle("firing", e.isIntersecting))
+    .observe(firing.closest(".level"));
+})();
+</script>
+</body>
+</html>

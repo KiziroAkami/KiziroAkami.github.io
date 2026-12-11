@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kiziro</title>
-<meta name="description" content="Kiziro's projects: the Minecraft mods Aevum and DragonMine Z Plus, and Sudoku.">
+<meta name="description" content="Kiziro's projects: the Minecraft mods Aevum and DragonMine Z Plus, the Stardew Valley mod Legacy of Stardew Valley, and Sudoku.">
 <link rel="preload" href="assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/silkscreen-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -26,6 +26,7 @@ img { max-width: 100%; }
   --aevum-night: #0e0b2a;
   --dmz-sky-top: #2b5fb9;
   --dmz-sky-low: #3e7ad0;
+  --lsv-board: #ffe2a8;
 
   /* The name as it looks on Discord: pale blue letters, blue outline, soft glow. Same in both themes. */
   --name-fill: #b9e2ff;
@@ -168,6 +169,8 @@ main { display: grid; gap: clamp(40px, 7vw, 56px); }
 .art--aevum img { height: 100%; }
 .art--dmz { background: linear-gradient(180deg, var(--dmz-sky-top), var(--dmz-sky-low)); }
 .art--dmz img { height: 74%; filter: drop-shadow(0 6px 0 rgba(5, 10, 28, 0.35)); }
+.art--lsv { background: var(--lsv-board); }
+.art--lsv img { height: 64%; }
 
 .mod-body {
   padding: 20px 22px 22px;
@@ -301,6 +304,18 @@ footer p { margin: 0; }
             <li><a href="/dmz-plus/" data-fx="dmz-plus">Website</a></li>
             <li><a href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus">CurseForge</a></li>
             <li><a href="https://discord.gg/BArX9Ve83E">Discord</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="mod">
+        <a class="art art--lsv" href="/legacy-of-stardew-valley/" aria-label="Legacy of Stardew Valley website">
+          <img src="assets/legacy-of-stardew-valley-logo.svg" alt="" width="16" height="23">
+        </a>
+        <div class="mod-body">
+          <h3><a href="/legacy-of-stardew-valley/">Legacy of Stardew Valley</a><span class="kind">Stardew Valley mod</span></h3>
+          <p>Ki blasts, Super Saiyan and a Dragon Ball story of your own, added to the valley you know.</p>
+          <ul class="links">
+            <li><a href="/legacy-of-stardew-valley/">Website</a></li>
           </ul>
         </div>
       </li>
