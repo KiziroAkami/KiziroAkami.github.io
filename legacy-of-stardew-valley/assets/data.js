@@ -19,7 +19,8 @@ const FLOORS = [
     ] },
   { no: 2, name: "The pod and the Star Balls", status: "design",
     list: [
-      ["Your ki wakes", "you don’t start with it any more: an event early in the story wakes it."],
+      ["Your ki wakes", "you don’t start with it any more: the first time a fight goes badly in the Mines, it breaks out."],
+      ["Super Saiyan at floor 50", "reach floor 50 of the Mines and it wakes on its own, even if rage never woke it."],
       ["The pod", "one night something falls on your farm, and it isn’t a meteorite. Dragon Ball Z starts on the TV."],
       ["Mr. Qi’s letters", "he noticed what you can do."],
       ["The Star Balls", "a stone ball with four stars in Grandpa’s cave, and old legends to piece together."],
