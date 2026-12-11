@@ -1,5 +1,5 @@
 // kiziro.com click effects: Aevum's tile draws a circle of mana, DragonMine Z Plus's gathers the dragon balls,
-// Legacy of Stardew Valley's walks the farmer into the Mines.
+// Legacy of Stardew Valley's sprouts the Star Ball and glides into the Mines.
 
 // DragonMine Z Plus: its tile opens the site with the seven dragon balls.
 // The pixel art comes from the DragonMine Z Plus site itself (dmz-plus/assets/pixel.js, space/index.html),
@@ -220,9 +220,10 @@ function aevumFx(tile) {
   return { arrive: null, after: cast + 420 };
 }
 
-// Legacy of Stardew Valley: its tile opens the site out of Stardew's fade to black, after the farmer walks into the Mines.
-// The sprites and tiles are the ones drawn for the Legacy of Stardew Valley page (legacy-of-stardew-valley/assets/sprites.js),
-// so the hub draws the same farm; the farmer seen from behind, walking, is made the same way as the page's farmer.
+// Legacy of Stardew Valley: its tile opens the site from the farm, where the Star Ball sprouts below the door of
+// the Mines before the view glides into the Mines' dark. The sprites and tiles are the ones drawn for the Legacy of
+// Stardew Valley page (legacy-of-stardew-valley/assets/sprites.js), so the hub draws the same farm; the soil and the
+// crop's stages are drawn for this scene in the logo's colours.
 const LSV_ART = {
   grass: { pal: {"a":"#6cc43c","b":"#59ad33","c":"#3f8f2a","d":"#86d856"},
     rows: [
@@ -319,116 +320,129 @@ const LSV_ART = {
       "dedcaaaaaaaaaaaaaaaacded",
       "dedcaaaaaaaaaaaaaaaacded"
     ] },
-  walk12: { pal: {"a":"#0a1335","b":"#0f0c49","c":"#152a65","d":"#221dad","e":"#234397","f":"#2b140b","g":"#2e54b4","h":"#2e55b7","i":"#3d1c0f","j":"#3f151c","k":"#431600","l":"#4a0c06","m":"#532615","n":"#5b2010","o":"#692c00","p":"#6b003a","q":"#701718","r":"#7c3a20","s":"#8e1f0c","t":"#8e4200","u":"#a44c2a","v":"#b35500","w":"#c05931","x":"#e06b65","y":"#f9ae89","z":"#00000042"},
+  logo: { pal: {"a":"#1f4d1c","b":"#3d8a2a","c":"#5b2a0e","d":"#5fb83a","e":"#b4ec6a","f":"#c4561a","g":"#d42a2a","h":"#f0862a","i":"#ffd877","j":"#fff8e6"},
+    top: 5,
     rows: [
-      "................",
-      "................",
-      "................",
-      "......ffffff....",
-      ".....fmruuf.....",
-      "....frruwrmfff..",
-      "...fuwwurmruf...",
-      "..furmrwmrurf...",
-      "..frmmrururuuf..",
-      "...ffrmrurrmff..",
-      "....fmrrrmif.f..",
-      "....ffmrmimf....",
-      ".....fimimif....",
-      ".....ffifif.....",
-      "....lfififfl....",
-      "...lsbddddbsl...",
-      "...lsbhddhbsl...",
-      "..lqqbhhhhbqql..",
-      "..lsbdhhhhdbsl..",
-      "..lsbddhhddbsl..",
-      "..pxjddddddjxp..",
-      ".pyyajnnnnjayyp.",
-      ".pyxaeeeeeeaxyp.",
-      "..ppaegacgeapp..",
-      "....agcaacga....",
-      "....aeeaaeea....",
-      "....aggccgga....",
-      "....aegaaeea....",
-      "...koooaaoook...",
-      "...kottkkttok...",
-      "....kookkook....",
-      "..zzzkkzzkkzzz..",
-      "...zzzzzzzzzz...",
-      "................"
+      "...aa.....aa....",
+      "..adda...aeda...",
+      ".adddda.adddda..",
+      "..adddabaddda...",
+      "...aaa.b.aaa....",
+      ".......b........",
+      ".......b........",
+      ".....cccccc.....",
+      "...cciiidddcc...",
+      "..ciiiidddddhc..",
+      ".ciijjdddddhhhc.",
+      ".cijjdddgdhhhhc.",
+      "ciijdddggghhhhhc",
+      "ciidddddghhhhhfc",
+      "cidddgdhhhhghffc",
+      "cdddggghhhgggffc",
+      "cddddghhhhhgfffc",
+      "cdddhhhhghfffffc",
+      ".cdhhhhgggffffc.",
+      ".chhhhhhgfffffc.",
+      "..chhhhffffffc..",
+      "...cchfffffcc...",
+      ".....cccccc....."
     ] },
-  walk13: { pal: {"a":"#0a1335","b":"#0f0c49","c":"#152a65","d":"#221dad","e":"#234397","f":"#2b140b","g":"#2e54b4","h":"#2e55b7","i":"#3d1c0f","j":"#3f151c","k":"#431600","l":"#4a0c06","m":"#532615","n":"#5b2010","o":"#692c00","p":"#6b003a","q":"#701718","r":"#7c3a20","s":"#8e1f0c","t":"#8e4200","u":"#a44c2a","v":"#b35500","w":"#c05931","x":"#e06b65","y":"#f9ae89","z":"#00000042"},
+  soilDry: { pal: {"L":"#b98a52","B":"#9c6a38","S":"#7a4f27","K":"#6a4220"},
     rows: [
-      "................",
-      "................",
-      "................",
-      "................",
-      "......ffffff....",
-      ".....fmruuf.....",
-      "....frruwrmfff..",
-      "...fuwwurmruf...",
-      "..furmrwmrurf...",
-      "..frmmrururuuf..",
-      "...ffrmrurrmff..",
-      "....fmrrrmif.f..",
-      "....ffmrmimf....",
-      ".....fimimif....",
-      ".....ffifif.....",
-      "....lfififfl....",
-      "...lsbddddbsl...",
-      "...lsbhddhbssl..",
-      "..lqqbhhhhbqsl..",
-      "..lsbdhhhhdbsl..",
-      "..pxbddhhddbxp..",
-      "...pjddddddjyxp.",
-      "....ajnnnnjayyp.",
-      "....acegeeeaxyp.",
-      "....aegacegapp..",
-      "....aagaaega....",
-      "....kkoaaeea....",
-      "....ktvtkeak....",
-      "....kkokkotk....",
-      "...kotvvkkk.....",
-      "...kooook.......",
-      "..zzkkkkzzzzzz..",
-      "...zzzzzzzzzz...",
-      "................"
+      "..LLLLLLLLLLLL..",
+      ".LBBBBBBBBBBBBB.",
+      "LBBBKBBBBBBBKBBS",
+      "LBBBBBBBBBBBBBBS",
+      "LBBBBBBBKBBBBBBS",
+      "LBKBBBBBBBBBBKBS",
+      "LBBBBBBBBBBBBBBS",
+      "LBBBBBKBBBBBBBBS",
+      "LBBBBBBBBBBKBBBS",
+      "LBBBBBBBBBBBBBBS",
+      "LBBKBBBBBBBBBBBS",
+      "LBBBBBBBBBKBBBBS",
+      "LBBBBBBBBBBBBKBS",
+      "LBBBBBKBBBBBBBBS",
+      ".BBBBBBBBBBBBBS.",
+      "..SSSSSSSSSSSS.."
     ] },
-  walk14: { pal: {"a":"#0a1335","b":"#0f0c49","c":"#152a65","d":"#221dad","e":"#234397","f":"#2b140b","g":"#2e54b4","h":"#2e55b7","i":"#3d1c0f","j":"#3f151c","k":"#431600","l":"#4a0c06","m":"#532615","n":"#5b2010","o":"#692c00","p":"#6b003a","q":"#701718","r":"#7c3a20","s":"#8e1f0c","t":"#8e4200","u":"#a44c2a","v":"#b35500","w":"#c05931","x":"#e06b65","y":"#f9ae89","z":"#00000042"},
+  soilWet: { pal: {"L":"#8a5f38","B":"#6e4a2a","S":"#563820","K":"#452c17"},
     rows: [
-      "................",
-      "................",
-      "................",
-      "................",
-      "......ffffff....",
-      ".....fmruuf.....",
-      "....frruwrmfff..",
-      "...fuwwurmruf...",
-      "..furmrwmrurf...",
-      "..frmmrururuuf..",
-      "...ffrmrurrmff..",
-      "....fmrrrmif.f..",
-      "....ffmrmimf....",
-      ".....fimimif....",
-      ".....ffifif.....",
-      "....lfififfl....",
-      "...lsbddddbsl...",
-      "..lssbhddhbsl...",
-      "..lsqbhhhhbqql..",
-      "..lsbdhhhhdbsl..",
-      "..pxbddhhddbxp..",
-      ".pxyjddddddjp...",
-      ".pyyajnnnnja....",
-      ".pyxaceeeeca....",
-      "..ppaeegcega....",
-      "....aegeaeea....",
-      "....acgaaokk....",
-      "....kaektvvk....",
-      "....ktokkokk....",
-      ".....kkkvvtok...",
-      ".......kooook...",
-      "..zzzzzzkkkkzz..",
-      "...zzzzzzzzzz...",
-      "................"
+      "..LLLLLLLLLLLL..",
+      ".LBBBBBBBBBBBBB.",
+      "LBBBKBBBBBBBKBBS",
+      "LBBBBBBBBBBBBBBS",
+      "LBBBBBBBKBBBBBBS",
+      "LBKBBBBBBBBBBKBS",
+      "LBBBBBBBBBBBBBBS",
+      "LBBBBBKBBBBBBBBS",
+      "LBBBBBBBBBBKBBBS",
+      "LBBBBBBBBBBBBBBS",
+      "LBBKBBBBBBBBBBBS",
+      "LBBBBBBBBBKBBBBS",
+      "LBBBBBBBBBBBBKBS",
+      "LBBBBBKBBBBBBBBS",
+      ".BBBBBBBBBBBBBS.",
+      "..SSSSSSSSSSSS.."
+    ] },
+  seeds: { pal: {"a":"#1f4d1c","b":"#3d8a2a","c":"#5b2a0e","d":"#5fb83a","e":"#b4ec6a","f":"#c4561a","g":"#d42a2a","h":"#f0862a","i":"#ffd877","j":"#fff8e6","u":"#f3d79a","U":"#a8743c"},
+    top: 21,
+    rows: [
+      "......u.........",
+      "......U...u.....",
+      "....u.....U.....",
+      "....U..........."
+    ] },
+  sprout: { pal: {"a":"#1f4d1c","b":"#3d8a2a","c":"#5b2a0e","d":"#5fb83a","e":"#b4ec6a","f":"#c4561a","g":"#d42a2a","h":"#f0862a","i":"#ffd877","j":"#fff8e6","u":"#f3d79a","U":"#a8743c"},
+    top: 19,
+    rows: [
+      "....aa...aa.....",
+      "...adda.adea....",
+      "....aaabaaa.....",
+      ".......b........",
+      ".......b........"
+    ] },
+  tall: { pal: {"a":"#1f4d1c","b":"#3d8a2a","c":"#5b2a0e","d":"#5fb83a","e":"#b4ec6a","f":"#c4561a","g":"#d42a2a","h":"#f0862a","i":"#ffd877","j":"#fff8e6","u":"#f3d79a","U":"#a8743c"},
+    top: 15,
+    rows: [
+      "...aa.....aa....",
+      "..adda...aeda...",
+      ".adddda.adddda..",
+      "..adddabaddda...",
+      "...aaa.b.aaa....",
+      ".......b........",
+      ".......b........",
+      ".......b........",
+      ".......b........"
+    ] },
+  bud: { pal: {"a":"#1f4d1c","b":"#3d8a2a","c":"#5b2a0e","d":"#5fb83a","e":"#b4ec6a","f":"#c4561a","g":"#d42a2a","h":"#f0862a","i":"#ffd877","j":"#fff8e6","u":"#f3d79a","U":"#a8743c"},
+    top: 11,
+    rows: [
+      "...aa.....aa....",
+      "..adda...aeda...",
+      ".adddda.adddda..",
+      "..adddabaddda...",
+      "...aaa.b.aaa....",
+      ".......b........",
+      ".......b........",
+      "......aaaa......",
+      ".....adddda.....",
+      "....adedddda....",
+      "....adddddda....",
+      "....adddddba....",
+      "....addddbba....",
+      ".....abbbba.....",
+      "......aaaa......"
+    ] },
+  glint: { pal: {"w":"#fff3c4","W":"#ffffff"},
+    rows: [
+      "...w...",
+      "...w...",
+      "..wWw..",
+      "wwWWWww",
+      "..wWw..",
+      "...w...",
+      "...w..."
     ] }
 };
 
@@ -442,6 +456,12 @@ function rowsSprite({ pal, rows }) {
 }
 const lsvUrls = {};
 const lsvUrl = name => lsvUrls[name] || (lsvUrls[name] = rowsSprite(LSV_ART[name]));
+
+// A stage of the crop: its sprite drawn at its own height on a crop's canvas, 16 by 32, so every stage stands on the soil.
+function lsvStage(name) {
+  const { pal, rows, top } = LSV_ART[name], empty = ".".repeat(16);
+  return rowsSprite({ pal, rows: [...Array(top).fill(empty), ...rows, ...Array(32 - top - rows.length).fill(empty)] });
+}
 
 // The size of one sprite pixel on screen, in screen pixels: as big as the screen allows, from 4 to 12.
 const lsvScale = () => Math.max(4, Math.min(12, Math.floor(Math.min(innerWidth, innerHeight) / 48)));
@@ -474,40 +494,78 @@ function lsvBlack(fx, at) {
   setTimeout(() => black.classList.add("on"), at);
 }
 
-// Into the Mines: the farmer walks up the path to the door of the Mines, as on the page's surface, in
-// Stardew's walk (four steps of 150 ms: frames 13, 12, 14, 12), and the fade to black starts as he steps into
-// the doorway, as Stardew's does when you step onto a door.
-function lsvMinesFx(tile) {
-  const S = lsvScale(), fx = lsvFarm(tile, "lsv-mines", S);
-  const cx = innerWidth / 2, doorBottom = Math.round(innerHeight / 2 + 8 * S);
-  const band = (cls, top, height) => {
-    const b = document.createElement("div"); b.className = "lsv-band " + cls;
-    Object.assign(b.style, { top: top + "px", height: height + "px" });
-    fx.appendChild(b);
-  };
-  band("lsv-cliff", doorBottom - 34 * S, 34 * S);
-  band("lsv-lip", doorBottom - 40 * S, 6 * S);
-  const path = document.createElement("div"); path.className = "lsv-path";
-  Object.assign(path.style, { left: cx - 12 * S + "px", top: doorBottom + "px", width: 24 * S + "px" });
-  fx.appendChild(path);
+// Entering: on the grass below the cliff and the door of the Mines, the Star Ball sprouts and grows the way crops
+// grow, a stage at a time, and ripens with a glint; then the view glides up to the door and into its dark, which
+// fills the screen, and the page fades in out of it. The view is drawn afresh every frame at that moment's pixel
+// size, rather than enlarged as a picture, so the pixel art stays sharp all the way in.
+function lsvEnterFx(tile) {
+  // the whole scene, from the top of the cliff to the foot of the crop, 84 pixels high, fits the screen at first
+  const S0 = Math.max(4, Math.min(lsvScale(), Math.floor(innerHeight / 84))), fx = lsvFarm(tile, "lsv-enter", S0);
+  // the scene in sprite pixels: x from the middle of the door, y from the foot of the cliff; x null runs full width
+  const scene = [];
+  const put = (node, x, y, w, h) => { scene.push({ node, x, y, w, h }); fx.appendChild(node); return node; };
+  const div = cls => { const d = document.createElement("div"); d.className = cls; return d; };
+  const img = (name, cls) => { const im = document.createElement("img"); im.src = lsvUrl(name); im.alt = ""; im.className = "lsv-px " + cls; return im; };
+  put(div("lsv-band lsv-lip"), null, -40, null, 6);
+  put(div("lsv-band lsv-cliff"), null, -34, null, 34);
+  put(div("lsv-path"), -12, 0, 24, 8);
+  put(img("entrance", "lsv-door"), -12, -26, 24, 26);
+  const soil = put(img("soilDry", "lsv-soil"), -8, 22, 16, 16);
+  const plant = put(img("glint", "lsv-plant"), -8, 6, 16, 32);
+  plant.style.visibility = "hidden";
+  const glint = put(img("glint", "lsv-glint"), -8, 19, 7, 7);
   fx.style.setProperty("--cliff", `url(${lsvUrl("cliff")})`);
   fx.style.setProperty("--lip", `url(${lsvUrl("lip")})`);
   fx.style.setProperty("--dirt", `url(${lsvUrl("dirt")})`);
-  lsvImg(fx, "entrance", cx - 12 * S, doorBottom - 26 * S, S);
-  // the farmer's feet are at row 31 of his sprite; he starts 18 pixels below the door and stops 2 below it
-  const farmer = lsvImg(fx, "walk12", cx - 8 * S, doorBottom + 18 * S - 31 * S, S, "lsv-farmer");
-  farmer.style.setProperty("--walk", -16 * S + "px");
+
+  // Places everything for a view of pixel size S centred on height camY; the tiles stay fixed to the ground.
+  const view = (S, camY) => {
+    const ox = innerWidth / 2, oy = innerHeight / 2 - camY * S;
+    fx.style.setProperty("--s", S + "px");
+    fx.style.backgroundPosition = `${ox}px ${oy}px`;
+    scene.forEach(({ node, x, y, w, h }) => {
+      const st = node.style;
+      st.top = oy + y * S + "px"; st.height = h * S + "px";
+      if (x === null) { st.left = "0"; st.width = "100%"; st.backgroundPosition = `${ox}px 0`; }
+      else { st.left = ox + x * S + "px"; st.width = w * S + "px"; st.backgroundPosition = "0 0"; }
+    });
+  };
+  const camFrom = -1, camTo = -11; // the scene's middle, then the middle of the door's dark opening
+  view(S0, camFrom);
   document.body.appendChild(fx);
 
-  const steps = ["walk13", "walk12", "walk14", "walk12"];
-  setTimeout(() => farmer.classList.add("walking"), 420);
-  steps.forEach((name, i) => setTimeout(() => { farmer.src = lsvUrl(name); }, 420 + i * 150));
-  lsvBlack(fx, 860);
-  return { arrive: "black", arriveKey: "lsv-arrive", after: 1260 };
+  const at = (t, f) => setTimeout(f, t);
+  const stage = name => {
+    plant.src = lsvStage(name); plant.style.visibility = "";
+    plant.classList.remove("grow"); void plant.offsetWidth; plant.classList.add("grow");
+  };
+  at(420, () => soil.classList.add("on"));
+  at(540, () => stage("seeds"));
+  at(650, () => { soil.src = lsvUrl("soilWet"); });
+  at(760, () => stage("sprout"));
+  at(870, () => stage("tall"));
+  at(980, () => stage("bud"));
+  at(1090, () => { stage("logo"); glint.classList.add("on"); });
+
+  // The glide: the view rises to the door while it zooms, slowly at first, until the door's dark is wider and
+  // taller than the screen. The rise eases in and out; the zoom gathers speed (its share squared).
+  const S1 = Math.max(innerWidth / 16, innerHeight / 22) * 1.25, GLIDE = 950;
+  const ease = t => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+  let begun = null;
+  const glide = now => {
+    if (!fx.isConnected) return;
+    if (begun === null) begun = now;
+    const t = Math.min(1, (now - begun) / GLIDE), e = ease(t);
+    view(S0 * (S1 / S0) ** (e * e), camFrom + (camTo - camFrom) * e);
+    if (t < 1) requestAnimationFrame(glide);
+  };
+  at(1380, () => requestAnimationFrame(glide));
+  lsvBlack(fx, 2050);
+  return { arrive: "black", arriveKey: "lsv-arrive", after: 2420 };
 }
 
 // Each tile's effect, by its links' data-fx; a file loaded after this one can add its own (assets/fx-crop.js).
-const TILE_FX = { aevum: aevumFx, "dmz-plus": dragonBallsFx, "legacy-of-stardew-valley": lsvMinesFx };
+const TILE_FX = { aevum: aevumFx, "dmz-plus": dragonBallsFx, "legacy-of-stardew-valley": lsvEnterFx };
 
 // Plays a mod's effect when its tile is clicked, then opens its site. A click on the effect, or Esc, skips
 // straight to the site. With reduced motion, or a click meant for a new tab, the links are plain links.

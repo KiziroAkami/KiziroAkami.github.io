@@ -59,9 +59,9 @@
   .aevum { display: none; }
 }
 
-/* Legacy of Stardew Valley: the farm's grass fills the screen from the tile, the farmer walks into the Mines, and
-   Stardew's fade to black leads to the page. --s is one sprite pixel on screen. Each tile sits in its own background-image
-   line: inside the shorthand, a variable that is not set voids the whole line, colour included. */
+/* Legacy of Stardew Valley: the farm's grass fills the screen from the tile, the Star Ball sprouts, the view glides
+   into the Mines' dark, and the page fades in out of it. --s is one sprite pixel on screen. Each tile sits in its
+   own background-image line: inside the shorthand, a variable that is not set voids the whole line, colour included. */
 .lsv {
   background-color: #5aa83e;
   background-size: calc(var(--s) * 32) calc(var(--s) * 16);
@@ -70,17 +70,27 @@
   animation: farm-fill 0.42s ease-in forwards;
 }
 @keyframes farm-fill { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
-.lsv-px { position: absolute; image-rendering: pixelated; }
+/* max-width: none, because the start page caps images at the screen's width and the zoom outgrows it */
+.lsv-px { position: absolute; max-width: none; image-rendering: pixelated; }
 .lsv-black { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 0.38s ease-in; }
 .lsv-black.on { opacity: 1; }
 
-/* Into the Mines: the cliff with the door, the dirt path, and the farmer walking up it. */
-.lsv-band { position: absolute; left: 0; right: 0; image-rendering: pixelated; }
+/* The crop: the soil is tilled with a bump, each stage grows with a small stretch, and the ripe ball glints. */
+.lsv-soil { transform: scale(0); }
+.lsv-soil.on { animation: lsv-till 0.16s ease-out forwards; }
+@keyframes lsv-till { from { transform: scale(0.6, 0.4); } to { transform: none; } }
+.lsv-plant { transform-origin: 50% 80%; }
+.lsv-plant.grow { animation: lsv-grow 0.14s ease-out; }
+@keyframes lsv-grow { from { transform: scale(0.9, 1.12); } }
+.lsv-glint { opacity: 0; transform: scale(0); }
+.lsv-glint.on { animation: lsv-glint 0.13s ease-out 2 alternate; }
+@keyframes lsv-glint { to { opacity: 1; transform: scale(1); } }
+
+/* The cliff, its grassy lip and the path to the door, as tiles; the script sizes and places them every frame. */
+.lsv-band, .lsv-path { position: absolute; image-rendering: pixelated; }
 .lsv-cliff { background-color: #8a8079; background-image: var(--cliff); background-size: calc(var(--s) * 16) calc(var(--s) * 16); }
 .lsv-lip { background-image: var(--lip); background-size: calc(var(--s) * 16) calc(var(--s) * 6); background-repeat: repeat-x; }
-.lsv-path { position: absolute; bottom: 0; image-rendering: pixelated; background-color: #c18d58; background-image: var(--dirt);
-  background-size: calc(var(--s) * 16) calc(var(--s) * 16); }
-.lsv-farmer.walking { transition: transform 0.6s linear; transform: translateY(var(--walk)); }
+.lsv-path { background-color: #c18d58; background-image: var(--dirt); background-size: calc(var(--s) * 16) calc(var(--s) * 16); }
 
 @media (prefers-reduced-motion: reduce) {
   .lsv { display: none; }

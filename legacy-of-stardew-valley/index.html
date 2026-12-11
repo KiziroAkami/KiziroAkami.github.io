@@ -15,7 +15,7 @@ html { background: #1a0f0a; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 /* Arriving from the tile on kiziro.com: the page fades in out of the black the tile's scene ends on. */
 html.arriving::after { content: ""; position: fixed; inset: 0; z-index: 100; background: #000; pointer-events: none;
-  animation: arrive 0.5s ease-out 0.1s forwards; }
+  animation: arrive 0.7s ease-out 0.1s forwards; }
 @keyframes arrive { to { opacity: 0; visibility: hidden; } }
 body { margin: 0; background: #1a0f0a; font-family: 'Rubik', system-ui, sans-serif; overflow-x: hidden; }
 svg { display: block; }

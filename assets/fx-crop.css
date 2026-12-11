@@ -1,15 +1,4 @@
 /* Legacy of Stardew Valley's second tile effect, the crop (assets/fx-crop.js); no page loads it. It plays on
-   fx.css's farm (.lsv). */
-
-/* The crop: the soil is tilled with a bump, each stage grows with a small stretch, the ripe ball glints and jumps. */
-.lsv-soil { transform: scale(0); }
-.lsv-soil.on { animation: lsv-till 0.16s ease-out forwards; }
-@keyframes lsv-till { from { transform: scale(0.6, 0.4); } to { transform: none; } }
-.lsv-plant { transform-origin: 50% 80%; }
-.lsv-plant.grow { animation: lsv-grow 0.14s ease-out; }
-@keyframes lsv-grow { from { transform: scale(0.9, 1.12); } }
+   fx.css's farm (.lsv) and adds the harvested ball's jump. */
 .lsv-plant.pop { animation: lsv-pop 0.4s cubic-bezier(0.25, 1.5, 0.5, 1) forwards; }
 @keyframes lsv-pop { to { transform: translateY(calc(var(--s) * -12)); } }
-.lsv-glint { opacity: 0; transform: scale(0); }
-.lsv-glint.on { animation: lsv-glint 0.13s ease-out 2 alternate; }
-@keyframes lsv-glint { to { opacity: 1; transform: scale(1); } }
