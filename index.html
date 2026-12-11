@@ -139,7 +139,7 @@ main { display: grid; gap: clamp(40px, 7vw, 56px); }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 24px;
 }
 .mod {
@@ -277,7 +277,7 @@ footer p { margin: 0; }
 
   <main>
     <section>
-    <h2 class="label">Mods</h2>
+    <h2 class="label">Minecraft mods</h2>
     <ul class="mods">
       <li class="mod">
         <a class="art art--aevum" href="/aevum/" data-fx="aevum" aria-label="Aevum website">
@@ -307,12 +307,18 @@ footer p { margin: 0; }
           </ul>
         </div>
       </li>
+    </ul>
+    </section>
+
+    <section>
+    <h2 class="label">Stardew Valley mods</h2>
+    <ul class="mods">
       <li class="mod">
         <a class="art art--lsv" href="/legacy-of-stardew-valley/" aria-label="Legacy of Stardew Valley website">
           <img src="assets/legacy-of-stardew-valley-logo.svg" alt="" width="16" height="23">
         </a>
         <div class="mod-body">
-          <h3><a href="/legacy-of-stardew-valley/">Legacy of Stardew Valley</a><span class="kind">Stardew Valley mod</span></h3>
+          <h3><a href="/legacy-of-stardew-valley/">Legacy of Stardew Valley</a><span class="kind">Dragon Ball mod</span></h3>
           <p>Ki blasts, Super Saiyan and a Dragon Ball story of your own, added to the valley you know.</p>
           <ul class="links">
             <li><a href="/legacy-of-stardew-valley/">Website</a></li>
