@@ -23,7 +23,7 @@ const FLOORS = [
       ["Super Saiyan at floor 50", "reach floor 50 of the Mines and it wakes on its own, even if rage never woke it."],
       ["The pod", "one night something falls on your farm, and it isn’t a meteorite. Dragon Ball Z starts on the TV."],
       ["Mr. Qi’s letters", "he noticed what you can do."],
-      ["The Star Balls", "a stone ball with four stars in Grandpa’s cave, and old legends to piece together."],
+      ["The Star Balls", "a round stone in Grandpa’s cave that’s warm on cold nights, and old legends to piece together."],
       ["Waking them", "find a way to bring the seven back to life, then find them all with a radar."],
       ["The first wish", "make it, then watch the shooting stars."]
     ] },
