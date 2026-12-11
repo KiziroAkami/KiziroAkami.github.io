@@ -17,7 +17,7 @@ const FLOORS = [
       ["Punching", "click with nothing in your hand to throw a quick combo, as in The Legacy of Goku II. It costs no energy, but hits softer than a sword."],
       ["Super Saiyan", "rage wakes it the first time your health would hit 0, once you’ve reached Combat 5. You turn faster and stronger, with five more Combat levels, while it drains your energy."]
     ] },
-  { no: 2, name: "The ki year", status: "design",
+  { no: 2, name: "The ki year", status: "building",
     list: [
       ["A year before it all", "your first year is Age 760, before Dragon Ball Z begins: time to farm, with the story only whispering. Each new year opens with Dragon Ball’s year."],
       ["Your ki wakes", "you don’t start with it any more: the first time a fight goes badly in the Mines, it breaks out with your first blast."],
