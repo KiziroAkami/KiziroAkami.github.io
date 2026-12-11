@@ -104,21 +104,26 @@ footer p { margin: 0; max-width: 640px; }
 footer .links { display: flex; gap: 18px; }
 footer a { color: #ffe2a8; }
 
-/* Firing a ki blast on floor 1: the blast grows out of the palm, flies to the slime and bursts on it; "-E" rises
-   from the farmer and the energy it cost flashes and goes dark in the bar. All three share one 2.8 s loop, so they
-   stay together; they run only while the floor is on screen (the script sets .firing). */
+/* Firing a ki blast on floor 1: the blast grows out of the palm and flies to the slime; where it lands it is gone
+   at once, a violet splash bursts and the slime flashes red. "-E" rises from the farmer and the energy it cost
+   flashes and goes dark in the bar. All five share one 2.8 s loop, so they stay together; they run only while the
+   floor is on screen (the script sets .firing). The splash and the flash switch on and off without fading or
+   growing, so their pixels stay on the grid. */
 @keyframes kiFire { 0%, 11% { opacity: 0; left: calc(2% + 18px); transform: scale(.35); } 14% { opacity: 1; left: calc(2% + 76px); transform: scale(1); }
-  44% { opacity: 1; left: calc(80% - 58px); transform: scale(1); } 48% { opacity: .85; left: calc(80% - 58px); transform: scale(1.3); }
-  53%, 100% { opacity: 0; left: calc(80% - 58px); transform: scale(1.5); } }
+  44% { opacity: 1; left: calc(80% - 58px); transform: scale(1); } 44.1%, 100% { opacity: 0; left: calc(80% - 58px); transform: scale(1); } }
+@keyframes kiHit { 0%, 44% { opacity: 0; } 44.1%, 56% { opacity: 1; } 56.1%, 100% { opacity: 0; } }
+@keyframes kiHurt { 0%, 44.5% { opacity: 0; } 44.6%, 49.5% { opacity: 1; } 49.6%, 100% { opacity: 0; } }
 @keyframes kiCost { 0%, 14% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; transform: translateY(0); }
   64% { opacity: 1; transform: translateY(-14px); } 78%, 100% { opacity: 0; transform: translateY(-18px); } }
 @keyframes kiSpent { 0%, 14% { fill: #5fd13a; } 17%, 25%, 33%, 41% { fill: #f4ffe0; } 21%, 29%, 37% { fill: #5fd13a; } 49%, 100% { fill: #2b1206; } }
 .ki-blast { z-index: 2; transform-origin: 73% 50%; animation: kiFire 2.8s linear infinite; }
+.ki-hit { z-index: 3; opacity: 0; animation: kiHit 2.8s linear infinite; }
+.ki-hurt { opacity: 0; animation: kiHurt 2.8s linear infinite; }
 .ki-cost { animation: kiCost 2.8s infinite; }
 .ki-spent { animation: kiSpent 2.8s steps(1, end) infinite; }
-body:not(.firing) .ki-blast, body:not(.firing) .ki-cost, body:not(.firing) .ki-spent { animation-play-state: paused; }
+body:not(.firing) :is(.ki-blast, .ki-hit, .ki-hurt, .ki-cost, .ki-spent) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .ki-blast, .ki-cost, .ki-spent { animation: none; }
+  .ki-blast, .ki-hit, .ki-hurt, .ki-cost, .ki-spent { animation: none; }
   .ki-spent { fill: #f4ffe0; }
 }
 
@@ -204,6 +209,8 @@ const SCENES = {
     ["slime", "66%", "222px", { label: "A slime" }],
     ["shadow", "calc(80% + 8px)", "200px"],
     ["slime", "80%", "150px", { flip: true }],
+    ["slimeHit", "80%", "150px", { flip: true, cls: "ki-hurt" }],
+    ["kiHit", "calc(80% - 26px)", "146px", { cls: "ki-hit" }],
     ["ladder", "38%", "340px", { label: "The ladder down" }]
   ]
 };

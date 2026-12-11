@@ -132,6 +132,27 @@ const SPRITES = {
       "...............bbbbb....",
       "........................",
     ] },
+  // Where a ki blast lands: a white-hot core in a violet splash, with spikes thrown out and one spark beside it.
+  kiHit: {
+    pal: { a: "#a659d6", b: "#dc9cf0", c: "#f8d6fb", d: "#ffffff" },
+    rows: [
+      "...........a......",
+      "..........ba...c..",
+      "...a......b.......",
+      "....bb...bbb......",
+      ".....bbbbbbb..aa..",
+      "......bbbcbb.bb...",
+      "......bbcdcbbba...",
+      "...bbbbcdddcba....",
+      "abbbbbcdddddcba...",
+      ".....bbcdddcbbbba.",
+      ".....bbbcdcbba....",
+      ".....bbbbcbba.....",
+      ".....bbbbbaa......",
+      ".....b..b..aa.....",
+      "....b...b...a.....",
+      "...a....a.........",
+    ] },
   // "-E" in the energy bar's green: rises from the farmer each time a blast spends energy.
   energyCost: {
     pal: { a: "#173a10", b: "#5fd13a", c: "#a8f06a" },
@@ -393,6 +414,9 @@ const SPRITES = {
       "..cccccccc..",
     ] },
 };
+
+// The slime flashing red as a blast hits it: the slime's own pixels in reds, laid over it for a moment.
+SPRITES.slimeHit = { pal: { a: "#5a0f2a", b: "#b0204a", c: "#dc3462", d: "#f8668c", e: "#ffe0ea" }, rows: SPRITES.slime.rows };
 
 // The ground and walls, each one tile that repeats as a CSS background.
 const TILES = {
