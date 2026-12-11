@@ -116,7 +116,7 @@ const KI_UPDATES = [
   { v: "3.3.0", theme: "Afar", status: "testing", title: "Friends on other planets",
     text: "Look up at night. A friend on Namek or the Moon glows where their world is in your sky. Friends in the Otherworld show straight overhead, in the Demon Realm straight underfoot. At Ki Sense level 10, look toward another planet to feel even strangers there. Someone strong flying in from space warns you when they come close to your planet. The Nether, the End and the Time Chamber stay out of reach." },
   { v: "3.4.0", theme: "Scouter", status: "planned", title: "The scouter keeps the numbers",
-    text: "Switch it on and it points to the nearest ki stronger than yours, even thousands of blocks away, and reads whoever you look at. Newer models read more, up to a visor that reads everyone in view. The old ones burst when a reading goes past what they can take. None of them can be crafted yet; recipes come later." }
+    text: "Switch it on and it points to the nearest ki stronger than yours, even thousands of blocks away, and reads whoever you look at. Newer models read more, up to a visor that reads everyone in view. The old ones burst when a reading goes past what they can take. Two scouters of one model make the next one up; real recipes come later." }
 ];
 
 // The Instant Transmission page: its update and the five cards you transmit through, in order. where is the place each
