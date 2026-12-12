@@ -621,6 +621,16 @@ const UPDATE_ICONS = {
     [[18, 4], [17, 6], [15, 7], [13, 8]].forEach(([x, y]) => P(x, y, "#FFE08A"));
     P(9, 7, "#F2C9A0"); R(9, 8, 1, 2, "#FF9A1F"); P(8, 8, "#FF9A1F"); P(10, 8, "#FF9A1F"); P(8, 10, "#3A4150"); P(10, 10, "#3A4150");
   }),
+  // Doorway: the Frieza Force's door in its frame, its seams drawing a Y, a strip light above it.
+  doorway: () => pixelSprite(20, 20, ({ P, R }) => {
+    P(1, 2, "#FFFFFF"); P(18, 1, "#BFD7FF"); P(1, 16, "#BFD7FF"); P(18, 17, "#FFFFFF");
+    R(3, 2, 14, 17, "#8F95A2"); R(3, 2, 14, 1, "#C6C9D2"); R(3, 2, 1, 17, "#C6C9D2");
+    R(6, 3, 8, 1, "#E8F7FC"); P(5, 3, "#9FD3E6"); P(14, 3, "#9FD3E6");
+    R(5, 5, 10, 13, "#D6E4F2"); R(14, 5, 1, 13, "#A9BDD3"); R(5, 17, 10, 1, "#A9BDD3");
+    [[5, 5], [6, 6], [7, 7], [8, 8], [9, 9], [14, 5], [13, 6], [12, 7], [11, 8], [10, 9]].forEach(([x, y]) => P(x, y, "#5E6E86"));
+    R(9, 10, 1, 8, "#5E6E86"); R(10, 10, 1, 7, "#EEF4FA");
+    R(2, 19, 16, 1, "#7E879C");
+  }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
     const disc = keep => { E(10, 10, 9, 2.2, "#E0700F", keep); E(10, 10, 6.5, 1.4, "#FFB347", keep); };
