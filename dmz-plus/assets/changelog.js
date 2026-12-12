@@ -2,6 +2,23 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.4.1",
+    "theme": "Open Horizons",
+    "date": "2026-12-12",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Distant Horizons updates.",
+            "text": "The mod runs with any Distant Horizons 3.x from 3.3.3 on, 3.4.1 included, instead of only 3.3.3 and 3.4.0, so the game still starts after Distant Horizons updates."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.4.0",
     "theme": "Scouter",
     "date": "2026-12-12",
