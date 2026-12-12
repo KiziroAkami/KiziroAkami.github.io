@@ -2,6 +2,40 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "4.0.0",
+    "theme": "Transmission",
+    "date": "2026-12-13",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Instant Transmission's switch.",
+            "text": "`transmission = false` under `[parts]` in a world's `dmzplus-server.toml` gives Instant Transmission back to DragonMine Z: its tap, its menu and its instant jump; it is apart from ki sense's own switch."
+          },
+          {
+            "lead": "Taking others along.",
+            "text": "Anyone touching you when you vanish, players and creatures, comes along and lands beside you; DragonMine Z's masters, items and vehicles stay, and so does anyone hit while you flicker."
+          },
+          {
+            "lead": "For other mods.",
+            "text": "`TransmissionEvent` tells other mods when someone commits to a jump, vanishes and lands, and lets them stop the first two."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Instant Transmission.",
+            "text": "H raises two fingers to your forehead: the world goes black with a faint grid at your feet, ki sense's search opens at its whole reach, and you stand still. Masters you have met always show, at the spot DragonMine Z remembers. Look at a glow and press H again to commit (someone you follow is picked already, so H twice jumps to them): you flicker for 6 seconds at level 1, down to 1 second at level 10, then vanish. Damage before that breaks it, with the ki spent; Shift lowers your hand before you commit, with nothing spent. Jumps stay within one world, and DragonMine Z's menu and quick hop are gone while the switch is on."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.4.1",
     "theme": "Open Horizons",
     "date": "2026-12-12",
