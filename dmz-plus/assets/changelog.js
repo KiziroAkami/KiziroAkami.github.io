@@ -2,6 +2,64 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.4.0",
+    "theme": "Scouter",
+    "date": "2026-12-12",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Two new scouters.",
+            "text": "Two of DragonMine Z's scouters, of any colours, make a green Newer Scouter in any crafting grid, the inventory's too, and two Newer Scouters make a blue Scouter Visor. Both are worn where DragonMine Z's scouters are."
+          },
+          {
+            "lead": "The new scouters' looks.",
+            "text": "The Newer Scouter is worn as a thin bar of green glass over the left eye, and the Scouter Visor as a band of blue glass across both eyes, each with an earpiece and an icon of its own. They show from the cosmetic slot too, and with the scouter switch off."
+          },
+          {
+            "lead": "The scouter's switch.",
+            "text": "`scouter = false` under `[parts]` in a world's `dmzplus-server.toml` gives every scouter back to DragonMine Z, the two new ones too, and a crafting grid mends two worn scouters again instead of making the next; it is apart from ki sense's own switch."
+          },
+          {
+            "lead": "The scouter's own key.",
+            "text": "N turns a worn scouter on and off (Controls, DragonMine Z Plus). It stays on when you log out and back in, and goes off when you take it off."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "The scouter's display.",
+            "text": "A scouter that is on shows its glass at the left of the screen, in the worn scouter's colour. Look at someone within 20 blocks and it locks on and counts their battle power up over four seconds, with a reticle on them; otherwise it points to the nearest ki stronger than yours in your world, up to about 17,500 blocks off, with how far it is. The Newer Scouter adds whether it is a player, their race and the threat; the Scouter Visor spans both eyes, reads everyone in view and says how soon a ki arrives."
+          },
+          {
+            "lead": "Scouter lettering.",
+            "text": "The scouter writes its words in scouter lettering, a pixel version of Hackesta's DBS Scouter, and its numbers in Minecraft's letters. Scouter lettering in the mod's settings menu (Ki sense) can use Minecraft's letters throughout, or scouter lettering for the numbers too, with dots for commas."
+          },
+          {
+            "lead": "The scouter's sounds.",
+            "text": "A scouter clicks as it turns on and off, clicks twice as it locks on, its scanning plays while the number climbs, the old scouters' and the newer ones' each their own, and it beeps once the number is read in full. A burst is heard by everyone near; the rest only by the wearer."
+          },
+          {
+            "lead": "A scouter bursts.",
+            "text": "An old scouter no longer loses a use for each reading past 150,000,000: it bursts the moment its count passes 200,000, and is gone: it blows up at the wearer's ear in an orange flash with sparks and a little grey smoke, and pink smoke rolls over the wearer's own view for a moment. A Newer Scouter bursts past 1,500,000,000, and a Scouter Visor shows a blank reading past 15,000,000,000 instead."
+          },
+          {
+            "lead": "DragonMine Z's scouters on the face.",
+            "text": "DragonMine Z's four scouters show on whoever wears them, story characters too, glass and earpiece, instead of hidden under the face and hair."
+          },
+          {
+            "lead": "F4 with a scouter on.",
+            "text": "F4 searches whatever you wear, and putting a scouter on no longer stops a search; DragonMine Z's scouter display no longer shows."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.3.0",
     "theme": "Afar",
     "date": "2026-12-12",
