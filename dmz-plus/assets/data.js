@@ -122,17 +122,17 @@ const KI_UPDATES = [
 // The Instant Transmission page: its update and the five cards you transmit through, in order. where is the place each
 // card hovers in: kame (Kame House), korin (Korin's Tower), lookout (Kami's Lookout), tunnel, yardrat.
 const IT_UPDATE = {
-  v: "4.0.0 – 4.4.0", theme: "Instant Transmission",
+  v: "4.0.0 – 4.3.0", theme: "Instant Transmission",
   steps: [
     { v: "4.0.0", name: "Fingers up", where: "kame", title: "Two fingers to the forehead",
-      text: "Instead of a cut, Instant Transmission starts with a short wind-up. Everyone around sees you raise two fingers to your forehead, and in first person you see your own hand rise. The higher your Instant Transmission skill, the shorter the wind-up." },
+      text: "Press H and you raise two fingers to your forehead: ki sense opens at its full reach and you stand still. Look at a ki and press H again to go. Everyone around sees your fingers rise, and in first person you see your own hand. A quick tap of H no longer hops you behind an enemy." },
     { v: "4.0.0", name: "Flicker", where: "korin", title: "Flicker, then vanish",
-      text: "Your body flickers in place for a moment, then you are gone. A hit during the flicker cancels the jump, and the ki is spent. Anyone touching you, players and mobs alike, flickers too and comes with you. Masters stay where they are." },
-    { v: "4.1.0", name: "Search", where: "lookout", title: "Feel for their ki",
-      text: "While your fingers are up, the world turns grey and the ki you are looking for glows where it is. This builds on the reworked ki sense in 3.0.0. Someone who hides their ki can't be found: an anti-ki cloak hides them from everyone, and dropping their power to 5% from everyone but the friends they let feel them." },
-    { v: "4.2.0 – 4.4.0", name: "Tunnel", where: "tunnel", title: "To other planets, through the stars",
-      text: "Fly to planet Yardrat by ship and train with the Yardrats who live there, the people who taught Goku the technique. They teach you to jump to other planets, to anyone you have met: 15 minutes spent near each other is enough. While the far side loads, you fly through a tunnel of rushing stars instead of a loading screen." },
-    { v: "4.4.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
+      text: "From the moment you commit, your body flickers in place: six seconds at first, down to one as your skill grows. Any damage cancels the jump, and the ki is spent. Anyone touching you, players and mobs alike, flickers too and comes with you. Masters stay where they are." },
+    { v: "4.0.0", name: "Lock on", where: "lookout", title: "Lock on to their ki",
+      text: "You can go to anyone whose ki you sense, and to every master you have talked to, however weak. Someone who hides their ki can't be found: an anti-ki cloak hides them from everyone, and dropping their power to 5% from everyone but the friends they let feel them. If they hide before you vanish, the jump fails." },
+    { v: "4.1.0 – 4.3.0", name: "Tunnel", where: "tunnel", title: "To other planets, through the stars",
+      text: "Fly to planet Yardrat by ship and train with the Yardrats, who taught Goku the technique. They teach you to jump to other planets, to anyone you have met: 15 minutes near each other is enough. Until then, Instant Transmission stays on your own world. While the far side loads, you fly through a tunnel of rushing stars." },
+    { v: "4.3.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
       text: "You flicker in beside the Yardrat you came to see. You met them on your first trip, so from now on Yardrat is only a jump away." }
   ]
 };
