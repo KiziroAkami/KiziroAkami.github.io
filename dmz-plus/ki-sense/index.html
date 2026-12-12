@@ -886,14 +886,14 @@ function drawScouter(t) {
   if (burst) { age = t - S.burstT; if (age > 1.4 || still) return; fall = 320 * D * age * age; fade = clamp(1 - (age - 0.3) / 1.1, 0, 1); }
   f.save(); f.globalAlpha = fade * clamp(S.scouter, 0, 1);
   if (SC.tier === 3) f.translate(0, -(1 - S.scouter) * (g.ly + g.lh)); else f.translate(-(1 - S.scouter) * (g.lx + g.lw + 30 * D), fall);
-  // the white casing at the edge of the screen (both edges for the visor), then the glass
+  // the white casing at the edge of the screen (both edges for the visor), then the glass: green, the visor's blue
   f.fillStyle = "#E9EDF2";
   if (SC.tier === 3) { f.fillRect(0, g.ly - 6 * D, 12 * D, g.lh * 0.7); f.fillRect(W - 12 * D, g.ly - 6 * D, 12 * D, g.lh * 0.7); }
   else { f.fillRect(0, g.ly + g.lh * 0.1, g.lx + 8 * D, g.lh * 0.52); f.fillStyle = "#A9B2BF"; f.fillRect(0, g.ly + g.lh * 0.1, 5 * D, g.lh * 0.52); }
-  lensPath(g); f.fillStyle = SC.tier === 3 ? "rgba(60,190,95,0.16)" : "rgba(60,190,95,0.32)"; f.fill();
+  lensPath(g); f.fillStyle = SC.tier === 3 ? "rgba(70,140,235,0.2)" : "rgba(60,190,95,0.32)"; f.fill();
   f.save(); lensPath(g); f.clip();
   if (SC.tier >= 3) {
-    f.strokeStyle = "rgba(210,255,210,0.12)"; f.lineWidth = 1;
+    f.strokeStyle = "rgba(210,228,255,0.13)"; f.lineWidth = 1;
     for (let gx = g.lx + 14 * D; gx < g.lx + g.lw; gx += 14 * D) { f.beginPath(); f.moveTo(gx, g.ly - g.lh * 0.1); f.lineTo(gx, g.ly + g.lh * 1.1); f.stroke(); }
     for (let gy = g.ly + 14 * D; gy < g.ly + g.lh * 1.1; gy += 14 * D) { f.beginPath(); f.moveTo(g.lx, gy); f.lineTo(g.lx + g.lw, gy); f.stroke(); }
   }
@@ -905,7 +905,7 @@ function drawScouter(t) {
   } else if (S.scMode === "find") { drawFind(t, readBox(g)); lensRings(t, g); }
   else { drawRead(t, readBox(g)); lensRings(t, g); }
   f.restore();
-  lensPath(g); f.lineWidth = 2 * D; f.strokeStyle = "rgba(150,255,170,0.85)"; f.stroke();
+  lensPath(g); f.lineWidth = 2 * D; f.strokeStyle = SC.tier === 3 ? "rgba(160,200,255,0.85)" : "rgba(150,255,170,0.85)"; f.stroke();
   f.restore();
   if (!burst) worldMarks(t);
 }
