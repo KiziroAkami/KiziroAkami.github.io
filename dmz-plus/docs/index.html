@@ -252,6 +252,9 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
           <li data-sheet="data-packs"><a class="ix-sheet" href="#data-packs"><span>3</span><span>DATA PACKS</span><span class="v">2.6.0</span></a>
             <ul>
               <li><a href="#not-ship">dmzplus:not_ship</a></li>
+              <li><a href="#old-scouters">dmzplus:old_scouters</a></li>
+              <li><a href="#newer-scouters">dmzplus:newer_scouters</a></li>
+              <li><a href="#scouter-visors">dmzplus:scouter_visors</a></li>
               <li><a href="#planet-command">/dmzplus planet</a></li>
             </ul>
           </li>
@@ -404,7 +407,7 @@ dependencies {
               </svg>
               <div class="intro">
                 <h2 id="packs-title">Data packs</h2>
-                <p>A block tag that keeps blocks out of ships, and commands that destroy and restore planets.</p>
+                <p>A block tag that keeps blocks out of ships, item tags that make an item a scouter, and commands that destroy and restore planets.</p>
               </div>
               </div>
               <div class="body">
@@ -420,6 +423,21 @@ dependencies {
 {
   "replace": false,
   "values": ["yourmod:moss_layer"]
+}</pre>
+                <h3 id="scouter-tags">ITEM TAGS</h3>
+                <table>
+                  <thead><tr><th>Tag</th><th>What it holds</th><th>Since</th></tr></thead>
+                  <tbody>
+                    <tr id="old-scouters"><td><code>dmzplus:old_scouters</code></td><td>The oldest model of scouter: DragonMine Z's four. It bursts past 150,000,000.</td><td data-h="Since">3.4.0</td></tr>
+                    <tr id="newer-scouters"><td><code>dmzplus:newer_scouters</code></td><td>The newer model: the Newer Scouter (Green), <code>dmzplus:green_newer_scouter</code>. It names a player and their race and gives a threat, and bursts past 1,500,000,000.</td><td data-h="Since">3.4.0</td></tr>
+                    <tr id="scouter-visors"><td><code>dmzplus:scouter_visors</code></td><td>The newest model: the Scouter Visor (Blue), <code>dmzplus:blue_scouter_visor</code>. It reads everyone in view and how soon they arrive, and blanks past 15,000,000,000 without bursting.</td><td data-h="Since">3.4.0</td></tr>
+                  </tbody>
+                </table>
+                <p>Plus takes an item for a scouter by these tags alone, not by its name: an item in one of them, worn in DragonMine Z's scouter slot (Curios' <code>head_tech</code>), is that model; an item in two is the newer of them. While the scouter is Plus's, two of the oldest model make a Newer Scouter in a crafting grid, and two of the newer model a Scouter Visor. A mod's own scouter joins a model with a tag file of its own, and needs to be in <code>curios:head_tech</code> too to be worn:</p>
+<pre>// data/dmzplus/tags/items/newer_scouters.json
+{
+  "replace": false,
+  "values": ["yourmod:gold_scouter"]
 }</pre>
                 <h3 id="planet-command">COMMANDS</h3>
                 <table>
@@ -671,6 +689,7 @@ public final class PlusCompat {
                     <tr><td><code>TIME_OF_DAY</code></td><td>Each spot of the overworld having its own time of day.</td><td>The overworld has Minecraft's one clock. <code>timeOfDayPerSpot</code></td></tr>
                     <tr><td><code>NIMBUS</code></td><td>Plus's Nimbus: owning one, calling it, standing on it.</td><td>The Nimbus is DragonMine Z's own. <code>nimbus</code></td></tr>
                     <tr><td><code>KI_SENSE</code></td><td>Plus's ki sense: F4's search and what it shows. Since 3.2.4.</td><td>F4 is DragonMine Z's own. <code>kiSense</code> under <code>[kisense]</code></td></tr>
+                    <tr><td><code>SCOUTER</code></td><td>Plus's scouter: its own key, what it points to and reads, its display and bursting, for every scouter. Since 3.4.0.</td><td>Every scouter is DragonMine Z's own, Plus's two too: F4 turns DragonMine Z's display on and off, a scouter worn stops a search, and a crafting grid mends two worn scouters instead of making the next. <code>scouter</code></td></tr>
                   </tbody>
                 </table>
 <pre>// step aside where Plus draws the sky

@@ -115,7 +115,7 @@ const KI_UPDATES = [
     text: "Everyone you sense wears DragonMine Z's surge flame, the fiery border round you when your charge bar is full, in place of Minecraft's thin outline. It shows through walls. Monsters burn red, those that fight back yellow, animals green, and players and fighters white until you know them, then in their own aura colour, with their aura still round them. The flame burns thin and calm on something far weaker than you and thick and wild on something far stronger." },
   { v: "3.3.0", theme: "Afar", status: "built", title: "Friends on other planets",
     text: "Look up at night. A friend on Namek or the Moon glows where their world is in your sky. Friends in the Otherworld show straight overhead, in the Demon Realm straight underfoot. At Ki Sense level 10, look toward another planet to feel even strangers there. Someone strong flying in from space warns you when they come close to your planet. The Nether, the End and the Time Chamber stay out of reach." },
-  { v: "3.4.0", theme: "Scouter", status: "planned", title: "The scouter keeps the numbers",
+  { v: "3.4.0", theme: "Scouter", status: "testing", title: "The scouter keeps the numbers",
     text: "Switch it on and it points to the nearest ki stronger than yours, even thousands of blocks away, and reads whoever you look at. Newer models read more, up to a visor that reads everyone in view. The old ones burst when a reading goes past what they can take. Two scouters of one model make the next one up; real recipes come later." }
 ];
 
