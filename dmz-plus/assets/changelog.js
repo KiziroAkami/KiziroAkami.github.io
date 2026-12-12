@@ -2,6 +2,40 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "3.3.0",
+    "theme": "Afar",
+    "date": "2026-12-12",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Ki on other worlds.",
+            "text": "Searching, focus, following and warnings now reach the Moon, Namek, other planets and space: a ki there shows where its world is in your sky, strangers on a far world blur into one, and your friends stand out."
+          },
+          {
+            "lead": "The Otherworld and the Demon Realm.",
+            "text": "People you know in the Otherworld or the Sacred World of the Kais are felt straight overhead, and in the Demon Realm straight underfoot, and they feel the people they know back; the Nether, the End and the Time Chamber stay out of reach."
+          },
+          {
+            "lead": "Coming close.",
+            "text": "Someone strong, or someone you know, felt far out in space or on another world warns you again when they come close to your planet, within about 8,000 blocks of it."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Over a planet's edge.",
+            "text": "Someone on another side of a planet, just past its edge, is felt where they really are, below your horizon, instead of where the flat land would put them."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.2.5",
     "theme": "Touchdown",
     "date": "2026-12-09",
