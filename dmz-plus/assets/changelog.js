@@ -53,6 +53,64 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "3.4.2",
+    "theme": "Doorway",
+    "date": "2026-12-13",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Sliding doors.",
+            "text": "Five doors that slide into the wall round them as they open: the Frieza Force door, whose top slides up and its two wings to the sides; the Capsule Corp door, with a blue band and a round window or plain white, which opens by itself as you walk up and shuts once you have gone; and a door split down the middle, in Capsule Corp white or Frieza Force grey. Placed in a gap in a wall, each fills it from side to side and from floor to top, up to 5 blocks each way (`width` and `height` under `[doors]` in a world's `dmzplus-server.toml`, 1 to 8), and is 2 wide and 3 tall anywhere else. They open by hand from either side and by redstone, and a ship shuts them as it takes off. No recipe yet: they are in the creative tab."
+          },
+          {
+            "lead": "The iris door.",
+            "text": "A round hatch for a floor or a ceiling: eight curved blades in a steel ring that turn and draw back into it, leaving a round hole to drop or fly through. Placed in a square hole it fills it, up to 3 blocks across (`irisSize` under `[doors]`, 2 to 8), lying flush with the floor or ceiling round it; anywhere else it is 2 by 2. It opens by hand from above or below and by redstone, and its ring can still be stood on. No recipe yet."
+          },
+          {
+            "lead": "Light strips.",
+            "text": "Glowing strips in pale blue, white, red and yellow, laid on a floor, a wall or a ceiling as a carpet is laid: on a wall they run level, or upright when placed sneaking; on a floor they run the way you look. Click near an edge of the face or in its middle to lay it there, at the foot or the top of a wall for a corridor's lines. They give light 10 and drop when what they lie on is broken. No recipe yet."
+          },
+          {
+            "lead": "Floor grating.",
+            "text": "A metal floor 2 pixels thick that you see through, with square holes or with slats: a full floor that lies flush with the blocks round it, a slab, and stairs that lead straight up or down. The slats run the way you look as you place it. No recipe yet."
+          },
+          {
+            "lead": "Pipes.",
+            "text": "Thin and thick pipes that join every pipe beside them as fences join, with a dark collar where two meet. The end of a run reaches on into the wall, floor or ceiling straight ahead, and a pipe on its own reaches into the block you placed it against. No recipe yet."
+          },
+          {
+            "lead": "The locker.",
+            "text": "A Frieza Force locker 1 block wide and 2 tall that holds 27 stacks, as a chest does; its door swings open on its hinge while anyone has it open. Hoppers and comparators work with it, and it keeps what it holds when a ship flies. No recipe yet."
+          },
+          {
+            "lead": "The battle armour stand.",
+            "text": "A mannequin in a navy suit on a stone base, 2 blocks tall, that wears a helmet, a chest piece, leggings, boots and a scouter, DragonMine Z's battle armour as well as any other. Use it with a piece of armour or a scouter to put it on; with an empty hand, use it where a piece is worn to take it off. A scouter shows over its left eye in its own lens colour. No recipe yet."
+          },
+          {
+            "lead": "The captain's chair.",
+            "text": "A Frieza Force chair with purple or blue cushions, lit buttons on its arms and a tall back. It is a ship seat: use it to sit, and placed in front of the helm it is the pilot's. No recipe yet."
+          },
+          {
+            "lead": "The star map table.",
+            "text": "A round table that shows a hologram of the planets once a space compass is put in it: its star system's suns, Earth, and every planet the player who put the compass in has been to, each out along its bearing from the table with its name and distance, the nearest bunched toward the middle and the farthest at the edge. Everyone who looks sees that player's map. Use it with a space compass to put it in, with an empty hand to take it out. No recipe yet."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "The ship's door fits its gap in height.",
+            "text": "Placed in an opening up to 5 blocks tall, the ship's door fills it from floor to top, as it already fills it from side to side, and its ramp is as long as the door is tall; anywhere else it stays 3 tall. `shipDoorHeight` under `[ships]` in a world's `dmzplus-server.toml` sets the tallest opening it fills, 3 to 8. Doors already placed keep their height."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
     "v": "3.4.1",
     "theme": "Open Horizons",
     "date": "2026-12-12",
