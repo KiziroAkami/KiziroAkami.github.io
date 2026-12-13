@@ -2,6 +2,23 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "4.0.1",
+    "theme": "Look Up",
+    "date": "2026-12-13",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Masters straight overhead.",
+            "text": "With the fingers up, masters on one spot straight overhead, such as King Kai and King Yemma seen from Earth, now hang in a line below it and the crosshair picks each as you look a little lower; before, they split to either side of the crosshair and neither could be picked."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.0.0",
     "theme": "Transmission",
     "date": "2026-12-13",
