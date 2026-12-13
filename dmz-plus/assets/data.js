@@ -94,7 +94,7 @@ const SPACE_UPDATES = [
     text: "Server owners can switch off parts of the mod and get DragonMine Z's and Minecraft's own back: space, so space pods take you straight to the planet again and the sky and weather are plain; the time of day that changes as you walk, so the whole world has one clock; and the mod's changes to the Nimbus. Ki sense already has its switch. Other mods can ask whether a part is on, so a modpack can keep both mods and switch off only the part where they clash. Distant Horizons is still required. 3.2.4 brings all of it to the 3.x versions, with ki sense." },
   { v: "2.8.1", theme: "Soft Landing", status: "built", zone: "space", icon: "softlanding",
     text: "Coming down over an edge or a corner of the Moon, Earth or Namek, you and your ship are pushed gently onto the nearest side and come down there. Before, you could sink into the planet and come out high above its ground. 3.2.5 brings it to the 3.x versions." },
-  { v: "3.4.2", theme: "Doorway", status: "testing", zone: "space", icon: "doorway",
+  { v: "3.4.2", theme: "Doorway", status: "built", zone: "space", icon: "doorway",
     text: "New doors that slide open, and pieces to fit out your ship. The doors: the Frieza Force's door, whose top triangle slides up while its two wings slide to the sides; Capsule Corp's white door, which opens by itself; and a door split down the middle whose halves slide apart. An iris hatch for floors and ceilings opens like a camera's shutter, its blades sliding outward from the middle. Place a door in a gap in a wall and it fills the gap from side to side and from floor to top. The Capsule Corp ship's door now fits the height of its gap too. For your ship: light strips in four colours, see-through floor grating with slabs and stairs, pipes that join up like fences, a locker that holds items, a stand for battle armour and a scouter, a captain's chair, and a star map table: put your space compass in it and its hologram shows where the planets you have been to are from where you stand." },
   { v: "2.x", theme: "Hazards", status: "later", zone: "space", icon: "blackhole",
     text: "No version yet: it comes once ships have tiers and there are more worlds to fly to. Space gets dangerous. The trip to Namek crosses an asteroid belt: on autopilot an alarm sounds and rocks hit the ship unless someone at the helm dodges them. Hits and the Sun's heat crack a ship's hull; mend the cracks with iron, and if the hull breaks, the air inside is gone. Gravity now drains your stamina, then your health, and a black hole is the heaviest gravity of all: train near it, but go too deep and only transforming gets you out. Meteor showers fill some nights with shooting stars, and a few meteorites land holding Gete and rare Katchin, a new ore whose blocks never crack on a hull. Also solar flares, a comet, and a giant meteor everyone has to blast apart before it hits." }
@@ -124,7 +124,7 @@ const KI_UPDATES = [
 // The Instant Transmission page: its update and the five cards you transmit through, in order. where is the place each
 // card hovers in: kame (Kame House), korin (Korin's Tower), lookout (Kami's Lookout), tunnel, yardrat.
 const IT_UPDATE = {
-  v: "4.0.0, 4.2.0 – 4.4.0", theme: "Instant Transmission",
+  v: "4.0.0, 4.1.0 – 4.3.0", theme: "Instant Transmission",
   steps: [
     { v: "4.0.0", name: "Fingers up", where: "kame", title: "Two fingers to the forehead",
       text: "Press H and you raise two fingers to your forehead: the world goes black, ki sense opens at its full reach and you stand still. Look at a ki and press H again to go. Everyone around sees your fingers rise, and in first person you see your own hand. A quick tap of H no longer hops you behind an enemy." },
@@ -132,9 +132,9 @@ const IT_UPDATE = {
       text: "From the moment you commit, your body flickers in place: six seconds at first, down to one as your skill grows. Any damage cancels the jump, and the ki is spent. Anyone touching you, players and mobs alike, flickers too and comes with you. Masters stay where they are, and so does anyone hit while you flicker." },
     { v: "4.0.0", name: "Lock on", where: "lookout", title: "Lock on to their ki",
       text: "You can go to anyone whose ki you sense, and to every master you have talked to, however weak. Someone who hides their ki can't be found: an anti-ki cloak hides them from everyone, and dropping their power to 5% from everyone but the friends they let feel them. If they hide before you vanish, the jump fails." },
-    { v: "4.2.0 – 4.4.0", name: "Tunnel", where: "tunnel", title: "To other planets, through the stars",
+    { v: "4.1.0 – 4.3.0", name: "Tunnel", where: "tunnel", title: "To other planets, through the stars",
       text: "Fly to planet Yardrat by ship and train with the Yardrats, who taught Goku the technique. They teach you to jump to other planets, to anyone you have met: 15 minutes near each other is enough. Until then, Instant Transmission stays on your own world. While the far side loads, you fly through a tunnel of rushing stars." },
-    { v: "4.4.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
+    { v: "4.3.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
       text: "You flicker in beside the Yardrat you came to see. You met them on your first trip, so from now on Yardrat is only a jump away." }
   ]
 };
