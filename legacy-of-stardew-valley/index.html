@@ -181,6 +181,35 @@ footer a { color: #ffe2a8; }
   .ki-spent { fill: #f4ffe0; }
 }
 
+/* Floor 2 on a loop: the farmer takes off, flies across the floor over a rock, lands, turns and flies back, as the
+   mod's flying does. Taking off puts the farmer in the flying pose at once, rising 6 pixels into the hover in 0.4 s;
+   landing comes down in 0.55 s. Both go a pixel at a time, as the game rounds the height, the rise slowing near the
+   top and the landing speeding up near the ground; in the air the pose holds still. One lap is 7.1 s, in two
+   halves: standing 0.84 s, the rise, 1.2 s of flight (the game's running speed, about 320 pixels a second, on a
+   wide screen), the landing, then standing 0.56 s; the second half faces left and comes back. Every part of the farmer moves along flyPath together; the standing and flying farmers take turns
+   by opacity, step-end so they swap at once. The script puts flying on <body> while the floor's picture is on
+   screen, so the loop starts from its first frame there. */
+@keyframes flyPath { 0%, 17.465% { margin-left: 0; } 34.366%, 67.465% { margin-left: 58%; } 84.366%, 100% { margin-left: 0; } }
+@keyframes flyStandR { 0% { opacity: 1; } 11.831% { opacity: 0; } 42.113% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes flyUpR { 0% { opacity: 0; } 11.831% { opacity: 1; } 42.113%, 100% { opacity: 0; } }
+@keyframes flyStandL { 0% { opacity: 0; } 50% { opacity: 1; } 61.831% { opacity: 0; } 92.113%, 100% { opacity: 1; } }
+@keyframes flyUpL { 0% { opacity: 0; } 61.831% { opacity: 1; } 92.113%, 100% { opacity: 0; } }
+@keyframes flyLift { 0% { margin-top: 0; } 12.071% { margin-top: -4px; } 12.586% { margin-top: -8px; } 13.162% { margin-top: -12px; } 13.828% { margin-top: -16px; } 14.648% { margin-top: -20px; } 15.838% { margin-top: -24px; } 36.602% { margin-top: -20px; } 38.239% { margin-top: -16px; } 39.367% { margin-top: -12px; } 40.283% { margin-top: -8px; } 41.075% { margin-top: -4px; } 41.783% { margin-top: 0; } 62.071% { margin-top: -4px; } 62.586% { margin-top: -8px; } 63.162% { margin-top: -12px; } 63.828% { margin-top: -16px; } 64.648% { margin-top: -20px; } 65.838% { margin-top: -24px; } 86.602% { margin-top: -20px; } 88.239% { margin-top: -16px; } 89.367% { margin-top: -12px; } 90.283% { margin-top: -8px; } 91.075% { margin-top: -4px; } 91.783% { margin-top: 0; } 100% { margin-top: 0; } }
+.fly-stand-r, .fly-stand-l, .fly-up-l { opacity: 0; }
+/* Outside this, as with reduced motion, floor 2 stands still mid-flight: the farmer hovering over the rock. */
+.fly { margin-left: 29%; }
+.fly-up-r { margin-top: -24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fly { margin-left: 0; }
+  .fly-up-r { opacity: 0; margin-top: 0; }
+  body:not(.flying) .fly-stand-r { opacity: 1; }
+  body.flying .fly { animation: flyPath 7.1s linear infinite; }
+  body.flying .fly-stand-r { animation: flyPath 7.1s linear infinite, flyStandR 7.1s step-end infinite; }
+  body.flying .fly-stand-l { animation: flyPath 7.1s linear infinite, flyStandL 7.1s step-end infinite; }
+  body.flying .fly-up-r { animation: flyPath 7.1s linear infinite, flyUpR 7.1s step-end infinite, flyLift 7.1s step-end infinite; }
+  body.flying .fly-up-l { animation: flyPath 7.1s linear infinite, flyUpL 7.1s step-end infinite, flyLift 7.1s step-end infinite; }
+}
+
 /* Clear of the lift on wide screens. */
 @media (min-width: 701px) {
   .level.lit, footer { padding-left: max(120px, 9vw); }
@@ -201,7 +230,7 @@ footer a { color: #ffe2a8; }
 <body>
 
 <div class="hud" aria-hidden="true">
-  <span data-sprite="slotKiBlast"></span><span data-sprite="healthBar"></span><span data-sprite="energyBar"></span>
+  <span class="slot" data-sprite="slotKiBlast"></span><span data-sprite="healthBar"></span><span data-sprite="energyBar"></span>
 </div>
 
 <nav class="crumb" aria-label="Legacy of Stardew Valley"><a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="#surface">Legacy of Stardew Valley</a><a class="get" href="https://www.nexusmods.com/stardewvalley/mods/56827" target="_blank" rel="noopener">Download<span class="long"> on Nexus Mods</span></a></nav>
@@ -280,6 +309,20 @@ const SCENES = {
     ["slimeHit", "80%", "150px", { flip: true, cls: "ki-hurt" }],
     ["kiHit", "calc(80% - 26px)", "146px", { cls: "ki-hit" }],
     ["ladder", "38%", "340px", { label: "The ladder down" }]
+  ],
+  // The farmer's sprites share one box: they stand at 4% and move along flyPath (the CSS) by margin-left, which
+  // is in % of the picture too. The shadow sits under the farmer's feet in that box; the rock in the middle of the
+  // flight is where the farmer hovers when the floor stands still.
+  flying: [
+    ["rock", "10%", "350px"],
+    ["rock", "78%", "30px"],
+    ["ladder", "40%", "340px", { label: "The ladder down" }],
+    ["farmerShadow", "calc(4% + 40px)", "290px", { cls: "fly" }],
+    ["rock", "calc(33% + 32px)", "232px"],
+    ["farmerSide", "4%", "150px", { cls: "fly fly-stand-r" }],
+    ["farmerSide", "4%", "150px", { cls: "fly fly-stand-l", flip: true }],
+    ["farmerFly", "4%", "150px", { cls: "fly fly-up-r", label: "The farmer takes off, flies across the floor and over a rock, lands, and flies back" }],
+    ["farmerFly", "4%", "150px", { cls: "fly fly-up-l", flip: true }]
   ]
 };
 
@@ -333,12 +376,17 @@ function darkFloor(f, firstDark, lastNo) {
   for (const name of Object.keys(TILES)) document.documentElement.style.setProperty(`--tile-${name}`, `url(${tileUrl(name)})`);
 
   // The floor crossing the middle of the screen is the one the lift lights.
+  // The ability slot holds that floor's ability if it names one (its slot in FLOORS), and the ki blast elsewhere.
   const links = new Map([...lift.querySelectorAll("a")].map(a => [a.getAttribute("href").slice(1), a]));
+  const slot = document.querySelector(".hud .slot");
   const watch = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     links.forEach(a => a.removeAttribute("aria-current"));
     const a = links.get(e.target.id);
     if (a) a.setAttribute("aria-current", "location");
+    const f = FLOORS.find(f => `floor-${f.no}` === e.target.id && f.status !== "dark");
+    const want = (f && f.slot) || "slotKiBlast";
+    if (slot.dataset.sprite !== want) { slot.dataset.sprite = want; slot.innerHTML = spriteSvg(want); }
   }), { rootMargin: "-50% 0px -50% 0px" });
   document.querySelectorAll("#surface, .level").forEach(s => watch.observe(s));
 
@@ -365,6 +413,17 @@ function darkFloor(f, firstDark, lastNo) {
         document.body.classList.remove(...names);
       }
     }, { threshold: [0, .5] }).observe(firing.closest(".scene"));
+  }
+
+  // Floor 2's loop runs while its picture is on screen, from its first frame once half the picture shows, and
+  // stops once it is gone, leaving the farmer standing to start over on the way back. With reduced motion it never
+  // starts and the farmer hovers mid-flight.
+  const flier = document.querySelector(".fly-up-r");
+  if (flier && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio >= .5) document.body.classList.add("flying");
+      else if (!e.isIntersecting) document.body.classList.remove("flying");
+    }, { threshold: [0, .5] }).observe(flier.closest(".scene"));
   }
 })();
 </script>
