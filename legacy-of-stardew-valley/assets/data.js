@@ -40,7 +40,7 @@ const FLOORS = [
   { no: 5, name: "More attacks", status: "dark",
     text: "The Kamehameha and more, learned as you level up, from scrolls and from Mr. Qi. A vanishing dodge, and feeling a strong ki coming." },
   { no: 6, name: "The world map", status: "dark",
-    text: "Fly to places from Dragon Ball on a map of the world, or to a friend in an instant." },
+    text: "Fly to places from Dragon Ball on a map of the world, and be there for Raditz, Vegeta and Namek. Or reach a friend in an instant." },
   { no: 7, name: "Monsters and bosses", status: "dark",
     text: "Something grows from the pod's seeds, and bosses wait in the Mines. Grandpa's Power Pole, the Z-Sword, and a sword like Trunks's." },
   { no: 8, name: "Training", status: "dark",
