@@ -30,9 +30,10 @@ const FLOORS = [
     ] },
   { no: 3, name: "The pod and the Star Balls", status: "design",
     list: [
-      ["The pod", "in your second spring something falls on your farm, and it isn’t a meteorite. Dragon Ball Z starts on the TV."],
-      ["Waking them", "find a way to bring the seven back to life, then find them all with a radar."],
-      ["The first wish", "make it, then watch the shooting stars. After that, a wish every season."]
+      ["The pod", "in your second spring Dragon Ball Z starts on a TV channel of its own. Soon after, something falls on your farm, and it isn’t a meteorite."],
+      ["Waking them", "find a way to bring the seven back to life, then hunt them down across the valley with a radar."],
+      ["The first wish", "make it, then watch the shooting stars. After that, a wish every season."],
+      ["Someone to court", "the one the storm brought down comes back to the valley, and you can court her, all the way to marriage."]
     ] },
   { no: 4, name: "Joja’s hunt", status: "dark",
     text: "The shooting stars made the news, and now Joja wants the Star Balls too." },
