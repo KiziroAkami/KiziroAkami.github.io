@@ -22,7 +22,6 @@ const FLOORS = [
     list: [
       ["A year before it all", "your first year is Age 760, before Dragon Ball Z begins: time to farm, with the story only whispering. Each new year opens with Dragon Ball’s year."],
       ["Your ki wakes", "you don’t start with it any more: the first time a fight goes badly in the Mines, it breaks out with your first blast."],
-      ["Super Saiyan at floor 50", "reach floor 50 of the Mines and it wakes on its own, even if rage never woke it."],
       ["Mr. Qi’s letters", "he noticed what you can do, and has challenges for you."],
       ["Ki sense", "Linus teaches you to feel the ki around you, through walls and trees."],
       ["The Star Balls", "a round stone in Grandpa’s cave that’s warm on cold nights, and old legends to piece together."],
