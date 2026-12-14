@@ -28,7 +28,7 @@ const FLOORS = [
       ["A stormy night", "lightning brings someone down in Cindersap Forest."],
       ["Flying", "by winter, fly over the valley’s trees, water and cliffs."]
     ] },
-  { no: 3, name: "The pod and the Star Balls", status: "design",
+  { no: 3, name: "The pod and the Star Balls", status: "building",
     list: [
       ["The pod", "in your second spring Dragon Ball Z starts on a TV channel of its own. Soon after, something falls on your farm, and it isn’t a meteorite."],
       ["Waking them", "find a way to bring the seven back to life, then hunt them down across the valley with a radar."],
