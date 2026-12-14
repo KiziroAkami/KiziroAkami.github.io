@@ -53,6 +53,40 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "3.4.4",
+    "theme": "Side by Side",
+    "date": "2026-12-14",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Citadel.",
+            "text": "The game no longer stops while loading when Citadel (needed by Alex's Mobs, Alex's Caves and others) is installed beside DragonMine Z Plus."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "3.4.3",
+    "theme": "Smooth Crossing",
+    "date": "2026-12-14",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Server freezes when a pod crosses.",
+            "text": "A player far from the server who rode a space pod between space and a planet could freeze the whole server for up to half a minute, on servers that let fast moves through (such as with Too Fast); now the moves their game sent from the world they left are dropped."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "3.4.2",
     "theme": "Doorway",
     "date": "2026-12-13",

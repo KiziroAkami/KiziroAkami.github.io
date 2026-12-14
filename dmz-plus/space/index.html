@@ -298,7 +298,7 @@ button { font: inherit; }
             <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">3.2.0</span>
           </div>
           <div class="side">
-            <div class="screen"><span class="dim">NOW</span><strong>3.4.2<br>Doorway</strong><span>BUILT</span></div>
+            <div class="screen"><span class="dim">NOW</span><strong>3.4.4<br>Side by Side</strong><span>BUILT</span></div>
             <div class="screen"><span class="dim">NEXT</span><strong>4.1.0<br>Yardrat</strong><span>NEXT</span></div>
           </div>
         </div>
@@ -630,6 +630,22 @@ const UPDATE_ICONS = {
     [[5, 5], [6, 6], [7, 7], [8, 8], [9, 9], [14, 5], [13, 6], [12, 7], [11, 8], [10, 9]].forEach(([x, y]) => P(x, y, "#5E6E86"));
     R(9, 10, 1, 8, "#5E6E86"); R(10, 10, 1, 7, "#EEF4FA");
     R(2, 19, 16, 1, "#7E879C");
+  }),
+  // Smooth Crossing: a space pod rising through the dotted edge of the sky, its flame below it.
+  smoothcrossing: () => pixelSprite(20, 20, ({ P, R, D }) => {
+    P(1, 2, "#FFFFFF"); P(18, 1, "#BFD7FF"); P(2, 9, "#BFD7FF"); P(17, 7, "#FFFFFF");
+    R(0, 13, 20, 7, "#4F7FC9"); R(0, 16, 20, 4, "#6FA8E8");
+    for (let x = 0; x < 20; x += 2) P(x, 13, "#BFD7FF");
+    D(10, 7, 4, "#E2E4E9"); D(9, 6, 1.5, "#FFFFFF"); R(8, 7, 5, 2, "#5E6E86"); R(9, 7, 3, 1, "#9FD3E6");
+    R(7, 11, 1, 2, "#8F95A2"); R(13, 11, 1, 2, "#8F95A2");
+    R(9, 12, 3, 2, "#FF9A1F"); P(10, 14, "#FFE08A"); P(10, 15, "#FF9A1F");
+  }),
+  // Side by Side: two puzzle pieces, orange and blue, fitted together.
+  sidebyside: () => pixelSprite(20, 20, ({ P, R }) => {
+    P(1, 2, "#FFFFFF"); P(18, 1, "#BFD7FF"); P(1, 17, "#BFD7FF"); P(18, 18, "#FFFFFF");
+    R(10, 5, 7, 10, "#6FA8E8"); R(10, 5, 7, 1, "#BFD7FF"); R(16, 5, 1, 10, "#4F7FC9"); R(10, 14, 7, 1, "#4F7FC9");
+    R(3, 5, 7, 10, "#FF9A1F"); R(3, 5, 7, 1, "#FFE08A"); R(3, 5, 1, 10, "#FFE08A"); R(3, 14, 7, 1, "#E0700F");
+    R(10, 8, 2, 4, "#FF9A1F"); R(12, 9, 1, 2, "#FF9A1F"); R(10, 11, 3, 1, "#E0700F");
   }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
