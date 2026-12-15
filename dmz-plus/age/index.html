@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Age system · DragonMine Z Plus</title>
+<meta name="description" content="DragonMine Z Plus, feature 4: the Age system. The story gets a calendar, and your character grows up, grows old and can wish to be young again.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/case.css">
+<script>try { if (sessionStorage.getItem("dmzplus-arrive")) { document.documentElement.classList.add("arriving"); setTimeout(() => document.documentElement.classList.remove("arriving"), 1500); } } catch (e) {}</script>
+<style>
+/* Layout: the window is a small Minecraft world that stays put while the page scrolls under it, and scrolling is time:
+   the years count up in the AGE lettering at the top, days pass between the cards, and the fighter in the middle grows
+   up, grows old and is made young again. One card at a time, beside the fighter, or below on a phone.
+   Look: the space page's capsule bar, white casings and green screens, over the 3D scene of assets/age-scene.js. */
+:root {
+  color-scheme: dark;
+  /* outlines and shadows, from the logo */
+  --outline: #0A0F24;
+  --shadow: #050A1C;
+  /* Capsule Corp */
+  --casing: #EEF2FA;
+  --casing-2: #D9E1F1;
+  --cc-blue: #2457B8;
+  --ink: #101833;
+  --ink-soft: #3E4A72;
+  /* Dragon Ball, from the logo */
+  --gold: #FFD43A;
+  --orb: #FF9A1F;
+  /* the mod's UI palette: the green screen */
+  --screen: #003100;
+  --phosphor: #8CFF7A;
+  --fg: #F4F7FF;
+  --night: #05070F;
+
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
+  --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #7FB0E8; color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; overflow-x: clip; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: 920px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.screen { background-color: var(--screen); border: 2px solid var(--outline); color: var(--phosphor); font-family: var(--f-screen); }
+
+/* ---------- top bar: a floating capsule, as on the space page, over the view ---------- */
+.bar-outer { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
+.bar .home { display: flex; align-items: center; min-height: 40px; }
+.bar .hub { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+.bar .hub:hover { color: var(--cc-blue); }
+.bar .hub-sep { color: var(--ink-soft); margin-left: -6px; }
+.bar .home img { height: 40px; width: auto; }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.bar-btn.ghost { background: transparent; box-shadow: none; }
+.bar-btn.ghost:hover { transform: none; background: var(--casing-2); }
+.bar .ychip { border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; min-width: 10.4em; text-align: center; white-space: nowrap; }
+
+/* ---------- the view: fixed, with the page's length behind it ---------- */
+.view { position: fixed; inset: 0; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.track { position: relative; pointer-events: none; }
+.track section { position: relative; }
+/* the AGE card's lettering, as it shows in the game */
+.age { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 6px); width: clamp(230px, 34vw, 440px); transform: translateX(-50%); z-index: 2; overflow: visible; }
+.age text { font-family: "Fredoka", "Rubik", sans-serif; font-weight: 700; font-size: 100px; letter-spacing: 6px; word-spacing: -18px; }
+.age .drop { fill: rgba(5, 10, 28, 0.35); stroke: rgba(5, 10, 28, 0.35); }
+.age .ink { fill: #120B0A; stroke: #120B0A; }
+.age .line { stroke-width: 23px; stroke-linejoin: round; }
+.age .fill { fill: url(#fire); stroke: url(#fire); stroke-width: 5px; stroke-linejoin: round; }
+.age.rise { animation: rise 0.6s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 26px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.plate { position: absolute; left: var(--gutter-l); top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 12px); z-index: 3; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.plate .eyebrow { font-family: var(--f-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-shadow: 2px 2px 0 var(--shadow), 0 0 6px rgba(5, 10, 28, 0.5); }
+.chip { font-family: var(--f-display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--outline); }
+.chip.built { background: var(--phosphor); color: var(--screen); }
+.chip.testing { background: var(--screen); color: var(--phosphor); }
+.chip.next { background: var(--orb); color: var(--ink); }
+.chip.planned { background: #FFFFFF; color: var(--cc-blue); }
+
+/* ---------- the cards: all in one place, the one whose years are passing shows ---------- */
+.cards { position: absolute; z-index: 4; right: calc(max(var(--gutter-r), (100vw - 1180px) / 2) + 34px); top: calc(50% + 34px); width: min(25rem, 38vw); height: 0; }
+.card { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(-50% + 26px)); opacity: 0; visibility: hidden; transition: opacity 0.28s, transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0s 0.4s;
+  background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 22px; box-shadow: 7px 7px 0 var(--shadow); padding: 16px 20px 20px; display: grid; gap: 6px; }
+.card.past { transform: translateY(calc(-50% - 26px)); }
+.card.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity 0.28s 0.08s, transform 0.4s 0.08s cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0s; }
+.card .stag { justify-self: start; font-family: var(--f-screen); font-size: 0.68rem; background: var(--screen); color: var(--phosphor); border: 2px solid var(--outline); border-radius: 999px; padding: 2px 10px; }
+.card h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); margin-top: 2px; }
+.card p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; }
+/* the age slider, a Minecraft menu's slider in the casing's colours */
+.pick { display: grid; gap: 2px; margin-top: 6px; font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+.pick output { color: var(--cc-blue); }
+.pick input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 10px no-repeat; cursor: pointer; touch-action: pan-y; }
+.pick input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 32px; border: 3px solid var(--outline); border-radius: 6px; background: var(--orb); box-shadow: 2px 2px 0 var(--shadow); }
+.pick input::-moz-range-thumb { width: 14px; height: 26px; border: 3px solid var(--outline); border-radius: 6px; background: var(--orb); box-shadow: 2px 2px 0 var(--shadow); }
+
+/* ---------- who is growing: the read-out and the races ---------- */
+.who { position: absolute; z-index: 4; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 2 * var(--gutter-l)); display: grid; justify-items: center; gap: 8px; }
+.read { font-size: 0.82rem; border-radius: 999px; padding: 5px 16px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.races { display: flex; gap: 6px; max-width: 100%; }
+.races button { cursor: pointer; flex: none; font-family: var(--f-display); font-weight: 600; font-size: 0.9rem; color: var(--ink); background: var(--casing); border: 2px solid var(--outline); border-radius: 999px; padding: 5px 13px; min-height: 36px; box-shadow: 2px 2px 0 var(--shadow); }
+.races button:hover { background: var(--casing-2); }
+.races button[aria-pressed="true"] { background: var(--orb); }
+.dots { position: absolute; right: calc(var(--gutter-r) - 4px); top: 50%; transform: translateY(-50%); z-index: 5; display: grid; gap: 4px; }
+.dots button { cursor: pointer; padding: 5px; background: none; border: 0; }
+.dots button i { display: block; width: 12px; height: 12px; border: 2px solid var(--outline); background: rgba(244, 247, 255, 0.45); transition: transform 0.2s; }
+.dots button[aria-current="step"] i { background: var(--gold); transform: scale(1.35); }
+.hint { font-family: var(--f-display); font-weight: 600; font-size: 0.9rem; color: var(--fg); text-shadow: 2px 2px 0 var(--shadow); white-space: nowrap; transition: opacity 0.3s; }
+
+/* ---------- narrow screens: the fighter above, the card below ---------- */
+@media (max-width: 1080px) { .plate { display: none; } }
+@media (max-width: 760px) {
+  .bar { border-radius: 22px; }
+  .links { margin-left: 0; width: 100%; }
+  .bar .ychip { margin-left: auto; min-width: 0; }
+  .bar-btn .long { display: none; }
+  .cards { left: var(--gutter-l); right: calc(var(--gutter-r) + 22px); width: auto; top: auto; bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+  .card { top: auto; bottom: 0; transform: translateY(20px); padding: 12px 16px 14px; border-radius: 18px; }
+  .card.past { transform: translateY(-14px); }
+  .card.on { transform: none; }
+  .card p { font-size: 0.875rem; line-height: 1.45; }
+  .card h2 { font-size: 1.25rem; }
+  .who { left: 0; right: 0; width: auto; max-width: none; transform: none; bottom: calc(34px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
+  .races { overflow-x: auto; width: 100%; padding: 2px var(--gutter-r) 4px var(--gutter-l); scrollbar-width: none; }
+  .races::-webkit-scrollbar { display: none; }
+  .hint { position: fixed; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 74px); }
+  .age { width: min(58vw, 250px); }
+  .legal-corner { grid-auto-flow: column; gap: 12px !important; }
+}
+@media (max-height: 620px) and (min-width: 761px) { .age { width: 220px; } .card { padding: 12px 16px 14px; } .card p { font-size: 0.85rem; line-height: 1.4; } .hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .age.rise { animation: none; } .card { transition: none; } }
+</style>
+</head>
+<body data-base="../" data-feature="4">
+<div class="bar-outer">
+  <nav class="wrap" aria-label="DragonMine Z Plus">
+    <div class="bar" id="bar">
+      <a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="../" aria-label="DragonMine Z Plus home"><img src="../assets/logo.webp" alt="" width="52" height="40"></a>
+      <div class="links">
+        <button class="case-btn" id="caseBtn" type="button" aria-expanded="false" aria-controls="casePanel"><span class="case-ico" aria-hidden="true"></span>Roadmap capsules</button>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
+        <span class="screen ychip" id="place" title="The date you have scrolled to">SEP 749</span>
+      </div>
+    </div>
+    <div class="case-panel" id="casePanel" hidden></div>
+  </nav>
+</div>
+
+<main>
+  <div class="view" id="view">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="plate"><h1 class="eyebrow" id="plateTitle">Age system</h1><span class="chip" id="plateS"></span></div>
+    <svg class="age rise" id="age" viewBox="0 0 470 112" role="img" aria-label="AGE 749">
+      <defs><linearGradient id="fire" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="92"><stop offset="0" stop-color="#EE4526"/><stop offset="0.5" stop-color="#F98A2D"/><stop offset="1" stop-color="#FFD94A"/></linearGradient></defs>
+      <g transform="translate(26 0) skewX(-12)" text-anchor="middle"><text class="line drop" x="236" y="97">AGE . 749</text><text class="line ink" x="230" y="91">AGE . 749</text><text class="fill" x="230" y="91">AGE . 749</text></g>
+    </svg>
+    <div class="cards" id="cards"></div>
+    <div class="who">
+      <p class="screen read" id="read"></p>
+      <div class="races" id="races" role="group" aria-label="Race of the fighter"></div>
+      <p class="hint" id="hint">Scroll to let the years pass ↓</p>
+    </div>
+    <nav class="dots" id="dots" aria-label="The cards"></nav>
+  </div>
+  <div class="track" id="track" aria-hidden="true"></div>
+</main>
+<p class="legal-corner"><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a><a href="../docs/">For modders</a></p>
+
+<script src="../assets/pixel.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/case.js"></script>
+<script src="../assets/age-scene.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const { RACES, MONTHS, dateOf, clamp, lerp, ease } = AgeScene;
+const STEPS = AGE_UPDATE.steps, STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned" };
+const OLD = STEPS.findIndex(s => s.name === "Growing old"), WISH = STEPS.findIndex(s => s.name === "The wish");
+// How far into the wish's card the dragon makes the fighter young, and the age it gives back on this page
+const GRANT = 0.56, YOUNG = 20;
+
+const me = FEATURES.find(f => f.page === "age/");
+$("plateTitle").textContent = "Capsule No. " + me.no + " · " + AGE_UPDATE.theme;
+$("plateS").textContent = STATUS[AGE_UPDATE.status]; $("plateS").classList.add(AGE_UPDATE.status);
+
+// ---------- the cards, their stretch of the page, and the dots ----------
+let top0 = 0;
+// One screen of scrolling, measured on the page itself: a phone's browser bars change the window's height as you scroll
+const screenful = () => $("track").offsetHeight / (top0 + 1);
+STEPS.forEach((s, i) => {
+  s.start = top0; top0 += s.long;
+  const a = document.createElement("article"); a.className = "card"; a.id = "card" + i;
+  a.innerHTML = '<span class="stag">' + s.name.toUpperCase() + '</span><h2>' + s.title + '</h2><p>' + s.text + '</p>' + (s.slider ? '<label class="pick" for="pick"><span>Your age: <output id="pickOut" for="pick"></output></span><input id="pick" type="range" min="12" max="30" value="12"></label>' : "");
+  $("cards").appendChild(a); s.card = a;
+  const t = document.createElement("section"); t.style.height = s.long * 100 + "vh"; $("track").appendChild(t);
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Card " + (i + 1) + ": " + s.name); b.innerHTML = "<i></i>";
+  b.addEventListener("click", () => scrollTo({ top: (s.start + s.long * (i === WISH ? 0.45 : i === OLD ? 0.62 : 0.4)) * screenful(), behavior: still ? "auto" : "smooth" }));
+  $("dots").appendChild(b); s.dot = b;
+});
+$("track").insertAdjacentHTML("beforeend", '<section style="height:100vh"></section>');
+
+// ---------- who is growing ----------
+let race = "human", first = 12;
+const pick = $("pick");
+for (const k in RACES) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = RACES[k].name; b.dataset.race = k; b.setAttribute("aria-pressed", String(k === race));
+  b.addEventListener("click", () => {
+    // a Namekian starts at 0 unless you picked an age yourself
+    const was = RACES[race].min === 0, is = RACES[k].min === 0; race = k;
+    pick.min = is ? 0 : 12; if (is && !was && first === 12) first = 0; if (!is && first < 12) first = 12; pick.value = first;
+    $("races").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    b.scrollIntoView({ block: "nearest", inline: "center", behavior: still ? "auto" : "smooth" });
+  });
+  $("races").appendChild(b);
+}
+pick.addEventListener("input", () => { first = +pick.value; });
+
+// What the read-out says about the fighter at this age
+function stateOf(age, wished) {
+  const R = RACES[race];
+  if (wished && R.greyAt) return "YOUNG AGAIN";
+  if (age < R.kidTo) return "KID";
+  if (R.oldAt && age >= R.oldAt) return "OLD";
+  if (R.greyAt && age >= R.greyAt) return "GOING GREY";
+  return "FULL-GROWN";
+}
+
+// ---------- where the page is: the card, the year, the camera ----------
+// One camera per card: where it stands, what it looks at. The wall calendar's goes close to the wall.
+const CAMS = [
+  { eye: [2.2, 1.9, 6.3], at: [-0.5, 1.6, -1] }, { eye: [0.9, 1.45, 4.9], at: [0, 1.1, 0] }, { eye: [1.2, 1.5, 5.2], at: [0, 1.15, 0] },
+  { eye: [-2, 1.6, 1.95], at: [-2.1, 1.5, -2], man: [-1.65, -1.15] }, { eye: [-0.5, 1.6, 4.6], at: [0, 1.2, 0] }, { eye: [0.5, 0.95, 7.2], at: [0.5, 3.35, -4], fov: 0.98 }, { eye: [3.0, 2.6, 8.6], at: [-0.6, 2.0, -2] }
+];
+const POSES = [{ arm: [0, 0.1], leg: 0, head: 0 }, { arm: [0, 0.1], leg: 0, head: 0 }, { arm: [0.05, 0.12], leg: 0.08, head: 0 }, { arm: [0, 0.1], leg: 0, head: 0.02 }, { arm: [0, 0.1], leg: 0, head: 0.06 }, { arm: [-0.1, 0.34], leg: 0.12, head: -0.22 }, { arm: [0, 0.1], leg: 0, head: 0 }];
+// On a phone the card lies below the fighter: how far up each card's picture moves, and a wall camera that fits the width
+const LIFT = [0.36, 0.36, 0.25, 0.24, 0.27, 0.04, 0.3], WALL_PHONE = { eye: [-2.3, 1.6, 3.4], at: [-2.3, 1.5, -2], man: [-1.5, -1.15] };
+if (innerWidth <= 760) CAMS[3] = WALL_PHONE;
+const mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+function cameraAt(i, k) {   // each card holds its camera; the last quarter of it moves to the next one's
+  const n = Math.min(i + 1, CAMS.length - 1), t = ease((k - 0.78) / 0.44) , b = i > 0 && k < 0.22 ? ease((k + 0.22) / 0.44) : 1, p = Math.max(0, i - 1);
+  const A = k < 0.22 && i > 0 ? CAMS[p] : CAMS[i], B = k < 0.22 && i > 0 ? CAMS[i] : CAMS[n], q = k < 0.22 && i > 0 ? b : t;
+  const PA = k < 0.22 && i > 0 ? POSES[p] : POSES[i], PB = k < 0.22 && i > 0 ? POSES[i] : POSES[n];
+  return { eye: mix(A.eye, B.eye, q), at: mix(A.at, B.at, q), pose: { arm: mix(PA.arm, PB.arm, q), leg: lerp(PA.leg, PB.leg, q), head: lerp(PA.head, PB.head, q) }, fov: lerp(A.fov || 0.86, B.fov || 0.86, q), lift: lerp(LIFT[CAMS.indexOf(A)], LIFT[CAMS.indexOf(B)], q), man: mix(A.man || [0, 0], B.man || [0, 0], q), walk: A.man || B.man ? q : 0, way: B.man ? -1 : 1 };
+}
+
+// The hour as a card's share goes by: morning comes quickly, then it is day until the card is nearly over
+const hour = k => k < 0.12 ? lerp(0, 0.34, k / 0.12) : k < 0.88 ? lerp(0.34, 0.66, (k - 0.12) / 0.76) : lerp(0.66, 1, (k - 0.88) / 0.12);
+
+const scene = AgeScene.start($("scene"));
+const place = $("place"), read = $("read"), age = $("age"), texts = age.querySelectorAll("text"), panel = $("casePanel");
+let shown = -1, yearText = "", pos = scrollY / screenful(), dayNow = null, fontReady = 0, last = 0, seenYear = 0;
+const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+  // the years follow the scrolling with a little give, so a mouse wheel's notches run smoothly
+  const goal = clamp(scrollY / screenful(), 0, top0 - 0.001);
+  pos = still ? goal : Math.abs(goal - pos) < 0.0005 ? goal : pos + (goal - pos) * (1 - Math.exp(-dt * 9));
+  let i = STEPS.length - 1; while (i > 0 && pos < STEPS[i].start) i--;
+  const s = STEPS[i], k = clamp((pos - s.start) / s.long), year = lerp(s.from, s.to, k);
+  if (i !== shown) { shown = i; STEPS.forEach((q, j) => { q.card.classList.toggle("on", j === i); q.card.classList.toggle("past", j < i); if (j === i) q.dot.setAttribute("aria-current", "step"); else q.dot.removeAttribute("aria-current"); }); $("hint").style.opacity = i ? 0 : 1; }
+  const wished = i > WISH || (i === WISH && k >= GRANT), granted = lerp(STEPS[WISH].from, STEPS[WISH].to, GRANT);
+  const a = wished && RACES[race].greyAt ? YOUNG + (year - granted) : first + (year - STEPS[0].from), d = dateOf(year);
+  const y = "AGE . " + d.y; if (y !== yearText) { yearText = y; texts.forEach(t => { t.textContent = y; }); age.setAttribute("aria-label", "AGE " + d.y); }
+  put(place, d.d + " " + MONTHS[d.m].slice(0, 3) + " " + d.y);
+  put(read, RACES[race].name.toUpperCase() + " · " + Math.floor(a) + (Math.floor(a) === 1 ? " YEAR" : " YEARS") + " OLD · " + stateOf(a, wished));
+  put($("pickOut"), String(first));
+  if (scene) {
+    // a day passes from card to card, noon in the middle of each and night in between; it never runs faster than a
+    // third of a day a second, however fast the page is thrown, so the sky never flickers
+    const want = i + hour(i === 0 ? Math.max(0.3, k) : k); if (dayNow === null) dayNow = want;
+    dayNow += Math.trunc(want - dayNow);   // whole days passed in a long jump are not shown
+    dayNow = still ? Math.floor(want) + 0.5 : dayNow + clamp(want - dayNow, -dt * 0.9, dt * 0.9);
+    const wide = innerWidth > 760, asp = innerWidth / innerHeight, c = cameraAt(i, k), wish = i === WISH ? k : 0;
+    const fl = i === WISH ? Math.max(0, 1 - Math.abs(k - GRANT) / 0.045) : 0;
+    const t = still ? 0 : now / 1000, stride = Math.sin(c.walk * Math.PI);
+    c.pose.leg += Math.sin(c.walk * Math.PI * 5) * 0.65 * stride;
+    scene.draw({ year, age: a, shownAge: a, race, day: ((dayNow % 1) + 1) % 1, wish, flash: ease(fl), time: t, at: c.man, yaw: lerp(-0.12, 0.14, 0.5 + 0.5 * Math.sin(pos * 1.3)) + c.way * 1.1 * stride, pose: c.pose, font: fontReady,
+      cam: { eye: c.eye, at: c.at, fov: c.fov * (wide ? 1 : 1.19) }, shift: wide ? [-0.3 * clamp((asp - 0.9) / 0.5), -0.06] : [0, c.lift] });
+  }
+  requestAnimationFrame(frame);
+}
+function fit() { document.documentElement.style.setProperty("--bar-h", Math.round($("bar").getBoundingClientRect().bottom) + "px"); }
+addEventListener("resize", fit); fit();
+// the calendar on the wall is lettered in Silkscreen: it is drawn again once the font is there
+document.fonts.load("16px Silkscreen").then(() => { fontReady = 1; }).catch(() => {});
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

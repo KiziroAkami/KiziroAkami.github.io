@@ -1,6 +1,6 @@
 // The site's data. FEATURES fills the capsule case on the home page; SPACE_UPDATES is the space page's roadmap,
-// KI_UPDATES the ki sense page's and IT_UPDATE the Instant Transmission page's. Keep them in step with the wiki's
-// wiki/state/roadmap.md, and add a feature here when it gets a capsule.
+// KI_UPDATES the ki sense page's, IT_UPDATE the Instant Transmission page's and AGE_UPDATE the Age page's. Keep them
+// in step with the wiki's wiki/state/roadmap.md, and add a feature here when it gets a capsule.
 
 // The capsules: number, name, colour of the label, icon (drawn in index.html), status, what the green screen says,
 // and, once it has one, the feature's page (page, from the site's root). locked: true hangs a padlock on a capsule
@@ -12,8 +12,8 @@ const FEATURES = [
     text: "Feel power-ups and danger from far away, search for ki around you without a single number, and find old friends even on other planets. The scouter keeps the numbers.", page: "ki-sense/" },
   { no: 3, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "testing",
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
-  { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed", locked: true,
-    text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older." },
+  { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed",
+    text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older.", page: "age/" },
   { no: 5, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
     text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, or earn your key to the Time Chamber and its 48 hours." },
   { no: 6, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
@@ -146,5 +146,27 @@ const IT_UPDATE = {
       text: "Beat the Ginyu Force on Namek and take one of the pods they crash in with: until you have been to planet Yardrat, only theirs fly there. Its people are peaceful, but attack one and its touch may throw you to another planet. Their Elder, Pybara, who taught Goku the technique, teaches you to jump to other planets, to anyone you have met: 15 minutes near each other is enough. Until then, Instant Transmission stays on your own world." },
     { v: "4.2.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
       text: "You flicker in beside Pybara. You met him on your first trip, so from now on Yardrat is only a jump away, and so is any friend you have spent 15 minutes with, wherever they are." }
+  ]
+};
+
+// The Age page's update: one card per part, in the order the years pass on the page. from and to are the story years
+// that go by while the card shows, long how many screens of scrolling it lasts.
+const AGE_UPDATE = {
+  v: "", theme: "Age system", status: "planned",
+  steps: [
+    { name: "Calendar", from: 749.677, to: 750.02, long: 1, title: "The story gets a calendar",
+      text: "Every world counts the story's years. The first is Age 749, when Goku meets Bulma, and a new one begins every 99 Minecraft days, about 33 hours of play. The year appears on your screen when you join, after you make your character, and each time a new year begins." },
+    { name: "Your age", from: 750.02, to: 750.4, long: 1, title: "Pick your age",
+      text: "When you make a character, you pick how old it is: from 12 to 30, or from 0 if it is a Namekian. Age only changes how you look. A kid is as strong as an adult, and just as easy to hit.", slider: true },
+    { name: "Growing up", from: 750.4, to: 757.6, long: 1.5, title: "You grow up",
+      text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons have no chest armor or shoulder plates yet." },
+    { name: "Wall calendar", from: 757.6, to: 770.3, long: 1.3, title: "A calendar for your wall",
+      text: "Craft a calendar and hang it up. It shows the date, your age, your birthday and the birthdays of everyone in your party. Your age and the date are on your character screen too." },
+    { name: "Growing old", from: 770.3, to: 830.6, long: 2, title: "You grow old",
+      text: "Humans turn grey from 50 and look old at 70. Saiyans don't change until 80. Frost Demons, Bio-Androids, Majins and Glinds never look old, and a human turned into an android stops aging. You age while you are logged off too, as long as the server runs. Nobody dies of old age." },
+    { name: "The wish", from: 830.6, to: 831.6, long: 2, title: "Wish to be young again",
+      text: "If you look older than you like, gather the Dragon Balls and wish for your youth back." },
+    { name: "Settings", from: 831.6, to: 832.4, long: 1, title: "Server owners decide",
+      text: "Set how many Minecraft days a story year takes, and whether space pod trips get shorter with it. Let everyone's looks stop at full-grown, stop aging completely, or switch off the whole Age system." }
   ]
 };
