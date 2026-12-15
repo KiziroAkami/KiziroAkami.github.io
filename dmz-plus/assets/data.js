@@ -134,7 +134,7 @@ const KI_UPDATES = [
 // The Instant Transmission page: its update and the five cards you transmit through, in order. where is the place each
 // card hovers in: kame (Kame House), korin (Korin's Tower), lookout (Kami's Lookout), tunnel, yardrat.
 const IT_UPDATE = {
-  v: "4.0.0, 4.1.0 – 4.3.0", theme: "Instant Transmission",
+  v: "4.0.0, 4.1.0 – 4.2.0", theme: "Instant Transmission",
   steps: [
     { v: "4.0.0", name: "Fingers up", where: "kame", title: "Two fingers to the forehead",
       text: "Press H and you raise two fingers to your forehead: the world goes black, ki sense opens at its full reach and you stand still. Look at a ki and press H again to go. Everyone around sees your fingers rise, and in first person you see your own hand. A quick tap of H no longer hops you behind an enemy." },
@@ -142,9 +142,9 @@ const IT_UPDATE = {
       text: "From the moment you commit, your body flickers in place: six seconds at first, down to one as your skill grows. Any damage cancels the jump, and the ki is spent. Anyone touching you, players and mobs alike, flickers too and comes with you. Masters stay where they are, and so does anyone hit while you flicker." },
     { v: "4.0.0", name: "Lock on", where: "lookout", title: "Lock on to their ki",
       text: "You can go to anyone whose ki you sense, and to every master you have talked to, however weak. Someone who hides their ki can't be found: an anti-ki cloak hides them from everyone, and dropping their power to 5% from everyone but the friends they let feel them. If they hide before you vanish, the jump fails." },
-    { v: "4.1.0 – 4.3.0", name: "Tunnel", where: "tunnel", title: "To other planets, through the stars",
+    { v: "4.1.0 – 4.2.0", name: "Tunnel", where: "tunnel", title: "To other planets, through the stars",
       text: "Beat the Ginyu Force on Namek and take one of the pods they crash in with: until you have been to planet Yardrat, only theirs fly there. Its people are peaceful, but attack one and its touch may throw you to another planet. Their Elder, Pybara, who taught Goku the technique, teaches you to jump to other planets, to anyone you have met: 15 minutes near each other is enough. Until then, Instant Transmission stays on your own world." },
-    { v: "4.3.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
-      text: "You flicker in beside the Yardrat you came to see. You met them on your first trip, so from now on Yardrat is only a jump away." }
+    { v: "4.2.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
+      text: "You flicker in beside Pybara. You met him on your first trip, so from now on Yardrat is only a jump away, and so is any friend you have spent 15 minutes with, wherever they are." }
   ]
 };
