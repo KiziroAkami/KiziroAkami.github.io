@@ -2,6 +2,147 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "4.2.0",
+    "theme": "Residents",
+    "date": "2026-12-15",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "The Yardrats.",
+            "text": "Yardrat's peaceful people, small round ones in five colours and tall pink ones: they leave you alone until you attack one, then it and the Yardrats near it come after you; their hits do no harm, but each may send you to another planet, a chance set by `throwChance` under `[yardrats]` in a world's `dmzplus-server.toml` (a quarter by default)."
+          },
+          {
+            "lead": "Yardrat's Elder.",
+            "text": "Pybara stands on the dais of his hall in Yardrat's capital. Right-click him to learn Instant Transmission, as from Goku."
+          },
+          {
+            "lead": "Instant Transmission level 11.",
+            "text": "Yardrat's Elder teaches it to players at level 10 for 4,400 training points, the 11th line of Instant Transmission's costs in DragonMine Z's `skills.json`; DragonMine Z's skill menu no longer upgrades past level 10. Level 11 jumps to another planet, space or a realm: to a player you have spent 15 minutes near in all, unless they hide their ki, or to a master you have met there, at DragonMine Z's fee for changing worlds (from Earth: Namek 2,000 more ki, the Moon 500, space 1,000, Yardrat 3,300). A meeting is remembered until 60 days pass without one. Whoever touches you comes along, and jumping to someone in a ship lands you inside it. `acrossWorlds = false` under `[transmission]` in a world's `dmzplus-server.toml` keeps every jump in one world. Where DragonMine Z reckons by the level, such as how far a shared revive's teleport reaches, it counts as one level more."
+          },
+          {
+            "lead": "The Ginyu Force's space pod.",
+            "text": "DragonMine Z's space pod with the Ginyu Force's mark on its sides, in Plus's creative tab. It is ridden, flown, landed and picked up as DragonMine Z's pod is."
+          },
+          {
+            "lead": "The Ginyu Force crash in.",
+            "text": "In DragonMine Z's Frieza saga, Guldo, Recoome, Burter, Jeice and Ginyu each come down in a Ginyu Force pod about 24 blocks from you as their fight starts, dig a crater, and climb out to fight; the pods stay. Ginyu in Goku's body comes as before. `ginyuPods = false` under `[parts]` gives DragonMine Z's own arrival back."
+          },
+          {
+            "lead": "Instant Transmission's ki costs as settings.",
+            "text": "Under `[transmission]` in a world's `dmzplus-server.toml`, `kiPerBlock` sets what each block of a jump within one world costs (0.2, DragonMine Z's 5 for every 25 blocks), `worldCosts` gives each world a number, a jump between two worlds costing the gap between their numbers, and `otherWorldCost` sets what a jump to or from a world with no number costs (10,000)."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Yardrat needs a Ginyu Force pod the first time.",
+            "text": "Yardrat and Yardrat's Moon show as \"???\" in every space pod's and ship's menu until you have been there; a Ginyu Force pod can fly to Yardrat before that. `ginyuPods = false` under `[parts]` in a world's `dmzplus-server.toml` opens both to every pod and ship."
+          },
+          {
+            "lead": "Pods and ships land outside Yardrat's towns.",
+            "text": "With no landing pad, a trip to Yardrat comes down clear of the town it would have landed in: a pod's crater and a ship's whole hull stay outside the outer buildings."
+          },
+          {
+            "lead": "Yardrat's Anime look from space.",
+            "text": "Anime now wraps the whole planet in thick, dark yellow and green streaks of cloud, with red parts and near-black spots in them; no land shows between them."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "The Elder's hall.",
+            "text": "The opening in its floor at the top of the stairs is no longer a block too wide, so there is no drop beside the steps."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.1.0",
+    "theme": "Yardrat",
+    "date": "2026-12-15",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Yardrat and its moon.",
+            "text": "Yardrat, the planet of its own star system past Namek, and its small moon are in the space pod's list and out in space; a pod takes a few minutes longer to Yardrat than to Namek."
+          },
+          {
+            "lead": "Yardrat's blocks.",
+            "text": "Its teal sand and rock, the white and purple walls of its cities with their trims, glass, lights, paving, floors, panels and signs, a landing pad's plates, a ship's hull and window, and its moon's dust in seven colours and its rock, in Plus's creative tab; each drops itself."
+          },
+          {
+            "lead": "Yardrat's ground and its cities.",
+            "text": "Teal dunes, rock cliffs in one or two steps, rock formations ringed by white spikes, and cities: a green inner city of white towers inside a ring of water and an outer ring of purple buildings, a landing tower by the water with a pad for ships and bridges across. The capital, twice as wide, has the Elder's hall; other towns lie about every 4,000 blocks, and lone purple towers stand in the sands. Each world's land and towns come from its seed."
+          },
+          {
+            "lead": "Yardrat's sky.",
+            "text": "Yellow, under yellow clouds that cover most of it, deep amber with glowing clouds at sunset and dark by night, with its sun and its moon in it."
+          },
+          {
+            "lead": "Yardrat from afar.",
+            "text": "Distant Horizons draws Yardrat's sands, rock formations and towns far out, from the same rules as the world."
+          },
+          {
+            "lead": "Yardrat's capital from space.",
+            "text": "Its buildings show on the planet under its clouds, from space and on the way down."
+          },
+          {
+            "lead": "Yardrat's capital is a master building.",
+            "text": "As with Kami's Lookout, ki attacks and fights can't break it; DragonMine Z's game rule `allowKiGriefingMasterStructures` allows it again."
+          },
+          {
+            "lead": "Yardrat's moon's ground.",
+            "text": "Pale dust plains and rougher highlands, craters from a few blocks to 700 wide, the big ones with a rim and a peak, and violet and red-violet streaks round it; as on the Moon nothing lives there, no weather comes and no Oozaru, under a black sky."
+          },
+          {
+            "lead": "Yardrat's moon's shadows.",
+            "text": "As on the Moon, its craters and hills cast long, near-black shadows at sunrise and sunset, near and far."
+          },
+          {
+            "lead": "Bigger planet files.",
+            "text": "A planet file's size may now go past Earth's 25,600, as large as fits inside the world's border round its centre; a bigger planet switches to space higher up."
+          },
+          {
+            "lead": "Planet detail.",
+            "text": "A new setting under Planets: Low, the default, draws a planet bigger than Earth from far off as coarsely as its size makes it; High draws it up to twice as sharp once you are on it, for more memory."
+          },
+          {
+            "lead": "Yardrat from space.",
+            "text": "A new setting under Clouds: Realistic, the default, shows Yardrat seen from far out as its teal sand under yellow clouds; Anime wraps it in thick yellow and green streaks of cloud with its teal land between them and a teal glow."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.0.2",
+    "theme": "Wind-Up",
+    "date": "2026-12-15",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Instant Transmission's wind-up as settings.",
+            "text": "Under `[transmission]` in a world's `dmzplus-server.toml`, `windUpSeconds` sets how long you flicker before vanishing at level 1, `fastestWindUpSeconds` how long at `fastestWindUpLevel` and above, and the levels between go evenly from one to the other; 6 seconds, 1 second and level 10 by default."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.0.1",
     "theme": "Look Up",
     "date": "2026-12-13",
