@@ -299,7 +299,7 @@ button { font: inherit; }
           </div>
           <div class="side">
             <div class="screen"><span class="dim">NOW</span><strong>3.4.4<br>Side by Side</strong><span>BUILT</span></div>
-            <div class="screen"><span class="dim">NEXT</span><strong>4.1.0<br>Yardrat</strong><span>NEXT</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>4.1.0<br>Yardrat</strong><span>TESTING</span></div>
           </div>
         </div>
         <p class="label">UPDATE RADAR</p>
@@ -639,6 +639,19 @@ const UPDATE_ICONS = {
     D(10, 7, 4, "#E2E4E9"); D(9, 6, 1.5, "#FFFFFF"); R(8, 7, 5, 2, "#5E6E86"); R(9, 7, 3, 1, "#9FD3E6");
     R(7, 11, 1, 2, "#8F95A2"); R(13, 11, 1, 2, "#8F95A2");
     R(9, 12, 3, 2, "#FF9A1F"); P(10, 14, "#FFE08A"); P(10, 15, "#FF9A1F");
+  }),
+  // Yardrat: a teal cube planet under pale yellow streaks of cloud, a yellow rim, and its small moon beside it.
+  yardrat: () => pixelSprite(20, 20, ({ P, D }) => {
+    for (let y = 4; y < 18; y++) for (let x = 1; x < 15; x++) {
+      const dx = (x + 0.5 - 8) * 2, dy = (y + 0.5 - 11) * 2, lit = (dx - dy) / 28;
+      const streak = Math.sin((dx * 0.7 + dy * 0.7) * 0.45 + Math.sin((dx - dy) * 0.2) * 0.8);
+      let col = lit > 0.3 ? "#7FB7A6" : lit > -0.15 ? "#5E9C8B" : lit > -0.5 ? "#4B7F70" : "#3A6457";
+      if (streak > 0.65) col = lit > -0.1 ? "#F4DE8C" : "#C9B566";
+      if (x === 1 || y === 4 || x === 14 || y === 17) col = lit > 0 ? "#F2CF5A" : "#C9A23E";
+      P(x, y, col);
+    }
+    D(16.5, 3.5, 2.2, "#9C94A8"); P(16, 3, "#C4BCCF"); P(17, 4, "#7E7690");
+    P(3, 1, "#FFFFFF"); P(11, 1, "#BFD7FF"); P(18, 10, "#FFFFFF"); P(17, 15, "#BFD7FF");
   }),
   // Side by Side: two puzzle pieces, orange and blue, fitted together.
   sidebyside: () => pixelSprite(20, 20, ({ P, R }) => {
