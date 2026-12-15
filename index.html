@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kiziro</title>
-<meta name="description" content="Kiziro's projects: the Minecraft mods Aevum and DragonMine Z Plus, the Stardew Valley mod Legacy of Stardew Valley, and Sudoku.">
+<meta name="description" content="Kiziro's projects: the Minecraft mods Aevum and DragonMine Z Plus, the Stardew Valley mods Legacy of Stardew Valley and mina.exe, and Sudoku.">
 <link rel="preload" href="assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/silkscreen-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -27,6 +27,7 @@ img { max-width: 100%; }
   --dmz-sky-top: #2b5fb9;
   --dmz-sky-low: #3e7ad0;
   --lsv-board: #ffe2a8;
+  --mina-night: #0b0b18;
 
   /* The name as it looks on Discord: pale blue letters, blue outline, soft glow. Same in both themes. */
   --name-fill: #b9e2ff;
@@ -171,6 +172,8 @@ main { display: grid; gap: clamp(40px, 7vw, 56px); }
 .art--dmz img { height: 74%; filter: drop-shadow(0 6px 0 rgba(5, 10, 28, 0.35)); }
 .art--lsv { background: var(--lsv-board); }
 .art--lsv img { height: 64%; }
+.art--mina { background: var(--mina-night); }
+.art--mina img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
 
 .mod-body {
   padding: 20px 22px 22px;
@@ -323,6 +326,19 @@ footer p { margin: 0; }
           <ul class="links">
             <li><a href="/legacy-of-stardew-valley/" data-fx="legacy-of-stardew-valley">Website</a></li>
             <li><a href="https://www.nexusmods.com/stardewvalley/mods/56827">Nexus Mods</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="mod">
+        <a class="art art--mina" href="/mina-exe/" aria-label="mina.exe website">
+          <img src="assets/mina-exe-cover.png" alt="" width="960" height="540">
+        </a>
+        <div class="mod-body">
+          <h3><a href="/mina-exe/">mina.exe</a><span class="kind">Mystery mod</span></h3>
+          <p>A mystery to investigate in Stardew Valley.</p>
+          <ul class="links">
+            <li><a href="/mina-exe/">Website</a></li>
+            <li><a href="https://www.nexusmods.com/stardewvalley/mods/57069">Nexus Mods</a></li>
           </ul>
         </div>
       </li>

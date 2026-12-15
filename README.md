@@ -1,6 +1,6 @@
 # kiziro.com
 
-The source of https://kiziro.com: the start page, and the sites for Aevum (`aevum/`), DragonMine Z Plus (`dmz-plus/`) and Legacy of Stardew Valley (`legacy-of-stardew-valley/`).
+The source of https://kiziro.com: the start page, and the sites for Aevum (`aevum/`), DragonMine Z Plus (`dmz-plus/`), Legacy of Stardew Valley (`legacy-of-stardew-valley/`) and mina.exe (`mina-exe/`).
 
 ## Legal pages
 
