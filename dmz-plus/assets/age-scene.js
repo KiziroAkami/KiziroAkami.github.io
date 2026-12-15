@@ -230,7 +230,7 @@ function build(race, look) {
     for (const s of [-1, 1]) { const c = unfold(3, 7, 4, sk), c2 = unfold(2, 4, 2, sk); spots(c); B.push({ bone: "head", piv: [s * 2.6, 6, -0.5], r: [0.12, 0, s * -0.34], x: -1.5, y: 0, z: -2, w: 3, h: 7, d: 4, uv: c }, { bone: "head", piv: [s * 2.6, 6, -0.5], r: [0.12, 0, s * -0.34], x: -1, y: 6.8, z: -1, w: 2, h: 4, d: 2, uv: c2 }); }
     const bar = unfold(3, 3, 5, dark); add("head", -1.5, 7.6, -3, 3, 3, 5, bar);
     const b = unfold(8, 12, 4, sk); spots(b); b.put("front", 1, 1, 6, 4, dark); b.put("front", 2, 5, 4, 3, pale); b.band(10, 2, dark); b.put("front", 3, 9, 2, 2, or); add("body", -4, 0, -2, 8, 12, 4, b);
-    for (const s of [-1, 1]) { const w = unfold(4, 15, 1, "#2F3238"); for (let v = 2; v < 15; v += 4) w.band(v, 1, "#1D1F24"); B.push({ bone: "body", piv: [s * 2.4, 11, 2.2], r: [0.16, 0, s * 0.2], x: -2, y: -14, z: 0, w: 4, h: 15, d: 1, uv: w }); }
+    for (const s of [-1, 1]) { const w = unfold(4, 15, 1, "#2F3238"); for (let v = 2; v < 15; v += 4) w.band(v, 1, "#1D1F24"); B.push({ bone: "body", piv: [s * 2.4, 11, -2.1], r: [0.2, 0, s * 0.2], x: -2, y: -14, z: -1, w: 4, h: 15, d: 1, uv: w }); }
     limbs(() => { const a = unfold(4, 12, 4, sk); spots(a); a.band(0, 2, dark); a.band(6, 3, sk); a.band(9, 3, pale); a.band(8, 1, dark); return a; }, () => { const l = unfold(4, 12, 4, sk); spots(l); l.band(6, 1, dark); l.band(10, 2, or); l.band(9, 1, dark); return l; });
   }
   if (race === "majin") {
