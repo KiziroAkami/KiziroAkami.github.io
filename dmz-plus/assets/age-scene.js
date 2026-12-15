@@ -64,11 +64,20 @@ tile("horn", "#B08A55", 0.1);
 tile("shadow", null, 0, px => { for (let v = 0; v < 16; v++) for (let u = 0; u < 16; u++) { const d = Math.hypot(u - 7.5, v - 7.5) / 8; if (d < 1) px(u, v, "rgba(8,12,26," + (0.55 * (1 - d * d)).toFixed(2) + ")"); } });
 
 // ---------- the skin: boxes unfolded as Minecraft unfolds them, painted face by face ----------
-const SKIN = { x: 0, y: 256, w: 320, h: 256 };
+// Two places for a skin: while a Bio-Android sheds one stage for the next, both are drawn
+const SKINS = [{ x: 0, y: 256, w: 320, h: 256 }, { x: 0, y: 58, w: 512, h: 196 }];
+let SKIN = SKINS[0];
 let sx = 0, sy = 0, sh = 0;
 function skinReset() { g.clearRect(SKIN.x, SKIN.y, SKIN.w, SKIN.h); sx = 0; sy = 0; sh = 0; }
 const tint = (c, k) => "rgb(" + hex(c).map(v => Math.round(clamp(v * k) * 255)).join(",") + ")";
 let grain = rng(5);
+// Takes a share of a skin's pixels away, always in the same order: over keeps the first, under the rest
+const DUST = (() => { const r = rng(43); return Float32Array.from({ length: 4099 }, () => r()); })();
+function dissolve(share, over) {
+  const w = SKIN.w, h = Math.min(SKIN.h, sy + sh), im = g.getImageData(SKIN.x, SKIN.y, w, h), d = im.data;
+  for (let i = 0, n = w * h; i < n; i++) if ((DUST[(i * 7 + (i >> 5) * 3) % 4099] < share) !== over) d[i * 4 + 3] = 0;
+  g.putImageData(im, SKIN.x, SKIN.y);
+}
 function unfold(w, h, d, base) {
   const W = 2 * (w + d) + 1, H = h + d + 1;
   if (sx + W > SKIN.w) { sx = 0; sy += sh; sh = 0; }
@@ -90,12 +99,13 @@ function unfold(w, h, d, base) {
 // ---------- the races ----------
 // kid and old: how far from a kid (0) to full-grown (1), and from full-grown (0) to old (1), at an age. grey starts earlier
 // than the lines on the face. armor: how far a Frost Demon's armor has grown in, from bare (0) to all of it (1).
+// stages and sheds: what a Bio-Android is in turn, and from which age to which each gives way to the next.
 const RACES = {
   human:    { name: "Human", grow: a => (a - 12) / 6 * 0.9 + 0.1, grey: a => (a - 50) / 14, lines: a => a >= 64, oldAt: 70, greyAt: 50, kidTo: 18, hair: "#222629" },
   saiyan:   { name: "Saiyan", grow: a => a < 16 ? (a - 12) / 4 * 0.12 : 0.12 + (a - 16) / 3 * 0.88, grey: a => (a - 80) / 8, lines: a => a >= 88, oldAt: 90, greyAt: 80, kidTo: 19, hair: "#1B1D22" },
   namekian: { name: "Namekian", min: 0, grow: a => a / 3, kidTo: 3 },
   frost:    { name: "Frost Demon", grow: a => (a - 12) / 6 * 0.9 + 0.1, kidTo: 18, armor: a => (a - 13.5) / 4.5 },
-  bio:      { name: "Bio-Android", grow: () => 1, kidTo: 0 },
+  bio:      { name: "Bio-Android", min: 0, grow: () => 1, kidTo: 0, stages: ["EGG", "LARVA", "FIRST FORM", "SEMI-PERFECT", "PERFECT"], sheds: [[0.8, 1.4], [2.4, 3.1], [4.1, 4.9], [5.8, 6.7]] },
   majin:    { name: "Majin", grow: () => 1, kidTo: 0 },
   glind:    { name: "Glind", grow: a => (a - 12) / 6 * 0.9 + 0.1, kidTo: 18 }
 };
@@ -103,8 +113,8 @@ const blend = (a, b, t) => "#" + mixc(hex(a), hex(b), t).map(v => Math.round(v *
 const GI = "#EE8427", GI2 = "#CF6A16", BLUE = "#2F57AE", BLUE2 = "#24468F";
 
 // Builds one fighter: paints its skin and lists its boxes, each on a bone, in Minecraft's pixels from the bone's joint.
-function build(race, look) {
-  skinReset(); grain = rng(77);
+function build(race, look, stage = 0, place = 0) {
+  SKIN = SKINS[place]; skinReset(); grain = rng(77);
   const B = [], add = (bone, x, y, z, w, h, d, uv, r, emit) => B.push({ bone, x, y, z, w, h, d, uv, r, emit });
   const kid = race === "frost" ? look.armor < 0.5 : look.kid, R = RACES[race];
   const eyes = (f, white, iris, brow, y = 4) => {
@@ -230,15 +240,86 @@ function build(race, look) {
     }
   }
   if (race === "bio") {
-    const sk = "#6FA03A", dot = "#2F4D1C", dark = "#26282C", pale = "#EFE6D8", or = "#F0932B";
-    const spots = f => ["left", "front", "right", "back"].forEach(n => { for (let i = 0; i < 9; i++) f.put(n, Math.floor(grain() * f[n][2]), Math.floor(grain() * f[n][3]), 1, 1, dot, 0); });
-    const h = unfold(8, 8, 8, pale); h.put("front", 3, 6, 2, 1, "#A98C7C", 0); h.put("front", 1, 5, 1, 3, "#8B63B5"); h.put("front", 6, 5, 1, 3, "#8B63B5"); eyes(h, "#FFFFFF", "#C24A78", "#26282C");
-    h.put("front", 0, 0, 8, 2, sk); h.put("top", 0, 0, 8, 8, sk); h.put("back", 0, 0, 8, 8, sk); h.put("left", 0, 0, 5, 8, sk); h.put("right", 3, 0, 5, 8, sk); h.put("front", 3, 0, 2, 2, dark); add("head", -4, 0, -4, 8, 8, 8, h);
-    for (const s of [-1, 1]) { const c = unfold(3, 7, 4, sk), c2 = unfold(2, 4, 2, sk); spots(c); B.push({ bone: "head", piv: [s * 2.6, 6, -0.5], r: [0.12, 0, s * -0.34], x: -1.5, y: 0, z: -2, w: 3, h: 7, d: 4, uv: c }, { bone: "head", piv: [s * 2.6, 6, -0.5], r: [0.12, 0, s * -0.34], x: -1, y: 6.8, z: -1, w: 2, h: 4, d: 2, uv: c2 }); }
-    const bar = unfold(3, 3, 5, dark); add("head", -1.5, 7.6, -3, 3, 3, 5, bar);
-    const b = unfold(8, 12, 4, sk); spots(b); b.put("front", 1, 1, 6, 4, dark); b.put("front", 2, 5, 4, 3, pale); b.band(10, 2, dark); b.put("front", 3, 9, 2, 2, or); add("body", -4, 0, -2, 8, 12, 4, b);
-    for (const s of [-1, 1]) { const w = unfold(4, 15, 1, "#2F3238"); for (let v = 2; v < 15; v += 4) w.band(v, 1, "#1D1F24"); B.push({ bone: "body", piv: [s * 2.4, 11, -2.1], r: [0.2, 0, s * 0.2], x: -2, y: -14, z: -1, w: 4, h: 15, d: 1, uv: w }); }
-    limbs(() => { const a = unfold(4, 12, 4, sk); spots(a); a.band(0, 2, dark); a.band(6, 3, sk); a.band(9, 3, pale); a.band(8, 1, dark); return a; }, () => { const l = unfold(4, 12, 4, sk); spots(l); l.band(6, 1, dark); l.band(10, 2, or); l.band(9, 1, dark); return l; });
+    const spots = (f, dot, n = 9) => ["left", "front", "right", "back"].forEach(k => { for (let i = 0; i < n; i++) f.put(k, Math.floor(grain() * f[k][2]), Math.floor(grain() * f[k][3]), 1, 1, dot, 0); });
+    const bit = (bone, piv, r, then, x, y, z, w, h, d, uv) => B.push({ bone, piv, r, then, x, y, z, w, h, d, uv });
+    const both = f => [-1, 1].forEach(f);
+    // a tail in seven pieces, the last ones its stinger
+    const tail = (c, rib, sting) => { for (let i = 0; i < 8; i++) { const st = i > 5, u = unfold(3, 5, 3, st ? sting : c), w = st ? (i === 6 ? 2.2 : 1) : 3.3 - i * 0.2; if (!st) rib(u); B.push({ bone: "tail" + i, x: -w / 2, y: 0, z: -w / 2, w, h: 5, d: w, uv: u }); } };
+    if (stage === 0) {   // the egg: a purple ball with spikes and a double orange band
+      const c = "#B766CF", lo = "#94489F", hi = "#CF8BE2", tilt = 0.42, halves = [];
+      for (const [a, b, d] of [[7.4, 2.6, 2.6], [6.6, 3.5, 3.1], [5.5, 5.2, 3], [4.7, 4.7, 4.6]]) for (const q of [[a, b, d], [a, d, b], [b, a, d], [d, a, b], [b, d, a], [d, b, a]]) if (!halves.some(o => o.join() === q.join())) halves.push(q);
+      const shell = unfold(12, 12, 12, c); for (const n of ["left", "front", "right", "back"]) shell.put(n, 0, 9, 12, 3, lo); shell.put("bottom", 0, 0, 12, 12, lo); shell.put("top", 2, 2, 4, 3, hi);
+      for (const [a, b, d] of halves) B.push({ bone: "egg", x: -a, y: -b, z: -d, w: a * 2, h: b * 2, d: d * 2, uv: shell });
+      // how far out the shell is in a direction, so the band and the spikes sit on it
+      const out = v => Math.max(...halves.map(q => Math.min(...q.map((e, k) => e / Math.max(1e-4, Math.abs(v[k]))))));
+      const across = [Math.cos(tilt), Math.sin(tilt), 0], up = [-Math.sin(tilt), Math.cos(tilt), 0], band = unfold(3, 1, 3, "#F2A01E"), groove = unfold(1, 1, 3, "#A8620C");
+      for (let k = 0; k < 32; k++) {
+        const a = k / 32 * Math.PI * 2, v = [up[0] * Math.cos(a), up[1] * Math.cos(a), Math.sin(a)], far = Math.max(7.5, out(v));
+        for (const o of [-1.1, 1.1]) bit("egg", [0, 0, 0], [0, 0, tilt], [[[0, 0, 0], [a, 0, 0]]], o - 0.9, far - 1.6, -0.95, 1.8, 2.1, 1.9, band);
+        bit("egg", [0, 0, 0], [0, 0, tilt], [[[0, 0, 0], [a, 0, 0]]], -0.25, far - 1.6, -0.95, 0.5, 1.8, 1.9, groove);
+      }
+      const wide = unfold(3, 2, 3, c), mid = unfold(2, 2, 2, c), tip = unfold(1, 2, 1, hi); wide.band(1, 1, lo);
+      for (let k = 0; k < 34; k++) {   // spikes spread evenly over the shell, none on the band
+        const y = 1 - (k + 0.5) / 17, a = k * 2.4, q = Math.sqrt(Math.max(0, 1 - y * y)), v = [Math.sin(a) * q, y, Math.cos(a) * q]; if (Math.abs(v[0] * across[0] + v[1] * across[1]) < 0.4 || y < -0.8) continue;
+        const n = 0.85 + (k * 7 % 5) * 0.09, far = out(v) - 0.7, turn = [0, a, 0], lean = [[[0, 0, 0], [Math.acos(clamp(y, -1, 1)), 0, 0]]];
+        bit("egg", [0, 0, 0], turn, lean, -1.3 * n, far, -1.3 * n, 2.6 * n, 1.7 * n, 2.6 * n, wide); bit("egg", [0, 0, 0], turn, lean, -0.85 * n, far + 1.6 * n, -0.85 * n, 1.7 * n, 1.4 * n, 1.7 * n, mid); bit("egg", [0, 0, 0], turn, lean, -0.4 * n, far + 2.9 * n, -0.4 * n, 0.8 * n, 1.4 * n, 0.8 * n, tip);
+      }
+    }
+    if (stage === 1) {   // the larva: brown, six-legged, two tall horns and red eyes
+      const c = "#8F6220", hi = "#AD7C31", lo = "#654212", part = (x, y, z, w, h, d, base = c, bands) => { const u = unfold(Math.ceil(w), Math.ceil(h), Math.ceil(d), base); u.put("top", 1, 0, 99, 99, hi); u.put("bottom", 0, 0, 99, 99, lo); if (bands) for (const n of ["left", "right", "top"]) { const q = u[n]; u.put(n, n === "left" ? 0 : n === "right" ? q[2] - 1 : 0, 0, n === "top" ? 99 : 1, n === "top" ? 1 : 99, lo); } add("larva", x, y, z, w, h, d, u); return u; };
+      const bend = [[4.6, 4.2, 9, 8, 5], [4.4, 3.8, 8.6, 7.6, 4], [4, 3.4, 7.8, 6.8, 4], [3.3, 2.8, 6.4, 5.6, 4], [2.3, 2, 4.6, 4, 3.5]]; let z = -0.5;
+      for (const [hw, y, w, h, d] of bend) { z -= d; part(-hw, y - 0.6, z, w, h, d + 0.4, c, true); }   // the ringed belly, dropping to its end
+      part(-4, 4, -1, 8, 7, 7); part(-3, 3.2, 1, 6, 2, 5, lo);
+      const hd = part(-3.4, 4.2, 5.4, 6.8, 6, 6); hd.put("front", 2, 4, 3, 2, lo); hd.put("front", 1, 1, 5, 1, hi); part(-2, 3, 8, 4, 2, 4, lo);
+      both(q => {
+        const eye = unfold(2, 2, 2, "#E5283C"); eye.put("front", 0, 0, 1, 1, "#FF8A94", 0); add("larva", q * 2.6 - 1.1, 5.2, 10.2, 2.2, 2, 1.6, eye);
+        const ck = unfold(2, 7, 5, c); ck.put("top", 0, 0, 9, 9, hi); bit("larva", [q * 3.6, 4.4, 6], [0, 0, q * -0.12], null, -1, 0, -0.4, 2, 7, 5, ck);
+        const a = unfold(3, 8, 3, c), b = unfold(2, 7, 2, hi), t = unfold(1, 3, 1, hi), root = [q * 2, 9.4, 7], lean = [-0.12, 0, q * -0.16];   // the horns
+        a.put("front", 1, 0, 1, 8, hi); bit("larva", root, lean, null, -1.5, 0, -1.5, 3, 8, 3, a); bit("larva", root, lean, [[[0, 7.4, 0], [-0.16, 0, q * 0.05]]], -1.1, 0, -1.1, 2.2, 7, 2.2, b); bit("larva", root, lean, [[[0, 7.4, 0], [-0.16, 0, q * 0.05]], [[0, 6.6, 0], [-0.12, 0, 0]]], -0.6, 0, -0.6, 1.2, 3, 1.2, t);
+        const wing = unfold(4, 2, 8, hi); wing.put("top", 1, 1, 1, 6, c); wing.put("top", 3, 0, 1, 8, lo); bit("larva", [q * 2.6, 10.6, 2.6], [0.14, q * 0.34, q * -0.3], null, -2, 0, -7.6, 4, 1.3, 8, wing);
+        for (const [x, y, zz, out, k] of [[3.4, 5, 6.2, -0.75, 0.8], [3.8, 5, 2, -0.8, 0.9], [4, 5.2, -3.6, -0.55, 1.2]]) {   // three legs a side, each with a clawed foot
+          const th = unfold(3, 5, 3, c), shn = unfold(2, 5, 2, c), ft = unfold(3, 1, 4, hi); ft.put("front", 0, 0, 1, 1, lo); ft.put("front", 2, 0, 1, 1, lo); th.put("top", 0, 0, 9, 9, hi);
+          bit("larva", [q * x, y, zz], [0, 0, q * (Math.PI + out) * 1], null, -1.4 * k, -0.6, -1.4 * k, 2.8 * k, 4.4, 2.8 * k, th);
+          const fx = q * (x + 3.1); add("larva", fx - 1 * k, 0.8, zz - 1 * k, 2 * k, 3.4, 2 * k, shn); add("larva", fx - 1.3 * k, 0, zz - 1 * k, 2.6 * k, 1, 3.6 * k, ft);
+        }
+      });
+    }
+    if (stage === 2 || stage === 3) {   // the first form and Semi-Perfect share their build: crest, collar, orange belly, tail
+      const semi = stage === 3, sk = semi ? "#3B8A45" : "#6FA844", sk2 = semi ? "#2E6E37" : "#588C35", olive = semi ? "#9AA83A" : "#A9A046", dot = "#22361A", or = semi ? "#DB5F2B" : "#EC8A2C", or2 = semi ? "#B4471C" : "#C46A18", blk = "#17191E", blue = "#4A63AE", mauve = "#857FAC", mauve2 = "#6A6490";
+      const h = unfold(8, 8, 8, olive); h.put("top", 0, 0, 8, 8, sk); h.put("back", 0, 0, 8, 6, sk); h.put("left", 0, 0, 5, 5, sk); h.put("right", 3, 0, 5, 5, sk); h.put("left", 2, 5, 3, 3, or); h.put("right", 3, 5, 3, 3, or); h.put("front", 0, 0, 8, 2, sk); h.put("front", 0, 2, 2, 1, sk); h.put("front", 6, 2, 2, 1, sk);
+      eyes(h, "#F4EDE6", "#1B1D22", blk); h.put("front", 1, 5, 1, 1, blk, 0); h.put("front", 6, 5, 1, 1, blk, 0);
+      if (semi) { h.put("front", 1, 6, 6, 2, or); h.put("front", 2, 6, 4, 1, "#EE9A84", 0); h.put("front", 3, 7, 2, 1, "#7A2416", 0); h.put("front", 3, 5, 2, 1, mauve, 0); }
+      add("head", -4, 0, -4, 8, 8, 8, h);
+      if (!semi) { const bk = unfold(4, 3, 2, or); bk.put("front", 0, 1, 4, 1, or2, 0); bk.put("front", 1, 2, 2, 1, "#7A3A10", 0); add("head", -2, 0.2, 3.6, 4, 2.8, 1.6, bk); }
+      const brow = unfold(9, 2, 9, sk); spots(brow, dot, 3); add("head", -4.4, 6.2, -4.3, 8.8, 2.2, 8.9, brow);
+      const gem = unfold(semi ? 4 : 3, 3, semi ? 6 : 1, blk); gem.put("front", 1, 0, 1, 1, semi ? mauve : "#E9ECF2", 0); if (semi) add("head", -2, 7.8, -1.4, 4, 2.2, 5.6, gem); else { const pl = unfold(5, 4, 3, sk); add("head", -2.4, 7.8, 1.6, 4.8, 3.4, 2.6, pl); add("head", -1.3, 7.4, 4, 2.6, 3, 0.7, gem); }
+      both(q => {   // the crest's two horns: spread wide at first, straight up once Semi-Perfect
+        const a = unfold(3, 6, 4, sk), b = unfold(2, 5, 3, sk), t = unfold(1, 3, 1, sk2), root = [q * 2.7, 7, 0.2], lean = [-0.08, 0, q * (semi ? -0.2 : -0.5)], on = [[[0, 5.5, 0], [-0.05, 0, q * (semi ? 0.04 : 0.12)]]]; spots(a, dot, 4); spots(b, dot, 3);
+        if (!semi) a.put(q < 0 ? "right" : "left", 1, 0, 2, 5, blk);
+        bit("head", root, lean, null, -1.5, 0, -2, 3, 6, 4, a); bit("head", root, lean, on, -1.05, 0, -1.3, 2.1, semi ? 6 : 4.4, 2.6, b); bit("head", root, lean, [...on, [[0, semi ? 5.6 : 4, 0], [0, 0, 0]]], -0.5, 0, -0.6, 1, 2.6, 1.2, t);
+      });
+      const b = unfold(8, 12, 4, or); for (const v of [4, 6, 8]) b.band(v, 1, or2); b.band(9, 1, blue); b.band(10, 2, sk); b.put("front", 2, 3, 4, 3, blk, 0.02); b.put("front", 3, 6, 2, 1, blk, 0); b.put("front", 3, 3, 1, 1, "#E9ECF2", 0); b.put("front", 3, 10, 2, 2, or); b.put("back", 0, 0, 8, 9, semi ? blk : sk); add("body", -4, 0, -2, 8, 12, 4, b);
+      const col = unfold(9, 3, 6, sk); spots(col, dot, 7); col.put("front", 3, 2, 3, 1, sk2); col.put("top", 3, 1, 3, 4, olive); add("body", -4.5, 9.4, -2.9, 9, 3, 5.8, col);
+      both(q => { const pd = unfold(5, 4, 6, sk); spots(pd, dot, 6); pd.band(3, 1, sk2); add(q < 0 ? "armL" : "armR", -2.5, -1.2, -2.8, 5, 4, 5.6, pd); });
+      limbs(() => { const a = unfold(4, 12, 4, olive); spots(a, dot, 5); a.band(3, 1, blue); a.band(6, 1, blue); if (semi) { a.band(6, 4, mauve); a.put("back", 0, 6, 4, 4, blk); a.band(9, 1, mauve2); a.band(10, 2, sk); } else { a.band(7, 3, sk); a.band(10, 2, olive); } return a; },
+        () => { const l = unfold(4, 12, 4, olive); spots(l, dot, 8); l.band(0, 1, blue); l.put("top", 0, 0, 4, 4, sk); if (semi) { l.band(6, 4, mauve); l.put("back", 0, 6, 4, 4, blk); l.put("front", 0, 6, 1, 4, mauve2); l.band(10, 2, or); l.band(10, 1, or2); } else { l.band(5, 1, blue); l.band(6, 6, sk); } return l; });
+      both(q => { const kn = unfold(3, 3, 1, sk); kn.put("front", 1, 1, 1, 1, dot, 0); add(q < 0 ? "legL" : "legR", -1.5, -7.6, 1.6, 3, 2.6, 0.9, kn); if (!semi) { const sh2 = unfold(5, 5, 5, sk); spots(sh2, dot, 5); add(q < 0 ? "legL" : "legR", -2.4, -12, -2.4, 4.8, 4.8, 4.8, sh2); } });
+      if (!semi) both(q => { const w = unfold(5, 14, 1, blk); for (const n of ["front", "back"]) { w.put(n, q < 0 ? 0 : 4, 0, 1, 14, sk); w.put(n, 0, 13, 5, 1, sk); } bit("body", [q * 2.6, 11, -2.2], [0.18, 0, q * 0.3], null, -2.5, -13.4, -0.8, 5, 14, 0.8, w); });
+      if (semi) tail(or, u => { u.band(2, 1, or2); u.band(4, 1, or2); u.put("back", 0, 0, 9, 9, blk); }, "#CFC3B4"); else tail(sk, u => spots(u, dot, 3), "#DDA92F");
+    }
+    if (stage === 4) {   // Perfect: pale face, black shoulders and boots, wings on the back
+      const sk = "#7DB544", dot = "#3C6425", dark = "#25272C", dk2 = "#3B3E46", pale = "#EDE4D8", yel = "#E9B545", plum = "#6B4B72";
+      const h = unfold(8, 8, 8, pale); h.put("front", 3, 6, 2, 1, "#A98C7C", 0); h.put("front", 1, 5, 1, 2, "#7C4C86"); h.put("front", 6, 5, 1, 2, "#7C4C86"); h.put("front", 0, 3, 1, 5, yel); h.put("front", 7, 3, 1, 5, yel); eyes(h, "#FFFFFF", "#C24A78", dark);
+      h.put("front", 0, 0, 8, 2, sk); h.put("front", 3, 1, 2, 1, dark, 0); h.put("top", 0, 0, 8, 8, sk); h.put("back", 0, 0, 8, 8, sk); h.put("left", 0, 0, 5, 8, sk); h.put("right", 3, 0, 5, 8, sk); h.put("left", 5, 2, 3, 6, yel); h.put("right", 0, 2, 3, 6, yel); add("head", -4, 0, -4, 8, 8, 8, h);
+      const brow = unfold(9, 2, 9, sk); spots(brow, dot, 5); brow.put("front", 4, 0, 1, 2, dark, 0); add("head", -4.4, 6.2, -4.3, 8.8, 2.1, 8.8, brow);
+      const cap = unfold(4, 3, 7, dark); cap.put("front", 1, 0, 1, 1, dk2, 0); cap.put("top", 1, 4, 1, 2, "#6B6F7A", 0); add("head", -2, 7.6, -3, 4, 2.4, 7, cap);
+      both(q => { const c = unfold(3, 7, 4, sk), c2 = unfold(2, 5, 3, sk), c3 = unfold(1, 3, 1, sk), root = [q * 2.8, 6.8, -0.3], lean = [-0.05, 0, q * -0.24]; spots(c, dot, 5); spots(c2, dot, 3); c.put(q < 0 ? "right" : "left", 1, 0, 2, 7, dark); bit("head", root, lean, null, -1.5, 0, -2, 3, 6.4, 4, c); bit("head", root, lean, [[[0, 6, 0], [0, 0, q * 0.03]]], -1.05, 0, -1.4, 2.1, 5, 2.8, c2); bit("head", root, lean, [[[0, 10.6, 0], [0, 0, q * 0.03]]], -0.5, 0, -0.6, 1, 2.6, 1.2, c3); });
+      const b = unfold(8, 12, 4, sk); spots(b, dot, 8); b.band(8, 1, plum); b.band(9, 1, "#543A5A"); b.put("front", 3, 10, 2, 2, dark, 0); b.put("front", 1, 10, 1, 1, plum, 0); b.put("front", 6, 10, 1, 1, plum, 0); add("body", -4, 0, -2, 8, 12, 4, b);
+      const ch = unfold(9, 5, 5, dark); ch.put("front", 1, 1, 2, 1, dk2, 0); ch.put("front", 6, 1, 2, 1, dk2, 0); ch.put("front", 4, 1, 1, 4, "#1A1B1F", 0); ch.put("front", 3, 0, 3, 1, pale, 0); ch.put("top", 3, 1, 3, 4, pale); add("body", -4.5, 7.4, -2.5, 9, 5, 5, ch);
+      both(q => { const w = unfold(5, 16, 1, "#1E2025"); for (const n of ["front", "back"]) { w.put(n, q < 0 ? 0 : 4, 0, 1, 16, "#5A5D66"); w.put(n, 0, 15, 5, 1, "#5A5D66"); } bit("body", [q * 2.6, 11.4, -2.4], [0.18, 0, q * 0.26], null, -2.5, -15.4, -0.8, 5, 16, 0.8, w); const p = unfold(5, 4, 5, dark); p.put("front", 1, 0, 2, 1, dk2, 0); add(q < 0 ? "armL" : "armR", -2.5, -1.2, -2.5, 5, 3.8, 5, p); });
+      limbs(() => { const a = unfold(4, 12, 4, sk); spots(a, dot, 8); a.band(0, 2, dark); a.band(6, 1, dot); a.band(10, 2, pale); return a; }, () => { const l = unfold(4, 12, 4, sk); spots(l, dot, 9); l.band(6, 4, dark); l.put("front", 1, 6, 1, 3, dk2, 0); l.band(10, 2, yel); return l; });
+      both(q => { const kn = unfold(3, 3, 1, sk); kn.put("front", 1, 1, 1, 1, dot, 0); add(q < 0 ? "legL" : "legR", -1.5, -7.2, 1.6, 3, 2.6, 0.9, kn); });
+    }
   }
   if (race === "majin") {
     const sk = "#F0A6CE", sk2 = "#D983B2", white = "#F3EFE6", gold = "#E2B23E", blk = "#2B2730";
@@ -438,15 +519,17 @@ function start(canvas) {
   // The fighter's look at an age: how grown, how grey, whether the face has lines
   function lookAt(race, age) {
     const R = RACES[race], grow = clamp(R.grow(age)), grey = R.grey ? Math.round(clamp(R.grey(age)) * 7) / 7 : 0, dark = hex(R.hair || "#222629"), to = (a, b, t) => "#" + mixc(a, b, t).map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
-    return { grow, grey, armor: R.armor ? Math.round(clamp(R.armor(age)) * 40) / 40 : 0, kid: age < R.kidTo, lines: !!(R.lines && R.lines(age)), hair: to(dark, hex("#C9CBD0"), grey), hairHi: to(mixc(dark, [1, 1, 1], 0.13), hex("#E4E5E8"), grey), brow: to(dark, hex("#A9ABB0"), grey), tail: to(hex("#6B3E24"), hex("#9C948C"), grey) };
+    let stage = 0, shed = 0; if (R.sheds) R.sheds.forEach(([a, b], i) => { if (age >= b) stage = i + 1; else if (age > a) { stage = i; shed = Math.round((age - a) / (b - a) * 24) / 24; } });
+    return { stage, shed, grow, grey, armor: R.armor ? Math.round(clamp(R.armor(age)) * 40) / 40 : 0, kid: age < R.kidTo, lines: !!(R.lines && R.lines(age)), hair: to(dark, hex("#C9CBD0"), grey), hairHi: to(mixc(dark, [1, 1, 1], 0.13), hex("#E4E5E8"), grey), brow: to(dark, hex("#A9ABB0"), grey), tail: to(hex("#6B3E24"), hex("#9C948C"), grey) };
   }
   // Draws one moment. s: year, age, race, day (0 to 1, noon at .5), wish (0 to 1), cam, shift, time, still
   function draw(s) {
     const dpr = Math.min(devicePixelRatio || 1, 2), cw = Math.round(canvas.clientWidth * dpr), ch = Math.round(canvas.clientHeight * dpr);
     if (!cw || !ch) return;
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-    const look = lookAt(s.race, s.age), k = [s.race, look.kid, look.grey, look.lines, look.armor].join(); let dirty = false;
-    if (k !== key) { key = k; boxes = build(s.race, look); dirty = true; }
+    const look = lookAt(s.race, s.age), k = [s.race, look.kid, look.grey, look.lines, look.armor, look.stage, look.shed].join(); let dirty = false;
+    if (k !== key) { key = k; boxes = build(s.race, look, look.stage); dirty = true;
+      if (look.shed > 0) { dissolve(look.shed, false); boxes = boxes.concat(build(s.race, look, look.stage + 1, 1)); dissolve(look.shed, true); } }
     const dt = dateOf(s.year), ck = dt.y * 400 + dt.m * 31 + dt.d + "," + Math.floor(s.shownAge) + s.font;
     if (ck !== calKey) { calKey = ck; drawCalendar(s.year, Math.floor(s.shownAge)); dirty = true; }
     if (dirty) { gl.bindTexture(gl.TEXTURE_2D, tex); upload(); }
@@ -474,11 +557,16 @@ function start(canvas) {
     // ---------- the fighter ----------
     dyn.n = 0;
     const body = lerp(0.59, 1, look.grow), head = lerp(0.75, 1, look.grow), px = 0.9375 / 16, br = Math.sin(s.time * 1.7), tw = s.pose;
-    const old = look.lines ? 1 : 0, root = S(RY(T(ID, s.at[0], 0, s.at[1]), s.yaw), px), torso = RX(T(root, 0, 12 * body, 0), old * 0.1), bs = m => S(m, body);
+    const old = look.lines ? 1 : 0, bio = s.race === "bio", size = bio ? lerp(0.7, 1, ease((s.age - 2.4) / 2)) : 1, root = S(RY(T(ID, s.at[0], 0, s.at[1]), s.yaw), px * size), torso = RX(T(root, 0, 12 * body, 0), old * 0.1), bs = m => S(m, body);
     const arm = side => { const a = tw.arm; return rot(T(torso, side * 6 * body, 10 * body, 0), [a[0] + side * tw.leg * 0.8 + br * 0.02 + old * 0.05, 0, side * (a[1] + br * 0.015)]); };
     const bone = { body: bs(torso), head: S(RX(RY(T(torso, 0, 12 * body, 0), Math.sin(s.time * 0.5) * 0.05), tw.head + br * 0.01 - old * 0.04), head), armL: bs(arm(-1)), armR: bs(arm(1)), legL: bs(RX(T(root, -2 * body, 12 * body, 0), tw.leg)), legR: bs(RX(T(root, 2 * body, 12 * body, 0), -tw.leg)) };
-    let tl = bs(T(torso, 0, 1 * body, -1.6 * body)); tl = RZ(RX(tl, s.race === "frost" ? -2.0 : -2.1), s.race === "frost" ? -0.25 : 0);
-    for (let i = 0; i < 7; i++) { bone["tail" + i] = tl; tl = RX(RZ(T(tl, 0, s.race === "frost" ? 4.6 : 3.6, 0), Math.sin(s.time * 1.2 + i * 0.7) * 0.12 + (s.race === "frost" ? -0.42 : 0.12)), s.race === "frost" ? 0.2 : 0.28); }
+    let tl = bs(T(torso, 0, 1 * body, -1.6 * body)); tl = RZ(RX(tl, -2.05), s.race === "frost" || s.race === "bio" ? -0.25 : 0);
+    const curl = s.race === "frost" || bio;
+    for (let i = 0; i < 8; i++) { bone["tail" + i] = tl; tl = RX(RZ(T(tl, 0, curl ? 4.6 : 3.6, 0), Math.sin(s.time * 1.2 + i * 0.7) * 0.12 + (curl ? -0.42 : 0.12)), curl ? 0.2 : 0.28); }
+    if (bio) {   // the egg rocks harder the closer it is to hatching; the larva stands turned to the side
+      const rock = ease((s.age - 0.35) / 0.6) * Math.sin(s.time * 11) * 0.09, big = lerp(0.6, 0.98, ease((s.age - 0.8) / 1.7));
+      bone.egg = RZ(RY(T(S(RY(T(ID, s.at[0], 0, s.at[1]), s.yaw), px * 1.15), 0, 7.4, 0), 0.35), rock); bone.larva = S(RY(T(ID, s.at[0], Math.abs(br) * 0.006, s.at[1] - 0.1), s.yaw - 0.85), px * big);
+    }
     const glowMe = fl * 0.9;
     for (const b of boxes) { let m = bone[b.bone]; if (b.piv) m = rot(T(m, ...b.piv), b.r); if (b.then) for (const [at, r] of b.then) m = rot(T(m, ...at), r); dyn.box(m, b.x, b.y, b.z, b.w, b.h, b.d, b.uv, W1, glowMe); }
     // the calendar, hung on the wall

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Age system · DragonMine Z Plus</title>
-<meta name="description" content="DragonMine Z Plus, feature 4: the Age system. The story gets a calendar, and your character grows up, grows old and can wish to be young again.">
+<meta name="description" content="DragonMine Z Plus, feature 4: the Age system, coming in 5.0.0, Generations. The story gets a calendar, and your character grows up, grows old and can wish to be young again.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -82,8 +82,11 @@ button, input { font: inherit; }
 .age .fill { fill: url(#fire); stroke: url(#fire); stroke-width: 5px; stroke-linejoin: round; }
 .age.rise { animation: rise 0.6s ease-out both; }
 @keyframes rise { from { opacity: 0; transform: translate(-50%, 26px); } to { opacity: 1; transform: translate(-50%, 0); } }
-.plate { position: absolute; left: var(--gutter-l); top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 12px); z-index: 3; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
-.plate .eyebrow { font-family: var(--f-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-shadow: 2px 2px 0 var(--shadow), 0 0 6px rgba(5, 10, 28, 0.5); }
+.plate { position: absolute; left: var(--gutter-l); top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 12px); z-index: 3; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; max-width: 290px; }
+.plate .eyebrow { flex: 0 0 100%; font-family: var(--f-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-shadow: 2px 2px 0 var(--shadow), 0 0 6px rgba(5, 10, 28, 0.5); }
+.vtag { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; font-family: var(--f-display); font-size: 0.8rem; line-height: 1.5; white-space: nowrap; }
+.vtag i { font-style: normal; font-weight: 600; background: var(--cc-blue); color: #FFFFFF; padding: 1px 8px 1px 11px; }
+.vtag b { font-weight: 600; background: #FFFFFF; color: var(--ink); padding: 1px 11px 1px 8px; }
 .chip { font-family: var(--f-display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--outline); }
 .chip.built { background: var(--phosphor); color: var(--screen); }
 .chip.testing { background: var(--screen); color: var(--phosphor); }
@@ -162,7 +165,7 @@ button, input { font: inherit; }
 <main>
   <div class="view" id="view">
     <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="plate"><h1 class="eyebrow" id="plateTitle">Age system</h1><span class="chip" id="plateS"></span></div>
+    <div class="plate"><h1 class="eyebrow" id="plateTitle">Age system</h1><span class="vtag"><i>v</i><b id="plateV"></b></span><span class="chip" id="plateS"></span></div>
     <svg class="age rise" id="age" viewBox="0 0 470 112" role="img" aria-label="AGE 749">
       <defs><linearGradient id="fire" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="92"><stop offset="0" stop-color="#EE4526"/><stop offset="0.5" stop-color="#F98A2D"/><stop offset="1" stop-color="#FFD94A"/></linearGradient></defs>
       <g transform="translate(26 0) skewX(-12)" text-anchor="middle"><text class="line drop" x="236" y="97">AGE . 749</text><text class="line ink" x="230" y="91">AGE . 749</text><text class="fill" x="230" y="91">AGE . 749</text></g>
@@ -194,6 +197,7 @@ const GRANT = 0.56;
 
 const me = FEATURES.find(f => f.page === "age/");
 $("plateTitle").textContent = "Capsule No. " + me.no + " · " + AGE_UPDATE.theme;
+$("plateV").textContent = AGE_UPDATE.v + " · " + AGE_UPDATE.name;
 $("plateS").textContent = STATUS[AGE_UPDATE.status]; $("plateS").classList.add(AGE_UPDATE.status);
 
 // ---------- the cards, their stretch of the page, and the dots ----------
@@ -203,7 +207,7 @@ const screenful = () => $("track").offsetHeight / (top0 + 1);
 STEPS.forEach((s, i) => {
   s.start = top0; top0 += s.long;
   const a = document.createElement("article"); a.className = "card"; a.id = "card" + i;
-  a.innerHTML = '<span class="stag">' + s.name.toUpperCase() + '</span><h2>' + s.title + '</h2><p>' + s.text + '</p>' + (s.slider ? '<label class="pick" for="pick"><span>Your age: <output id="pickOut" for="pick"></output></span><input id="pick" type="range" min="12" max="30" value="12"></label>' : "");
+  a.innerHTML = '<span class="stag">' + AGE_UPDATE.v + ' · ' + s.name.toUpperCase() + '</span><h2>' + s.title + '</h2><p>' + s.text + '</p>' + (s.slider ? '<label class="pick" for="pick"><span>Your age: <output id="pickOut" for="pick"></output></span><input id="pick" type="range" min="12" max="30" value="12"></label>' : "");
   $("cards").appendChild(a); s.card = a;
   const t = document.createElement("section"); t.style.height = s.long * 100 + "vh"; $("track").appendChild(t);
   const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Card " + (i + 1) + ": " + s.name); b.innerHTML = "<i></i>";
@@ -218,7 +222,7 @@ const pick = $("pick");
 for (const k in RACES) {
   const b = document.createElement("button"); b.type = "button"; b.textContent = RACES[k].name; b.dataset.race = k; b.setAttribute("aria-pressed", String(k === race));
   b.addEventListener("click", () => {
-    // a Namekian starts at 0 unless you picked an age yourself
+    // a Namekian and a Bio-Android start at 0 unless you picked an age yourself
     const was = RACES[race].min === 0, is = RACES[k].min === 0; race = k;
     pick.min = is ? 0 : 12; if (is && !was && first === 12) first = 0; if (!is && first < 12) first = 12; pick.value = first;
     $("races").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
@@ -232,6 +236,7 @@ pick.addEventListener("input", () => { first = +pick.value; });
 function stateOf(age, wished) {
   const R = RACES[race];
   if (wished) return "YOUNG AGAIN";
+  if (R.stages) { let n = 0; R.sheds.forEach(([a, b], i) => { if (age >= (a + b) / 2) n = i + 1; }); return R.stages[n]; }
   if (age < R.kidTo) return "KID";
   if (R.oldAt && age >= R.oldAt) return "OLD";
   if (R.greyAt && age >= R.greyAt) return "GOING GREY";

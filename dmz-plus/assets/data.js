@@ -152,14 +152,14 @@ const IT_UPDATE = {
 // The Age page's update: one card per part, in the order the years pass on the page. from and to are the story years
 // that go by while the card shows, long how many screens of scrolling it lasts.
 const AGE_UPDATE = {
-  v: "", theme: "Age system", status: "planned",
+  v: "5.0.0", name: "Generations", theme: "Age system", status: "planned",
   steps: [
     { name: "Calendar", from: 749.677, to: 750.02, long: 1, title: "The story gets a calendar",
       text: "Every world counts the story's years. The first is Age 749, when Goku meets Bulma, and a new one begins every 99 Minecraft days, about 33 hours of play. The year appears on your screen when you join, after you make your character, and each time a new year begins." },
     { name: "Your age", from: 750.02, to: 750.4, long: 1, title: "Pick your age",
-      text: "When you make a character, you pick how old it is: from 12 to 30, or from 0 if it is a Namekian. Age only changes how you look. A kid is as strong as an adult, and just as easy to hit.", slider: true },
+      text: "When you make a character, you pick how old it is: from 12 to 30, or from 0 if it is a Namekian or a Bio-Android. Age only changes how you look. A kid is as strong as an adult, and just as easy to hit.", slider: true },
     { name: "Growing up", from: 750.4, to: 757.6, long: 1.5, title: "You grow up",
-      text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons have no chest armor or shoulder plates yet." },
+      text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons grow their armor in bit by bit. Bio-Androids start as an egg, hatch as a larva and change three more times until they are perfect." },
     { name: "Wall calendar", from: 757.6, to: 770.3, long: 1.3, title: "A calendar for your wall",
       text: "Craft a calendar and hang it up. It shows the date, your age, your birthday and the birthdays of everyone in your party. Your age and the date are on your character screen too." },
     { name: "Growing old", from: 770.3, to: 830.6, long: 2, title: "You grow old",
