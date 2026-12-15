@@ -1,5 +1,5 @@
 // kiziro.com click effects: Aevum's tile draws a circle of mana, DragonMine Z Plus's gathers the dragon balls,
-// Legacy of Stardew Valley's sprouts the Star Ball and glides into the Mines.
+// Legacy of Stardew Valley's sprouts the Star Ball and glides into the Mines, mina.exe's corrupts the page.
 
 // DragonMine Z Plus: its tile opens the site with the seven dragon balls.
 // The pixel art comes from the DragonMine Z Plus site itself (dmz-plus/assets/pixel.js, space/index.html),
@@ -564,8 +564,125 @@ function lsvEnterFx(tile) {
   return { arrive: "black", arriveKey: "lsv-arrive", after: 2420 };
 }
 
+// mina.exe: its tile opens the site by corrupting the start page. The farmhouse window in the tile goes dark, then
+// the page tears into glitching strips from the edges of the screen in towards the tile, until nothing else is
+// left; the screen goes black but for the title, which glitches once and cuts out, and the mina.exe page switches
+// on like an old screen. The strips are copies of the start page itself, so the page is what breaks apart.
+
+// The title's pixel letters, the same as on the mina.exe page (mina-exe/index.html), one unit to a pixel.
+const MINA_TITLE = "M0 2h4v1h-4zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM6 2h2v1h-2zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM6 6h3v1h-3zM10 2h4v1h-4zM10 3h1v1h-1zM14 3h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM17 2h3v1h-3zM20 3h1v1h-1zM17 4h4v1h-4zM16 5h1v1h-1zM20 5h1v1h-1zM17 6h4v1h-4zM22 6h1v1h-1zM25 2h3v1h-3zM24 3h1v1h-1zM28 3h1v1h-1zM24 4h5v1h-5zM24 5h1v1h-1zM25 6h3v1h-3zM30 2h1v1h-1zM34 2h1v1h-1zM31 3h1v1h-1zM33 3h1v1h-1zM32 4h1v1h-1zM31 5h1v1h-1zM33 5h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1zM37 2h3v1h-3zM36 3h1v1h-1zM40 3h1v1h-1zM36 4h5v1h-5zM36 5h1v1h-1zM37 6h3v1h-3z";
+// The farmhouse window in the tile's picture (assets/mina-exe-cover.png, drawn on 320 by 180 pixels): x, y, size.
+const MINA_WINDOW = [220, 136, 4];
+const GLITCH_CHARS = "█▓▒░#%&@$?!<>/\\|=+*~01ØΞ";
+
+// Static: a few tiles of grey noise, drawn once and shown in torn strips at random offsets.
+let minaNoise = null;
+function minaNoiseUrls() {
+  if (minaNoise) return minaNoise;
+  minaNoise = [0, 1, 2].map(k => {
+    const c = document.createElement("canvas"); c.width = c.height = 96;
+    const g = c.getContext("2d"), r = rng(71 + k * 977), img = g.createImageData(96, 96);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = r() < 0.5 ? 20 + r() * 60 : 140 + r() * 115;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    return c.toDataURL();
+  });
+  return minaNoise;
+}
+
+// Swaps letters of a copy's text for glitch characters; the share swapped grows with the corruption.
+function minaScramble(root, share) {
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (n.minaText === undefined) n.minaText = n.nodeValue;
+    n.nodeValue = n.minaText.replace(/\S/g, ch => (Math.random() < share ? GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)] : ch));
+  }
+}
+
+// Plays the corruption over the start page; tells the mina.exe page to switch on as it arrives.
+function minaFx(tile) {
+  const page = document.querySelector(".page"), pr = page.getBoundingClientRect();
+  const art = tile.querySelector(".art"), ar = art.getBoundingClientRect();
+  const cx = ar.left + ar.width / 2, cy = ar.top + ar.height / 2;
+  const W = innerWidth, H = innerHeight;
+  const fx = document.createElement("div");
+  fx.className = "fx mina"; fx.setAttribute("aria-hidden", "true");
+
+  // The window going dark: the tile's picture fills its box, cut at the sides, so the window is found through
+  // the same fit.
+  const img = art.querySelector("img"), ir = img.getBoundingClientRect();
+  const k = Math.max(ir.width / 320, ir.height / 180);
+  const light = document.createElement("div"); light.className = "mina-light";
+  Object.assign(light.style, {
+    left: ir.left + (ir.width - 320 * k) / 2 + MINA_WINDOW[0] * k + "px", top: ir.top + (ir.height - 180 * k) / 2 + MINA_WINDOW[1] * k + "px",
+    width: MINA_WINDOW[2] * k + "px", height: MINA_WINDOW[2] * k + "px" });
+
+  // The strips: bands down the screen, each holding its own copy of the page, lined up with the real one.
+  const noise = minaNoiseUrls(), bands = [];
+  for (let y = 0; y < H;) {
+    const h = Math.min(H - y, 8 + Math.floor(Math.random() * 52));
+    const band = document.createElement("div"); band.className = "mina-band";
+    band.style.top = y + "px"; band.style.height = h + "px"; band.style.clipPath = "inset(0 100% 0 0)";
+    const inner = document.createElement("div"); inner.className = "mina-in";
+    const copy = page.cloneNode(true); copy.classList.add("mina-copy"); copy.inert = true;
+    Object.assign(copy.style, { left: pr.left + "px", top: pr.top - y + "px", width: pr.width + "px" });
+    inner.appendChild(copy); band.appendChild(inner); fx.appendChild(band);
+    bands.push({ band, inner, copy, mid: y + h / 2, h });
+    y += h;
+  }
+  fx.appendChild(light);
+
+  // The end: black, but for the title.
+  const end = document.createElement("div"); end.className = "mina-end";
+  end.innerHTML = `<svg viewBox="-0.5 -0.25 42 7.75" shape-rendering="crispEdges"><defs><path id="mina-t" d="${MINA_TITLE}"/></defs>`
+    + `<use href="#mina-t" class="mina-r" fill="#a3122c"/><use href="#mina-t" class="mina-c" fill="#1f8f8b"/><use href="#mina-t" fill="#e6e2dc"/></svg>`;
+  fx.appendChild(end);
+  document.body.appendChild(fx);
+
+  // The corruption closes in from every edge at once: the untouched part is an oval that starts just around the
+  // screen and shrinks onto the tile's middle, gone at CLOSE ms. Each step reshuffles the strips, as a broken
+  // signal jumps rather than glides.
+  const START = 140, CLOSE = 1750, STEP = 55;
+  const t0 = performance.now();
+  const step = () => {
+    if (!fx.isConnected) return;
+    const t = performance.now() - t0;
+    if (t >= CLOSE + 120) return;
+    const p = Math.min(1, Math.max(0, (t - START) / (CLOSE - START))), e = p ** 1.3;
+    const ox = W / 2 + (cx - W / 2) * e, oy = H / 2 + (cy - H / 2) * e;
+    const rx = (W / 2) * Math.SQRT2 * (1 - e), ry = (H / 2) * Math.SQRT2 * (1 - e);
+    if (rx < ar.width / 2) light.remove();
+    for (const b of bands) {
+      // the hole each strip leaves in the oval, its edge ragged
+      const dy = Math.abs(b.mid - oy) / Math.max(ry, 1e-6), jag = (Math.random() - 0.5) * (12 + 50 * p);
+      if (dy >= 1) b.band.style.clipPath = "none";
+      else {
+        const half = Math.max(0, rx * Math.sqrt(1 - dy * dy) + jag), xl = ox - half, xr = ox + half;
+        b.band.style.clipPath = `polygon(evenodd, 0 0, ${W}px 0, ${W}px 100%, 0 100%, 0 0, ${xl}px 0, ${xr}px 0, ${xr}px 100%, ${xl}px 100%, ${xl}px 0)`;
+      }
+      const roll = Math.random();
+      const mode = roll < 0.05 + 0.25 * p ? "static" : roll < 0.08 + 0.38 * p ? "dark" : roll < 0.3 + 0.2 * p ? "split" : roll < 0.36 + 0.2 * p ? "invert" : "shift";
+      b.band.className = "mina-band " + mode;
+      const shift = (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * (10 + 120 * p));
+      b.inner.style.transform = mode === "dark" ? "" : `translateX(${shift.toFixed(0)}px)`;
+      if (mode === "static") {
+        b.band.style.backgroundImage = `url(${noise[Math.floor(Math.random() * noise.length)]})`;
+        b.band.style.backgroundPosition = `${Math.floor(Math.random() * 96)}px ${Math.floor(Math.random() * 96)}px`;
+      }
+      if (Math.random() < 0.2 + 0.5 * p) minaScramble(b.copy, 0.1 + 0.6 * p);
+    }
+    setTimeout(step, STEP);
+  };
+  setTimeout(step, START);
+  setTimeout(() => end.classList.add("on"), CLOSE + 60);
+  setTimeout(() => end.classList.add("off"), CLOSE + 520);
+  return { arrive: "crt", arriveKey: "mina-arrive", after: CLOSE + 680 };
+}
+
 // Each tile's effect, by its links' data-fx; a file loaded after this one can add its own (assets/fx-crop.js).
-const TILE_FX = { aevum: aevumFx, "dmz-plus": dragonBallsFx, "legacy-of-stardew-valley": lsvEnterFx };
+const TILE_FX = { aevum: aevumFx, "dmz-plus": dragonBallsFx, "legacy-of-stardew-valley": lsvEnterFx, "mina-exe": minaFx };
 
 // Plays a mod's effect when its tile is clicked, then opens its site. A click on the effect, or Esc, skips
 // straight to the site. With reduced motion, or a click meant for a new tab, the links are plain links.
@@ -583,7 +700,7 @@ const TILE_FX = { aevum: aevumFx, "dmz-plus": dragonBallsFx, "legacy-of-stardew-
   function play(kind, tile, href) {
     const res = (TILE_FX[kind] || dragonBallsFx)(tile);
     // the DragonMine Z Plus page clears its own arrival cover when it finds this (dmz-plus/assets/case.js),
-    // and the Legacy of Stardew Valley page fades in out of black (its head script)
+    // the Legacy of Stardew Valley page fades in out of black and the mina.exe page switches on (their head scripts)
     if (res.arrive && !preview) { try { sessionStorage.setItem(res.arriveKey || "dmzplus-arrive", res.arrive); } catch (e) { /* the page just loads */ } }
     const timer = setTimeout(() => land(kind, href), res.after);
     skip = () => { clearTimeout(timer); land(kind, href); };

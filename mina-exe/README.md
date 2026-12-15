@@ -13,6 +13,7 @@ The public page for mina.exe, a Stardew Valley mod: a mystery to investigate. It
 | Run mina.exe | The button at the foot of the valley, down to the console. |
 | The console | A window titled mina.exe with three commands and their answers: what it needs, how to install it, and the note to keep comments and bug reports free of spoilers. When it scrolls into view, each command is typed out and the lines after it appear one by one. Then the "Download on Nexus Mods" button. |
 | The sign | "『Kiziro』 / mina.exe" and the download, fixed at the top left: the way back to kiziro.com, as on the site's other pages. |
+| Arriving | Opened from its tile on kiziro.com's start page, the start page tears apart into glitching strips from the edges in, goes black but for the glitching title, and this page switches on like an old screen: a bright line across the middle opens up and down into the page, which flickers. |
 
 With reduced motion, nothing moves: the stars and window stay still, the title does not glitch and the console shows at once. Without the script, the valley is a plain gradient and the console shows whole.
 
@@ -22,6 +23,7 @@ With reduced motion, nothing moves: the stars and window stay still, the title d
 - **A new version:** the chip under the title and the console's "version" line.
 - **What it needs and how to install it:** the console's lines in `index.html`, each a `<span class="ln">`; a command is a line whose text sits in `<span class="cmd">`, which is what gets typed.
 - **The valley** is `drawValley` in the script: its colours are the constants above it, and the stars, trees and fence come from a seeded random source, so it looks the same on every visit at the same size.
+- **The tile's effect on the start page** is `minaFx` in the root's `assets/fx.js`, with its styles in `assets/fx.css`; the tile's links carry `data-fx="mina-exe"`. It copies the title's pixel letters (`MINA_TITLE`) and the window's place in the cover (`MINA_WINDOW`), so a change to either here is copied there. This page's side is the script at the top of `index.html` and `html.booting` in its styles.
 - **The cover and the favicons** are drawn by `tools/draw.py` (pure Python, no image library): run `python3 -I tools/draw.py` from this folder to write the start page's tile (`../assets/mina-exe-cover.png`, 960×540), `favicon.png` and `apple-touch-icon.png`; `python3 -I tools/draw.py <out.png> 6` writes the 1920×1080 cover of the Nexus page. The valley there and on the page are the same drawing, so a change to one is copied to the other.
 
 ## Files
@@ -37,4 +39,4 @@ From the repo's root: `python3 -m http.server 8000`, then open <http://localhost
 
 ## Where it is served
 
-Live at <https://kiziro.com/mina-exe/>, by GitHub Pages from the `mina-exe/` folder of the kiziro.com repo (`KiziroAkami/KiziroAkami.github.io`), branch `dev`. Every push to `dev` deploys. The page loads nothing from other servers and keeps nothing in the visitor's browser.
+Live at <https://kiziro.com/mina-exe/>, by GitHub Pages from the `mina-exe/` folder of the kiziro.com repo (`KiziroAkami/KiziroAkami.github.io`), branch `dev`. Every push to `dev` deploys. The page loads nothing from other servers. Opened from the start page's tile, it reads and deletes one note in session storage, `mina-arrive`, which the privacy page lists.

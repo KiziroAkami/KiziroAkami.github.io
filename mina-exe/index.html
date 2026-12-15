@@ -9,7 +9,12 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/silkscreen-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js");</script>
+<script>
+document.documentElement.classList.add("js");
+// Opened from the tile on kiziro.com, the page switches on like an old screen out of the black the tile's effect ends on.
+try { if (sessionStorage.getItem("mina-arrive")) { sessionStorage.removeItem("mina-arrive"); document.documentElement.classList.add("booting");
+  setTimeout(() => document.documentElement.classList.remove("booting"), 1500); } } catch (e) {}
+</script>
 <style>
 @font-face {
   font-family: 'Silkscreen'; font-style: normal; font-weight: 400; font-display: swap;
@@ -24,6 +29,18 @@ a { color: #8fd8d3; text-underline-offset: 3px; }
 a:hover { color: #c4f0ec; }
 a:focus-visible { outline: 2px solid #e6e2dc; outline-offset: 3px; }
 .pixel { font-family: 'Silkscreen', ui-monospace, monospace; }
+
+/* Switching on: a bright line across the middle of the black, which opens up and down into the page, which flickers. */
+html.booting::before, html.booting::after { content: ""; position: fixed; left: 0; right: 0; z-index: 100; height: 50%; background: #000;
+  pointer-events: none; animation: crt-open 0.5s cubic-bezier(.7, 0, .3, 1) 0.32s forwards; }
+html.booting::before { top: 0; box-shadow: 0 2px 0 #e6e2dc, 0 2px 14px #8fd8d3; }
+html.booting::after { bottom: 0; box-shadow: 0 -2px 0 #e6e2dc, 0 -2px 14px #8fd8d3; transform-origin: bottom; }
+html.booting body::before { content: ""; position: fixed; left: 0; right: 0; top: calc(50% - 2px); z-index: 101; height: 4px; background: #e6e2dc;
+  box-shadow: 0 0 16px #8fd8d3; transform: scaleX(0); pointer-events: none; animation: crt-line 0.62s ease-out forwards; }
+html.booting main { animation: crt-flicker 0.34s steps(1) 0.82s; }
+@keyframes crt-open { to { height: 0; box-shadow: none; } }
+@keyframes crt-line { 0% { transform: scaleX(0); } 45% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes crt-flicker { 0% { opacity: .55; } 30% { opacity: 1; } 55% { opacity: .7; } 80% { opacity: 1; } }
 
 /* The way back to kiziro.com, as on the site's other pages: the hub, then this page, and the download at its end. */
 .crumb { position: fixed; top: 20px; left: max(16px, env(safe-area-inset-left, 0px)); z-index: 6; display: flex; flex-wrap: wrap;

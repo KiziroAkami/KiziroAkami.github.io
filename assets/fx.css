@@ -95,3 +95,34 @@
 @media (prefers-reduced-motion: reduce) {
   .lsv { display: none; }
 }
+
+/* mina.exe: the start page tears into glitching strips from the edges in towards the tile; then black but for the
+   title, which glitches once and cuts out. Each strip holds a copy of the page; the script moves and reshuffles them. */
+.mina-band { position: absolute; left: 0; right: 0; overflow: hidden; background-color: var(--bg); background-size: 192px 192px;
+  image-rendering: pixelated; }
+.mina-in { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--bg); }
+/* the copies take no clicks, so a click anywhere skips the effect rather than following a copied link */
+.mina-copy { position: absolute; margin: 0; pointer-events: none; }
+/* scanlines over every strip */
+.mina-band::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 3px); }
+.mina-band.split .mina-in { filter: drop-shadow(-4px 0 0 rgba(163, 18, 44, 0.85)) drop-shadow(4px 0 0 rgba(31, 143, 139, 0.85)); }
+.mina-band.invert .mina-in { filter: invert(1) hue-rotate(180deg); }
+.mina-band.dark { background: #07070f; }
+.mina-band.dark .mina-in, .mina-band.static .mina-in { visibility: hidden; }
+/* the farmhouse window in the tile, its light out */
+.mina-light { position: absolute; background: #06070c; }
+.mina-end { position: absolute; inset: 0; display: none; place-items: center; background: #000; }
+.mina-end.on { display: grid; }
+.mina-end.off svg { visibility: hidden; }
+.mina-end svg { width: min(78vw, 820px); height: auto; overflow: visible; animation: mina-jolt 0.46s steps(1) forwards; }
+.mina-end .mina-r { transform: translate(-0.25px, 0); animation: mina-red 0.46s steps(1) forwards; }
+.mina-end .mina-c { transform: translate(0.25px, 0.25px); }
+@keyframes mina-jolt { 0% { transform: none; } 30% { transform: translateX(1.5%) skewX(-6deg); } 38% { transform: translateX(-1%); }
+  46% { transform: none; } 80% { transform: translateX(-2%) scaleY(0.9); } 88% { transform: none; } }
+@keyframes mina-red { 0% { transform: translate(-0.25px, 0); } 30% { transform: translate(-1.2px, 0); } 46% { transform: translate(-0.25px, 0); }
+  80% { transform: translate(1px, 0.2px); } 88% { transform: translate(-0.25px, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mina { display: none; }
+}
