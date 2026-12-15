@@ -137,7 +137,7 @@ const IT_UPDATE = {
     { v: "4.0.0", name: "Lock on", where: "lookout", title: "Lock on to their ki",
       text: "You can go to anyone whose ki you sense, and to every master you have talked to, however weak. Someone who hides their ki can't be found: an anti-ki cloak hides them from everyone, and dropping their power to 5% from everyone but the friends they let feel them. If they hide before you vanish, the jump fails." },
     { v: "4.1.0 – 4.3.0", name: "Tunnel", where: "tunnel", title: "To other planets, through the stars",
-      text: "Fly to planet Yardrat by ship and train with the Yardrats, who taught Goku the technique. They teach you to jump to other planets, to anyone you have met: 15 minutes near each other is enough. Until then, Instant Transmission stays on your own world." },
+      text: "Beat the Ginyu Force on Namek and take one of the pods they crash in with: until you have been to planet Yardrat, only theirs fly there. Its people are peaceful, but attack one and its touch may throw you to another planet. Their Elder, Pybara, who taught Goku the technique, teaches you to jump to other planets, to anyone you have met: 15 minutes near each other is enough. Until then, Instant Transmission stays on your own world." },
     { v: "4.3.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
       text: "You flicker in beside the Yardrat you came to see. You met them on your first trip, so from now on Yardrat is only a jump away." }
   ]
