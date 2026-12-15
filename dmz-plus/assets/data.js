@@ -28,8 +28,12 @@ const FEATURES = [
     text: "Become Earth's Guardian, a Kai, a God of Destruction or an Angel, with the duties and powers that come with it." },
   { no: 11, name: "Techniques", color: "#8C8FE0", icon: "techniques", status: "sealed", locked: true,
     text: "New techniques from the story: stop time like Hit, vanish with the zanzoken, and more." },
+  { no: 12, name: "Magic", color: "#C77DDB", icon: "magic", status: "sealed", locked: true,
+    text: "A second power, paid from a mana bar: conjure clothes and training weights, make Katchin, heal a friend mid-fight, and, as a Namekian, make your own Dragon Balls." },
+  { no: 13, name: "Clothing", color: "#D94F4F", icon: "clothing", status: "sealed", locked: true,
+    text: "Dress your character as you like: shirts, gi, trousers, sashes, wristbands and boots in any colour, with outfits saved in a wardrobe. Clothes are only for looks." },
   // Universes stays the last capsule: a new feature goes in before it, and Universes takes the next number.
-  { no: 12, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
+  { no: 14, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
     text: "Reach the other universes, gather the Super Dragon Balls, and at your strongest fly between universes on your own." }
 ];
 

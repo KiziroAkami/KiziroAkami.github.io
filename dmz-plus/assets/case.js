@@ -101,6 +101,24 @@
         }
       });
     }),
+    // Magic: a four-pointed flash of conjuring, white at its heart, with two small sparks beside it
+    magic: pixelSprite(18, 18, ({ R, P }) => {
+      for (let d = 0; d < 8; d++) {
+        const h = d < 2 ? 2 : d < 4 ? 1 : 0, col = d < 3 ? "#FFFFFF" : d < 5 ? "#F0C8FF" : "#7E3BA8";
+        R(8 - h, 8 - d, 2 + 2 * h, 1, col); R(8 - h, 9 + d, 2 + 2 * h, 1, col);
+        R(8 - d, 8 - h, 1, 2 + 2 * h, col); R(9 + d, 8 - h, 1, 2 + 2 * h, col);
+      }
+      [[3, 3, "#E6B8FF"], [14, 14, "#9FD8FF"]].forEach(([x, y, c]) => { R(x - 1, y, 3, 1, c); R(x, y - 1, 1, 3, c); P(x, y, "#FFFFFF"); });
+    }),
+    // Clothing: an orange gi over a blue undershirt, tied with a blue sash, a white emblem on the chest
+    clothing: pixelSprite(18, 18, ({ R, P }) => {
+      R(1, 3, 16, 5, "#F07A2A"); R(4, 3, 10, 13, "#F07A2A"); R(1, 3, 16, 1, "#FF9A4A");
+      R(1, 7, 3, 1, "#2E4FA8"); R(14, 7, 3, 1, "#2E4FA8");
+      R(6, 3, 6, 1, "#2E4FA8"); R(7, 4, 4, 1, "#2E4FA8"); R(8, 5, 2, 2, "#2E4FA8");
+      for (let i = 0; i < 6; i++) P(12 - i, 3 + i, "#C85A18");
+      R(12, 5, 2, 2, "#FFFFFF"); P(13, 6, "#1A1A1A");
+      R(4, 11, 10, 2, "#2E4FA8"); R(4, 11, 10, 1, "#4A6FD0"); R(8, 13, 1, 3, "#2E4FA8"); R(10, 13, 1, 2, "#2E4FA8");
+    }),
     // Universes: the twelve universes, bubbles in a ring, two of each colour
     universes: pixelSprite(18, 18, ({ D, R, P }) => {
       D(9, 9, 8.8, "#0A0F24");
