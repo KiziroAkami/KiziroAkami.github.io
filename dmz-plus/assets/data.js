@@ -13,7 +13,7 @@ const FEATURES = [
   { no: 3, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "testing",
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
   { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed", locked: true,
-    text: "The years count up from Age 737 on the story's own calendar, and your character grows up and grows older." },
+    text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older." },
   { no: 5, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
     text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, or earn your key to the Time Chamber and its 48 hours." },
   { no: 6, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
