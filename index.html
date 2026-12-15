@@ -202,6 +202,8 @@ main { display: grid; gap: clamp(40px, 7vw, 56px); }
   color: var(--muted);
 }
 .mod p { margin: 0; }
+/* a quiet note at the foot of a card, just above its links */
+.mod p.dedication { font-size: 14px; font-style: italic; color: var(--muted); }
 .links {
   list-style: none;
   margin: 6px 0 0;
@@ -336,6 +338,7 @@ footer p { margin: 0; }
         <div class="mod-body">
           <h3><a href="/mina-exe/" data-fx="mina-exe">mina.exe</a><span class="kind">Mystery mod</span></h3>
           <p>A mystery to investigate in Stardew Valley.</p>
+          <p class="dedication">Dedicated to my girlfriend &lt;3</p>
           <ul class="links">
             <li><a href="/mina-exe/" data-fx="mina-exe">Website</a></li>
             <li><a href="https://www.nexusmods.com/stardewvalley/mods/57069">Nexus Mods</a></li>
