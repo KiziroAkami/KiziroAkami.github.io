@@ -189,8 +189,8 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const { RACES, MONTHS, dateOf, clamp, lerp, ease } = AgeScene;
 const STEPS = AGE_UPDATE.steps, STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned" };
 const OLD = STEPS.findIndex(s => s.name === "Growing old"), WISH = STEPS.findIndex(s => s.name === "The wish");
-// How far into the wish's card the dragon makes the fighter young, and the age it gives back on this page
-const GRANT = 0.56, YOUNG = 20;
+// How far into the wish's card the dragon makes the fighter young: as old as it was when it was made
+const GRANT = 0.56;
 
 const me = FEATURES.find(f => f.page === "age/");
 $("plateTitle").textContent = "Capsule No. " + me.no + " · " + AGE_UPDATE.theme;
@@ -231,7 +231,7 @@ pick.addEventListener("input", () => { first = +pick.value; });
 // What the read-out says about the fighter at this age
 function stateOf(age, wished) {
   const R = RACES[race];
-  if (wished && R.greyAt) return "YOUNG AGAIN";
+  if (wished) return "YOUNG AGAIN";
   if (age < R.kidTo) return "KID";
   if (R.oldAt && age >= R.oldAt) return "OLD";
   if (R.greyAt && age >= R.greyAt) return "GOING GREY";
@@ -246,7 +246,7 @@ const CAMS = [
 ];
 const POSES = [{ arm: [0, 0.1], leg: 0, head: 0 }, { arm: [0, 0.1], leg: 0, head: 0 }, { arm: [0.05, 0.12], leg: 0.08, head: 0 }, { arm: [0, 0.1], leg: 0, head: 0.02 }, { arm: [0, 0.1], leg: 0, head: 0.06 }, { arm: [-0.1, 0.34], leg: 0.12, head: -0.22 }, { arm: [0, 0.1], leg: 0, head: 0 }];
 // On a phone the card lies below the fighter: how far up each card's picture moves, and a wall camera that fits the width
-const LIFT = [0.36, 0.36, 0.25, 0.24, 0.27, 0.04, 0.3], WALL_PHONE = { eye: [-2.3, 1.6, 3.4], at: [-2.3, 1.5, -2], man: [-1.5, -1.15] };
+const LIFT = [0.36, 0.36, 0.25, 0.24, 0.27, 0.15, 0.3], WALL_PHONE = { eye: [-2.3, 1.6, 3.4], at: [-2.3, 1.5, -2], man: [-1.5, -1.15] };
 if (innerWidth <= 760) CAMS[3] = WALL_PHONE;
 const mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 function cameraAt(i, k) {   // each card holds its camera; the last quarter of it moves to the next one's
@@ -272,7 +272,7 @@ function frame(now) {
   const s = STEPS[i], k = clamp((pos - s.start) / s.long), year = lerp(s.from, s.to, k);
   if (i !== shown) { shown = i; STEPS.forEach((q, j) => { q.card.classList.toggle("on", j === i); q.card.classList.toggle("past", j < i); if (j === i) q.dot.setAttribute("aria-current", "step"); else q.dot.removeAttribute("aria-current"); }); $("hint").style.opacity = i ? 0 : 1; }
   const wished = i > WISH || (i === WISH && k >= GRANT), granted = lerp(STEPS[WISH].from, STEPS[WISH].to, GRANT);
-  const a = wished && RACES[race].greyAt ? YOUNG + (year - granted) : first + (year - STEPS[0].from), d = dateOf(year);
+  const a = wished ? first + (year - granted) : first + (year - STEPS[0].from), d = dateOf(year);
   const y = "AGE . " + d.y; if (y !== yearText) { yearText = y; texts.forEach(t => { t.textContent = y; }); age.setAttribute("aria-label", "AGE " + d.y); }
   put(place, d.d + " " + MONTHS[d.m].slice(0, 3) + " " + d.y);
   put(read, RACES[race].name.toUpperCase() + " · " + Math.floor(a) + (Math.floor(a) === 1 ? " YEAR" : " YEARS") + " OLD · " + stateOf(a, wished));
