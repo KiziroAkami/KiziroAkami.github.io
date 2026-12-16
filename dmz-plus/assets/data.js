@@ -157,7 +157,7 @@ const AGE_UPDATE = {
     { name: "Calendar", from: 749.677, to: 750.02, long: 1, title: "The story gets a calendar",
       text: "Every world counts the story's years. The first is Age 749, when Goku meets Bulma, and a new one begins every 99 Minecraft days, about 33 hours of play. The year appears on your screen when you join, after you make your character, and each time a new year begins." },
     { name: "Your age", from: 750.02, to: 750.4, long: 1, title: "Pick your age",
-      text: "When you make a character, you pick how old it is: from 12 to 30, or from 0 if it is a Namekian or a Bio-Android. Age only changes how you look. A kid is as strong as an adult, and just as easy to hit.", slider: true },
+      text: "When you make a character, you pick how old it is: from 12 to 30, or from 0 if it is a Namekian or a Bio-Android. You pick its birthday too. Age only changes how you look. A kid is as strong as an adult, and just as easy to hit.", slider: true },
     { name: "Growing up", from: 750.4, to: 757.6, long: 1.5, title: "You grow up",
       text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons grow their armor in bit by bit. Bio-Androids hatch from an egg as a larva and grow into their first form. Semi-Perfect and Perfect are still transformations you unlock." },
     { name: "Wall calendar", from: 757.6, to: 770.3, long: 1.3, title: "A calendar for your wall",
