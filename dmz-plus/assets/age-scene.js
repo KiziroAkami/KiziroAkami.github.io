@@ -437,7 +437,7 @@ function house(M) {
 const CAL = { x: 336, y: 256, w: 168, h: 232 };
 const MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"], DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 function dateOf(year) { let d = Math.floor((year - Math.floor(year)) * 365), m = 0; while (d >= DAYS[m]) d -= DAYS[m++]; return { y: Math.floor(year), m, d: d + 1 }; }
-// Birthdays on the calendar: yours is the day your character was made; the party's are sample names
+// Birthdays on the calendar: all four are samples
 const BIRTHDAYS = [{ who: "YOU", m: 8, d: 5, c: "#E9584A" }, { who: "NIRA", m: 9, d: 21, c: "#2F7FD0" }, { who: "TOMO", m: 1, d: 12, c: "#2F9A57" }, { who: "KESH", m: 5, d: 30, c: "#B05AC8" }];
 function drawCalendar(year, age) {
   const { x, y, w, h } = CAL, t = dateOf(year), txt = (s, a, b, size, c, al = "left") => { g.font = size + "px Silkscreen, monospace"; g.textAlign = al; g.textBaseline = "alphabetic"; g.fillStyle = c; g.fillText(s, x + a, y + b); };

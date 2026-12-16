@@ -161,7 +161,7 @@ const AGE_UPDATE = {
     { name: "Growing up", from: 750.4, to: 757.6, long: 1.5, title: "You grow up",
       text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons grow their armor in bit by bit. Bio-Androids hatch from an egg as a larva and grow into their first form. Semi-Perfect and Perfect are still transformations you unlock." },
     { name: "Wall calendar", from: 757.6, to: 770.3, long: 1.3, title: "A calendar for your wall",
-      text: "Craft a calendar and hang it up. It shows the date, your age, your birthday and the birthdays of everyone in your party. Your age and the date are on your character screen too." },
+      text: "Craft one of three calendars, on paper, on a Capsule Corp. screen or on a painted scroll, and hang it up. It shows the date, your age, your birthday and the birthdays of everyone in your party. Your age and the date are on your character screen too." },
     { name: "Growing old", from: 770.3, to: 830.6, long: 2, title: "You grow old",
       text: "Humans turn grey from 50 and look old at 70. Saiyans don't change until 80. Frost Demons, Bio-Androids, Majins and Glinds never look old, and a human turned into an android stops aging. You age while you are logged off too, as long as the server runs. Nobody dies of old age." },
     { name: "The wish", from: 830.6, to: 831.6, long: 2, title: "Wish to be young again",
