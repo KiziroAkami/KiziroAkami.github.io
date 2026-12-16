@@ -256,6 +256,7 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li><a href="#newer-scouters">dmzplus:newer_scouters</a></li>
               <li><a href="#scouter-visors">dmzplus:scouter_visors</a></li>
               <li><a href="#planet-command">/dmzplus planet</a></li>
+              <li><a href="#youth-wish">dmzplus:youth</a></li>
               <li><a href="#story-year">dmzplus:story_year</a></li>
               <li><a href="#character-age">dmzplus:character_age</a></li>
               <li><a href="#birthday">dmzplus:birthday</a></li>
@@ -456,6 +457,14 @@ dependencies {
                   </tbody>
                 </table>
                 <p>Permission level 2, so functions and command blocks can run them. Since 2.7.0. A planet is named by its id, <code>dmzplus:moon</code>, or by its name alone, <code>moon</code>.</p>
+                <h3 id="youth-wish">A WISH</h3>
+                <table>
+                  <thead><tr><th>Wish type</th><th>What it does</th><th>Since</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>dmzplus:youth</code></td><td>The player picks an age below their character's own, down to the youngest its race can begin at, and is that old from then on.</td><td data-h="Since">5.0.0</td></tr>
+                  </tbody>
+                </table>
+                <p>It goes in a dragon's list of wishes like DragonMine Z's own types, as <code>{"type": "dmzplus:youth"}</code>, with a <code>name</code> and a <code>description</code> if you want your own. A player can choose it once per summoning. Shenron, Porunga and the Demon Realm's Porunga have it without being told, unless a server sets <code>youthWish = false</code>. With the <a href="#part"><code>AGE</code></a> part off it is in no list.</p>
                 <h3 id="conditions">CONDITIONS</h3>
                 <table>
                   <thead><tr><th>Condition</th><th>When it holds</th><th>Since</th></tr></thead>

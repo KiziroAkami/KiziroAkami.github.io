@@ -165,7 +165,7 @@ const AGE_UPDATE = {
     { name: "Growing old", from: 770.3, to: 830.6, long: 2, title: "You grow old",
       text: "Humans turn grey from 50 and look old at 70. Saiyans don't change until 80. Frost Demons, Bio-Androids, Majins and Glinds never look old, and a human turned into an android stops aging. You age while you are logged off too, as long as the server runs. Nobody dies of old age." },
     { name: "The wish", from: 830.6, to: 831.6, long: 2, title: "Wish to be young again",
-      text: "Gather the Dragon Balls and wish for your youth back. You become the age you picked when you made your character." },
+      text: "Gather the Dragon Balls, wish for your youth back and choose how young you want to be. White light comes off you, swells into a ball that hides you, and you stand there at that age." },
     { name: "Settings", from: 831.6, to: 832.4, long: 1, title: "Server owners decide",
       text: "Set how many Minecraft days a story year takes, and whether space pod trips get shorter with it. Let everyone's looks stop at full-grown, stop aging completely, or switch off the whole Age system. You can also make a kid's hitbox as small as its body, so it can sneak through gaps one block high." }
   ]
