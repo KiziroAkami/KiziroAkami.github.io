@@ -2,6 +2,52 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "4.2.1",
+    "theme": "Neighbours",
+    "date": "2026-12-16",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "More Yardrats.",
+            "text": "300 live in Yardrat's capital and 100 in each other town, ten times as many as before; towns you have already been to get the new ones when you next come near."
+          },
+          {
+            "lead": "Yardrats on the streets.",
+            "text": "Two in five of a town's people stand on its paved streets and they keep to them as they walk about, and a town's people no longer slowly gather round its middle."
+          },
+          {
+            "lead": "Trips to Yardrat land by the capital.",
+            "text": "With no landing pad, every pod and ship comes down just outside Yardrat's capital, wherever it comes from, no longer on the side of the planet it reaches first."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Joining on Yardrat no longer crashes.",
+            "text": "The game could crash a few seconds after you joined a world or server while standing on Yardrat or its moon."
+          },
+          {
+            "lead": "The landing pad's message.",
+            "text": "Clicked in a world that isn't a planet, such as the Nether, a pad says it goes in your pod menu only on planets, no longer only on Earth, the Moon and Namek."
+          },
+          {
+            "lead": "The autopilot no longer stops in space on a slow server.",
+            "text": "While the server ran slowly, a space pod could leave its rider behind a few hundred blocks over the planet and hang there for good."
+          },
+          {
+            "lead": "Yardrat's name.",
+            "text": "The autopilot, the space compass, landing pads and the star map say Yardrat and Yardrat's Moon instead of `dmzplus.planet.yardrat`."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.2.0",
     "theme": "Residents",
     "date": "2026-12-15",
