@@ -155,7 +155,7 @@ const AGE_UPDATE = {
   v: "5.0.0", name: "Generations", theme: "Age system", status: "planned",
   steps: [
     { name: "Calendar", from: 749.677, to: 750.02, long: 1, title: "The story gets a calendar",
-      text: "Every world counts the story's years. The first is Age 749, when Goku meets Bulma, and a new one begins every 99 Minecraft days, about 33 hours of play. The year appears on your screen when you join, after you make your character, and each time a new year begins." },
+      text: "Every world counts the story's years. The first is Age 749, when Goku meets Bulma, and a new one begins every 365 Minecraft days, one day of the story for each Minecraft day, about 122 hours of play. The year appears on your screen when you join, after you make your character, and each time a new year begins." },
     { name: "Your age", from: 750.02, to: 750.4, long: 1, title: "Pick your age",
       text: "When you make a character, you pick how old it is: from 12 to 30, or from 0 if it is a Namekian or a Bio-Android. You pick its birthday too. Age only changes how you look. A kid is as strong as an adult, and just as easy to hit.", slider: true },
     { name: "Growing up", from: 750.4, to: 757.6, long: 1.5, title: "You grow up",
