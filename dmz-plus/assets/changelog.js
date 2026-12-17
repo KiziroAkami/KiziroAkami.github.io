@@ -2,6 +2,125 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "5.0.0",
+    "theme": "Generations",
+    "date": "2026-12-18",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "A story calendar.",
+            "text": "Every world now keeps a date, from 1 September of Age 749 on. A story year is 365 Minecraft days, a story day for each: the date changes with Minecraft's day, as you wake from a night's sleep too, and stands still while the daylight cycle is off. The sun and the moon are not changed by it. `yearDays` and `startYear` under `[age]` in a world's `dmzplus-server.toml` set the year's length and the year a new world begins in."
+          },
+          {
+            "lead": "The AGE card.",
+            "text": "\"AGE . 749\" shows near the top of the screen as you join, when your character is made and at each new year, with a drum: it fades in, grows for two and a half seconds and fades out. DragonMine Z's saga card waits until it is gone."
+          },
+          {
+            "lead": "Your character's age.",
+            "text": "Character creation has an Age page before the class page: from 12 to 30 years, Namekians and Bio-Androids from 0. A character from before this update is asked its age and birthday as you join, and plays on only once it has them."
+          },
+          {
+            "lead": "Characters grow up and grow old.",
+            "text": "A kid has a small body with a large head, and the hair of old humans and Saiyans turns grey and their faces get wrinkles. A young Frost Demon has no chest armor or shoulder plates; they grow in from 14 to 18. Strength and health stay the same, and so does the hitbox unless a server has it follow. Each race has its own pace: a human is grown at 18, a Saiyan at 19, a Namekian at 3, and Majins are never kids. You also age while you are logged off, but not while you are dead or once Dr. Gero has made you an android. `aging` under `[age]` can stop the looks at full-grown or keep them as picked."
+          },
+          {
+            "lead": "Bio-Androids begin as a larva.",
+            "text": "One made with an age under 3 begins as a tiny brown larva on four legs, with two tall horns and only a new character's strength. It grows to about 40% of its full size over its first year, and only eating makes it larger after that; ki sense can't find you. Drain animals and creatures with Vital Drain, which a larva can use every 10 seconds. After 200 health, at most 40 from one creature, you shed your skin and are in your first form. The empty skin stays where you left it until someone breaks it."
+          },
+          {
+            "lead": "A larva glides.",
+            "text": "Press Jump in the air and a larva opens its wing covers and glides down, a little faster than a sprint and much slower than an elytra; look down to dive. Jump again while gliding to beat your wings for a lift of about two blocks, three times before you land. Landing from a glide never hurts, and rockets don't push a larva."
+          },
+          {
+            "lead": "A kid's hitbox, if a server wants it.",
+            "text": "With `kidHitbox = true` under `[age]` in a world's `dmzplus-server.toml` a kid's hitbox and camera are as small as its body, and sneaking it fits through gaps one block high, until about 13 for humans, Frost Demons and Glinds and 16 for Saiyans. It is off by default."
+          },
+          {
+            "lead": "The wish for youth.",
+            "text": "Shenron and both Porungas now offer \"Make me young again!\": choose how young with a slider or type the age, from 12, or 0 for Namekians and Bio-Androids, up to just below your own. White light comes off you and swells into a ball, and you are that age when it clears; everyone nearby sees it. Your birthday, strength, skills and story stay. `youthWish = false` under `[age]` in a world's `dmzplus-server.toml` takes it from the dragons' lists."
+          },
+          {
+            "lead": "Your age on the character screen.",
+            "text": "It stands beside your race; point at it for today's date and your birthday."
+          },
+          {
+            "lead": "Your birthday.",
+            "text": "You pick it on the Age page too: choose the month with the arrows or the mouse wheel, then click the day. The page opens on a random day, or on today for a character of 0 years. You stay the age you picked until your birthday. A character made in a test build keeps the one it has. Time spent dead adds no years and doesn't move your birthday."
+          },
+          {
+            "lead": "Wall calendars.",
+            "text": "Three to craft and hang on any wall, also in a ship: a paper one (red dye over two paper), Capsule Corp's, whose screen glows in the dark (paper over quartz, redstone and quartz over an iron ingot), and a painted scroll whose mountains change with the season (a stick, then paper, blue dye and paper, then a stick). They show the month, today and your party's birthdays, also of players who are offline, and the paper one and the scroll your age. Right-click one to open it large, flip through the months and see how old everyone is and when they turn a year older."
+          },
+          {
+            "lead": "`/dmzplus year`.",
+            "text": "Operators read the calendar's date with it, or move it to another year and month, as with `/dmzplus year 761 10`."
+          },
+          {
+            "lead": "`/dmzplus age`.",
+            "text": "Operators make one character another age, their own with `/dmzplus age 14` or another player's with `/dmzplus age <player> 14`; without a number it tells the age."
+          },
+          {
+            "lead": "For other mods and data packs.",
+            "text": "They can read the story's date, a player's age, their birthday, and whether a Bio-Android is a larva: mods through `PlusAges` in `dev.dmzplus.api`, data packs with the conditions `dmzplus:story_year`, `dmzplus:character_age`, `dmzplus:birthday`, true on the day itself, and `dmzplus:bio_android_stage`, in predicates, advancements and loot tables. A dragon of their own can offer the wish for youth, as the wish type `dmzplus:youth`."
+          },
+          {
+            "lead": "The age part's switch.",
+            "text": "`age = false` under `[parts]` in a world's `dmzplus-server.toml` turns the calendar, the card and all ages off; wall calendars stay up, blank."
+          },
+          {
+            "lead": "Plus's clouds or Minecraft's.",
+            "text": "Clouds in the mod's settings menu (`/dmzplus`) can show Minecraft's blocky clouds at their usual height instead, and DragonMine Z's on Namek. Plus's cloud shadows are off with them, and rain still falls where Plus's clouds would be. Yardrat and planets seen from space keep Plus's clouds."
+          },
+          {
+            "lead": "Cooking with a ki blast.",
+            "text": "Fire DragonMine Z's plain ki blast (Second Function and right-click) at 5% Power Release or less at the ground beside food lying there and it cooks, as a campfire would cook it, with smoke and a sizzle; fired at more, it burns the food to nothing. `kiCooking = false` under `[parts]` in a world's `dmzplus-server.toml` turns it off."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Super Saiyan 4 bares the chest.",
+            "text": "In GT's and Daima's Super Saiyan 4 the chest piece you wear is no longer drawn over the fur; while you wear it, it still protects. `superSaiyan4Chest = false` under `[parts]` in a world's `dmzplus-server.toml` draws it again."
+          },
+          {
+            "lead": "The shirt is ripped off.",
+            "text": "On the way to Daima's Super Saiyan 4 your character tears its chest piece off with the arm's swing up; it flies aside and fades, and the piece lands in your inventory for you to put on again. With no room there it stays worn. `rippedShirtComesOff = false` under `[forms]` in a world's `dmzplus-server.toml` always keeps it worn."
+          },
+          {
+            "lead": "Kami's Lookout on the ground, if a server wants it.",
+            "text": "With `raisedLookout = false` under `[parts]` in `defaultconfigs/dmzplus-server.toml`, new worlds have it where DragonMine Z puts it instead of at the top of the world; a Lookout that already stands doesn't move."
+          },
+          {
+            "lead": "Every command is under `/dmzplus`.",
+            "text": "`/kibond` is now `/dmzplus bond`, and with one player named, as in `/dmzplus bond <player> 0.5`, it is your own bond with them."
+          },
+          {
+            "lead": "Trips follow the year.",
+            "text": "On a server with a story year shorter than 99 Minecraft days, pod and ship trips get shorter along with it, down to a quarter of their time; `tripsFollowYear = false` under `[age]` keeps them as they are."
+          },
+          {
+            "lead": "Lighter clouds on Fast.",
+            "text": "With Clouds at Fast in Minecraft's Video Settings, Plus's clouds seen from the ground cost the graphics chip about half as much: the same clouds, but smoother. Fancy looks as before."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Back from the Other World on the ground.",
+            "text": "King Yemma sent a player with no bed or spawn point of their own to the bottom of Earth's world at its spawn, under the bedrock, when nobody had been near the spawn; now you land on its ground. The same goes for coming down with space switched off, a ship's bed that is gone and a destroyed planet."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.2.1",
     "theme": "Neighbours",
     "date": "2026-12-16",

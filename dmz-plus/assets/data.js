@@ -12,7 +12,7 @@ const FEATURES = [
     text: "Feel power-ups and danger from far away, search for ki around you without a single number, and find old friends even on other planets. The scouter keeps the numbers.", page: "ki-sense/" },
   { no: 3, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "testing",
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
-  { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "sealed",
+  { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "testing",
     text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older.", page: "age/" },
   { no: 5, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
     text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, or earn your key to the Time Chamber and its 48 hours." },
@@ -152,7 +152,7 @@ const IT_UPDATE = {
 // The Age page's update: one card per part, in the order the years pass on the page; a card of a later update has its own v. from and to are the story years
 // that go by while the card shows, long how many screens of scrolling it lasts.
 const AGE_UPDATE = {
-  v: "5.0.0", name: "Generations", theme: "Age system", status: "planned",
+  v: "5.0.0", name: "Generations", theme: "Age system", status: "built",
   steps: [
     { name: "Calendar", from: 749.677, to: 750.02, long: 1, title: "The story gets a calendar",
       text: "Every world counts the story's years. The first is Age 749, when Goku meets Bulma, and a new one begins every 365 Minecraft days, one day of the story for each Minecraft day, about 122 hours of play. The year appears on your screen when you join, after you make your character, and each time a new year begins." },
