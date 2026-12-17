@@ -563,8 +563,8 @@ function start(canvas) {
     let tl = bs(T(torso, 0, 1 * body, -1.6 * body)); tl = RZ(RX(tl, -2.05), s.race === "frost" || s.race === "bio" ? -0.25 : 0);
     const curl = s.race === "frost" || bio;
     for (let i = 0; i < 8; i++) { bone["tail" + i] = tl; tl = RX(RZ(T(tl, 0, curl ? 4.6 : 3.6, 0), Math.sin(s.time * 1.2 + i * 0.7) * 0.12 + (curl ? -0.42 : 0.12)), curl ? 0.2 : 0.28); }
-    if (bio) {   // the larva begins small and grows, as it does by eating in the game, and stands turned to the side
-      const rock = ease((s.age - 0.35) / 0.6) * Math.sin(s.time * 11) * 0.09, big = lerp(0.39, 0.98, ease(s.age / 2.4));
+    if (bio) {   // the larva begins tiny, grows to 40% in its first year, then more as it would by eating in the game, and stands turned to the side
+      const rock = ease((s.age - 0.35) / 0.6) * Math.sin(s.time * 11) * 0.09, big = s.age < 1 ? lerp(0.15, 0.4, s.age) * 0.98 : lerp(0.39, 0.98, ease((s.age - 1) / 1.4));
       bone.egg = RZ(RY(T(S(RY(T(ID, s.at[0], 0, s.at[1]), s.yaw), px * 1.15), 0, 7.4, 0), 0.35), rock); bone.larva = S(RY(T(ID, s.at[0], Math.abs(br) * 0.006, s.at[1] - 0.1), s.yaw - 0.85), px * big);
     }
     const glowMe = fl * 0.9;

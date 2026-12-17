@@ -159,7 +159,7 @@ const AGE_UPDATE = {
     { name: "Your age", from: 750.02, to: 750.4, long: 1, title: "Pick your age",
       text: "When you make a character, you pick how old it is: from 12 to 30, or from 0 if it is a Namekian or a Bio-Android. You pick its birthday too. Age only changes how you look. A kid is as strong as an adult, and just as easy to hit.", slider: true },
     { name: "Growing up", from: 750.4, to: 757.6, long: 1.5, title: "You grow up",
-      text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons grow their armor in bit by bit. Bio-Androids begin as a small larva that grows as it eats, then sheds its skin and is in its first form. Semi-Perfect and Perfect are still transformations you unlock." },
+      text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons grow their armor in bit by bit. Bio-Androids begin as a tiny larva that grows a little in its first year and only by eating after that, then sheds its skin and is in its first form. Semi-Perfect and Perfect are still transformations you unlock." },
     { name: "Wall calendar", from: 757.6, to: 770.3, long: 1.3, title: "A calendar for your wall",
       text: "Craft one of three calendars, on paper, on a Capsule Corp. screen or on a painted scroll, and hang it up. It shows the date, your age, your birthday and the birthdays of everyone in your party. Your age and the date are on your character screen too." },
     { name: "Growing old", from: 770.3, to: 830.6, long: 2, title: "You grow old",
