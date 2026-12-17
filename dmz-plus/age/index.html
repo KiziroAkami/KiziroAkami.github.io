@@ -207,7 +207,7 @@ const screenful = () => $("track").offsetHeight / (top0 + 1);
 STEPS.forEach((s, i) => {
   s.start = top0; top0 += s.long;
   const a = document.createElement("article"); a.className = "card"; a.id = "card" + i;
-  a.innerHTML = '<span class="stag">' + AGE_UPDATE.v + ' · ' + s.name.toUpperCase() + '</span><h2>' + s.title + '</h2><p>' + s.text + '</p>' + (s.slider ? '<label class="pick" for="pick"><span>Your age: <output id="pickOut" for="pick"></output></span><input id="pick" type="range" min="12" max="30" value="12"></label>' : "");
+  a.innerHTML = '<span class="stag">' + (s.v || AGE_UPDATE.v) + ' · ' + s.name.toUpperCase() + '</span><h2>' + s.title + '</h2><p>' + s.text + '</p>' + (s.slider ? '<label class="pick" for="pick"><span>Your age: <output id="pickOut" for="pick"></output></span><input id="pick" type="range" min="12" max="30" value="12"></label>' : "");
   $("cards").appendChild(a); s.card = a;
   const t = document.createElement("section"); t.style.height = s.long * 100 + "vh"; $("track").appendChild(t);
   const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Card " + (i + 1) + ": " + s.name); b.innerHTML = "<i></i>";

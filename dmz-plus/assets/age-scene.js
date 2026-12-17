@@ -105,7 +105,7 @@ const RACES = {
   saiyan:   { name: "Saiyan", grow: a => a < 16 ? (a - 12) / 4 * 0.12 : 0.12 + (a - 16) / 3 * 0.88, grey: a => (a - 80) / 8, lines: a => a >= 88, oldAt: 90, greyAt: 80, kidTo: 19, hair: "#1B1D22" },
   namekian: { name: "Namekian", min: 0, grow: a => a / 3, kidTo: 3 },
   frost:    { name: "Frost Demon", grow: a => (a - 12) / 6 * 0.9 + 0.1, kidTo: 18, armor: a => (a - 13.5) / 4.5 },
-  bio:      { name: "Bio-Android", min: 0, grow: () => 1, kidTo: 0, stages: ["EGG", "LARVA", "FIRST FORM", "SEMI-PERFECT", "PERFECT"], sheds: [[0.8, 1.4], [2.4, 3.1], [4.1, 4.9], [5.8, 6.7]] },
+  bio:      { name: "Bio-Android", min: 0, grow: () => 1, kidTo: 0, stages: ["EGG", "LARVA", "FIRST FORM", "SEMI-PERFECT", "PERFECT"], sheds: [[-1, 0], [2.4, 3.1], [4.1, 4.9], [5.8, 6.7]] },
   majin:    { name: "Majin", grow: () => 1, kidTo: 0 },
   glind:    { name: "Glind", grow: a => (a - 12) / 6 * 0.9 + 0.1, kidTo: 18 }
 };
@@ -563,8 +563,8 @@ function start(canvas) {
     let tl = bs(T(torso, 0, 1 * body, -1.6 * body)); tl = RZ(RX(tl, -2.05), s.race === "frost" || s.race === "bio" ? -0.25 : 0);
     const curl = s.race === "frost" || bio;
     for (let i = 0; i < 8; i++) { bone["tail" + i] = tl; tl = RX(RZ(T(tl, 0, curl ? 4.6 : 3.6, 0), Math.sin(s.time * 1.2 + i * 0.7) * 0.12 + (curl ? -0.42 : 0.12)), curl ? 0.2 : 0.28); }
-    if (bio) {   // the egg rocks harder the closer it is to hatching; the larva stands turned to the side
-      const rock = ease((s.age - 0.35) / 0.6) * Math.sin(s.time * 11) * 0.09, big = lerp(0.6, 0.98, ease((s.age - 0.8) / 1.7));
+    if (bio) {   // the larva begins small and grows, as it does by eating in the game, and stands turned to the side
+      const rock = ease((s.age - 0.35) / 0.6) * Math.sin(s.time * 11) * 0.09, big = lerp(0.39, 0.98, ease(s.age / 2.4));
       bone.egg = RZ(RY(T(S(RY(T(ID, s.at[0], 0, s.at[1]), s.yaw), px * 1.15), 0, 7.4, 0), 0.35), rock); bone.larva = S(RY(T(ID, s.at[0], Math.abs(br) * 0.006, s.at[1] - 0.1), s.yaw - 0.85), px * big);
     }
     const glowMe = fl * 0.9;

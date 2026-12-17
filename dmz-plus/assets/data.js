@@ -149,7 +149,7 @@ const IT_UPDATE = {
   ]
 };
 
-// The Age page's update: one card per part, in the order the years pass on the page. from and to are the story years
+// The Age page's update: one card per part, in the order the years pass on the page; a card of a later update has its own v. from and to are the story years
 // that go by while the card shows, long how many screens of scrolling it lasts.
 const AGE_UPDATE = {
   v: "5.0.0", name: "Generations", theme: "Age system", status: "planned",
@@ -159,7 +159,7 @@ const AGE_UPDATE = {
     { name: "Your age", from: 750.02, to: 750.4, long: 1, title: "Pick your age",
       text: "When you make a character, you pick how old it is: from 12 to 30, or from 0 if it is a Namekian or a Bio-Android. You pick its birthday too. Age only changes how you look. A kid is as strong as an adult, and just as easy to hit.", slider: true },
     { name: "Growing up", from: 750.4, to: 757.6, long: 1.5, title: "You grow up",
-      text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons grow their armor in bit by bit. Bio-Androids hatch from an egg as a larva and grow into their first form. Semi-Perfect and Perfect are still transformations you unlock." },
+      text: "Kids are small, with a big head. Humans get a little taller each year until they are 18. Saiyans stay small until 16 and are full-grown at 19, and Namekians are full-grown at 3. Young Frost Demons grow their armor in bit by bit. Bio-Androids begin as a small larva that grows as it eats, then sheds its skin and is in its first form. Semi-Perfect and Perfect are still transformations you unlock." },
     { name: "Wall calendar", from: 757.6, to: 770.3, long: 1.3, title: "A calendar for your wall",
       text: "Craft one of three calendars, on paper, on a Capsule Corp. screen or on a painted scroll, and hang it up. It shows the date, your age, your birthday and the birthdays of everyone in your party. Your age and the date are on your character screen too." },
     { name: "Growing old", from: 770.3, to: 830.6, long: 2, title: "You grow old",
@@ -167,6 +167,8 @@ const AGE_UPDATE = {
     { name: "The wish", from: 830.6, to: 831.6, long: 2, title: "Wish to be young again",
       text: "Gather the Dragon Balls, wish for your youth back and choose how young you want to be. White light comes off you, swells into a ball that hides you, and you stand there at that age." },
     { name: "Settings", from: 831.6, to: 832.4, long: 1, title: "Server owners decide",
-      text: "Set how many Minecraft days a story year takes, and whether space pod trips get shorter with it. Let everyone's looks stop at full-grown, stop aging completely, or switch off the whole Age system. You can also make a kid's hitbox as small as its body, so it can sneak through gaps one block high." }
+      text: "Set how many Minecraft days a story year takes, and whether space pod trips get shorter with it. Let everyone's looks stop at full-grown, stop aging completely, or switch off the whole Age system. You can also make a kid's hitbox as small as its body, so it can sneak through gaps one block high." },
+    { v: "5.1.0", name: "Origins", from: 832.4, to: 833.2, long: 1, title: "Every race begins its own way",
+      text: "Planned for the next update and still being designed. A new Bio-Android grows for a year in a tank in Dr. Gero's lab, rebuilt underground, and then breaks out as a larva. Majins are made by magic, and Glinds grow on a tree." }
   ]
 };

@@ -475,7 +475,7 @@ dependencies {
                     <tr id="story-year"><td><code>dmzplus:story_year</code></td><td>The world's story calendar stands in one of these years.</td><td data-h="Since">5.0.0</td></tr>
                     <tr id="character-age"><td><code>dmzplus:character_age</code></td><td>The player asked has a character of one of these ages, in whole years.</td><td data-h="Since">5.0.0</td></tr>
                     <tr id="birthday"><td><code>dmzplus:birthday</code></td><td>Today is the birthday of the player's character, the whole day of the story, about 5 and a half minutes on a year of the usual length. It has no <code>value</code>.</td><td data-h="Since">5.0.0</td></tr>
-                    <tr id="bio-android-stage"><td><code>dmzplus:bio_android_stage</code></td><td>The player asked is a Bio-Android before its first form. With a <code>stage</code>, <code>egg</code>, <code>drone</code> or <code>larva</code>, only in that one: in its egg, flying its spy drone out of it, or a larva.</td><td data-h="Since">5.0.0</td></tr>
+                    <tr id="bio-android-stage"><td><code>dmzplus:bio_android_stage</code></td><td>The player asked is a Bio-Android before its first form: a larva, until it has eaten enough to shed. With a <code>stage</code> of <code>larva</code>, only then; <code>egg</code> and <code>drone</code> are not used yet.</td><td data-h="Since">5.0.0</td></tr>
                   </tbody>
                 </table>
                 <p>They work where Minecraft's own conditions do: predicates, advancements and loot tables. The first two take a <code>value</code>: one number, or <code>min</code> and <code>max</code>, either of which can be left out. None ever holds with the <a href="#part"><code>AGE</code></a> part off, and the last three never for a player without a character or anything that is not a player. A <code>stage</code> of another name is an error in the log, and the file is not loaded. This predicate holds for grown-ups in Age 761, as <code>/execute if predicate yourpack:raditz_lands</code>:</p>
@@ -727,14 +727,14 @@ public static void on(TransmissionEvent.Commit e) {
     }
 }</pre>
                 <h3 id="plus-ages">PLUSAGES</h3>
-                <p>The story calendar's date, how old players' characters are, when they have their birthday and whether a Bio-Android is still an egg or a larva, to read, since 5.0.0. Call it on the server's thread. With the <a href="#part"><code>AGE</code></a> part off all four are empty.</p>
+                <p>The story calendar's date, how old players' characters are, when they have their birthday and whether a Bio-Android is still a larva, to read, since 5.0.0. Call it on the server's thread. With the <a href="#part"><code>AGE</code></a> part off all four are empty.</p>
                 <table class="calls">
                   <thead><tr><th>Method</th><th>What it does</th></tr></thead>
                   <tbody>
                     <tr id="today"><td><code class="ret">Optional&lt;StoryDay&gt;</code><code class="sig">today(<span>MinecraftServer server)</span></code></td><td>Today's date in this world, as a <code>PlusAges.StoryDay</code>: <code>year()</code>, as 749, <code>month()</code>, 1 to 12, and <code>day()</code>, from 1. Static.</td></tr>
                     <tr id="age"><td><code class="ret">OptionalInt</code><code class="sig">age(<span>ServerPlayer player)</span></code></td><td>How old the player's character is, in whole years. Empty while they have made none, and for a character from before 5.0.0 until its player has picked its age. Static.</td></tr>
                     <tr id="birthday-of"><td><code class="ret">Optional&lt;Birthday&gt;</code><code class="sig">birthday(<span>ServerPlayer player)</span></code></td><td>The day of the year the player's character turns a year older on, as a <code>PlusAges.Birthday</code>: <code>month()</code>, 1 to 12, <code>day()</code>, from 1, and <code>isOn(StoryDay)</code>, whether a day is that one. It stays the same for as long as the character lives. Empty where <code>age</code> is. Static.</td></tr>
-                    <tr id="bio-android-stage-of"><td><code class="ret">Optional&lt;BioAndroidStage&gt;</code><code class="sig">bioAndroidStage(<span>ServerPlayer player)</span></code></td><td>What a Bio-Android is before its first form, as a <code>PlusAges.BioAndroidStage</code>: <code>EGG</code>, in its egg, where it can't move and nothing hurts it; <code>DRONE</code>, flying its spy drone, with the player where the drone is and any blow breaking it; <code>LARVA</code>, until it has eaten enough to shed. Empty from the first form on and for every other race. Static.</td></tr>
+                    <tr id="bio-android-stage-of"><td><code class="ret">Optional&lt;BioAndroidStage&gt;</code><code class="sig">bioAndroidStage(<span>ServerPlayer player)</span></code></td><td>What a Bio-Android is before its first form, as a <code>PlusAges.BioAndroidStage</code>: <code>LARVA</code>, until it has eaten enough to shed; <code>EGG</code> and <code>DRONE</code> are not used yet. Empty from the first form on and for every other race. Static.</td></tr>
                   </tbody>
                 </table>
 <pre>// a tournament for grown-ups, from Age 750 on
@@ -743,7 +743,7 @@ boolean grown = PlusAges.age(player).orElse(18) &gt;= 18;
 // a cake on their birthday
 boolean cake = PlusAges.birthday(player)
         .flatMap(b -&gt; PlusAges.today(server).map(b::isOn)).orElse(false);
-// nobody still in an egg, a drone or a larva's body
+// nobody still in a larva's body
 boolean hatched = PlusAges.bioAndroidStage(player).isEmpty();</pre>
                 <h3 id="plus-parts">PLUSPARTS</h3>
                 <p>Whether a part of Plus is on in this world, since 2.8.0. A server turns a part off under <code>[parts]</code> in <code>dmzplus-server.toml</code>: a part that is off does nothing of its own, and what DragonMine Z and Minecraft do without it comes back. Its items and blocks stay. A server reads its parts as it starts and keeps them until it stops; ki sense alone follows its setting while the server runs. Asked on the server's thread, <code>isOn</code> answers what the running server holds; asked on a player's game's own thread, what their server told them as they joined. Before any world, every part is on.</p>
