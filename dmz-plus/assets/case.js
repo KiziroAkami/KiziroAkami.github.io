@@ -57,16 +57,16 @@
       R(3, 6, 12, 10, "#4A5263"); R(3, 6, 12, 2, "#5E6778"); R(12, 8, 3, 8, "#3A4150");
       ["###", "#..", "#.#", "#.#", "###"].forEach((row, j) => [...row].forEach((c, i) => { if (c === "#") P(7 + i, 9 + j, "#FFD43A"); }));
     }),
-    // Forms: a Super Saiyan's golden hair standing up in spikes
+    // Forms: Super Saiyan Blue's hair standing up in spikes
     forms: pixelSprite(18, 18, ({ R, P }) => {
       const tips = [[1.5, 5], [5, 0.5], [9, 0], [13, 0.5], [16.5, 5]];
       for (let x = 0; x < 18; x++) {
         const top = Math.min(...tips.map(([tx, ty]) => ty + Math.abs(x + 0.5 - tx) * 3.2));
-        for (let y = Math.max(0, Math.ceil(top)); y < 12; y++) P(x, y, y < top + 1.2 ? "#FFF6B0" : "#FFD43A");
+        for (let y = Math.max(0, Math.ceil(top)); y < 12; y++) P(x, y, y < top + 1.2 ? "#C8F2FF" : "#2F9BE8");
       }
-      R(1, 10, 2, 3, "#FFD43A"); R(15, 10, 2, 3, "#FFD43A");
-      R(4, 11, 10, 6, "#F2C79A"); R(4, 11, 10, 1, "#FFD43A"); P(6, 12, "#FFD43A"); P(11, 12, "#FFD43A");
-      R(5, 14, 3, 1, "#3A2A1A"); R(10, 14, 3, 1, "#3A2A1A"); P(6, 14, "#1F9E8F"); P(11, 14, "#1F9E8F");
+      R(1, 10, 2, 3, "#2F9BE8"); R(15, 10, 2, 3, "#2F9BE8");
+      R(4, 11, 10, 6, "#F2C79A"); R(4, 11, 10, 1, "#2F9BE8"); P(6, 12, "#2F9BE8"); P(11, 12, "#2F9BE8");
+      R(5, 14, 3, 1, "#3A2A1A"); R(10, 14, 3, 1, "#3A2A1A"); P(6, 14, "#2F9BE8"); P(11, 14, "#2F9BE8");
     }),
     // Dragon Balls: the four-star ball, square like a block
     dragonball: pixelSprite(18, 18, ({ R, P }) => {
