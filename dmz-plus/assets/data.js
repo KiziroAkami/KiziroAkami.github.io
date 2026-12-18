@@ -15,7 +15,7 @@ const FEATURES = [
   { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "testing",
     text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older.", page: "age/" },
   { no: 5, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
-    text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, or earn your key to the Time Chamber and its 48 hours." },
+    text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, run Snake Way to King Kai's tiny planet, or brave the Time Chamber's crushing gravity for its 48 hours." },
   { no: 6, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
     text: "The story's events come in their own year, ready or not. Miss Namek and Frieza may come for Earth; fail a turning point and your server plays a what-if saga." },
   { no: 7, name: "Forms", color: "#F2DC4A", icon: "forms", status: "sealed", locked: true,
