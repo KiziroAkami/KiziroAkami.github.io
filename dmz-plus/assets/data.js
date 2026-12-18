@@ -173,6 +173,6 @@ const AGE_UPDATE = {
     { name: "Settings", from: 831.6, to: 832.4, long: 1, title: "Server owners decide",
       text: "Set how many Minecraft days a story year takes, and whether space pod trips get shorter with it. Let everyone's looks stop at full-grown, stop aging completely, or switch off the whole Age system. You can also make a kid's hitbox as small as its body, so it can sneak through gaps one block high." },
     { v: "5.1.0", name: "Origins", from: 832.4, to: 833.2, long: 1, title: "Every race begins its own way",
-      text: "Planned for the next update and still being designed. A new Bio-Android grows in a tank in Dr. Gero's lab, rebuilt underground, and breaks out as a larva once it has gathered enough samples. Majins are made by magic, and Glinds grow on a tree. A new wish turns another player any age, younger or older." }
+      text: "Planned for the next update and still being designed. A new Bio-Android grows in a tank in Dr. Gero's lab, rebuilt underground, and breaks out as a larva once it has gathered enough samples. A new Majin pops out of a cauldron in the Demon Realm, and a new Glind out of a tree's fruit there; either can start on Earth instead. A new wish turns another player any age, younger or older." }
   ]
 };

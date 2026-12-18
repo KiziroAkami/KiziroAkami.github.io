@@ -680,9 +680,9 @@ const PLACES = {
             top: "#020309", hor: "#0A0E26", amb: [0.56, 0.52, 0.7], sun: [0.22, 0.2, 0.32], stars: 1, suns: [[[0.2, 0.1, -1], 16, "moon", [0.55, 0.9, 0.7]]], glow: [0.3, 0.2, 0.45], glowAt: [0, 3.8, -1.5] },
   lab:    { name: "GERO'S LAB", build: lab, cam: { eye: [1.9, 2.4, 5.6], at: [-0.9, 1.7, -1.6] }, lift: 0.3, far: 1.15, rise: 1.5, live: labLive,
             top: "#050407", hor: "#0B0A10", amb: [0.34, 0.36, 0.4], sun: [0.12, 0.12, 0.14], glow: [0.25, 0.8, 0.35], glowAt: [0, 2, 0.4] },
-  tree:   { name: "THE DEAD TREE", build: deadTree, cam: { eye: [2.6, 2.6, 7.8], at: [-0.8, 2.0, -2] }, lift: 0.3, far: 1.3, live: budLive,
+  tree:   { name: "THE DEMON REALM", build: deadTree, cam: { eye: [2.6, 2.6, 7.8], at: [-0.8, 2.0, -2] }, lift: 0.3, far: 1.3, live: budLive,
             top: "#2A2554", hor: "#D38C92", amb: [0.5, 0.45, 0.62], sun: [0.34, 0.24, 0.3], stars: 0.5, suns: [[[-0.45, 0.42, -0.78], 5, "moon", [1, 0.96, 1]]], clouds: [0.46, 0.36, 0.55], glow: [0.5, 0.35, 0.75] },
-  magic:  { name: "MAGIC CIRCLE", build: magic, cam: { eye: [1.4, 2.1, 5.2], at: [-0.6, 1.0, -1] }, lift: 0.3, far: 1.25, live: magicLive,
+  magic:  { name: "THE DEMON REALM", build: magic, cam: { eye: [1.4, 2.1, 5.2], at: [-0.6, 1.0, -1] }, lift: 0.3, far: 1.25, live: magicLive,
             top: "#0B0812", hor: "#16101F", amb: [0.36, 0.3, 0.44], sun: [0.14, 0.1, 0.18], glow: [0.85, 0.3, 0.65], glowAt: [0, 0.6, 0.3] }
 };
 
