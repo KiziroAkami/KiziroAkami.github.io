@@ -2,6 +2,45 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "5.0.1",
+    "theme": "Comforts",
+    "date": "2026-12-18",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "A trip's display.",
+            "text": "On autopilot to a planet, in a space pod or a ship you built, everyone aboard sees the pod's computer at the top of the screen: green screens in a light blue panel with where you are going, a row of blocks with your pod moving along it, what the pod is doing, the time left until touchdown and the distance in blocks. It slides down and switches on as the trip starts, counts down from the course as the trip goes, drops when you skip, and writes in your scouter lettering. The Trip time setting can show one plain line instead, such as \"Namek 32:10\". `tripTimer = false` under `[parts]` in a world's `dmzplus-server.toml` turns it off."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "A bare hand stays bare.",
+            "text": "While the hotbar slot you have selected is empty, items you pick up, items given by a command and items put back from a crafting grid go to the next empty slot instead, and stay on the ground when every other slot is full, so DragonMine Z's techniques and ki weapons keep working; you can still put something there yourself. `freeHand = false` under `[parts]` in a world's `dmzplus-server.toml` gives back Minecraft's way."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "A steady aura.",
+            "text": "An aura that stays on no longer blinks and fades in again from nothing when the server lags, when its updates come late or when your game skips a few frames; it starts over only after it was really off, or out of sight for more than a second. `steadyAura = false` under `[parts]` in a world's `dmzplus-server.toml` gives back DragonMine Z's way."
+          },
+          {
+            "lead": "Cooking with a ki blast on servers.",
+            "text": "A plain ki blast cooked food only in a single-player world; on a server it left the food as it was."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "5.0.0",
     "theme": "Generations",
     "date": "2026-12-18",
