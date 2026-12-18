@@ -71,6 +71,8 @@ button, input { font: inherit; }
 /* ---------- the view: fixed, with the page's length behind it ---------- */
 .view { position: fixed; inset: 0; overflow: hidden; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the white flash that hides the change from one race's place to another on the last card */
+.flash { position: absolute; inset: 0; z-index: 1; background: #FFFFFF; opacity: 0; pointer-events: none; }
 .track { position: relative; pointer-events: none; }
 .track section { position: relative; }
 /* the AGE card's lettering, as it shows in the game */
@@ -165,6 +167,7 @@ button, input { font: inherit; }
 <main>
   <div class="view" id="view">
     <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="flash" id="flash" aria-hidden="true"></div>
     <div class="plate"><h1 class="eyebrow" id="plateTitle">Age system</h1><span class="vtag"><i>v</i><b id="plateV"></b></span><span class="chip" id="plateS"></span></div>
     <svg class="age rise" id="age" viewBox="0 0 470 112" role="img" aria-label="AGE 749">
       <defs><linearGradient id="fire" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="92"><stop offset="0" stop-color="#EE4526"/><stop offset="0.5" stop-color="#F98A2D"/><stop offset="1" stop-color="#FFD94A"/></linearGradient></defs>
@@ -189,9 +192,11 @@ button, input { font: inherit; }
 <script>
 const $ = id => document.getElementById(id);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const { RACES, MONTHS, dateOf, clamp, lerp, ease } = AgeScene;
+const { RACES, PLACES, MONTHS, dateOf, clamp, lerp, ease } = AgeScene;
 const STEPS = AGE_UPDATE.steps, STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned" };
-const OLD = STEPS.findIndex(s => s.name === "Growing old"), WISH = STEPS.findIndex(s => s.name === "The wish");
+const OLD = STEPS.findIndex(s => s.name === "Growing old"), WISH = STEPS.findIndex(s => s.name === "The wish"), ORIGINS = STEPS.findIndex(s => s.name === "Origins");
+// The white flash between two places: seconds to white, then seconds to clear
+const FLASH_IN = 0.12, FLASH_OUT = 0.4;
 // How far into the wish's card the dragon makes the fighter young: as old as it was when it was made
 const GRANT = 0.56;
 
@@ -233,8 +238,8 @@ for (const k in RACES) {
 pick.addEventListener("input", () => { first = +pick.value; });
 
 // What the read-out says about the fighter at this age
-function stateOf(age, wished) {
-  const R = RACES[race];
+function stateOf(r, age, wished) {
+  const R = RACES[r];
   if (wished) return "YOUNG AGAIN";
   if (R.stages) { let n = 0; R.sheds.forEach(([a, b], i) => { if (age >= (a + b) / 2) n = i + 1; }); return R.stages[n]; }
   if (age < R.kidTo) return "KID";
@@ -268,6 +273,9 @@ const hour = k => k < 0.12 ? lerp(0, 0.34, k / 0.12) : k < 0.88 ? lerp(0.34, 0.6
 const scene = AgeScene.start($("scene"));
 const place = $("place"), read = $("read"), age = $("age"), texts = age.querySelectorAll("text"), panel = $("casePanel");
 let shown = -1, yearText = "", pos = scrollY / screenful(), dayNow = null, fontReady = 0, last = 0, seenYear = 0;
+// What the scene shows: the house, or on the last card where one race begins. It changes behind the white flash.
+let view = null, flashT = null, white = 0;
+const flashEl = $("flash");
 const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
@@ -277,11 +285,24 @@ function frame(now) {
   let i = STEPS.length - 1; while (i > 0 && pos < STEPS[i].start) i--;
   const s = STEPS[i], k = clamp((pos - s.start) / s.long), year = lerp(s.from, s.to, k);
   if (i !== shown) { shown = i; STEPS.forEach((q, j) => { q.card.classList.toggle("on", j === i); q.card.classList.toggle("past", j < i); if (j === i) q.dot.setAttribute("aria-current", "step"); else q.dot.removeAttribute("aria-current"); }); $("hint").style.opacity = i ? 0 : 1; }
+  const onO = i === ORIGINS, want = onO ? "o:" + race : "home";
+  if (!view || want === view.key || still) view = { key: want, origins: onO, race };
+  else if (flashT === null) flashT = 0;
+  let w = 0;
+  if (flashT !== null) {
+    const was = flashT; flashT += dt;
+    if (was < FLASH_IN && flashT >= FLASH_IN) view = { key: want, origins: onO, race };
+    w = flashT < FLASH_IN ? flashT / FLASH_IN : clamp(1 - (flashT - FLASH_IN) / FLASH_OUT);
+    if (flashT >= FLASH_IN + FLASH_OUT) flashT = null;
+  }
+  if (w !== white) { white = w; flashEl.style.opacity = w.toFixed(3); }
   const wished = i > WISH || (i === WISH && k >= GRANT), granted = lerp(STEPS[WISH].from, STEPS[WISH].to, GRANT);
-  const a = wished ? first + (year - granted) : first + (year - STEPS[0].from), d = dateOf(year);
+  // on the last card the fighter is as young as its race can begin: 12, or 0 for a race that can be picked at 0
+  const spot = view.origins ? PLACES[RACES[view.race].origin] : null, born = (RACES[view.race].min === 0 ? 0 : 12) + Math.max(0, year - STEPS[ORIGINS].from);
+  const a = spot ? born : wished ? first + (year - granted) : first + (year - STEPS[0].from), d = dateOf(year);
   const y = "AGE . " + d.y; if (y !== yearText) { yearText = y; texts.forEach(t => { t.textContent = y; }); age.setAttribute("aria-label", "AGE " + d.y); }
   put(place, d.d + " " + MONTHS[d.m].slice(0, 3) + " " + d.y);
-  put(read, RACES[race].name.toUpperCase() + " · " + Math.floor(a) + (Math.floor(a) === 1 ? " YEAR" : " YEARS") + " OLD · " + stateOf(a, wished));
+  put(read, RACES[view.race].name.toUpperCase() + " · " + Math.floor(a) + (Math.floor(a) === 1 ? " YEAR" : " YEARS") + " OLD · " + (spot ? spot.name : stateOf(view.race, a, wished)));
   put($("pickOut"), String(first));
   if (scene) {
     // a day passes from card to card, noon in the middle of each and night in between; it never runs faster than a
@@ -289,11 +310,16 @@ function frame(now) {
     const want = i + hour(i === 0 ? Math.max(0.3, k) : k); if (dayNow === null) dayNow = want;
     dayNow += Math.trunc(want - dayNow);   // whole days passed in a long jump are not shown
     dayNow = still ? Math.floor(want) + 0.5 : dayNow + clamp(want - dayNow, -dt * 0.9, dt * 0.9);
-    const wide = innerWidth > 760, asp = innerWidth / innerHeight, c = cameraAt(i, k), wish = i === WISH ? k : 0;
+    const wide = innerWidth > 760, asp = innerWidth / innerHeight, wish = i === WISH ? k : 0;
+    let c = cameraAt(i, k);
+    if (spot && spot.cam) {   // a place's own camera, swinging slowly round the fighter as the card goes by
+      const o = spot.cam.at, far = wide ? 1 : spot.far || 1, e = spot.cam.eye.map((v, j) => o[j] + (v - o[j]) * far), sw = lerp(-0.07, 0.07, onO ? k : 0), dx = e[0] - o[0], dz = e[2] - o[2];
+      c = { eye: [o[0] + dx * Math.cos(sw) - dz * Math.sin(sw), e[1], o[2] + dx * Math.sin(sw) + dz * Math.cos(sw)], at: o, pose: { arm: [0, 0.1], leg: 0, head: 0 }, fov: spot.cam.fov || 0.86, lift: spot.lift, man: [0, 0], walk: 0, way: 1 };
+    }
     const fl = i === WISH ? Math.max(0, 1 - Math.abs(k - GRANT) / 0.045) : 0;
     const t = still ? 0 : now / 1000, stride = Math.sin(c.walk * Math.PI);
     c.pose.leg += Math.sin(c.walk * Math.PI * 5) * 0.65 * stride;
-    scene.draw({ year, age: a, shownAge: a, race, day: ((dayNow % 1) + 1) % 1, wish, flash: ease(fl), time: t, at: c.man, yaw: lerp(-0.12, 0.14, 0.5 + 0.5 * Math.sin(pos * 1.3)) + c.way * 1.1 * stride, pose: c.pose, font: fontReady,
+    scene.draw({ year, age: a, shownAge: a, race: view.race, place: spot ? RACES[view.race].origin : "home", rise: spot && spot.rise || 0, day: ((dayNow % 1) + 1) % 1, wish, flash: ease(fl), time: t, at: c.man, yaw: lerp(-0.12, 0.14, 0.5 + 0.5 * Math.sin(pos * 1.3)) + c.way * 1.1 * stride, pose: c.pose, font: fontReady,
       cam: { eye: c.eye, at: c.at, fov: c.fov * (wide ? 1 : 1.19) }, shift: wide ? [-0.3 * clamp((asp - 0.9) / 0.5), -0.06] : [0, c.lift] });
   }
   requestAnimationFrame(frame);
