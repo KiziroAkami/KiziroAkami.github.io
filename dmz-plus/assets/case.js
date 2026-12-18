@@ -81,6 +81,20 @@
       R(2, 2, 14, 14, "#2F7A2F");
       for (let y = 3; y < 15; y++) for (let x = 3; x < 15; x++) P(x, y, pick(["#2F7A2F", "#2F7A2F", "#3E9A3A", "#D7261E", "#F3C24A", "#3D5BE8", "#1F5A22"]));
     }),
+    // Dragon World: the world map on folded paper, a green continent in a blue sea, its desert, snowy north-east,
+    // islands and two red city dots
+    dragonworld: pixelSprite(18, 18, ({ R, P }) => {
+      R(1, 3, 16, 13, "#E8D5A0");
+      R(1, 15, 16, 1, "#C9AE6E"); R(16, 3, 1, 13, "#C9AE6E");
+      R(6, 3, 1, 13, "#D2BC82"); R(11, 3, 1, 13, "#D2BC82");
+      R(2, 4, 14, 10, "#3D7FD6");
+      R(6, 4, 1, 10, "#3571C0"); R(11, 4, 1, 10, "#3571C0");
+      for (const [y, a, b] of [[5, 4, 9], [6, 3, 12], [7, 3, 13], [8, 4, 13], [9, 5, 12], [10, 6, 10], [11, 3, 5], [12, 3, 6]]) R(a, y, b - a + 1, 1, "#3FA34D");
+      R(7, 8, 3, 2, "#E2C27A");
+      R(10, 6, 3, 1, "#F4F7FA"); P(12, 7, "#F4F7FA");
+      P(14, 10, "#3FA34D"); P(15, 11, "#3FA34D"); P(13, 12, "#3FA34D");
+      P(4, 7, "#D7261E"); P(11, 9, "#D7261E");
+    }),
     // More worlds: a ringed planet, its ring passing behind it and in front, and a small red planet beside it
     worlds: pixelSprite(18, 18, ({ D, E, R, P }) => {
       const band = (x, y) => ((x + 0.5 - 9) / 6.2) ** 2 + ((y + 0.5 - 10) / 1.1) ** 2 > 1;

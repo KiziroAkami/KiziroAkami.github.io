@@ -24,18 +24,20 @@ const FEATURES = [
     text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again." },
   { no: 9, name: "Technology", color: "#8CCB5E", icon: "tech", status: "sealed", locked: true,
     text: "Build the story's machines at a workbench and upgrade them: Hoi-Poi capsules that hold a whole build, gravity chambers that go higher with each tier, healing tanks, battle armor and scouters." },
-  { no: 10, name: "More worlds", color: "#5FB3D9", icon: "worlds", status: "sealed", locked: true,
+  { no: 10, name: "Dragon World", color: "#4FA36B", icon: "dragonworld", status: "sealed", locked: true,
+    text: "Earth is built from the Dragon Ball world map: its coasts, deserts and mountains, and West City and the other towns where the story put them, joined by roads. Start at Goku's house, West City or the village below Korin Tower." },
+  { no: 11, name: "More worlds", color: "#5FB3D9", icon: "worlds", status: "sealed", locked: true,
     text: "Land on the Solar System's other planets and on new ones made for your world, build bases in space, and destroy planets." },
-  { no: 11, name: "Roles", color: "#D6B85A", icon: "roles", status: "sealed", locked: true,
+  { no: 12, name: "Roles", color: "#D6B85A", icon: "roles", status: "sealed", locked: true,
     text: "Become Earth's Guardian, a Kai, a God of Destruction or an Angel, with the duties and powers that come with it." },
-  { no: 12, name: "Techniques", color: "#8C8FE0", icon: "techniques", status: "sealed", locked: true,
+  { no: 13, name: "Techniques", color: "#8C8FE0", icon: "techniques", status: "sealed", locked: true,
     text: "New techniques from the story: stop time like Hit, vanish with the zanzoken, and more." },
-  { no: 13, name: "Magic", color: "#C77DDB", icon: "magic", status: "sealed", locked: true,
+  { no: 14, name: "Magic", color: "#C77DDB", icon: "magic", status: "sealed", locked: true,
     text: "A second power, paid from a mana bar: conjure clothes and training weights, make Katchin, heal a friend mid-fight, and, as a Namekian, make your own Dragon Balls." },
-  { no: 14, name: "Clothing", color: "#D94F4F", icon: "clothing", status: "sealed", locked: true,
+  { no: 15, name: "Clothing", color: "#D94F4F", icon: "clothing", status: "sealed", locked: true,
     text: "Dress your character as you like: shirts, gi, trousers, sashes, wristbands and boots in any colour, with outfits saved in a wardrobe. Clothes are only for looks." },
   // Universes stays the last capsule: a new feature goes in before it, and Universes takes the next number.
-  { no: 15, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
+  { no: 16, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
     text: "Reach the other universes, gather the Super Dragon Balls, and at your strongest fly between universes on your own." }
 ];
 
