@@ -173,6 +173,6 @@ const AGE_UPDATE = {
     { name: "Settings", from: 831.6, to: 832.4, long: 1, title: "Server owners decide",
       text: "Set how many Minecraft days a story year takes, and whether space pod trips get shorter with it. Let everyone's looks stop at full-grown, stop aging completely, or switch off the whole Age system. You can also make a kid's hitbox as small as its body, so it can sneak through gaps one block high." },
     { v: "5.1.0", name: "Origins", from: 832.4, to: 833.2, long: 1, title: "Every race begins its own way",
-      text: "Being built for the next update. A new Bio-Android grows in a tank in Dr. Gero's lab, rebuilt underground, and breaks out as a larva once it has gathered enough samples. A new Majin is thrown out of an iron pot in the Demon Realm, and a new Glind drops from the Glind tree there; either can start on Earth instead. A new wish turns another player any age, younger or older." }
+      text: "Being built for the next update. A new Bio-Android grows in a tank in Dr. Gero's lab, rebuilt underground, and breaks out as a larva once it has gathered enough samples. A new Majin is thrown out of an iron pot in the Demon Realm, and a new Glind drops from the Glind tree there; either can start on Earth instead. A new wish turns another player any age, younger or older. The Moon goes round once a month of the story's year, so the full moon, and a Saiyan's great ape with it, comes on 3 or 4 nights once a month." }
   ]
 };
