@@ -144,18 +144,30 @@
       R(12, 5, 2, 2, "#FFFFFF"); P(13, 6, "#1A1A1A");
       R(4, 11, 10, 2, "#2E4FA8"); R(4, 11, 10, 1, "#4A6FD0"); R(8, 13, 1, 3, "#2E4FA8"); R(10, 13, 1, 2, "#2E4FA8");
     }),
-    // Time travel: Future Trunks's time machine from the side, a glass dome over a cream body on three legs
-    timetravel: pixelSprite(18, 18, ({ R, P, E }) => {
-      E(9, 7.5, 4.5, 4, "#A9DDF2", (x, y) => y < 8);
-      P(7, 5, "#E8F8FF"); P(8, 4, "#E8F8FF");
-      E(9, 9.5, 8, 3, "#F1E4BC");
-      E(9, 9.5, 8, 3, "#E3A43C", (x, y) => y === 9);
-      E(9, 9.5, 8, 3, "#D6C796", (x, y) => y >= 12);
-      R(7, 10, 4, 1, "#C8352B");
-      const leg = "#8E95A6";
-      P(4, 13, leg); R(3, 14, 1, 2, leg); R(2, 16, 3, 1, leg);
-      R(9, 13, 1, 3, leg); R(8, 16, 3, 1, leg);
-      P(13, 13, leg); R(14, 14, 1, 2, leg); R(13, 16, 3, 1, leg);
+    // Time travel: Future Trunks's time machine from the front: a glass egg on a teal ring studded yellow, a yellow body
+    // with black panels, a tank on each side and four legs
+    timetravel: pixelSprite(18, 18, ({ P }) => {
+      const col = { d: "#C9E4F2", h: "#F4FBFF", s: "#9FC3DA", t: "#2F8C9C", y: "#F2CF3A", o: "#D4A92A", k: "#262A33" };
+      [
+        ".......hdds.......",
+        "......hdddds......",
+        ".....hdddddds.....",
+        ".....hdddddds.....",
+        ".....hdddddds.....",
+        ".....hdddddds.....",
+        "....tyttyyttyt....",
+        "...ytttttttttty...",
+        "..y..yyyyyyyy..y..",
+        ".yyy.ykkyykky.yyy.",
+        ".ykyoykkyykkyoyky.",
+        ".yky.ykkyykky.yky.",
+        ".yyy.ykkyykky.yyy.",
+        ".ttt..oooooo..ttt.",
+        "....y..oooo..y....",
+        "...y...y..y...y...",
+        "...y...y..y...y...",
+        "..yy..yy..yy..yy.."
+      ].forEach((row, y) => [...row].forEach((c, x) => { if (col[c]) P(x, y, col[c]); }));
     }),
     // Story Beyond: a Time Scroll, as the Time Patrol keeps history in, open between its two golden rollers
     beyond: pixelSprite(18, 18, ({ R, P }) => {
@@ -323,7 +335,10 @@
     panel.querySelector(".box-top h2").after(hatch());
     const slots = panel.querySelector(".slots");
     FEATURES.forEach(f => slots.appendChild(slot(capsule(f, true))));
-    const toggle = open => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+    // The capsules may reach only to the screen's bottom edge, less the panel's own padding and shadow below them.
+    const fit = () => { if (!panel.hidden) slots.style.maxHeight = Math.max(160, innerHeight - slots.getBoundingClientRect().top - 34) + "px"; };
+    addEventListener("resize", fit);
+    const toggle = open => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); fit(); };
     btn.addEventListener("click", e => { e.stopPropagation(); toggle(panel.hidden); });
     document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target)) toggle(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { toggle(false); btn.focus(); } });
