@@ -36,11 +36,12 @@ const FEATURES = [
     text: "A second power, paid from a mana bar: conjure clothes and training weights, make Katchin, heal a friend mid-fight, and, as a Namekian, make your own Dragon Balls." },
   { no: 15, name: "Clothing", color: "#D94F4F", icon: "clothing", status: "sealed", locked: true,
     text: "Dress your character as you like: shirts, gi, trousers, sashes, wristbands and boots in any colour, with outfits saved in a wardrobe. Clothes are only for looks." },
-  { no: 16, name: "Story Beyond", color: "#B5835A", icon: "beyond", status: "sealed", locked: true,
-    text: "The story after GT: join the Time Patrol, travel back into the story's great fights and stop anyone from changing them." },
-  // Universes stays the last capsule: a new feature goes in before it, and Universes takes the next number.
-  { no: 17, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
-    text: "Reach the other universes, gather the Super Dragon Balls, and at your strongest fly between universes on your own." }
+  // Universes and Story Beyond stay the last two capsules: a new feature goes in before Universes, and both take the
+  // next numbers.
+  { no: 16, name: "Universes", color: "#E07FC0", icon: "universes", status: "sealed", locked: true,
+    text: "Reach the other universes, gather the Super Dragon Balls, and at your strongest fly between universes on your own." },
+  { no: 17, name: "Story Beyond", color: "#B5835A", icon: "beyond", status: "sealed", locked: true,
+    text: "Travel back into your server's own past to watch its great fights and step in. Then the story after GT, with the Time Patrol." }
 ];
 
 // The space page's updates, lowest first; zone is where on the climb the card sits (climb, dusk or space), and icon
