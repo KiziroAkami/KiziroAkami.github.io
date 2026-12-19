@@ -144,8 +144,8 @@
       R(12, 5, 2, 2, "#FFFFFF"); P(13, 6, "#1A1A1A");
       R(4, 11, 10, 2, "#2E4FA8"); R(4, 11, 10, 1, "#4A6FD0"); R(8, 13, 1, 3, "#2E4FA8"); R(10, 13, 1, 2, "#2E4FA8");
     }),
-    // Story Beyond: Future Trunks's time machine from the side, a glass dome over a cream body on three legs
-    beyond: pixelSprite(18, 18, ({ R, P, E }) => {
+    // Time travel: Future Trunks's time machine from the side, a glass dome over a cream body on three legs
+    timetravel: pixelSprite(18, 18, ({ R, P, E }) => {
       E(9, 7.5, 4.5, 4, "#A9DDF2", (x, y) => y < 8);
       P(7, 5, "#E8F8FF"); P(8, 4, "#E8F8FF");
       E(9, 9.5, 8, 3, "#F1E4BC");
@@ -156,6 +156,16 @@
       P(4, 13, leg); R(3, 14, 1, 2, leg); R(2, 16, 3, 1, leg);
       R(9, 13, 1, 3, leg); R(8, 16, 3, 1, leg);
       P(13, 13, leg); R(14, 14, 1, 2, leg); R(13, 16, 3, 1, leg);
+    }),
+    // Story Beyond: a Time Scroll, as the Time Patrol keeps history in, open between its two golden rollers
+    beyond: pixelSprite(18, 18, ({ R, P }) => {
+      R(4, 4, 10, 10, "#F4E7C4"); R(4, 13, 10, 1, "#E2D2A6");
+      R(6, 6, 6, 1, "#9C8A62"); R(6, 8, 6, 1, "#9C8A62"); R(6, 10, 3, 1, "#9C8A62");
+      R(10, 10, 2, 2, "#C8352B"); P(10, 10, "#E8645A");
+      [1, 14].forEach(x => {
+        R(x, 3, 3, 12, "#D9AE4E"); R(x, 3, 1, 12, "#F0CF7A"); R(x + 2, 3, 1, 12, "#A97F33");
+        P(x + 1, 2, "#8A5A2B"); P(x + 1, 15, "#8A5A2B");
+      });
     }),
     // Universes: the twelve universes, bubbles in a ring, two of each colour
     universes: pixelSprite(18, 18, ({ D, R, P }) => {
