@@ -144,6 +144,19 @@
       R(12, 5, 2, 2, "#FFFFFF"); P(13, 6, "#1A1A1A");
       R(4, 11, 10, 2, "#2E4FA8"); R(4, 11, 10, 1, "#4A6FD0"); R(8, 13, 1, 3, "#2E4FA8"); R(10, 13, 1, 2, "#2E4FA8");
     }),
+    // Story Beyond: Future Trunks's time machine from the side, a glass dome over a cream body on three legs
+    beyond: pixelSprite(18, 18, ({ R, P, E }) => {
+      E(9, 7.5, 4.5, 4, "#A9DDF2", (x, y) => y < 8);
+      P(7, 5, "#E8F8FF"); P(8, 4, "#E8F8FF");
+      E(9, 9.5, 8, 3, "#F1E4BC");
+      E(9, 9.5, 8, 3, "#E3A43C", (x, y) => y === 9);
+      E(9, 9.5, 8, 3, "#D6C796", (x, y) => y >= 12);
+      R(7, 10, 4, 1, "#C8352B");
+      const leg = "#8E95A6";
+      P(4, 13, leg); R(3, 14, 1, 2, leg); R(2, 16, 3, 1, leg);
+      R(9, 13, 1, 3, leg); R(8, 16, 3, 1, leg);
+      P(13, 13, leg); R(14, 14, 1, 2, leg); R(13, 16, 3, 1, leg);
+    }),
     // Universes: the twelve universes, bubbles in a ring, two of each colour
     universes: pixelSprite(18, 18, ({ D, R, P }) => {
       D(9, 9, 8.8, "#0A0F24");
