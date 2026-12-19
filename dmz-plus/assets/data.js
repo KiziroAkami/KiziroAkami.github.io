@@ -135,10 +135,10 @@ const KI_UPDATES = [
     text: "Switch it on and it points to the nearest ki stronger than yours, even thousands of blocks away, and reads whoever you look at. Newer models read more, up to a visor that reads everyone in view. The old ones burst when a reading goes past what they can take. Two scouters of one model make the next one up; real recipes come later." }
 ];
 
-// The Instant Transmission page: its update and the five cards you transmit through, in order. where is the place each
-// card hovers in: kame (Kame House), korin (Korin's Tower), lookout (Kami's Lookout), tunnel, yardrat.
+// The Instant Transmission page: its updates and the cards you transmit through, in order. where is the place each
+// card hovers in: kame (Kame House), korin (Korin's Tower), lookout (Kami's Lookout), tunnel, yardrat, namek.
 const IT_UPDATE = {
-  v: "4.0.0, 4.1.0 – 4.2.0", theme: "Instant Transmission",
+  v: "4.0.0 – 4.3.0", theme: "Instant Transmission",
   steps: [
     { v: "4.0.0", name: "Fingers up", where: "kame", title: "Two fingers to the forehead",
       text: "Press H and you raise two fingers to your forehead: the world goes black, ki sense opens at its full reach and you stand still. Look at a ki and press H again to go. Everyone around sees your fingers rise, and in first person you see your own hand. A quick tap of H no longer hops you behind an enemy." },
@@ -149,7 +149,9 @@ const IT_UPDATE = {
     { v: "4.1.0 – 4.2.0", name: "Tunnel", where: "tunnel", title: "To other planets, through the stars",
       text: "Beat the Ginyu Force on Namek and take one of the pods they crash in with: until you have been to planet Yardrat, only theirs fly there. Its people are peaceful, but attack one and its touch may throw you to another planet. Their Elder, Pybara, who taught Goku the technique, teaches you to jump to other planets, to anyone you have met: 15 minutes near each other is enough. Until then, Instant Transmission stays on your own world." },
     { v: "4.2.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
-      text: "You flicker in beside Pybara. You met him on your first trip, so from now on Yardrat is only a jump away, and so is any friend you have spent 15 minutes with, wherever they are." }
+      text: "You flicker in beside Pybara. You met him on your first trip, so from now on Yardrat is only a jump away, and so is any friend you have spent 15 minutes with, wherever they are." },
+    { v: "4.3.0", name: "Signature", where: "namek", title: "Lock on across planets",
+      text: "In testing for the next update. With your fingers up, every planet you have been to shows its name where it is in the sky. On another planet you feel only the people you know, unless you stand still and focus toward it: then you feel strangers there too, and from level 11 you can jump to anyone you sense there. Server owners can keep players you have never met out of reach, and choose whether a jump takes everyone touching you or only your party." }
   ]
 };
 
