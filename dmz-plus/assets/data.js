@@ -156,7 +156,7 @@ const IT_UPDATE = {
     { v: "4.2.0", name: "Arrive", where: "yardrat", title: "Arrive, even on Yardrat",
       text: "You flicker in beside Pybara. You met him on your first trip, so from now on Yardrat is only a jump away, and so is any friend you have spent 15 minutes with, wherever they are." },
     { v: "4.3.0", name: "Signature", where: "namek", title: "Lock on across planets",
-      text: "In testing for the next update. With your fingers up, every planet you have been to shows its name where it is in the sky. On another planet you feel only the people you know, unless you stand still and focus toward it: then you feel strangers there too, and from level 11 you can jump to anyone you sense there. Server owners can keep players you have never met out of reach, and choose whether a jump takes everyone touching you or only your party." }
+      text: "In testing for the next update. With your fingers up, every planet you have been to shows its name where it is in the sky. On another planet you feel only the people you know, unless you stand still and focus toward it: then you feel strangers there too, and from level 11 you can jump to anyone you sense there. Ki sense reaches its whole range the moment you press F4, with no holding the key. Server owners can keep players you have never met out of reach, and choose whether a jump takes everyone touching you or only your party." }
   ]
 };
 
