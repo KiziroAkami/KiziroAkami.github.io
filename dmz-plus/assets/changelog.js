@@ -160,6 +160,23 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "4.3.1",
+    "theme": "Sun in the Middle (Patch)",
+    "date": "2026-12-20",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "A sun in the middle of a pack's star system.",
+            "text": "A planet file's own star system can put its one sun in the middle with `middle_sun`, so the pack's other planets go round that sun as planets go round ours; without it the planet stays in the middle, as before."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.3.0",
     "theme": "Signature",
     "date": "2026-12-20",

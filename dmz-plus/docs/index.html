@@ -586,7 +586,7 @@ dependencies {
                 <table>
                   <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
                   <tbody>
-                    <tr><td><code>orbits</code></td><td data-h="What it is">What it goes round: <code>dmzplus:earth</code>, <code>dmzplus:moon</code>, <code>dmzplus:namek</code>, another planet file's id, or <code>dmzplus:sun</code>, our Sun.</td><td data-h="Range">Needed</td></tr>
+                    <tr><td><code>orbits</code></td><td data-h="What it is">What it goes round: <code>dmzplus:earth</code>, <code>dmzplus:moon</code>, <code>dmzplus:namek</code>, another planet file's id, <code>dmzplus:sun</code>, our Sun, or the sun in the middle of a pack's own star system, by its <code>middle_sun</code> id.</td><td data-h="Range">Needed</td></tr>
                     <tr><td><code>distance</code></td><td data-h="What it is">Blocks from the middle of what it goes round to its own middle.</td><td data-h="Range">Needed. At least 4 times their two half sides added: 76,800 for a planet of 12,800 round Earth. At most 40 times Earth's distance from the Sun, about 12 billion</td></tr>
                     <tr><td><code>days</code></td><td data-h="What it is">Minecraft days for one time round; below 0 it goes the other way. At 0 it holds still among the stars, so it rises and sets once a day, as Namek does from Earth.</td><td data-h="Range">0. Otherwise at least 1, either way round</td></tr>
                     <tr><td><code>start</code></td><td data-h="What it is">Where on its circle it is on day 0, in degrees, like a clock's hand: 90 a quarter of the way round, 180 the far side. Two moons with the same <code>distance</code> and <code>days</code>, one at 0 and one at 180, stay on opposite sides of their planet.</td><td data-h="Range">0</td></tr>
@@ -594,7 +594,7 @@ dependencies {
                   </tbody>
                 </table>
                 <h3 id="planet-own-system">A STAR SYSTEM OF ITS OWN</h3>
-                <p>With <code>own_system</code> the planet is the centre of a new star system, as Namek is of Namek's. Its suns go round it, and other planet files join its system by going round it: <code>"orbits": "mypack:far"</code>. <code>dmzplus:sun</code> is always our own Sun.</p>
+                <p>With <code>own_system</code> the planet is the centre of a new star system, as Namek is of Namek's. Its suns go round it, and other planet files join its system by going round it: <code>"orbits": "mypack:far"</code>. With <code>middle_sun</code> its one sun is the centre instead, as ours is, and other planet files can go round that sun too: <code>"orbits": "mypack:far_sun"</code>. <code>dmzplus:sun</code> is always our own Sun.</p>
 <pre>"own_system": {
   "light_years": 3000000,
   "direction": 200,
@@ -608,6 +608,7 @@ dependencies {
                     <tr><td><code>direction</code></td><td data-h="What it is">Which way it lies from us on Universe 7's map seen from above, in degrees, as on a compass: 0 East, 90 North, 180 West, -90 South. Namek's is -45, south-east: Earth is in the North Area and Namek in the East.</td><td data-h="Range">0</td></tr>
                     <tr><td><code>above</code></td><td data-h="What it is">How far above the map's flat plane it lies, in degrees; below 0 it lies under it, and 90 is straight up. Namek's is 8.</td><td data-h="Range">0. From -90 to 90</td></tr>
                     <tr><td><code>suns</code></td><td data-h="What it is">Its suns' colours, as <code>#RRGGBB</code>. Each is our Sun's size; they go round the planet on one ring, evenly spaced, and together light it as the Sun lights Earth.</td><td data-h="Range">One white sun. From 1 to 3</td></tr>
+                    <tr><td><code>middle_sun</code></td><td data-h="What it is">An id that puts the system's sun in the middle, as our Sun is in ours: the planet sits where Earth sits, its sun where our Sun is from Earth, so its day, year and light are Earth's. Other planet files go round the sun by this id.</td><td data-h="Range">None: the planet is the centre. One of the pack's own ids, such as <code>mypack:far_sun</code>: not a <code>dmzplus</code> id, not the planet's own, and no other planet's or system's. With it, one colour in <code>suns</code></td></tr>
                   </tbody>
                 </table>
                 <p>A light-year is far: at Plus's scale of 500 m a block it is about 18.9 trillion blocks. Flying on your own or in a ship stops speeding up at a star system's edge, so only DragonMine Z's space pod reaches another system. Held forward, a pod keeps speeding up the farther it is from every planet, so a longer trip takes only a little longer:</p>
