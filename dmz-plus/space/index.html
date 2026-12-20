@@ -660,6 +660,18 @@ const UPDATE_ICONS = {
     R(3, 5, 7, 10, "#FF9A1F"); R(3, 5, 7, 1, "#FFE08A"); R(3, 5, 1, 10, "#FFE08A"); R(3, 14, 7, 1, "#E0700F");
     R(10, 8, 2, 4, "#FF9A1F"); R(12, 9, 1, 2, "#FF9A1F"); R(10, 11, 3, 1, "#E0700F");
   }),
+  // Sun in the Middle: an orange sun with its planets' path round it, passing behind it and in front of it, two planets on the path.
+  sunmiddle: () => pixelSprite(20, 20, ({ P, R, D, E }) => {
+    P(2, 2, "#FFFFFF"); P(17, 1, "#BFD7FF"); P(1, 17, "#BFD7FF"); P(18, 18, "#FFFFFF"); P(16, 4, "#FFFFFF");
+    const path = keep => E(10, 10, 9, 3.6, "#7E879C", (x, y) => keep(x, y) && ((x + 0.5 - 10) / 7.9) ** 2 + ((y + 0.5 - 10) / 2.5) ** 2 > 1);
+    path((x, y) => y < 10);
+    D(10, 10, 4.6, "#E0700F");
+    D(10, 10, 3.8, "#FFB070");
+    D(9, 9, 1.8, "#FFE08A");
+    path((x, y) => y >= 10);
+    R(1, 8, 3, 3, "#3F6FD6"); P(1, 8, "#6F95E8");
+    R(14, 12, 2, 2, "#C4582A"); P(14, 12, "#F2945E");
+  }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
     const disc = keep => { E(10, 10, 9, 2.2, "#E0700F", keep); E(10, 10, 6.5, 1.4, "#FFB347", keep); };
