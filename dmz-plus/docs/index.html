@@ -255,6 +255,8 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li><a href="#old-scouters">dmzplus:old_scouters</a></li>
               <li><a href="#newer-scouters">dmzplus:newer_scouters</a></li>
               <li><a href="#scouter-visors">dmzplus:scouter_visors</a></li>
+              <li><a href="#fighters">dmzplus:fighters</a></li>
+              <li><a href="#no-ki">dmzplus:no_ki</a></li>
               <li><a href="#planet-command">/dmzplus planet</a></li>
               <li><a href="#youth-wish">dmzplus:youth</a></li>
               <li><a href="#story-year">dmzplus:story_year</a></li>
@@ -418,7 +420,7 @@ dependencies {
               </svg>
               <div class="intro">
                 <h2 id="packs-title">Data packs</h2>
-                <p>A block tag that keeps blocks out of ships, item tags that make an item a scouter, commands that destroy and restore planets, and conditions that ask the story's year and a character's age.</p>
+                <p>A block tag that keeps blocks out of ships, item tags that make an item a scouter, entity tags that tell ki sense about a mob, commands that destroy and restore planets, and conditions that ask the story's year and a character's age.</p>
               </div>
               </div>
               <div class="body">
@@ -449,6 +451,20 @@ dependencies {
 {
   "replace": false,
   "values": ["yourmod:gold_scouter"]
+}</pre>
+                <h3 id="entity-tags">ENTITY TAGS</h3>
+                <table>
+                  <thead><tr><th>Tag</th><th>What it holds</th><th>Since</th></tr></thead>
+                  <tbody>
+                    <tr id="fighters"><td><code>dmzplus:fighters</code></td><td>Mobs that show to ki sense as a fighter's aura with their name, as DragonMine Z's people do, not as an outline.</td><td data-h="Since">4.3.0</td></tr>
+                    <tr id="no-ki"><td><code>dmzplus:no_ki</code></td><td>Mobs with no ki: never sensed, never read by a scouter and never carried along by an Instant Transmission jump.</td><td data-h="Since">4.3.0</td></tr>
+                  </tbody>
+                </table>
+                <p>Both are empty in Plus itself: DragonMine Z's people are fighters already. A mod or a data pack adds its own mobs with a tag file of its own:</p>
+<pre>// data/dmzplus/tags/entity_types/fighters.json
+{
+  "replace": false,
+  "values": ["yourmod:bandit"]
 }</pre>
                 <h3 id="planet-command">COMMANDS</h3>
                 <table>
@@ -763,9 +779,11 @@ boolean hatched = PlusAges.bioAndroidStage(player).isEmpty();</pre>
                     <tr><td><code>KI_SENSE</code></td><td>Plus's ki sense: F4's search and what it shows. Since 3.2.4.</td><td>F4 is DragonMine Z's own. <code>kiSense</code> under <code>[kisense]</code></td></tr>
                     <tr><td><code>SCOUTER</code></td><td>Plus's scouter: its own key, what it points to and reads, its display and bursting, for every scouter. Since 3.4.0.</td><td>Every scouter is DragonMine Z's own, Plus's two too: F4 turns DragonMine Z's display on and off, a scouter worn stops a search, and a crafting grid mends two worn scouters instead of making the next. <code>scouter</code></td></tr>
                     <tr><td><code>TRANSMISSION</code></td><td>Plus's Instant Transmission: H raising the fingers, the wind-up, taking others along and <a href="#transmission-event"><code>TransmissionEvent</code></a>. Since 4.0.0.</td><td>Instant Transmission is DragonMine Z's own: its quick hop, its menu and its instant jump. <code>transmission</code></td></tr>
+                    <tr><td><code>GINYU_PODS</code></td><td>The Ginyu Force's pods: in DragonMine Z's saga each member comes down in his own pod, and Yardrat waits for a Ginyu Force pod or a first visit. Since 4.2.0.</td><td>The Ginyu Force arrive as in DragonMine Z, and Yardrat is open to every pod. <code>ginyuPods</code></td></tr>
                     <tr><td><code>AGE</code></td><td>The story calendar and characters' ages: the date, the AGE card, the age picked at a character's making, and bodies that grow up and grow old. Since 5.0.0.</td><td>There is no date and no age, and every character looks as DragonMine Z makes it. <code>age</code></td></tr>
                     <tr><td><code>SUPER_SAIYAN_4_CHEST</code></td><td>Super Saiyan 4 baring the chest: what a player wears in the chest slot is not drawn while they are in it. Since 5.0.0.</td><td>DragonMine Z draws it over the fur. <code>superSaiyan4Chest</code></td></tr>
                     <tr><td><code>RAISED_LOOKOUT</code></td><td>Kami's Lookout hung from the top of the overworld. A part since 5.0.0.</td><td>A Lookout placed from then on stands on the ground, as DragonMine Z places it; one already placed stays where it is, either way. Apart from <code>SPACE</code>. <code>raisedLookout</code></td></tr>
+                    <tr><td><code>STEADY_AURA</code></td><td>A steady aura: an aura that stays on goes on where it was when the game's clock jumps, as under a lagging server. Since 4.3.0 and 5.0.1.</td><td>DragonMine Z's aura starts over, fading in from nothing, at every such jump. <code>steadyAura</code></td></tr>
                   </tbody>
                 </table>
 <pre>// step aside where Plus draws the sky

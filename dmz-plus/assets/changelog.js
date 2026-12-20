@@ -160,6 +160,105 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "4.3.0",
+    "theme": "Signature",
+    "date": "2026-12-20",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Planets in Instant Transmission's view.",
+            "text": "With your fingers up, every planet you have been to, and Earth, is marked by name where it lies, so you know which way to focus for someone there."
+          },
+          {
+            "lead": "For other mods.",
+            "text": "Two entity tags: a mob in `dmzplus:fighters` shows to ki sense as a fighter's aura with its name, as DragonMine Z's people do, and a mob in `dmzplus:no_ki` has no ki, so it is never sensed, read by a scouter or carried along by a jump."
+          },
+          {
+            "lead": "The crater's size.",
+            "text": "A server setting, `craterSize`, sets how many blocks across a space pod's crater is, the Ginyu Force's pods' too, and the wider it is the deeper it goes."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Pod craters look like the land they hit.",
+            "text": "A space pod's crater shows the ground its dig uncovers, grass, dirt or stone, instead of rocky dirt, with a few magma blocks near where the pod hit, and is 20 blocks across and 6 deep instead of 17 and 5."
+          },
+          {
+            "lead": "Yardrat's buildings have insides.",
+            "text": "The buildings in Yardrat's towns, the lone towers out in the land and the landing towers are no longer solid all the way through: each has a doorway on its ground floor and floors every five blocks, with a hole in each to fly up through; only land a world makes from now on gets them, and buildings already standing stay solid."
+          },
+          {
+            "lead": "A step out of Yardrat's ponds.",
+            "text": "The ground right round the water of the ponds in Yardrat's towns is a block lower, level with the water, so you can climb out of one; only land a world makes from now on has it."
+          },
+          {
+            "lead": "A heavy planet weighs you as a gravity room does.",
+            "text": "On a data pack's planet heavier than Earth, its gravity is DragonMine Z's gravity there: the character screen shows it, it lowers your stats and trains you, and you move as in a gravity room set to that number, no heavier."
+          },
+          {
+            "lead": "A gravity room overrides a planet's gravity.",
+            "text": "In the room of a running Gravity Device its setting is the gravity, whatever the planet's: on the Moon a room set to 1 gives Earth's jumps and falls again."
+          },
+          {
+            "lead": "Ki sense's range is a setting.",
+            "text": "`range` under `[kisense]` in a world's `dmzplus-server.toml` sets how far Ki Sense 10 reaches, 550 blocks by default, and each level reaches a tenth of it, so level 1 now reaches 55 blocks instead of 100 and level 5 275 instead of 300."
+          },
+          {
+            "lead": "Ki sense reaches its whole range at once.",
+            "text": "A press of F4 searches as far as your level reaches straight away, with no holding the key to spread it; a second press stops the search, however long it is held."
+          },
+          {
+            "lead": "Holding back is felt from nearer.",
+            "text": "How far someone's ki carries to ki sense now goes by the battle power they show, their power release included, not by what they would show at their full release; someone hiding at 5% or less still carries to the people who know them as they would at 5%."
+          },
+          {
+            "lead": "Far off, only ki you know.",
+            "text": "From another planet, ki sense's search and its warnings now reach only the people you know; a stranger or a creature there is found only by standing still and focusing toward its planet, until it comes within about 8,000 blocks of the planet you are on, where it is felt as anyone near."
+          },
+          {
+            "lead": "Instant Transmission to anyone you sense on another planet.",
+            "text": "From level 11, a jump to another planet goes not only to people you have met but to anyone your ki sense finds there, a stranger or a creature. `acrossStrangers = false` under `[transmission]` in a world's `dmzplus-server.toml` keeps players you have never met out of reach; creatures stay reachable."
+          },
+          {
+            "lead": "Who a jump takes along.",
+            "text": "`takeAlong` under `[transmission]` sets who is carried along by someone else's jump: `EVERYONE` touching them, as before, or `PARTY`, only players in their DragonMine Z party. Only those who will come along flicker with them as they wind up."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "The visor's ARRIVING countdown.",
+            "text": "How soon a coming ki arrives now goes by the real clock over the last three seconds, so it no longer shows too few seconds on a lagging server or jumps at a single dash or stop."
+          },
+          {
+            "lead": "Flying out of a big planet.",
+            "text": "A data pack's moving planet many times Earth's size, such as a Jupiter, no longer sends you straight back down each time you fly up into space from it."
+          },
+          {
+            "lead": "Long trips no longer freeze between the stars.",
+            "text": "On a trip to another star, such as Yardrat to Namek, a space pod could stop for good partway, its rider unable to steer or get off, and a skip left it where it was; it now flies on to the end."
+          },
+          {
+            "lead": "Back from the Other World on the ground.",
+            "text": "King Yemma sent a player with no bed or spawn point of their own to the bottom of Earth's world at its spawn, under the bedrock, when nobody had been near the spawn; now you land on its ground. The same goes for coming down with space switched off, a ship's bed that is gone and a destroyed planet."
+          },
+          {
+            "lead": "A steady aura.",
+            "text": "An aura that stays on no longer blinks and fades in again from nothing when the server lags, when its updates come late or when your game skips a few frames; it starts over only after it was really off, or out of sight for more than a second. `steadyAura = false` under `[parts]` in a world's `dmzplus-server.toml` gives back DragonMine Z's way."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.2.1",
     "theme": "Neighbours",
     "date": "2026-12-16",
