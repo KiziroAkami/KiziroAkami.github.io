@@ -672,6 +672,17 @@ const UPDATE_ICONS = {
     R(1, 8, 3, 3, "#3F6FD6"); P(1, 8, "#6F95E8");
     R(14, 12, 2, 2, "#C4582A"); P(14, 12, "#F2945E");
   }),
+  // Deep Sky: a tilted spiral galaxy, a yellow-white middle, two blue arms with pink spots, stars round it.
+  deepsky: () => pixelSprite(20, 20, ({ P, D, E }) => {
+    P(1, 2, "#FFFFFF"); P(18, 1, "#BFD7FF"); P(2, 17, "#FFD9A8"); P(17, 18, "#FFFFFF"); P(15, 3, "#FFFFFF"); P(4, 14, "#BFD7FF");
+    E(10, 10, 8.5, 4.2, "#1E2A4A");
+    E(10, 10, 8, 3.6, "#2C3E6E", (x, y) => (x < 6 && y < 10) || (x > 13 && y >= 10) || (x >= 6 && x <= 13 && Math.abs(y + 0.5 - 10) > 1.6));
+    E(10, 10, 7, 3, "#6F95E8", (x, y) => (x < 7 && y < 9) || (x > 12 && y > 10));
+    E(10, 10, 5, 2.2, "#A9C1F2", (x, y) => (x < 9 && y < 10) || (x > 10 && y >= 10));
+    P(4, 8, "#F08FB0"); P(15, 12, "#F08FB0"); P(13, 13, "#D6E2FF"); P(6, 7, "#D6E2FF");
+    D(10, 10, 2.6, "#F2DFA8");
+    D(10, 10, 1.6, "#FFF6DA");
+  }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
     const disc = keep => { E(10, 10, 9, 2.2, "#E0700F", keep); E(10, 10, 6.5, 1.4, "#FFB347", keep); };
