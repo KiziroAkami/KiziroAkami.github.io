@@ -2,6 +2,163 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "5.3.0",
+    "theme": "Weather",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Weather that comes and goes by place.",
+            "text": "Clear sky, clouds, grey, rain and storms lie in areas some 6,000 blocks across that move with the wind over Earth and over data packs' planets with air: a storm comes from one side, passes, and can be left behind. Lightning, monsters in a storm, bees and beds go by the weather where they are; a night slept through a storm ends on a dry morning; `/weather` and the dragon still set one sky for the whole world for a time. The server setting `weather` brings Minecraft's own weather back. The clouds go by the same areas, seen from the ground, from above and from space: an open sky where it is clear, a closed one where it rains. Minecraft's own clouds, if you picked them, thin out over a clear area too."
+          },
+          {
+            "lead": "Three TVs with a weather channel.",
+            "text": "A tube set, Capsule Corp's two blocks wide and a wall screen three by two show a map of the land round them with the clouds and rain moving over it, when the next rain or storm comes, and the weather of the next days, which comes true. Right-click opens one large, to switch the channel or see the whole side of Earth. They can be crafted, and where there is no weather they say \"No signal\"."
+          },
+          {
+            "lead": "Morning fog in the valleys.",
+            "text": "After a clear night fog gathers in low land with hills on both sides, thickest at sunrise and gone about two and a half minutes later; houses and caves stay free of it."
+          },
+          {
+            "lead": "Rainbows.",
+            "text": "With the Sun low behind you and rain in front of you a soft rainbow stands in the sky, with a faint second one outside it."
+          },
+          {
+            "lead": "Weather for data packs' planets.",
+            "text": "A planet file's `weather` sets how much of the time its sky is clear, grey, rainy or stormy, and its wind; without it a planet with air has Earth's."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "5.2.0",
+    "theme": "Deep Sky",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "The real stars.",
+            "text": "The stars in space and in the night sky are the real ones now, the 9,096 of the Bright Star Catalogue at their real places, brightness and colours, so the constellations show, and the Sun stands among them where it does on the calendar's date; fainter made-up stars fill in round them. The Milky Way glows as it looks from the Sun's place in it, brightest toward Sagittarius, with the Great Rift, the Coalsack and the other dark clouds near the Sun where they really are. The sky is seen from where you are: crossing space, the stars round you shift as you go, near ones sliding past, and the Milky Way changes as you cross it. The brightest stars have a soft glare. Andromeda, the Triangulum Galaxy and the two Magellanic Clouds are where they really are; Namek and Yardrat each lie in a galaxy of their own, and from there the Milky Way is a small spiral far off. M81, Centaurus A, the Sombrero, the Whirlpool and 30 more real galaxies within 30 million light-years are where they really are. Far out between the galaxies, faint far-off galaxies show in every direction. The Orion, Carina, Lagoon, North America and 29 more real nebulae, the Crab and the Veil among them, are where they really are. Nebulae glow along the arms of each galaxy: pink star-forming clouds with dark dust lanes, blue haze round young stars, the shells of dying stars and the broken threads of exploded ones. Flying close to a nebula, it becomes a cloud you can fly into and through. The Milky Way's dust hides what lies behind its plane. The new Sky look setting brings back the painted sky."
+          },
+          {
+            "lead": "The Moon's phases.",
+            "text": "At night and from space the Moon dims as the real one does away from full: at quarter about a tenth of its full light, and a third brighter in the last nights before full. By day it stays as it was."
+          },
+          {
+            "lead": "Suns from far off.",
+            "text": "Among its planets a sun never shrinks to a dot: it stays at least 1.5° wide. Farther out it becomes a star like the others, as bright as its size and distance make it, and other systems' suns shine among the stars, so a pack's system a few light-years away is a bright star in Earth's night sky."
+          },
+          {
+            "lead": "Airglow.",
+            "text": "From space over a planet's night side, a faint green line glows just above the air's blue edge."
+          },
+          {
+            "lead": "Aurorae.",
+            "text": "From far enough out to see a planet whole, green rings of aurora with red tops glow round its poles over its night side, slowly moving."
+          },
+          {
+            "lead": "Northern lights.",
+            "text": "At night near the poles, around the middles of Earth's north and south sides, green curtains with red tops hang in the sky and ripple slowly, stronger on some nights than others."
+          },
+          {
+            "lead": "Nebulae and galaxies from data packs.",
+            "text": "A data pack can add nebulae and galaxies to the sky, placed on Universe 7's map as a pack planet's own star system is; a pack's star system inside a pack's galaxy lies among its stars."
+          },
+          {
+            "lead": "Sky detail.",
+            "text": "A new setting beside Sky look: High, the default, turns a nebula up close into a cloud you fly into; Low keeps nebulae as pictures on the sky, for a weak PC."
+          },
+          {
+            "lead": "Sitting still in the space pod.",
+            "text": "Your body stays fixed to the seat when you look round, only your head turning, and in first person the view leans with the pod, so you look out from your own eyes."
+          },
+          {
+            "lead": "The trip display's distance in light-years.",
+            "text": "Between the stars it counts down in light-years, and nearer in blocks as before; it stood still at one huge number for most of a trip to Namek."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "The space pod no longer shakes on autopilot.",
+            "text": "Going round a planet just over its re-entry height, or coming in over a landing spot, its nose jumped up and down every tick; now it flies smoothly, no longer sinks back onto a planet near its corners, heads straight for a landing pad on a planet's far side, and it no longer spins round while falling almost straight down just before a landing."
+          },
+          {
+            "lead": "Faint stars over a lit sky.",
+            "text": "On Earth's night sky, faint stars no longer show as dark dots where the sky behind them is lit, as over the Milky Way or a moonlit sky; they lighten it a little instead."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "5.1.0",
+    "theme": "Origins",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Dr. Gero's lab pieces.",
+            "text": "New decoration blocks in the Plus creative tab: a standing and a lying android pod, hollow so you can step or climb in, whose lids open and whose numbers you write like a sign's words as you place them (Shift and right-click with an empty hand writes it again), Cell's tank (with a larva in it, empty or broken), Dr. Gero's big machine, a console, a wall of computers with blinking lights, a desk, red, green and grey barrels, a dome lamp, a hanging hose, a ceiling girder, Dr. Gero's square double door and a basement hatch that open by hand or redstone, and a thick floor cable that joins up and runs in under the machines; with them three plain blocks: upright dripstone, its streaks running up and down, lilac lab ceiling panels and pale lab wall plates. They have no recipes yet."
+          },
+          {
+            "lead": "A new Bio-Android begins in Dr. Gero's lab.",
+            "text": "Made at 0, it floats as a small larva in one of the tanks in the lab's basement, seeing out through the glass, where nothing harms it and it has no powers; the tank shows it to everyone, also while you are logged off. Its spy drone flies out in front of the tank; each new being it scans is a sample, and twenty grow the larva from its newborn size to a year-old's, which it keeps once out. Its strength comes out when it sheds, as from an egg, up to the strongest being scanned; time adds none in a tank. Hold Jump to break out, or it breaks out by itself a year after going in: the larva digs down through the tank's floor and comes up 200 to 400 blocks away, and the tank stays cracked until another newcomer needs it. Where every tank is taken, it begins as its spy drone only, at the basement's computers, its year and its samples counting at once, and its body appears in the first tank that frees; before the lab is placed it begins as its drone where it stands. With `geroLab = false` or where the lab is DragonMine Z's own, it begins as a larva where it stands. `breakableTanks = true` under `[age]` in a world's `dmzplus-server.toml` lets players smash a tank someone floats in, throwing the larva out with its samples to dig away; it is off, so tanks don't break, and a logged-off player's never does."
+          },
+          {
+            "lead": "A spy drone opens doors.",
+            "text": "A short press of Use opens or shuts the door, trapdoor or gate the drone looks at, Dr. Gero's door and hatch among them; holding Use still calls it back."
+          },
+          {
+            "lead": "A Majin or a Glind can begin in the Demon Realm.",
+            "text": "Right after a new Majin or Glind is made, a box asks where it begins: the Demon Realm or Earth. A Majin is thrown out of an iron pot over a fire in the First Demon World; a Glind drops as a newborn from the Glind tree in the Second Demon World and grows. The camera watches for a few seconds, and players nearby see it too. The pot and the tree are placed the first time someone begins there; nobody but a creative player breaks or builds on the ground round them, and explosions, mobs, ki attacks, water and lava leave it whole. For a minute after landing other players can't hurt you, unless you hit one first. DragonMine Z's story still begins on Earth, and after a death you come back to life on Earth. `raceStarts = false` under `[parts]` in a world's `dmzplus-server.toml` turns the box off."
+          },
+          {
+            "lead": "A wish to change someone else's age.",
+            "text": "Shenron and both Porungas offer \"Change someone's age!\": pick a player within 50 blocks of the dragon, then any age their race can be, younger or older, with the slider or by typing it, and watch them take it on. They change in the same white light as with the wish for youth, keep their birthday, strength, skills and story, and are told who wished it. They are not asked first: `askOtherAge = true` under `[age]` in a world's `dmzplus-server.toml` asks them, with 30 seconds to say yes, and a no costs the wish nothing. `otherAgeWish = false` takes the wish from the dragons."
+          },
+          {
+            "lead": "For other mods.",
+            "text": "They can ask whether a block is in Dr. Gero's protected basement, through `PlusLab` in `dev.dmzplus.api`, so a claim or building mod can keep out of it. Through `PlusStarts` a mod can give its own race a start of its own on the same box, and any mod can ask where a player's character began."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "A larva can be sensed.",
+            "text": "While you search with ki sense, a Bio-Android larva shows as an animal does, with a green flame and from as near as a cow. Its own ki stays hidden: ki sense shows neither who it is nor how strong, and a scouter still reads nothing. In its egg, in a tank or flying its drone it can't be sensed, as before."
+          },
+          {
+            "lead": "Bio-Androids made at 1 or 2.",
+            "text": "A new Bio-Android begins as a larva only when it is made at 0; made at 1 or 2 it begins in its first form. Made younger later, by `/dmzplus age` or the wish for youth, it is a larva under 3 as before."
+          },
+          {
+            "lead": "The Moon goes round once a month.",
+            "text": "At 365 days a year each of the Moon's 8 phases now lasts 3 or 4 nights instead of one, so a story month has one full moon, 3 or 4 nights long, and a Saiyan's great ape comes on those nights instead of every 8th night. The Moon and the stars in space go by the same year, and on the Moon a day lasts a month. In a world made before, the Moon and the stars move to their new places once. `monthlyMoon = false` under `[parts]` in a world's `dmzplus-server.toml` gives Minecraft's moon back, a phase a night."
+          },
+          {
+            "lead": "Dr. Gero's lab.",
+            "text": "In a new part of the world, Dr. Gero's lab is hidden inside a hill in DragonMine Z's rocky land, only its riveted double door showing, and behind it a hall with a metal wall round the door, walls of upright dripstone, lilac ceiling panels, the android pods 17, 18 and 19, 16's lying pod, the computers, his desk and Dr. Gero himself, and a hatch down to a hidden basement with his big machine and Cell's tanks. Nobody breaks or builds in the basement outside creative, and explosions, mobs, water and lava leave it whole; the hall breaks as other rock does. Being only in the rocky land, it can be far from spawn. `geroLab = false` under `[parts]` in a world's `dmzplus-server.toml` makes DragonMine Z's own lab again, where DragonMine Z puts it."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "5.0.1",
     "theme": "Comforts",
     "date": "2026-12-18",
