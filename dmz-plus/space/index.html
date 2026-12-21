@@ -291,15 +291,15 @@ button { font: inherit; }
         <div class="screens">
           <div class="screen radar-main">
             <span class="blip now"></span>
-            <span class="blip-tag" style="left: calc(50% + 10px); top: calc(58% - 18px);">3.0.0</span>
+            <span class="blip-tag" style="left: calc(50% + 10px); top: calc(58% - 18px);">5.2.0</span>
             <span class="blip" style="left: 58%; top: 26%; opacity: 0.8;"></span>
-            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">3.1.0</span>
+            <span class="blip-tag" style="left: calc(58% + 14px); top: calc(26% - 2px);">5.3.0</span>
             <span class="blip" style="left: 20%; top: 16%; opacity: 0.55;"></span>
-            <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">3.2.0</span>
+            <span class="blip-tag" style="left: calc(20% + 14px); top: calc(16% - 2px);">5.4.0</span>
           </div>
           <div class="side">
-            <div class="screen"><span class="dim">NOW</span><strong>4.3.1<br>Sun in the Middle</strong><span>BUILT</span></div>
-            <div class="screen"><span class="dim">NEXT</span><strong>Tech<br>Hazards</strong><span>LATER</span></div>
+            <div class="screen"><span class="dim">NOW</span><strong>5.2.0<br>Deep Sky</strong><span>IN TESTING</span></div>
+            <div class="screen"><span class="dim">NEXT</span><strong>5.3.0<br>Weather</strong><span>PLANNED</span></div>
           </div>
         </div>
         <p class="label">UPDATE RADAR</p>
@@ -682,6 +682,29 @@ const UPDATE_ICONS = {
     P(4, 8, "#F08FB0"); P(15, 12, "#F08FB0"); P(13, 13, "#D6E2FF"); P(6, 7, "#D6E2FF");
     D(10, 10, 2.6, "#F2DFA8");
     D(10, 10, 1.6, "#FFF6DA");
+  }),
+  // Weather: the sun behind a white cloud, a darker one beside it with rain.
+  weather: () => pixelSprite(20, 20, ({ P, R, D, E }) => {
+    D(6, 6, 4.5, "#FFB52E"); D(6, 6, 3.4, "#FFE08A");
+    R(5, 0, 2, 1, "#FFB52E"); R(0, 5, 1, 2, "#FFB52E"); P(1, 1, "#FFB52E"); P(10, 1, "#FFB52E"); P(1, 10, "#FFB52E");
+    E(14, 8, 5, 4, "#5F7390"); E(11, 10.5, 8, 2.8, "#5F7390");
+    E(6.5, 11, 4.5, 3, "#FFFFFF"); E(9, 9.5, 3, 2.6, "#FFFFFF"); R(3, 13, 14, 1, "#A9B9D2");
+    [[8, 15], [12, 15], [16, 15], [10, 17], [14, 17], [17, 18]].forEach(([x, y]) => R(x, y, 1, 2, "#4F9BE8"));
+  }),
+  // Wild weather: a tornado under a storm cloud, leaves and dust flying round it.
+  tornado: () => pixelSprite(20, 20, ({ P, R, E }) => {
+    E(10, 3, 9, 2.8, "#4A5670"); E(8, 2, 5, 1.8, "#667492");
+    [[4, 5, 12], [5, 7, 10], [6, 9, 8], [8, 11, 6], [8, 13, 4], [9, 15, 3], [10, 17, 2]].forEach(([x, y, w]) => { R(x, y, w, 2, "#8E9BB2"); R(x, y, w, 1, "#C3CCDB"); R(x + w - 1, y + 1, 1, 1, "#66738C"); });
+    E(10.5, 18.8, 5, 1.2, "#B08A5A");
+    P(2, 10, "#6FBF4A"); P(16, 12, "#6FBF4A"); P(5, 14, "#E2A03C"); P(15, 15, "#6FBF4A"); P(18, 8, "#E2A03C"); P(3, 17, "#B08A5A"); P(16, 18, "#D8B987");
+  }),
+  // Seasons: one tree, its crown in blossom, green, red and snow by quarters.
+  seasons: () => pixelSprite(20, 20, ({ P, R, D }) => {
+    R(9, 12, 2, 6, "#6B4A2B"); R(9, 12, 1, 6, "#86603A");
+    D(10, 8, 7.5, "#E88FB4", (x, y) => x < 10 && y < 8); D(10, 8, 7.5, "#4E9A3A", (x, y) => x >= 10 && y < 8);
+    D(10, 8, 7.5, "#D2562B", (x, y) => x >= 10 && y >= 8); D(10, 8, 7.5, "#DCE8F5", (x, y) => x < 10 && y >= 8);
+    [[5, 4, "#F7C1D6"], [7, 2, "#F7C1D6"], [8, 6, "#F7C1D6"], [12, 3, "#77C257"], [15, 5, "#77C257"], [11, 6, "#77C257"], [13, 9, "#F2A13C"], [15, 10, "#F2A13C"], [11, 12, "#F2A13C"], [5, 10, "#FFFFFF"], [7, 12, "#FFFFFF"], [4, 8, "#FFFFFF"]].forEach(([x, y, c]) => P(x, y, c));
+    R(3, 18, 7, 1, "#FFFFFF"); R(10, 18, 7, 1, "#6FA84A"); P(14, 17, "#D2562B");
   }),
   // Space hazards: a black hole, its glowing disc passing behind it and in front of it.
   blackhole: () => pixelSprite(20, 20, ({ D, E }) => {
