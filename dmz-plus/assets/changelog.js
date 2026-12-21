@@ -160,6 +160,27 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "4.3.2",
+    "theme": "Instant Transmission Freeze Fix (Patch)",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "No more freezing with the fingers up where planets line up.",
+            "text": "Planet names stacked under one ring, as Earth's and the Moon's from Yardrat, could freeze the game the moment Instant Transmission was held."
+          },
+          {
+            "lead": "Names no longer cover one another.",
+            "text": "Where people sensed close together spread out under the crosshair, as Dende and Mr. Popo do from far off, a name that would cover another now sits a line higher, and with the fingers up a planet's name moves down under theirs."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.3.1",
     "theme": "Sun in the Middle (Patch)",
     "date": "2026-12-20",
