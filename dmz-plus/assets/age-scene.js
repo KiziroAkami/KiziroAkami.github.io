@@ -109,7 +109,7 @@ function unfold(w, h, d, base) {
 // than the lines on the face. armor: how far a Frost Demon's armor has grown in, from bare (0) to all of it (1).
 // stages and sheds: what a Bio-Android is in turn, and from which age to which each gives way to the next. Age never
 // gives a form, so it ends at the first; Semi-Perfect and Perfect are drawn but not reached by age.
-// origin: the place in PLACES where the race begins, shown on the last card.
+// origin: the place in PLACES where the race begins, shown on the Origins card.
 const RACES = {
   human:    { name: "Human", origin: "home", grow: a => (a - 12) / 6 * 0.9 + 0.1, grey: a => (a - 50) / 14, lines: a => a >= 64, oldAt: 70, greyAt: 50, kidTo: 18, hair: "#222629" },
   saiyan:   { name: "Saiyan", origin: "vegeta", grow: a => a < 16 ? (a - 12) / 4 * 0.12 : 0.12 + (a - 16) / 3 * 0.88, grey: a => (a - 80) / 8, lines: a => a >= 88, oldAt: 90, greyAt: 80, kidTo: 19, hair: "#1B1D22" },

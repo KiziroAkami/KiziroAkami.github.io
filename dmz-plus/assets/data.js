@@ -12,8 +12,8 @@ const FEATURES = [
     text: "Feel power-ups and danger from far away, search for ki around you without a single number, and find old friends even on other planets. The scouter keeps the numbers.", page: "ki-sense/" },
   { no: 3, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "testing",
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
-  { no: 4, name: "Age system", color: "#F0B94A", icon: "age", status: "testing",
-    text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older.", page: "age/" },
+  { no: 4, name: "Age and Seasons", color: "#F0B94A", icon: "age", status: "testing",
+    text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older. Weather and seasons come next.", page: "age/" },
   { no: 5, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
     text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, run Snake Way to King Kai's tiny planet, or brave the Time Chamber's crushing gravity for its 48 hours." },
   { no: 6, name: "Forms", color: "#F2DC4A", icon: "forms", status: "sealed", locked: true,
@@ -119,12 +119,6 @@ const SPACE_UPDATES = [
     text: "A data pack's own star system can have its sun in the middle, so the pack's other planets go round that sun as ours go round the Sun. Without it the system's planet stays in the middle, as Namek is in Namek's." },
   { v: "5.2.0", theme: "Deep Sky", status: "testing", zone: "space", icon: "deepsky",
     text: "A space update of its own. The bright stars are the real ones at their real places, so Earth's night sky shows the real constellations; away from Earth the stars are made by the real mix of stars and change as you travel. The Milky Way is one model: its band across the sky from inside, the whole spiral from outside. The real neighbouring galaxies, Andromeda and the Magellanic Clouds among them, sit at their real places, with a galaxy round Namek's and Yardrat's systems. Real and made-up nebulae, and real light on suns and planets. Near the poles, northern lights ripple across the night sky. Data packs can add nebulae and galaxies. Today's painted sky stays as a choice." },
-  { v: "5.3.0", theme: "Weather", status: "next", zone: "space", icon: "weather",
-    text: "Earth gets weather that moves. Clear sky, clouds, rain and storms drift over the world as large areas, so it rains in one place and stays dry in another. Some days the sky is clear from one side to the other, and a storm shows on the horizon before it reaches you. How often it is clear and how long it rains is measured from real weather records. With it come morning fog, rainbows after rain and a TV whose weather channel shows the map and the forecast. Data packs can give their planets their own weather, and a server setting brings Minecraft's weather back." },
-  { v: "5.4.0", theme: "Wild Weather", status: "planned", zone: "space", icon: "tornado",
-    text: "Tornadoes form under storms: they lift and throw the weak, a strong fighter can stand in one, and a strong ki blast tears it apart. By default they break only fragile blocks such as glass, leaves and plants; a server can set that to all blocks or none. Sandstorms in deserts, blizzards in snowy land, hail, and rare earthquakes." },
-  { v: "5.5.0", theme: "Seasons", status: "planned", zone: "space", icon: "seasons",
-    text: "Spring, summer, autumn and winter follow the story's calendar. Leaves turn from the mountain tops down, trees stand bare in winter, snow lies deeper and lakes freeze. Summer is the clearest season and has the most storms." },
   { v: "Tech", theme: "Hazards", status: "later", zone: "space", icon: "blackhole",
     text: "No version yet: it comes with the Technology update, along with ship tiers and ship weapons, fired by hand or clearing asteroids from the way by themselves. Space gets dangerous. The trip to Namek crosses an asteroid belt: on autopilot an alarm sounds and rocks hit the ship unless someone at the helm dodges them. Hits and the Sun's heat crack a ship's hull; mend the cracks with iron, and if the hull breaks, the air inside is gone. Gravity now drains your stamina, then your health, and a black hole is the heaviest gravity of all: train near it, but go too deep and only transforming gets you out. It looks like a real one, a dark disk ringed with light that bends the stars behind it, and data packs can add black holes of their own. Meteor showers fill some nights with shooting stars, and a few meteorites land holding Gete and rare Katchin, a new ore whose blocks never crack on a hull. Also solar flares, a comet, and a giant meteor everyone has to blast apart before it hits." }
 ];
@@ -170,10 +164,10 @@ const IT_UPDATE = {
   ]
 };
 
-// The Age page's update: one card per part, in the order the years pass on the page; a card of a later update has its own v. from and to are the story years
+// The Age page's update: one card per part, in the order the years pass on the page; a card of a later update has its own v, and with a picture its icon and status. from and to are the story years
 // that go by while the card shows, long how many screens of scrolling it lasts.
 const AGE_UPDATE = {
-  v: "5.0.0", name: "Generations", theme: "Age system", status: "built",
+  v: "5.0.0", name: "Generations", theme: "Age and Seasons", status: "built",
   steps: [
     { name: "Calendar", from: 749.677, to: 750.02, long: 1, title: "The story gets a calendar",
       text: "Every world counts the story's years. The first is Age 749, when Goku meets Bulma, and a new one begins every 365 Minecraft days, one day of the story for each Minecraft day, about 122 hours of play. The year appears on your screen when you join, after you make your character, and each time a new year begins." },
@@ -190,6 +184,12 @@ const AGE_UPDATE = {
     { name: "Settings", from: 831.6, to: 832.4, long: 1, title: "Server owners decide",
       text: "Set how many Minecraft days a story year takes, and whether space pod trips get shorter with it. Let everyone's looks stop at full-grown, stop aging completely, or switch off the whole Age system. You can also make a kid's hitbox as small as its body, so it can sneak through gaps one block high." },
     { v: "5.1.0", name: "Origins", from: 832.4, to: 833.2, long: 1, title: "Every race begins its own way",
-      text: "Being built for the next update. A new Bio-Android grows in a tank in Dr. Gero's lab, rebuilt underground, and breaks out as a larva once it has gathered enough samples. A new Majin is thrown out of an iron pot in the Demon Realm, and a new Glind drops from the Glind tree there; either can start on Earth instead. A new wish turns another player any age, younger or older. The Moon goes round once a month of the story's year, so the full moon, and a Saiyan's great ape with it, comes on 3 or 4 nights once a month." }
+      text: "Being built for the next update. A new Bio-Android grows in a tank in Dr. Gero's lab, rebuilt underground, and breaks out as a larva once it has gathered enough samples. A new Majin is thrown out of an iron pot in the Demon Realm, and a new Glind drops from the Glind tree there; either can start on Earth instead. A new wish turns another player any age, younger or older. The Moon goes round once a month of the story's year, so the full moon, and a Saiyan's great ape with it, comes on 3 or 4 nights once a month." },
+    { v: "5.3.0", name: "Weather", from: 833.2, to: 833.6, long: 1, status: "next", icon: "weather", title: "Weather that moves",
+      text: "Clear sky, clouds, rain and storms drift over the world as large areas, so it rains in one place and stays dry in another. Some days the whole sky is clear, and a storm shows on the horizon before it reaches you. With it come morning fog, rainbows after rain and a TV with a weather channel. Data packs can give their planets their own weather, and a server setting brings Minecraft's weather back." },
+    { v: "5.4.0", name: "Wild Weather", from: 833.6, to: 834, long: 1, status: "planned", icon: "tornado", title: "Tornadoes, sandstorms and hail",
+      text: "Tornadoes form under storms: they lift and throw the weak, a strong fighter can stand in one, and a strong ki blast tears it apart. By default they break only fragile blocks such as glass, leaves and plants; a server can set that to all blocks or none. Sandstorms in deserts, blizzards in snowy land, hail, and rare earthquakes." },
+    { v: "5.5.0", name: "Seasons", from: 834, to: 835, long: 1.4, status: "planned", icon: "seasons", title: "Spring, summer, autumn, winter",
+      text: "Spring, summer, autumn and winter follow the story's calendar. Leaves turn from the mountain tops down, trees stand bare in winter, snow lies deeper and lakes freeze. Summer is the clearest season and has the most storms." }
   ]
 };
