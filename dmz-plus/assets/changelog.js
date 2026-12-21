@@ -317,6 +317,119 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "4.3.6",
+    "theme": "Big Planets Fix (Patch)",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Big planets are whole from space.",
+            "text": "A data pack's planet more than 100,000 blocks wide, such as a Jupiter or a Saturn, was cut down to a smaller ball with a jagged edge inside its own ring of air when seen from a moon or far out; its land and clouds now reach that ring."
+          },
+          {
+            "lead": "Flying at big planets works as at Earth.",
+            "text": "Over a data pack's planet much wider than Earth you now turn upright on the way down, its pull reaches you in space, the land below is loaded before you arrive, and flying out of one in the middle of its star system no longer slides you over the land or drops you back into its world."
+          },
+          {
+            "lead": "Big planets stay in sight.",
+            "text": "A planet wider than Earth no longer vanishes while it is still large in the sky."
+          },
+          {
+            "lead": "Big planets look the same on both sides of the border to space.",
+            "text": "Their clouds no longer change all at once as you cross it, and with the cube setting their land is no longer white toward its edges."
+          },
+          {
+            "lead": "Joining a server with planet packs works again.",
+            "text": "Once the server had drawn the map of a data pack's planet, everyone who joined was thrown out with \"IllegalArgumentException: planet 8\" or a similar number."
+          },
+          {
+            "lead": "Your space pod stays beside you in space.",
+            "text": "Away from the planets, a space pod or Nimbus you got off, put down or summoned was gone after a step or two, and an empty one sank out of sight; now it stays where you left it, and you fly slowly near it, as near a ship you built, and faster the farther you are from it."
+          },
+          {
+            "lead": "Ki sense works over big planets.",
+            "text": "Someone in space close over one counts as near it, so their coming and going warns you, and is shown where they are."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.3.5",
+    "theme": "Far Ships Fix (Patch)",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "A parked ship stays in sight.",
+            "text": "Away from the planets a ship you stepped out of was gone a few steps from its door, and far between the stars you couldn't fly back to it and a friend's ki aboard jumped all over the sky; now it stays where it is, however far out you fly."
+          },
+          {
+            "lead": "The space compass finds your ship in space.",
+            "text": "Set to a ship while you are in space, its needle pointed the wrong way once you were far enough from Earth; now it always points to the ship."
+          },
+          {
+            "lead": "You come back to space where you left it.",
+            "text": "On a server that ran on while you were gone, leaving the game in space and coming back put you far from where you had been, away from your parked ship or behind the Moon as it went on; now you are where you were, beside the ship or over the same land."
+          },
+          {
+            "lead": "Faint stars over a lit sky.",
+            "text": "On Earth's night sky, faint stars no longer show as dark dots where the sky behind them is lit, as over the Milky Way; they lighten it a little instead."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.3.4",
+    "theme": "Take-Off and Landing (Patch)",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Taking off and landing have their sounds.",
+            "text": "Taking off from the ground with the flight key plays a whoosh, and coming down to the ground still flying plays a thump, for you and everyone near."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Letting go of flight in the air is a landing.",
+            "text": "You stop and come straight down with your hands up and one leg raised, with a whistle that grows until the ground and a thump on it, and it costs no health and no ki from any height; from lower than 7 blocks there is only the thump. A fall because your ki ran out, or a blow that knocks you out of it, hurts as before. `landing = false` under `[parts]` in a world's `dmzplus-server.toml` gives DragonMine Z's own fall back."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.3.3",
+    "theme": "Space Pod Shake Fix (Patch)",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "The space pod no longer shakes on autopilot.",
+            "text": "Going round a planet just over its re-entry height, or coming in over a landing spot, its nose jumped up and down every tick; now it flies smoothly, no longer sinks back onto a planet near its corners, heads straight for a landing pad on a planet's far side, and no longer spins round while falling almost straight down just before a landing."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.3.2",
     "theme": "Instant Transmission Freeze Fix (Patch)",
     "date": "2026-12-21",
