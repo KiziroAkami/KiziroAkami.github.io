@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ki Sense · DragonMine Z Plus</title>
-<meta name="description" content="DragonMine Z Plus, feature 2: ki sense, reworked in 3.0.0 to 3.4.0. See it in first person at Mount Paozu, from searching to friends on other planets to the scouter.">
+<meta name="description" content="DragonMine Z Plus, feature 2: ki sense, reworked in 3.0.0 to 3.4.0 and in 4.3.8. See it in first person at Mount Paozu, from searching to friends on other planets to the scouter to a friend's death felt from afar.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -343,7 +343,7 @@ function fit() {
 // ---------- what the view is doing: every value the cards animate ----------
 const BASE = { ox: 0, grey: 0, reveal: 0, ringA: 0, friends: 0, sora: 0, danger: 0, night: 0, namek: 0, aura: 0, big: 0, streakT0: -9,
   outline: 0, haze: 0, warnT0: -9, flame: 0,
-  scouter: 0, scMode: "none", scDist: 2400, scRead: 0, burstT: -9, lockT0: -9, approach: 0, visitor: 0, landed: 0, pulseT0: -9, pulseSide: "right", shakeT0: -9 };
+  scouter: 0, scMode: "none", scDist: 2400, scRead: 0, burstT: -9, lockT0: -9, approach: 0, visitor: 0, landed: 0, pulseT0: -9, pulseSide: "right", shakeT0: -9, lossT0: -9 };
 const S = Object.assign({}, BASE);
 const dust = [];
 const LIMIT = 200000;
@@ -450,6 +450,18 @@ const CARDS = [
     await w(sleep(750));
     await w(T("scRead", SC.tier === 1 ? LIMIT : VIS_BP, 2100, easeIn));
     if (SC.tier === 1) { S.scMode = "burst"; S.burstT = now(); S.shakeT0 = now(); mode("SCOUTER BURST"); }
+  },
+  // 4.3.8: a friend's ki far off; you stop searching, it goes out, and the world goes dark for a second with a streak in
+  // their colour from their side; you search again, and there is nothing where it was.
+  async my => { const w = runner(my);
+    reset({ reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, flame: 1 }); mode("FEELING");
+    await w(sleep(400));
+    mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
+    await w(sleep(1500));
+    mode("FEELING"); await w(T("grey", 0, 500));
+    await w(sleep(600));
+    S.sora = 0; S.lossT0 = now(); await w(sleep(1900));
+    mode("SEARCHING"); S.streakT0 = now(); await w(T("grey", 1, 450));
   }
 ];
 
@@ -932,6 +944,29 @@ function drawPulse(t) {
   f.fillStyle = gr; f.fillRect(0, 0, W, H);
   return env;
 }
+// A friend's death (4.3.8), with the mod's own lengths: dark in 0.12 seconds and gone after 1.1, a glow at the edge they
+// were on, and a streak in their colour that crosses the screen in 0.4 seconds, passing above the middle. With less motion
+// it stands still: a lighter dark with the streak across, until the next card.
+const LOSS = "#5FD0F0";
+function drawLoss(t) {
+  if (S.lossT0 < 0) return 0;
+  const age = still ? 0.45 : t - S.lossT0; if (age < 0 || age > 1.1) return 0;
+  const dark = age < 0.12 ? age / 0.12 : age < 0.5 ? 1 : Math.max(0, 1 - (age - 0.5) / 0.6);
+  f.fillStyle = "rgba(6,8,22," + 0.88 * dark * (still ? 0.7 : 1) + ")"; f.fillRect(0, 0, W, H);
+  const r = 0.3 * Math.min(W, H), glow = Math.max(0, 1 - age / 0.9), gr = f.createRadialGradient(W, H / 2, 0, W, H / 2, r);
+  gr.addColorStop(0, rgba(LOSS, 0.7 * glow)); gr.addColorStop(1, rgba(LOSS, 0));
+  f.fillStyle = gr; f.fillRect(W - r, H / 2 - r, r, r * 2);
+  const crossed = clamp((age - 0.05) / 0.4, 0, 1), gone = clamp((age - 0.35) / 0.45, 0, 1), a = still ? 1 : 1 - gone * gone * (3 - 2 * gone);
+  if (crossed > 0 && a > 0.002) {
+    const y = H * 0.38, head = W * (1 - crossed);
+    f.save(); f.globalCompositeOperation = "lighter";
+    for (const [half, light, col] of [[9 / 540, 0.35, LOSS], [4 / 540, 0.7, LOSS], [1.4 / 540, 1, "#FFFFFF"]]) {
+      f.fillStyle = rgba(col, light * a); f.beginPath(); f.moveTo(W, y - half * H); f.lineTo(head, y); f.lineTo(W, y + half * H); f.closePath(); f.fill();
+    }
+    f.restore();
+  }
+  return still ? 0 : Math.max(0, 1 - age / 0.6);
+}
 function shake(t, env) {
   if (still) return;
   const land = Math.max(0, 1 - (t - S.shakeT0) / 0.35);
@@ -946,7 +981,7 @@ function frame(ms) {
   compose(t, dt);
   f.clearRect(0, 0, W, H);
   drawRing(); drawGlows(t); drawOutlines(); drawFlame(t); drawStreaks(t); drawScouter(t);
-  shake(t, drawPulse(t));
+  shake(t, Math.max(drawPulse(t), drawLoss(t)));
   requestAnimationFrame(frame);
 }
 
