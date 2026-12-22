@@ -199,6 +199,7 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
   .sheet td, .sheet td + td { padding: 0; border: 0; }
   .sheet td:first-child { margin-bottom: 2px; white-space: normal; }
   .calls td:first-child { width: auto; }
+  .sheet .sig span { white-space: normal; }
   .sheet td[data-h]::before { content: attr(data-h) ": "; color: var(--fg-soft); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -284,10 +285,12 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li><a href="#nebula-files">Nebulae</a></li>
               <li><a href="#galaxy-files">Galaxies</a></li>
               <li><a href="#planet-limits">Limits</a></li>
+              <li><a href="#planet-before-4-3-6">Before 4.3.6</a></li>
             </ul>
           </li>
           <li data-sheet="api"><a class="ix-sheet" href="#api"><span>5</span><span>API</span><span class="v">2.7.0</span></a>
             <ul>
+              <li><a href="#classes">Classes</a></li>
               <li><a href="#planet-ids">Planet ids</a></li>
               <li class="sub">PLUSPLANETS</li>
               <li class="in"><a href="#planets">planets()</a></li>
@@ -366,14 +369,14 @@ dependencies {
                   <thead><tr><th>Mod id</th><th>Mod</th><th>Version</th></tr></thead>
                   <tbody>
                     <tr><td><code>dragonminez</code></td><td>DragonMine Z</td><td>2.2.1, exactly</td></tr>
-                    <tr><td><code>distanthorizons</code></td><td>Distant Horizons</td><td>3.3.3 or any newer 3.x, from Plus 3.4.1 (3.3.3 or 3.4.0 before); no 4.0</td></tr>
+                    <tr><td><code>distanthorizons</code></td><td>Distant Horizons</td><td>3.3.3 or newer, but not 4.0. Before Plus 3.4.1 only 3.3.3 or 3.4.0</td></tr>
                     <tr><td><code>geckolib</code></td><td>GeckoLib</td><td>4.8.3 or newer</td></tr>
                     <tr><td><code>curios</code></td><td>Curios</td><td>5.14.1 or newer</td></tr>
                     <tr><td><code>terrablender</code></td><td>TerraBlender, for DragonMine Z</td><td>3.0.1.10 or newer</td></tr>
                   </tbody>
                 </table>
                 <h3 id="without-plus">WITHOUT PLUS</h3>
-                <p>Keep what touches Plus in classes loaded only once Plus is there, and register listeners for its events by hand behind the same check. An <code>@Mod.EventBusSubscriber</code> class with a Plus event in a method fails to load without Plus.</p>
+                <p>Put the code that uses Plus in a class of its own, and touch that class only when Plus is loaded. Register listeners for its events there by hand: an <code>@Mod.EventBusSubscriber</code> class that listens to a Plus event fails to load without Plus.</p>
 <pre>if (ModList.get().isLoaded("dmzplus")) {
     MinecraftForge.EVENT_BUS.register(PlusCompat.class);
 }</pre>
@@ -436,7 +439,7 @@ dependencies {
               </svg>
               <div class="intro">
                 <h2 id="packs-title">Data packs</h2>
-                <p>A block tag that keeps blocks out of ships, item tags that make an item a scouter, entity tags that tell ki sense about a mob, commands for planets, the story's date, ages and bonds, two wishes for a dragon's list, and conditions that ask the story's year and a character's age.</p>
+                <p>Tags for ships, scouters and ki sense, commands for planets, the story's date, ages and bonds, two wishes for a dragon's list, and conditions for predicates, advancements and loot tables.</p>
               </div>
               </div>
               <div class="body">
@@ -444,10 +447,10 @@ dependencies {
                 <table>
                   <thead><tr><th>Tag</th><th>What it holds</th><th>Since</th></tr></thead>
                   <tbody>
-                    <tr id="not-ship"><td><code>dmzplus:not_ship</code></td><td>Natural ground, which a ship's helm leaves behind.</td><td data-h="Since">2.6.0</td></tr>
+                    <tr id="not-ship"><td><code>dmzplus:not_ship</code></td><td>Blocks a ship's helm leaves behind: natural ground.</td><td data-h="Since">2.6.0</td></tr>
                   </tbody>
                 </table>
-                <p>A ship is made by its helm block, from every block connected to it by a face, an edge or a corner, but not the natural ground in this tag, such as dirt, stone, sand, leaves, flowers and crops. From 2.7.2 the helm leaves those behind only on a ship's outside, so a farm closed in inside a ship flies along. A data pack or a mod adds its own blocks with a tag file of its own:</p>
+                <p>A helm makes a ship out of every block connected to it, corners included, except the blocks in this tag: dirt, stone, sand, leaves, flowers, crops and the like. Since 2.7.2 it leaves them out only on the ship's outside, so a farm inside a ship flies along. Add your own blocks with a tag file:</p>
 <pre>// data/dmzplus/tags/blocks/not_ship.json
 {
   "replace": false,
@@ -457,12 +460,12 @@ dependencies {
                 <table>
                   <thead><tr><th>Tag</th><th>What it holds</th><th>Since</th></tr></thead>
                   <tbody>
-                    <tr id="old-scouters"><td><code>dmzplus:old_scouters</code></td><td>The oldest model of scouter: DragonMine Z's four. It bursts past 200,000.</td><td data-h="Since">3.4.0</td></tr>
-                    <tr id="newer-scouters"><td><code>dmzplus:newer_scouters</code></td><td>The newer model: the Newer Scouter (Green), <code>dmzplus:green_newer_scouter</code>. It names a player and their race and gives a threat, and bursts past 1,500,000,000.</td><td data-h="Since">3.4.0</td></tr>
-                    <tr id="scouter-visors"><td><code>dmzplus:scouter_visors</code></td><td>The newest model: the Scouter Visor (Blue), <code>dmzplus:blue_scouter_visor</code>. It reads everyone in view and how soon they arrive, and blanks past 15,000,000,000 without bursting.</td><td data-h="Since">3.4.0</td></tr>
+                    <tr id="old-scouters"><td><code>dmzplus:old_scouters</code></td><td>The oldest model of scouter: DragonMine Z's four. It bursts above a battle power of 200,000.</td><td data-h="Since">3.4.0</td></tr>
+                    <tr id="newer-scouters"><td><code>dmzplus:newer_scouters</code></td><td>The newer model: the Newer Scouter (Green), <code>dmzplus:green_newer_scouter</code>. It also shows a player's name and race and how big a threat they are, and bursts above 1,500,000,000.</td><td data-h="Since">3.4.0</td></tr>
+                    <tr id="scouter-visors"><td><code>dmzplus:scouter_visors</code></td><td>The newest model: the Scouter Visor (Blue), <code>dmzplus:blue_scouter_visor</code>. It reads everyone in view and how soon they arrive. Above 15,000,000,000 it shows no number, but doesn't burst.</td><td data-h="Since">3.4.0</td></tr>
                   </tbody>
                 </table>
-                <p>Plus takes an item for a scouter by these tags alone, not by its name: an item in one of them, worn in DragonMine Z's scouter slot (Curios' <code>head_tech</code>), is that model; an item in two is the newer of them. While the scouter is Plus's, two of the oldest model make a Newer Scouter in a crafting grid, and two of the newer model a Scouter Visor. A mod's own scouter joins a model with a tag file of its own, and needs to be in <code>curios:head_tech</code> too to be worn:</p>
+                <p>An item in one of these tags works as that model when worn in DragonMine Z's scouter slot, Curios' <code>head_tech</code>. An item in two of them is the newer model. To add your own scouter, put it in one of these tags, and in <code>curios:head_tech</code> so that it can be worn. While the <a href="#part"><code>SCOUTER</code></a> part is on, any two of the oldest model craft into a Newer Scouter and any two of the newer model into a Scouter Visor, yours included.</p>
 <pre>// data/dmzplus/tags/items/newer_scouters.json
 {
   "replace": false,
@@ -476,7 +479,7 @@ dependencies {
                     <tr id="no-ki"><td><code>dmzplus:no_ki</code></td><td>Mobs with no ki: never sensed, never read by a scouter and never carried along by an Instant Transmission jump.</td><td data-h="Since">4.3.0</td></tr>
                   </tbody>
                 </table>
-                <p>Both are empty in Plus itself: DragonMine Z's people are fighters already. A mod or a data pack adds its own mobs with a tag file of its own:</p>
+                <p>Both are empty in Plus itself: DragonMine Z's people are fighters already. Add your own mobs with a tag file:</p>
 <pre>// data/dmzplus/tags/entity_types/fighters.json
 {
   "replace": false,
@@ -494,27 +497,27 @@ dependencies {
                     <tr id="bond-command"><td><code>/dmzplus bond &lt;player&gt; [&lt;player&gt;] [&lt;bond&gt;]</code></td><td>Tells the bond ki sense keeps between two players who are online, or sets it: 0 is none, 0.1 knowing each other, 1 a full bond.</td><td data-h="execute store">1 when done, 0 for a player with themselves</td></tr>
                   </tbody>
                 </table>
-                <p>Permission level 2, so functions and command blocks can run them. <code>planet</code> since 2.7.0, <code>year</code>, <code>age</code> and <code>bond</code> since 5.0.0. A player left out is whoever runs the command, so a command block has to name everyone. A planet is named by its id, <code>dmzplus:moon</code>, or by its name alone, <code>moon</code>.</p>
+                <p>Permission level 2, so functions and command blocks can run them. <code>planet</code> since 2.7.0, <code>year</code>, <code>age</code> and <code>bond</code> since 5.0.0. Leave a player out and it is whoever runs the command, so a command block has to name every player. A planet is <code>dmzplus:moon</code> or just <code>moon</code>.</p>
                 <h3 id="wishes">WISHES</h3>
                 <table>
                   <thead><tr><th>Wish type</th><th>What it does</th><th>Since</th></tr></thead>
                   <tbody>
-                    <tr id="youth-wish"><td><code>dmzplus:youth</code></td><td>The player picks an age below their character's own, down to the youngest its race can begin at, and is that old from then on.</td><td data-h="Since">5.0.0</td></tr>
-                    <tr id="other-age-wish"><td><code>dmzplus:other_age</code></td><td>The player picks another player within 50 blocks of the dragon and any age that one's race can be, younger or older, and they are that old from then on. They are asked first only where a server sets <code>askOtherAge = true</code>.</td><td data-h="Since">5.1.0</td></tr>
+                    <tr id="youth-wish"><td><code>dmzplus:youth</code></td><td>The player makes their character younger: any age below its own, down to the youngest its race can begin at.</td><td data-h="Since">5.0.0</td></tr>
+                    <tr id="other-age-wish"><td><code>dmzplus:other_age</code></td><td>The player picks another player within 50 blocks of the dragon and makes them any age their race can be, younger or older. The other player is asked first only if the server sets <code>askOtherAge = true</code>.</td><td data-h="Since">5.1.0</td></tr>
                   </tbody>
                 </table>
-                <p>They go in a dragon's list of wishes like DragonMine Z's own types, as <code>{"type": "dmzplus:youth"}</code>, with a <code>name</code> and a <code>description</code> if you want your own. A player can choose each once per summoning. Shenron, Porunga and the Demon Realm's Porunga have both without being told, unless a server sets <code>youthWish = false</code> or <code>otherAgeWish = false</code>. With the <a href="#part"><code>AGE</code></a> part off they are in no list.</p>
+                <p>They go in a dragon's list of wishes like DragonMine Z's own types, as <code>{"type": "dmzplus:youth"}</code>, with a <code>name</code> and a <code>description</code> if you want your own. A player can choose each once per summoning. Shenron, Porunga and the Demon Realm's Porunga already have both, unless a server sets <code>youthWish = false</code> or <code>otherAgeWish = false</code>. With the <a href="#part"><code>AGE</code></a> part off they are in no list.</p>
                 <h3 id="conditions">CONDITIONS</h3>
                 <table>
-                  <thead><tr><th>Condition</th><th>When it holds</th><th>Since</th></tr></thead>
+                  <thead><tr><th>Condition</th><th>When it is true</th><th>Since</th></tr></thead>
                   <tbody>
-                    <tr id="story-year"><td><code>dmzplus:story_year</code></td><td>The world's story calendar stands in one of these years.</td><td data-h="Since">5.0.0</td></tr>
-                    <tr id="character-age"><td><code>dmzplus:character_age</code></td><td>The player asked has a character of one of these ages, in whole years.</td><td data-h="Since">5.0.0</td></tr>
-                    <tr id="birthday"><td><code>dmzplus:birthday</code></td><td>Today is the birthday of the player's character, the whole day of the story, one Minecraft day on a year of the usual length. It has no <code>value</code>.</td><td data-h="Since">5.0.0</td></tr>
-                    <tr id="bio-android-stage"><td><code>dmzplus:bio_android_stage</code></td><td>The player asked is a Bio-Android before its first form: a larva, until it has eaten enough to shed. With a <code>stage</code> of <code>larva</code>, only then; of <code>drone</code>, only while it flies its spy drone from a tank in Dr. Gero's lab, since 5.1.0; <code>egg</code> is not used yet.</td><td data-h="Since">5.0.0</td></tr>
+                    <tr id="story-year"><td><code>dmzplus:story_year</code></td><td>The world's story calendar is in one of these years.</td><td data-h="Since">5.0.0</td></tr>
+                    <tr id="character-age"><td><code>dmzplus:character_age</code></td><td>The player's character is one of these ages, in whole years.</td><td data-h="Since">5.0.0</td></tr>
+                    <tr id="birthday"><td><code>dmzplus:birthday</code></td><td>Today is the birthday of the player's character. It lasts one day of the story, which is one Minecraft day unless a server changes the year's length.</td><td data-h="Since">5.0.0</td></tr>
+                    <tr id="bio-android-stage"><td><code>dmzplus:bio_android_stage</code></td><td>The player is a Bio-Android that hasn't reached its first form. Add <code>stage</code> to ask for one stage only: <code>larva</code>, or since 5.1.0 <code>drone</code>, while it flies its spy drone from a tank in Dr. Gero's lab. <code>egg</code> is not used yet.</td><td data-h="Since">5.0.0</td></tr>
                   </tbody>
                 </table>
-                <p>They work where Minecraft's own conditions do: predicates, advancements and loot tables. The first two take a <code>value</code>: one number, or <code>min</code> and <code>max</code>, either of which can be left out. None ever holds with the <a href="#part"><code>AGE</code></a> part off, and the last three never for a player without a character or anything that is not a player. A <code>stage</code> of another name is an error in the log, and the file is not loaded. This predicate holds for grown-ups in Age 761, as <code>/execute if predicate yourpack:raditz_lands</code>:</p>
+                <p>They work where Minecraft's own conditions do: predicates, advancements and loot tables. The first two need a <code>value</code>: one number, or <code>min</code> and <code>max</code>, either of which can be left out. The last three are only ever true for a player with a character, and with the <a href="#part"><code>AGE</code></a> part off none is. A misspelled <code>stage</code> is an error in the log, and the file is not loaded. This predicate is true for adults in Age 761; use it with <code>/execute if predicate yourpack:raditz_lands</code>:</p>
 <pre>// data/yourpack/predicates/raditz_lands.json
 [
   { "condition": "dmzplus:story_year", "value": 761 },
@@ -543,7 +546,7 @@ dependencies {
               </svg>
               <div class="intro">
                 <h2 id="custom-planets-title">Planets</h2>
-                <p>A planet file turns a world from a data pack into a planet: drawn in space and from other planets, flown to and landed on, with a sky of its own. Since 2.7.1. Experimental: this is format 1, and a pack made for it may stop working in a later update.</p>
+                <p>A planet file turns a world from a data pack into a planet: drawn in space and from other planets, flown to and landed on, with a sky of its own. Since 2.7.1; on a server use 4.3.6 or newer (<a href="#planet-before-4-3-6">why</a>). Experimental: this is format 1, and a pack made for it may stop working in a later update.</p>
               </div>
               </div>
               <div class="body">
@@ -594,8 +597,8 @@ dependencies {
                   <tbody>
                     <tr><td><code>format</code></td><td data-h="What it is">The file's format. Needed.</td><td data-h="Range"><code>1</code>, the only one read</td></tr>
                     <tr><td><code>world</code></td><td data-h="What it is">The dimension that becomes the planet. Needed. It must be on the server, have no ceiling, and be no other planet's.</td><td data-h="Range">Not <code>minecraft:overworld</code>, <code>dragonminez:namek</code>, <code>dmzplus:space</code>, <code>dmzplus:moon</code>, <code>dmzplus:yardrat</code> or <code>dmzplus:yardrat_moon</code></td></tr>
-                    <tr><td><code>size</code></td><td data-h="What it is">One side of the planet's cube, in blocks. Earth's is 25,600; since 4.1.0 a planet can be bigger (<a href="#planet-limits">Limits</a>).</td><td data-h="Range">25,600. From 3,200 to the largest that fits inside the world's border round its <code>centre</code>, 11,999,200 at <code>[0, 0]</code>; rounded down to a multiple of 800</td></tr>
-                    <tr><td><code>gravity</code></td><td data-h="What it is">Its pull: Earth's is 1. Since 4.3.0 a planet above 1 weighs on players as a DragonMine Z gravity room set to that number does, lowering their stats and training them, unless DragonMine Z's own settings give its world a gravity.</td><td data-h="Range">1. From 0.05 to 10</td></tr>
+                    <tr><td><code>size</code></td><td data-h="What it is">One side of the planet's cube, in blocks. Earth's is 25,600. Bigger than Earth since 4.1.0, best from 4.3.6 (<a href="#planet-before-4-3-6">why</a>).</td><td data-h="Range">25,600. From 3,200 to 11,999,200, less when <code>centre</code> is not <code>[0, 0]</code>; rounded down to a multiple of 800</td></tr>
+                    <tr><td><code>gravity</code></td><td data-h="What it is">Its pull; Earth's is 1. Since 4.3.0 a planet above 1 works like a DragonMine Z gravity room set to that number: it lowers players' stats and trains them. If DragonMine Z's own settings give its world a gravity, that one counts.</td><td data-h="Range">1. From 0.05 to 10</td></tr>
                     <tr><td><code>air</code></td><td data-h="What it is"><code>false</code>: a black sky, no clouds and no air to breathe, as on the Moon.</td><td data-h="Range"><code>true</code></td></tr>
                     <tr><td><code>centre</code> or <code>center</code></td><td data-h="What it is"><code>[x, z]</code>: where the middle of the planet's top side is in its world. Either spelling, not both.</td><td data-h="Range"><code>[0, 0]</code></td></tr>
                     <tr><td><code>weather</code></td><td data-h="What it is">How often its sky is clear, grey, rainy or stormy, and its wind (<a href="#planet-weather">Its weather</a>). Since 5.3.0.</td><td data-h="Range">Earth's. Refused with <code>air</code> <code>false</code></td></tr>
@@ -603,19 +606,19 @@ dependencies {
                   </tbody>
                 </table>
                 <h3 id="planet-orbit">AN ORBIT</h3>
-                <p>With <code>orbits</code> the planet goes round and round a circle, in the star system of what it goes round.</p>
+                <p>With <code>orbits</code> the planet goes round something else in a circle, and is in the same star system.</p>
                 <table>
                   <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
                   <tbody>
-                    <tr><td><code>orbits</code></td><td data-h="What it is">What it goes round: <code>dmzplus:earth</code>, <code>dmzplus:moon</code>, <code>dmzplus:namek</code>, since 4.1.0 <code>dmzplus:yardrat</code> and <code>dmzplus:yardrat_moon</code>, another planet file's id, <code>dmzplus:sun</code>, our Sun, or the sun in the middle of a pack's own star system, by its <code>middle_sun</code> id.</td><td data-h="Range">Needed</td></tr>
-                    <tr><td><code>distance</code></td><td data-h="What it is">Blocks from the middle of what it goes round to its own middle.</td><td data-h="Range">Needed. At least 4 times their two half sides added: 76,800 for a planet of 12,800 round Earth. At most 40 times Earth's distance from the Sun, about 12 billion</td></tr>
-                    <tr><td><code>days</code></td><td data-h="What it is">Minecraft days for one time round; below 0 it goes the other way. At 0 it holds still among the stars, so it rises and sets once a day, as Namek does from Earth.</td><td data-h="Range">0. Otherwise at least 1, either way round</td></tr>
-                    <tr><td><code>start</code></td><td data-h="What it is">Where on its circle it is on day 0, in degrees, like a clock's hand: 90 a quarter of the way round, 180 the far side. Two moons with the same <code>distance</code> and <code>days</code>, one at 0 and one at 180, stay on opposite sides of their planet.</td><td data-h="Range">0</td></tr>
-                    <tr><td><code>tilt</code></td><td data-h="What it is">How far its circle is tipped, in degrees, as a hoop is tipped. At 0 the circle is level with its star system's suns, so from the ground it crosses the sky along the Sun's path; tipped, it passes to one side of that path for half its trip and to the other side for the rest; at 90 the circle stands upright.</td><td data-h="Range">0. From -90 to 90</td></tr>
+                    <tr><td><code>orbits</code></td><td data-h="What it is">What it goes round, by its id: a planet's (<a href="#planet-ids">the five built in</a>, or another planet file's), <code>dmzplus:sun</code> for our Sun, or the <code>middle_sun</code> of a pack's own star system.</td><td data-h="Range">Needed</td></tr>
+                    <tr><td><code>distance</code></td><td data-h="What it is">Blocks from the middle of what it goes round to its own middle.</td><td data-h="Range">Needed. At least twice their two sizes added: 2 &times; (12,800 + 25,600) = 76,800 for the example round Earth, about 5.6 million round a sun. At most about 12 billion, 40 times Earth's distance from the Sun</td></tr>
+                    <tr><td><code>days</code></td><td data-h="What it is">Minecraft days for one time round; below 0 it goes the other way. At 0 it stays where it is among the stars, and rises and sets once a day.</td><td data-h="Range">0. Otherwise at least 1, either way round</td></tr>
+                    <tr><td><code>start</code></td><td data-h="What it is">Where on its circle it is on day 0, in degrees. Two moons with the same <code>distance</code> and <code>days</code>, one at 0 and one at 180, stay on opposite sides of their planet.</td><td data-h="Range">0</td></tr>
+                    <tr><td><code>tilt</code></td><td data-h="What it is">How far its circle is tipped, in degrees. At 0 it crosses the sky along the Sun's path; at 90 the circle stands upright.</td><td data-h="Range">0. From -90 to 90</td></tr>
                   </tbody>
                 </table>
                 <h3 id="planet-own-system">A STAR SYSTEM OF ITS OWN</h3>
-                <p>With <code>own_system</code> the planet is the centre of a new star system, as Namek is of Namek's. Its suns go round it, and other planet files join its system by going round it: <code>"orbits": "mypack:far"</code>. With <code>middle_sun</code> its one sun is the centre instead, as ours is, and other planet files can go round that sun too: <code>"orbits": "mypack:far_sun"</code>. <code>dmzplus:sun</code> is always our own Sun.</p>
+                <p>With <code>own_system</code> the planet is the centre of a new star system and its suns go round it, as at Namek. Other planet files join the system by going round the planet: <code>"orbits": "mypack:far"</code>. With <code>middle_sun</code> the sun is the centre instead, as in our system, and they can go round that too: <code>"orbits": "mypack:far_sun"</code>.</p>
 <pre>"own_system": {
   "light_years": 3000000,
   "direction": 200,
@@ -626,13 +629,13 @@ dependencies {
                   <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
                   <tbody>
                     <tr><td><code>light_years</code></td><td data-h="What it is">How far the system is from ours.</td><td data-h="Range">Needed. From 1 to 40,000,000, about the width of Universe 7</td></tr>
-                    <tr><td><code>direction</code></td><td data-h="What it is">Which way it lies from us on Universe 7's map seen from above, in degrees, as on a compass: 0 East, 90 North, 180 West, -90 South. Namek's is -45, south-east: Earth is in the North Area and Namek in the East.</td><td data-h="Range">0</td></tr>
-                    <tr><td><code>above</code></td><td data-h="What it is">How far above the map's flat plane it lies, in degrees; below 0 it lies under it, and 90 is straight up. Namek's is 8.</td><td data-h="Range">0. From -90 to 90</td></tr>
+                    <tr><td><code>direction</code></td><td data-h="What it is">Which way it lies from us on Universe 7's map, in degrees: 0 is east, 90 north, 180 west and -90 south. Namek's is -45.</td><td data-h="Range">0</td></tr>
+                    <tr><td><code>above</code></td><td data-h="What it is">How far above the map it lies, in degrees; below 0 it lies under it, and 90 is straight up. Namek's is 8.</td><td data-h="Range">0. From -90 to 90</td></tr>
                     <tr><td><code>suns</code></td><td data-h="What it is">Its suns' colours, as <code>#RRGGBB</code>. Each is our Sun's size; they go round the planet on one ring, evenly spaced, and together light it as the Sun lights Earth.</td><td data-h="Range">One white sun. From 1 to 3</td></tr>
-                    <tr><td><code>middle_sun</code></td><td data-h="What it is">An id that puts the system's sun in the middle, as our Sun is in ours: the planet sits where Earth sits, its sun where our Sun is from Earth, so its day, year and light are Earth's. Other planet files go round the sun by this id. Since 4.3.1.</td><td data-h="Range">None: the planet is the centre. One of the pack's own ids, such as <code>mypack:far_sun</code>: not a <code>dmzplus</code> id, not the planet's own, and no other planet's or system's. With it, one colour in <code>suns</code></td></tr>
+                    <tr><td><code>middle_sun</code></td><td data-h="What it is">Puts the system's one sun in the middle and gives it this id, which other planet files can go round. The planet goes round it as Earth goes round our Sun, with Earth's day, year and light. Since 4.3.1.</td><td data-h="Range">None: the planet is the centre. A new id of your own, such as <code>mypack:far_sun</code>, with only one colour in <code>suns</code></td></tr>
                   </tbody>
                 </table>
-                <p>A light-year is far: at Plus's scale of 500 m a block it is about 18.9 trillion blocks. Flying on your own stops speeding up at a star system's edge, so only a space pod or a built ship reaches another system. Held forward, a pod keeps speeding up the farther it is from every planet, so a longer trip takes only a little longer:</p>
+                <p>A block in space is 500 m, so a light-year is about 18.9 trillion blocks. Only a space pod or a built ship gets to another star system. A pod gets faster the farther out it is, so a much longer trip takes only a little longer:</p>
                 <table>
                   <thead><tr><th>Light-years</th><th>A pod held forward</th></tr></thead>
                   <tbody>
@@ -644,9 +647,9 @@ dependencies {
                     <tr><td>40,000,000</td><td data-h="Pod">About 42 minutes</td></tr>
                   </tbody>
                 </table>
-                <p>Those are at <code>tripTime</code> 1, under <code>[travel]</code> in <code>dmzplus-server.toml</code>; at its least, 0.25, Namek takes about 8 minutes. Since 5.0.0 a story year shorter than 99 days shortens them too, down to the same least, unless the server sets <code>tripsFollowYear = false</code>. Travel on the planet's row, in a pod's or a ship helm's menu, flies there on autopilot; its Skip button cuts the trip to a ten-second countdown and a few seconds of tunnel, unless the server sets <code>skipTrips = false</code>.</p>
+                <p>A server can shorten the trips with <code>tripTime</code>, under <code>[travel]</code> in <code>dmzplus-server.toml</code>: at 0.25, the least, Namek takes about 8 minutes. Since 5.0.0 a story year shorter than 99 days shortens them too, unless the server sets <code>tripsFollowYear = false</code>. Nobody has to hold forward: Travel in the pod's or the helm's menu flies there on autopilot, and its Skip button cuts the flight to about 15 seconds, unless the server sets <code>skipTrips = false</code>.</p>
                 <h3 id="planet-weather">ITS WEATHER</h3>
-                <p>Since 5.3.0 weather lies over a planet with air in areas some 6,000 blocks across that move with its wind. <code>weather</code> sets how much of the time a spot has each sky; what the four shares leave over is scattered clouds.</p>
+                <p>Since 5.3.0 a planet with air has weather in areas some 6,000 blocks across that move with its wind. <code>weather</code> sets how much of the time a place has each kind of sky; the rest of the time it has scattered clouds.</p>
 <pre>"weather": {
   "clear": 0.6,
   "grey": 0.1,
@@ -669,17 +672,17 @@ dependencies {
                 <table>
                   <thead><tr><th>What</th><th>How</th></tr></thead>
                   <tbody>
-                    <tr><td>Going up and down</td><td data-h="How">Fly up past the planet's switch and space takes over, with the planet below; fly down into it and you land in its world, as on Earth. The switch is the higher of 1,500 &times; <code>size</code> &divide; 25,600 and 480 above its world's top. Plus makes the type <code>minecraft:overworld</code> 928 blocks tall, up to y 864, so a world of that type switches at y 1,344 up to 22,400 blocks a side, and higher for a bigger planet: 1,500 at 25,600, 6,000 at 102,400.</td></tr>
+                    <tr><td>Going up and down</td><td data-h="How">As on Earth: fly up past a set height and you are in space with the planet below, fly down into it and you land in its world. The height is y 1,500 for a planet of Earth's size and grows with <code>size</code>: 6,000 for one 4 times as wide. It is always at least 480 above the top of its world. Plus raises the top of worlds of type <code>minecraft:overworld</code> to y 864, so for a planet of that type it is at least y 1,344.</td></tr>
                     <tr><td>Its sky</td><td data-h="How">With air, a blue sky with clouds and <a href="#planet-weather">weather</a>, lit by its star system's suns. Without air, black, with the stars, the suns and the other planets, as on the Moon, and players need air there.</td></tr>
-                    <tr><td>Its look from afar</td><td data-h="How">The server bakes a map of each of its six sides once per world, about a minute and a half a side, one side at a time, and saves it with the world. A side not baked yet shows as plain haze. A planet bigger than Earth gets no more detail a side than Earth, so its map is coarser; once a player with the Planet detail setting on High is on it, the server bakes sharper maps too, up to twice as fine.</td></tr>
-                    <tr><td>Its land</td><td data-h="How">Its world's land is used as six squares of <code>size</code> blocks laid out as an unfolded box: the top centred on <code>centre</code>, the east, west, north and south sides round it, and the bottom past the east side. So it reaches 1.5 times <code>size</code> north, south and west of <code>centre</code> and 2.5 times east, all of which has to fit inside the world's border. The land lines up across the top's four edges and from the east side to the bottom. Plus takes y 63 as the planet's surface, as on Earth.</td></tr>
+                    <tr><td>Its look from afar</td><td data-h="How">The server makes a map of each of its six sides once and saves it with the world, about a minute and a half a side. A side without its map yet shows as plain haze. The map of a planet bigger than Earth is coarser than Earth's; once a player with the Planet detail setting on High is there, the server makes maps up to twice as fine too.</td></tr>
+                    <tr><td>Its land</td><td data-h="How">The planet's six sides are six squares of its world, laid out like an unfolded box: the top round <code>centre</code>, the east, west, north and south sides next to it, and the bottom east of the east side. That is 1.5 times <code>size</code> to the north, south and west of <code>centre</code> and 2.5 times to the east, and it all has to fit inside the world's border. Only neighbouring squares have land that lines up. The surface is y 63, as on Earth.</td></tr>
                     <tr><td>Lists</td><td data-h="How">It is on the space compass, the star map table, a ship's helm, <a href="#planet-command"><code>/dmzplus planet</code></a> and the API's <a href="#planets"><code>planets()</code></a>, and can be destroyed and restored. Since 4.3.0 a player who has been there sees its name in the sky with their fingers up for Instant Transmission.</td></tr>
                   </tbody>
                 </table>
                 <h3 id="planet-skipped">WHEN A FILE IS SKIPPED</h3>
-                <p>The server starts without that planet and says why in one line of its log, as <code>the planet file mypack:twin is skipped: ...</code> A file is skipped when a field is missing or out of range; when its world is not on the server, has a ceiling as the Nether has, or is a planet or space already; when its id is <a href="#planet-ids">a built-in planet's</a>; when what it goes round is no planet, or is itself, or goes round it in turn; and when it is too close to what it goes round. With the <a href="#part"><code>SPACE</code></a> part off no planet, nebula or galaxy file is read.</p>
+                <p>The server starts without that planet and says why in its log: <code>the planet file mypack:twin is skipped: ...</code> The usual reasons: a field is missing or out of range; the world is not on the server, has a ceiling like the Nether, or is a planet already; what it goes round does not exist, is too close, or goes round it in turn. With the <a href="#part"><code>SPACE</code></a> part off no planet, nebula or galaxy file is read.</p>
                 <h3 id="nebula-files">NEBULAE</h3>
-                <p>Since 5.2.0 a pack can add nebulae to the sky, each in <code>data/<wbr>&lt;namespace&gt;/<wbr>dmzplus/<wbr>nebulae/<wbr>&lt;name&gt;.json</code>. It is seen from wherever it is near enough, and up close it is a cloud to fly into, unless the player's Sky detail setting is Low. A server keeps 200 at most. This format is experimental too.</p>
+                <p>Since 5.2.0 a pack can add nebulae to the sky, each in <code>data/<wbr>&lt;namespace&gt;/<wbr>dmzplus/<wbr>nebulae/<wbr>&lt;name&gt;.json</code>. Up close it is a cloud to fly into, unless the player's Sky detail setting is Low. A server takes at most 200. This format is experimental too.</p>
 <pre>// data/mypack/dmzplus/nebulae/beacon.json
 {
   "format": 1,
@@ -695,18 +698,18 @@ dependencies {
                   <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
                   <tbody>
                     <tr><td><code>format</code></td><td data-h="What it is">The file's format. Needed.</td><td data-h="Range"><code>1</code>, the only one read</td></tr>
-                    <tr><td><code>light_years</code></td><td data-h="What it is">How far it is from us.</td><td data-h="Range">Needed. At least 1 and at least its <code>size</code>, at most 40,000,000</td></tr>
+                    <tr><td><code>light_years</code></td><td data-h="What it is">How far it is from us.</td><td data-h="Range">Needed. From 1, or its <code>size</code> if that is more, to 40,000,000</td></tr>
                     <tr><td><code>direction</code>, <code>above</code></td><td data-h="What it is">Which way it lies on Universe 7's map, as for <a href="#planet-own-system">a star system</a>.</td><td data-h="Range">0. <code>above</code> from -90 to 90</td></tr>
                     <tr><td><code>kind</code></td><td data-h="What it is"><code>forming</code>, where stars are born, pink and teal; <code>reflection</code>, dust lit blue by a star; <code>planetary</code>, a dying star's ring; <code>remnant</code>, what a star's blast left.</td><td data-h="Range">Needed</td></tr>
                     <tr><td><code>size</code></td><td data-h="What it is">Light-years across its long way.</td><td data-h="Range">Needed. From 0.1 to 2,000</td></tr>
                     <tr><td><code>stretch</code></td><td data-h="What it is">How many times longer than wide it is.</td><td data-h="Range">1. From 1 to 5</td></tr>
                     <tr><td><code>brightness</code></td><td data-h="What it is">How bright it glows: a usual one is 1, the Orion Nebula 2.</td><td data-h="Range">1. From 0.1 to 3</td></tr>
                     <tr><td><code>filled</code></td><td data-h="What it is"><code>true</code>: a remnant filled with glow, not an empty shell. Only for a <code>remnant</code>.</td><td data-h="Range"><code>false</code></td></tr>
-                    <tr><td><code>seed</code></td><td data-h="What it is">A whole number its shape and how it lies are made from.</td><td data-h="Range">Made from its id, the same in every game</td></tr>
+                    <tr><td><code>seed</code></td><td data-h="What it is">A whole number that decides its shape and which way it lies.</td><td data-h="Range">Made from its id, the same in every game</td></tr>
                   </tbody>
                 </table>
                 <h3 id="galaxy-files">GALAXIES</h3>
-                <p>Since 5.2.0, in <code>data/<wbr>&lt;namespace&gt;/<wbr>dmzplus/<wbr>galaxies/<wbr>&lt;name&gt;.json</code>, 16 at most on a server. A pack's own star system placed inside its galaxy lies among the galaxy's stars. Experimental, as the nebulae are.</p>
+                <p>Since 5.2.0, in <code>data/<wbr>&lt;namespace&gt;/<wbr>dmzplus/<wbr>galaxies/<wbr>&lt;name&gt;.json</code>, at most 16 on a server. A star system of your own can lie inside your galaxy, among its stars. This format is experimental too.</p>
 <pre>// data/mypack/dmzplus/galaxies/whirl.json
 {
   "format": 1,
@@ -721,20 +724,28 @@ dependencies {
                   <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
                   <tbody>
                     <tr><td><code>format</code></td><td data-h="What it is">The file's format. Needed.</td><td data-h="Range"><code>1</code>, the only one read</td></tr>
-                    <tr><td><code>light_years</code></td><td data-h="What it is">How far its middle is from us.</td><td data-h="Range">Needed. At least 100,000 and half its <code>size</code> more, so it stays clear of the Milky Way, at most 40,000,000</td></tr>
+                    <tr><td><code>light_years</code></td><td data-h="What it is">How far its middle is from us.</td><td data-h="Range">Needed. From 100,000 plus half its <code>size</code>, clear of the Milky Way, to 40,000,000</td></tr>
                     <tr><td><code>direction</code>, <code>above</code></td><td data-h="What it is">Which way it lies on Universe 7's map, as for <a href="#planet-own-system">a star system</a>.</td><td data-h="Range">0. <code>above</code> from -90 to 90</td></tr>
                     <tr><td><code>kind</code></td><td data-h="What it is"><code>barred</code>, a barred spiral with two arms; <code>open</code>, an open spiral with four; <code>old</code>, an old disc round a big bulge.</td><td data-h="Range">Needed</td></tr>
                     <tr><td><code>size</code></td><td data-h="What it is">Light-years across its bright disc. The Milky Way's is about 100,000.</td><td data-h="Range">Needed. From 5,000 to 300,000</td></tr>
                     <tr><td><code>tilt</code></td><td data-h="What it is">How it is seen from our Sun, in degrees: 0 face on, 90 edge on.</td><td data-h="Range">Made from its seed. From 0 to 90</td></tr>
-                    <tr><td><code>turn</code></td><td data-h="What it is">How far its long axis is turned round the way to it, in degrees.</td><td data-h="Range">Made from its seed</td></tr>
-                    <tr><td><code>seed</code></td><td data-h="What it is">A whole number its stars are made from.</td><td data-h="Range">Made from its id, the same in every game</td></tr>
+                    <tr><td><code>turn</code></td><td data-h="What it is">How far it is rotated as seen from our Sun, in degrees, like a picture on a wall.</td><td data-h="Range">Made from its seed</td></tr>
+                    <tr><td><code>seed</code></td><td data-h="What it is">A whole number that decides where its stars are.</td><td data-h="Range">Made from its id, the same in every game</td></tr>
                   </tbody>
                 </table>
-                <p>A nebula or galaxy file that breaks a rule is skipped, with the reason in one line of the server's log, as <code>the sky file mypack:whirl is skipped: ...</code> They are read as the server starts, not by <code>/reload</code>.</p>
+                <p>A nebula or galaxy file with a mistake is skipped, with the reason in the server's log: <code>the sky file mypack:whirl is skipped: ...</code> Both are read when the server starts, not by <code>/reload</code>.</p>
                 <h3 id="planet-limits">LIMITS</h3>
-                <p>A planet more than about 8 million blocks from you is not drawn: one going round our Sun is at least about 5.6 million blocks from the Sun, and Earth is 299 million, so it cannot be seen from Earth, though it can be flown to.</p>
-                <p>From 4.3.6, and in the next 5.x version after 5.3.0, a planet wider than Earth is drawn whole from space and goes out of sight only once it looks as small as Earth does when Earth goes out of sight; flying down to it and out of it works as at Earth. The tests go up to 1,004,800 blocks a side. Up to 4.3.5, and in 5.0.0 to 5.3.0, a planet is best kept to 100,000 blocks a side: a wider one looks smaller from space than it is and goes out of sight sooner, past about 1,750,000 it is not drawn from space at all, and past about 136,500 one with <code>own_system</code> can send a player who flies out of it back down.</p>
-                <p>With two or three suns, day and night follow the first. <code>tilt</code> tips the orbit but not the light on the planet's ground. A planet's day is Minecraft's, 20 minutes. Clouds and weather repeat every 25,600 blocks, so a bigger planet shows the same ones more than once.</p>
+                <p>A planet up to Earth's size is drawn when it is within about 8 million blocks of you, a wider one as many times farther off as it is wider than Earth. Earth is 299 million blocks from the Sun, so most planets that go round the Sun can be flown to from Earth but not seen from it. Planets are tested up to 1,004,800 blocks a side.</p>
+                <p>Every planet's day is Minecraft's, 20 minutes. With two or three suns, day and night follow the first, and <code>tilt</code> does not change the light on the ground. Clouds and weather repeat every 25,600 blocks, so a bigger planet shows the same ones more than once.</p>
+                <h3 id="planet-before-4-3-6">BEFORE 4.3.6</h3>
+                <p>Versions up to 4.3.5, and 5.0.0 to 5.3.0, have two faults with planet files. 4.3.6 fixes both, and so will the next 5.x version after 5.3.0.</p>
+                <table>
+                  <thead><tr><th>Where</th><th>What goes wrong</th></tr></thead>
+                  <tbody>
+                    <tr><td>On a server</td><td data-h="What goes wrong">Once the server has made a planet's maps, everyone who joins is thrown out with <code>IllegalArgumentException: planet 8</code> or a similar number. Singleplayer is fine.</td></tr>
+                    <tr><td>Wider than 100,000 blocks</td><td data-h="What goes wrong">From space the planet looks smaller than it is and goes out of sight too soon; past about 1,750,000 it is not drawn at all. Past about 136,500, one with <code>own_system</code> can send a player who flies out of it back down.</td></tr>
+                  </tbody>
+                </table>
               </div>
               <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 4 OF 5</span><span>TITLE: PLANETS</span><span>SINCE 2.7.1</span></div>
             </section>
@@ -757,12 +768,24 @@ dependencies {
               </svg>
               <div class="intro">
                 <h2 id="api-title">API</h2>
-                <p>Everything is in <code>dev.dmzplus.api</code>, since 2.7.0, for when Plus is loaded (<a href="#without-plus">Setup</a>). <code>PlusPlanets</code> is server side only: call it on the server's thread. <a href="#plus-parts"><code>PlusParts</code></a>, since 2.8.0, answers on either side. <a href="#transmission-event"><code>TransmissionEvent</code></a>, since 4.0.0, tells of each Instant Transmission. <a href="#plus-ages"><code>PlusAges</code></a>, since 5.0.0, server side only, tells the story's date, characters' ages and their birthdays. <a href="#plus-lab"><code>PlusLab</code></a> and <a href="#plus-starts"><code>PlusStarts</code></a>, both since 5.1.0 and server side only, are for Dr. Gero's lab and for where characters begin.</p>
+                <p>Everything is in <code>dev.dmzplus.api</code>. Use it only when Plus is loaded (<a href="#without-plus">Without Plus</a>). All methods of the classes whose names begin with <code>Plus</code> are static. Call them on the server's thread, except <a href="#add-start"><code>addStart()</code></a>, which you call while the game loads, and <a href="#is-on"><code>isOn()</code></a>, which works on both sides.</p>
               </div>
               </div>
               <div class="body">
+                <h3 id="classes">CLASSES</h3>
+                <table>
+                  <thead><tr><th>Class</th><th>What it is for</th><th>Since</th></tr></thead>
+                  <tbody>
+                    <tr><td><a href="#plus-planets"><code>PlusPlanets</code></a></td><td>The planets: which there are, where one is in the sky, destroying and restoring them. <a href="#events">Two events</a> tell when that happens.</td><td data-h="Since">2.7.0</td></tr>
+                    <tr><td><a href="#transmission-event"><code>TransmissionEvent</code></a></td><td>A player's Instant Transmission, to hear about or stop.</td><td data-h="Since">4.0.0</td></tr>
+                    <tr><td><a href="#plus-ages"><code>PlusAges</code></a></td><td>The story's date, characters' ages and birthdays.</td><td data-h="Since">5.0.0</td></tr>
+                    <tr><td><a href="#plus-lab"><code>PlusLab</code></a></td><td>The protected part of Dr. Gero's lab.</td><td data-h="Since">5.1.0</td></tr>
+                    <tr><td><a href="#plus-starts"><code>PlusStarts</code></a></td><td>Where characters begin, and a start for your own race.</td><td data-h="Since">5.1.0</td></tr>
+                    <tr><td><a href="#plus-parts"><code>PlusParts</code></a></td><td>Which parts of Plus this server has on.</td><td data-h="Since">2.8.0</td></tr>
+                  </tbody>
+                </table>
                 <h3 id="planet-ids">PLANET IDS</h3>
-                <p>A planet is named by its id, which need not be its dimension's: of the five built in, Earth's and Namek's differ. An id that is no planet gives false or empty.</p>
+                <p>The API names a planet by its planet id. Earth's and Namek's are not the same as their dimensions'. For an id that is no planet, methods return false or empty.</p>
                 <table>
                   <thead><tr><th>Planet id</th><th>Planet</th><th>Dimension</th></tr></thead>
                   <tbody>
@@ -774,16 +797,15 @@ dependencies {
                     <tr><td>Its planet file's id</td><td>A planet from a data pack (<a href="#custom-planets">Planets</a>), since 2.7.1</td><td>The world its file names</td></tr>
                   </tbody>
                 </table>
-                <h3>PLUSPLANETS</h3>
-                <p>Every method of <code>PlusPlanets</code> is static.</p>
+                <h3 id="plus-planets">PLUSPLANETS</h3>
                 <table class="calls">
                   <thead><tr><th>Method</th><th>What it does</th></tr></thead>
                   <tbody>
                     <tr id="planets"><td><code class="ret">List&lt;ResourceLocation&gt;</code><code class="sig">planets()</code></td><td>Every planet's id, Earth's first, as an unmodifiable list.</td></tr>
                     <tr id="is-destroyed"><td><code class="ret">boolean</code><code class="sig">isDestroyed(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Whether a planet is destroyed.</td></tr>
-                    <tr id="destroy"><td><code class="ret">boolean</code><code class="sig">destroy(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Destroys a planet for every player, saved with the world. It is gone from every sky, nothing travels to it, its dimension is closed to all but operators in creative or spectator, and every other player in it dies; one no hit can reach is put down at Earth's spawn, or in DragonMine Z's Otherworld when Earth is destroyed. A player whose spawn point is there comes back to life in the Otherworld. What is built there is kept. True when destroyed; false for one already destroyed and for one the server lists in <code>protectedPlanets</code> under <code>[planets]</code> in <code>dmzplus-server.toml</code>, before 2.7.3 for Earth, and since 2.8.0 while space is off (<a href="#plus-parts"><code>PlusParts</code></a>). Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
-                    <tr id="restore"><td><code class="ret">boolean</code><code class="sig">restore(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Brings a destroyed planet back as it was left, where its orbit has taken it by now. True when restored; false when it was not destroyed, and since 2.8.0 while space is off. Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
-                    <tr id="aimed-at"><td><code class="ret">Optional&lt;ResourceLocation&gt;</code><code class="sig">aimedAt(<span>ServerLevel level,</span> <span>Vec3 eye,</span> <span>Vec3 look)</span></code></td><td>The planet a ray from <code>eye</code> along <code>look</code> hits in <code>level</code>'s sky, at the size it is drawn; for a player, <code>getEyePosition()</code> and <code>getLookAngle()</code>. <code>look</code> need not be normalised. A ray level with the horizon or below it hits nothing, and blocks in the way are not checked. So far it finds only the Moon, seen from the overworld. Empty while space is off.</td></tr>
+                    <tr id="destroy"><td><code class="ret">boolean</code><code class="sig">destroy(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Destroys a planet for every player, saved with the world. It is gone from every sky, nothing can travel to it, and only operators in creative or spectator can enter its dimension. Every other player there dies; one who can't be hurt is moved to Earth's spawn, or to DragonMine Z's Otherworld when Earth is gone. Whoever has their spawn point there comes back to life in the Otherworld. What is built there is kept.<br>Returns true when destroyed. Returns false when it already was, when the server protects it (<code>protectedPlanets</code> under <code>[planets]</code> in <code>dmzplus-server.toml</code>), while space is off, and before 2.7.3 for Earth. Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
+                    <tr id="restore"><td><code class="ret">boolean</code><code class="sig">restore(<span>MinecraftServer server,</span> <span>ResourceLocation planet)</span></code></td><td>Brings a destroyed planet back, with everything built there. Returns true when restored, false when it was not destroyed or while space is off. Throws <code>IllegalStateException</code> off the server's thread.</td></tr>
+                    <tr id="aimed-at"><td><code class="ret">Optional&lt;ResourceLocation&gt;</code><code class="sig">aimedAt(<span>ServerLevel level,</span> <span>Vec3 eye,</span> <span>Vec3 look)</span></code></td><td>The planet someone at <code>eye</code> looking along <code>look</code> points at in <code>level</code>'s sky, as big as it is drawn. For a player pass <code>getEyePosition()</code> and <code>getLookAngle()</code>; <code>look</code> can have any length. Looking level or down finds nothing, and blocks in the way are not checked. So far it finds only the Moon, seen from the overworld. Empty while space is off.</td></tr>
                     <tr id="in-sky"><td><code class="ret">Optional&lt;PlanetInSky&gt;</code><code class="sig">inSky(<span>ServerLevel level,</span> <span>Vec3 pos,</span> <span>ResourceLocation planet)</span></code></td><td>Where a planet is drawn in <code>level</code>'s sky, seen from <code>pos</code>. Empty for a destroyed planet, for one not in that sky and while space is off. So far it finds only the Moon, seen from the overworld.</td></tr>
                   </tbody>
                 </table>
@@ -825,16 +847,27 @@ public final class PlusCompat {
     }
 }</pre>
                 <h3 id="transmission-event">TRANSMISSIONEVENT</h3>
-                <p>A player's Instant Transmission, since 4.0.0, while it is Plus's (<a href="#part"><code>TRANSMISSION</code></a>). The player raises their fingers with H, picks someone, commits, flickers for 6 seconds at Instant Transmission level 1 down to 1 second at level 10, times a server can change since 4.0.2, and vanishes, taking whoever touches them along: players and creatures within a block, hitbox to hitbox, but DragonMine Z's masters, mobs in <a href="#no-ki"><code>dmzplus:no_ki</code></a> and anyone hurt while they flickered. Since 4.3.0 a server can keep that to the player's own party, with <code>takeAlong</code>. Since 4.2.0 a jump at level 11, which Yardrat's Elder teaches, can go to another world, unless the server sets <code>acrossWorlds = false</code>; below that jumps stay within one world. Three events, posted on <code>MinecraftForge.EVENT_BUS</code> on the server's thread, each extending <code>TransmissionEvent</code>.</p>
+                <p>A player's Instant Transmission, since 4.0.0, while the <a href="#part"><code>TRANSMISSION</code></a> part is on. The player picks someone, commits, flickers for 1 to 6 seconds depending on their level (a server can change that), and vanishes. Three events tell of it, each a <code>TransmissionEvent</code>, posted on <code>MinecraftForge.EVENT_BUS</code> on the server's thread.</p>
                 <table>
                   <thead><tr><th>Event</th><th>Posted</th><th>Cancelled</th></tr></thead>
                   <tbody>
-                    <tr><td><code>TransmissionEvent.Commit</code></td><td>As the player commits, before any ki or cooldown is taken.</td><td>Nothing is spent and their fingers stay up; they are told something stops it.</td></tr>
-                    <tr><td><code>TransmissionEvent.Vanish</code></td><td>The moment they would vanish, their ki and cooldown already spent, with <code>List&lt;LivingEntity&gt;&nbsp;getTakenAlong()</code>.</td><td>They stay, the ki stays spent, and the jump fails.</td></tr>
-                    <tr><td><code>TransmissionEvent.Land</code></td><td>Once everyone has arrived, with <code>Vec3&nbsp;getFrom()</code>, where the player stood in the world they left, and <code>getTakenAlong()</code>. A creature brought from another world is a new entity by now, and the list has the new one.</td><td>It cannot be cancelled.</td></tr>
+                    <tr><td><code>TransmissionEvent.Commit</code></td><td>As the player commits, before any ki or cooldown is spent.</td><td data-h="Cancelled">Nothing is spent, their fingers stay up, and they are told something stops it.</td></tr>
+                    <tr><td><code>TransmissionEvent.Vanish</code></td><td>As they are about to vanish, with the ki and cooldown already spent.</td><td data-h="Cancelled">They stay where they are. The ki stays spent.</td></tr>
+                    <tr><td><code>TransmissionEvent.Land</code></td><td>Once everyone has arrived.</td><td data-h="Cancelled">It cannot be cancelled.</td></tr>
                   </tbody>
                 </table>
-                <p>Each has <code>ServerPlayer&nbsp;getPlayer()</code>, <code>ServerLevel&nbsp;getLevel()</code>, the world they land in, which since 4.2.0 can be another than the one they leave, <code>Vec3&nbsp;getDestination()</code>, where the one they jump to stands at that moment or the spot DragonMine Z remembers for a master, and <code>LivingEntity&nbsp;getTarget()</code>, null for a master's spot. Everyone lands 3 to 4.5 blocks from the destination, on DragonMine Z's ring of safe spots; with someone in a ship, on its free seats while it flies in a planet's sky, and inside it in space.</p>
+                <table class="calls">
+                  <thead><tr><th>Method</th><th>What it gives</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="ret">ServerPlayer</code><code class="sig">getPlayer()</code></td><td>The player who jumps.</td></tr>
+                    <tr><td><code class="ret">ServerLevel</code><code class="sig">getLevel()</code></td><td>The world they land in. Since 4.2.0 a jump at level 11 can go to another world, unless the server sets <code>acrossWorlds = false</code>.</td></tr>
+                    <tr><td><code class="ret">Vec3</code><code class="sig">getDestination()</code></td><td>Where the one they jump to stands at that moment, or the spot DragonMine Z remembers for a master. Everyone lands 3 to 4.5 blocks from it, or aboard when that one is in a ship.</td></tr>
+                    <tr><td><code class="ret">LivingEntity</code><code class="sig">getTarget()</code></td><td>The one they jump to, or null for a master's spot.</td></tr>
+                    <tr><td><code class="ret">List&lt;LivingEntity&gt;</code><code class="sig">getTakenAlong()</code></td><td>Only <code>Vanish</code> and <code>Land</code>: who comes along. In <code>Land</code>, a creature brought to another world is a new entity, and the list has the new one.</td></tr>
+                    <tr><td><code class="ret">Vec3</code><code class="sig">getFrom()</code></td><td>Only <code>Land</code>: where the player stood before, in the world they left.</td></tr>
+                  </tbody>
+                </table>
+                <p>Players and creatures within a block of the player come along, except DragonMine Z's masters, mobs in <a href="#no-ki"><code>dmzplus:no_ki</code></a> and anyone hurt during the flicker. Since 4.3.0 a server can keep that to the player's party with <code>takeAlong</code>.</p>
 <pre>// no jumps out of or into an arena
 @SubscribeEvent
 public static void on(TransmissionEvent.Commit e) {
@@ -843,14 +876,14 @@ public static void on(TransmissionEvent.Commit e) {
     }
 }</pre>
                 <h3 id="plus-ages">PLUSAGES</h3>
-                <p>The story calendar's date, how old players' characters are, when they have their birthday and whether a Bio-Android is still a larva, to read, since 5.0.0. Call it on the server's thread. With the <a href="#part"><code>AGE</code></a> part off all four are empty.</p>
+                <p>The story's date and players' characters' ages, to read only, since 5.0.0. With the <a href="#part"><code>AGE</code></a> part off all four are empty.</p>
                 <table class="calls">
                   <thead><tr><th>Method</th><th>What it does</th></tr></thead>
                   <tbody>
-                    <tr id="today"><td><code class="ret">Optional&lt;StoryDay&gt;</code><code class="sig">today(<span>MinecraftServer server)</span></code></td><td>Today's date in this world, as a <code>PlusAges.StoryDay</code>: <code>year()</code>, as 749, <code>month()</code>, 1 to 12, and <code>day()</code>, from 1. Static.</td></tr>
-                    <tr id="age"><td><code class="ret">OptionalInt</code><code class="sig">age(<span>ServerPlayer player)</span></code></td><td>How old the player's character is, in whole years. Empty while they have made none, and for a character from before 5.0.0 until its player has picked its age. Static.</td></tr>
-                    <tr id="birthday-of"><td><code class="ret">Optional&lt;Birthday&gt;</code><code class="sig">birthday(<span>ServerPlayer player)</span></code></td><td>The day of the year the player's character turns a year older on, as a <code>PlusAges.Birthday</code>: <code>month()</code>, 1 to 12, <code>day()</code>, from 1, and <code>isOn(StoryDay)</code>, whether a day is that one. It stays the same for as long as the character lives. Empty where <code>age</code> is. Static.</td></tr>
-                    <tr id="bio-android-stage-of"><td><code class="ret">Optional&lt;BioAndroidStage&gt;</code><code class="sig">bioAndroidStage(<span>ServerPlayer player)</span></code></td><td>What a Bio-Android is before its first form, as a <code>PlusAges.BioAndroidStage</code>: <code>LARVA</code>, until it has eaten enough to shed, a tank in Dr. Gero's lab included; <code>DRONE</code>, while it flies its spy drone from the tank, since 5.1.0; <code>EGG</code> is not used yet. Empty from the first form on and for every other race. Static.</td></tr>
+                    <tr id="today"><td><code class="ret">Optional&lt;StoryDay&gt;</code><code class="sig">today(<span>MinecraftServer server)</span></code></td><td>Today's date in this world, as a <code>PlusAges.StoryDay</code>: <code>year()</code>, such as 749, <code>month()</code>, 1 to 12, and <code>day()</code>, from 1.</td></tr>
+                    <tr id="age"><td><code class="ret">OptionalInt</code><code class="sig">age(<span>ServerPlayer player)</span></code></td><td>How old the player's character is, in whole years. Empty while they have no character, and for one from before 5.0.0 until its player has picked its age.</td></tr>
+                    <tr id="birthday-of"><td><code class="ret">Optional&lt;Birthday&gt;</code><code class="sig">birthday(<span>ServerPlayer player)</span></code></td><td>The birthday of the player's character, as a <code>PlusAges.Birthday</code>: <code>month()</code>, 1 to 12, <code>day()</code>, from 1, and <code>isOn(StoryDay)</code>, whether that day is the birthday. It never changes. Empty where <code>age()</code> is.</td></tr>
+                    <tr id="bio-android-stage-of"><td><code class="ret">Optional&lt;BioAndroidStage&gt;</code><code class="sig">bioAndroidStage(<span>ServerPlayer player)</span></code></td><td>What a Bio-Android is before its first form, as a <code>PlusAges.BioAndroidStage</code>: <code>LARVA</code>, also while it floats in a tank in Dr. Gero's lab, or since 5.1.0 <code>DRONE</code>, while it flies its spy drone from the tank. <code>EGG</code> is not used yet. Empty from the first form on and for every other race.</td></tr>
                   </tbody>
                 </table>
 <pre>// a tournament for grown-ups, from Age 750 on
@@ -866,16 +899,16 @@ boolean hatched = PlusAges.bioAndroidStage(player).isEmpty();</pre>
                 <table class="calls">
                   <thead><tr><th>Method</th><th>What it does</th></tr></thead>
                   <tbody>
-                    <tr id="is-protected"><td><code class="ret">boolean</code><code class="sig">isProtected(<span>ServerLevel level,</span> <span>BlockPos pos)</span></code></td><td>Whether a block is in a lab's basement: its room, the rock round it and its roof, not the hall above. False in a chunk that is not loaded, off the server's thread and with the <a href="#part"><code>GERO_LAB</code></a> part off. Static.</td></tr>
+                    <tr id="is-protected"><td><code class="ret">boolean</code><code class="sig">isProtected(<span>ServerLevel level,</span> <span>BlockPos pos)</span></code></td><td>Whether a block is in a lab's basement: its room, the rock round it and its roof, not the hall above. False in a chunk that is not loaded, off the server's thread and with the <a href="#part"><code>GERO_LAB</code></a> part off.</td></tr>
                   </tbody>
                 </table>
                 <h3 id="plus-starts">PLUSSTARTS</h3>
-                <p>Where characters begin, since 5.1.0. Right after a new Majin or Glind is made, a box asks whether it begins in the Demon Realm or on Earth; a mod can give its own race a start on the same box. With the <a href="#part"><code>RACE_STARTS</code></a> part off nobody is asked and everyone begins where Minecraft puts them.</p>
+                <p>Where characters begin, since 5.1.0. After making a Majin or a Glind, the player is asked whether it begins in the Demon Realm or on Earth. You can give your own race a start that is asked for in the same way. With the <a href="#part"><code>RACE_STARTS</code></a> part off nobody is asked and everyone begins where Minecraft puts them.</p>
                 <table class="calls">
                   <thead><tr><th>Method</th><th>What it does</th></tr></thead>
                   <tbody>
-                    <tr id="add-start"><td><code class="ret">void</code><code class="sig">addStart(<span>String race,</span> <span>ResourceLocation id,</span> <span>Component name,</span> <span>Component about,</span> <span>Function&lt;MinecraftServer, Spot&gt; where)</span></code></td><td>Gives a race of yours a start, for its characters made from then on. <code>race</code> is its name in DragonMine Z's <code>config/dragonminez/races</code>, <code>name</code> and <code>about</code> what the box shows. <code>where</code> is asked on the server's thread when a player picks the start: a <code>PlusStarts.Spot</code>, its <code>world</code>, <code>at</code>, where the feet are, and <code>facing</code>, in degrees; or null, and the character begins on Earth. Call it once while the game loads. A second start for a race takes the first one's place; Plus's own races' can't be replaced. Static.</td></tr>
-                    <tr id="start-of"><td><code class="ret">Optional&lt;ResourceLocation&gt;</code><code class="sig">startOf(<span>ServerPlayer player)</span></code></td><td>Where the player's character began: <code>PlusStarts.EARTH</code>, <code>GERO_LAB</code>, <code>DEMON_POT</code>, <code>GLIND_TREE</code> or a mod's start. Empty for a character from before 5.1.0, one whose player has yet to pick, one made with the part off, and while it is off. Static.</td></tr>
+                    <tr id="add-start"><td><code class="ret">void</code><code class="sig">addStart(<span>String race,</span> <span>ResourceLocation id,</span> <span>Component name,</span> <span>Component about,</span> <span>Function&lt;MinecraftServer, Spot&gt; where)</span></code></td><td>Gives your race a start, beside Earth. Call it once while the game loads.<br><code>race</code>: its name in DragonMine Z's <code>config/dragonminez/races</code>.<br><code>id</code>: what <a href="#start-of"><code>startOf()</code></a> gives for it.<br><code>name</code>, <code>about</code>: what the player reads when asked.<br><code>where</code>: called on the server's thread when a player picks the start. It gives a <code>PlusStarts.Spot</code>: the <code>world</code>, <code>at</code>, where the feet are, and <code>facing</code>, in degrees. If it gives null, the character begins on Earth.<br>A second start for the same race replaces the first. Plus's own races keep theirs.</td></tr>
+                    <tr id="start-of"><td><code class="ret">Optional&lt;ResourceLocation&gt;</code><code class="sig">startOf(<span>ServerPlayer player)</span></code></td><td>Where the player's character began: <code>PlusStarts.EARTH</code>, <code>GERO_LAB</code>, <code>DEMON_POT</code>, <code>GLIND_TREE</code> or a mod's start. Empty for a character from before 5.1.0, for one whose player has yet to pick, for one made with the part off, and while the part is off.</td></tr>
                   </tbody>
                 </table>
 <pre>// in FMLCommonSetupEvent, when Plus is loaded
@@ -884,11 +917,11 @@ event.enqueueWork(() -&gt; PlusStarts.addStart("yourrace",
         Component.literal("The sky temple"), Component.literal("You wake up above the clouds."),
         server -&gt; new PlusStarts.Spot(Level.OVERWORLD, new Vec3(0.5, 200, 0.5), 90)));</pre>
                 <h3 id="plus-parts">PLUSPARTS</h3>
-                <p>Whether a part of Plus is on in this world, since 2.8.0. A server turns a part off under <code>[parts]</code> in <code>dmzplus-server.toml</code>: a part that is off does nothing of its own, and what DragonMine Z and Minecraft do without it comes back. Its items and blocks stay. A server reads its parts as it starts and keeps them until it stops; ki sense alone follows its setting while the server runs. Asked on the server's thread, <code>isOn</code> answers what the running server holds; asked on a player's game's own thread, what their server told them as they joined. Before any world, every part is on.</p>
+                <p>Whether a part of Plus is on in this world, since 2.8.0. A server turns parts off under <code>[parts]</code> in <code>dmzplus-server.toml</code>. What DragonMine Z and Minecraft do on their own is then back; Plus's items and blocks stay. A change counts from the server's next start, except for ki sense, which follows its setting at once.</p>
                 <table class="calls">
                   <thead><tr><th>Method</th><th>What it does</th></tr></thead>
                   <tbody>
-                    <tr id="is-on"><td><code class="ret">boolean</code><code class="sig">isOn(<span>PlusParts.Part part)</span></code></td><td>Whether the part is on, for the side whose thread asks. Static.</td></tr>
+                    <tr id="is-on"><td><code class="ret">boolean</code><code class="sig">isOn(<span>PlusParts.Part part)</span></code></td><td>Whether the part is on. On the server's thread it goes by the server's settings, on the client's thread by what the server told the client when the player joined. Before a world is open, every part is on.</td></tr>
                   </tbody>
                 </table>
                 <h3 id="part">PART</h3>
@@ -904,15 +937,16 @@ event.enqueueWork(() -&gt; PlusStarts.addStart("yourrace",
                     <tr><td><code>GINYU_PODS</code></td><td>The Ginyu Force's pods: in DragonMine Z's saga each member comes down in his own pod, and Yardrat waits for a Ginyu Force pod or a first visit. Since 4.2.0.</td><td>The Ginyu Force arrive as in DragonMine Z, and Yardrat is open to every pod. <code>ginyuPods</code></td></tr>
                     <tr><td><code>AGE</code></td><td>The story calendar and characters' ages: the date, the AGE card, the age picked at a character's making, and bodies that grow up and grow old. Since 5.0.0.</td><td>There is no date and no age, and every character looks as DragonMine Z makes it. <code>age</code></td></tr>
                     <tr><td><code>SUPER_SAIYAN_4_CHEST</code></td><td>Super Saiyan 4 baring the chest: what a player wears in the chest slot is not drawn while they are in it. Since 5.0.0.</td><td>DragonMine Z draws it over the fur. <code>superSaiyan4Chest</code></td></tr>
-                    <tr><td><code>RAISED_LOOKOUT</code></td><td>Kami's Lookout hung from the top of the overworld. A part since 5.0.0.</td><td>A Lookout placed from then on stands on the ground, as DragonMine Z places it; one already placed stays where it is, either way. Apart from <code>SPACE</code>. <code>raisedLookout</code></td></tr>
-                    <tr><td><code>STEADY_AURA</code></td><td>A steady aura: an aura that stays on goes on where it was when the game's clock jumps, as under a lagging server. Since 4.3.0 and 5.0.1.</td><td>DragonMine Z's aura starts over, fading in from nothing, at every such jump. <code>steadyAura</code></td></tr>
+                    <tr><td><code>RAISED_LOOKOUT</code></td><td>Kami's Lookout high in the air, at the top of the overworld. A part of its own since 5.0.0.</td><td>A new Lookout stands on the ground, as DragonMine Z places it. One already placed stays where it is, either way. <code>raisedLookout</code></td></tr>
+                    <tr><td><code>STEADY_AURA</code></td><td>An aura that doesn't restart when the server lags. Since 4.3.0 and 5.0.1.</td><td>DragonMine Z's aura fades in from nothing again at each lag. <code>steadyAura</code></td></tr>
                     <tr><td><code>KI_COOKING</code></td><td>A plain ki blast cooking food on the ground beside it, or burning it to nothing above 5% Power Release. Since 5.0.0.</td><td>DragonMine Z's ki blast leaves dropped items as they are. <code>kiCooking</code></td></tr>
-                    <tr><td><code>FREE_HAND</code></td><td>A bare hand staying bare: with an empty hotbar slot selected, an item picked up or given goes to the next empty slot. Since 5.0.1.</td><td>It goes to the first empty slot, the selected one too, as in Minecraft. <code>freeHand</code></td></tr>
+                    <tr><td><code>FREE_HAND</code></td><td>An empty hand stays empty: with an empty hotbar slot selected, an item picked up or given goes to the next empty slot. Since 5.0.1.</td><td>It goes to the first empty slot, the selected one too, as in Minecraft. <code>freeHand</code></td></tr>
                     <tr><td><code>TRIP_TIMER</code></td><td>The trip's display: on autopilot everyone aboard sees where they are going and the time left. Since 5.0.1.</td><td>Nothing shows it. <code>tripTimer</code></td></tr>
                     <tr><td><code>GERO_LAB</code></td><td>Dr. Gero's lab inside a hill in DragonMine Z's rocky land, with its protected basement. Since 5.1.0.</td><td>DragonMine Z's own lab is made where it puts it, in the parts of the world made from then on. <code>geroLab</code></td></tr>
                     <tr><td><code>RACE_STARTS</code></td><td>The box asking a new Majin or Glind, or a race with a start of its own, where it begins. Since 5.1.0.</td><td>Nobody is asked, and everyone begins where Minecraft puts them. <code>raceStarts</code></td></tr>
-                    <tr><td><code>MONTHLY_MOON</code></td><td>The Moon going round once a month of the story's year, so each of its 8 phases lasts 3 or 4 nights at 365 days a year. Since 5.1.0.</td><td>The Moon is Minecraft's own, a phase a night. <code>monthlyMoon</code></td></tr>
-                    <tr><td><code>WEATHER</code></td><td>Weather in areas, over the overworld and pack planets with air: <code>Level.isRainingAt</code> differs from place to place, and <code>Level.isRaining</code> answers for the place whose mob, player, chunk or block is being ticked, else whether it rains over anyone in the world. Since 5.3.0.</td><td>A whole world has Minecraft's one weather, as it has with <code>SPACE</code> off. <code>weather</code></td></tr>
+                    <tr><td><code>MONTHLY_MOON</code></td><td>The Moon going round once a month of the story's year, so each of its 8 phases lasts 3 or 4 nights at 365 days a year. It needs <code>AGE</code> on too, which <code>isOn()</code> does not check here. Since 5.1.0.</td><td>The Moon is Minecraft's own, a phase a night. <code>monthlyMoon</code></td></tr>
+                    <tr><td><code>WEATHER</code></td><td>Weather in areas, over the overworld and pack planets with air. <code>Level.isRainingAt</code> differs from place to place. <code>Level.isRaining</code> goes by the mob, player, chunk or block being ticked; at any other time it is true when it rains on anyone in that world. Since 5.3.0.</td><td>A whole world has Minecraft's one weather, also with <code>SPACE</code> off. <code>weather</code></td></tr>
+                    <tr><td><code>LANDING</code></td><td>Taking off and landing: the whoosh of taking off, and letting go of flight in the air as a landing, straight down in a pose and without fall damage. Since 4.3.4, but not in 5.0.0 to 5.3.0.</td><td>Letting go of flight in the air is DragonMine Z's own fall. <code>landing</code></td></tr>
                   </tbody>
                 </table>
 <pre>// step aside where Plus draws the sky
