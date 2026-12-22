@@ -147,8 +147,8 @@ const KI_UPDATES = [
     text: "Look up at night. A friend on Namek or the Moon glows where their world is in your sky. Friends in the Otherworld show straight overhead, in the Demon Realm straight underfoot. At Ki Sense level 10, look toward another planet to feel even strangers there. Someone strong flying in from space warns you when they come close to your planet. The Nether, the End and the Time Chamber stay out of reach." },
   { v: "3.4.0", theme: "Scouter", status: "built", title: "The scouter keeps the numbers",
     text: "Switch it on and it points to the nearest ki stronger than yours, even thousands of blocks away, and reads whoever you look at. Newer models read more, up to a visor that reads everyone in view. The old ones burst when a reading goes past what they can take. Two scouters of one model make the next one up; real recipes come later." },
-  { v: "4.3.8", theme: "Ki Sense Update", status: "testing", title: "Feel a friend's death from afar",
-    text: "When someone you know dies out of your sight, on another planet too, the world goes dark for a second and a streak in their aura's colour crosses your screen from where they were. Danger warnings come less often now: after one has darkened your screen, other strong ki only glow at its edge for a minute, unless one far stronger than you comes. A setting makes that shorter, longer or every time." }
+  { v: "4.3.8", theme: "Ki Sense Update", status: "testing", title: "See how hurt someone is",
+    text: "The more hurt someone is, the more their aura tears into wisps and loses its colour, and so does the flame on monsters and animals. Someone holding back stays small but whole. When someone you know dies out of your sight, on another planet too, the world goes dark for a second and a streak in their aura's colour crosses your screen from their side. Danger warnings now darken the screen at most once a minute, with a setting for how often." }
 ];
 
 // The Instant Transmission page: its updates and the cards you transmit through, in order. where is the place each

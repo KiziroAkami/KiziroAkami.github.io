@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ki Sense · DragonMine Z Plus</title>
-<meta name="description" content="DragonMine Z Plus, feature 2: ki sense, reworked in 3.0.0 to 3.4.0 and in 4.3.8. See it in first person at Mount Paozu, from searching to friends on other planets to the scouter to a friend's death felt from afar.">
+<meta name="description" content="DragonMine Z Plus, feature 2: ki sense, reworked in 3.0.0 to 3.4.0 and in 4.3.8. See it in first person at Mount Paozu, from searching to friends on other planets to the scouter to seeing how hurt someone is by their ki.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -343,7 +343,7 @@ function fit() {
 // ---------- what the view is doing: every value the cards animate ----------
 const BASE = { ox: 0, grey: 0, reveal: 0, ringA: 0, friends: 0, sora: 0, danger: 0, night: 0, namek: 0, aura: 0, big: 0, streakT0: -9,
   outline: 0, haze: 0, warnT0: -9, flame: 0,
-  scouter: 0, scMode: "none", scDist: 2400, scRead: 0, burstT: -9, lockT0: -9, approach: 0, visitor: 0, landed: 0, pulseT0: -9, pulseSide: "right", shakeT0: -9, lossT0: -9 };
+  scouter: 0, scMode: "none", scDist: 2400, scRead: 0, burstT: -9, lockT0: -9, approach: 0, visitor: 0, landed: 0, pulseT0: -9, pulseSide: "right", shakeT0: -9, lossT0: -9, hurt: 0, maimed: 0 };
 const S = Object.assign({}, BASE);
 const dust = [];
 const LIMIT = 200000;
@@ -451,13 +451,16 @@ const CARDS = [
     await w(T("scRead", SC.tier === 1 ? LIMIT : VIS_BP, 2100, easeIn));
     if (SC.tier === 1) { S.scMode = "burst"; S.burstT = now(); S.shakeT0 = now(); mode("SCOUTER BURST"); }
   },
-  // 4.3.8: a friend's ki far off; you stop searching, it goes out, and the world goes dark for a second with a streak in
-  // their colour from their side; you search again, and there is nothing where it was.
+  // 4.3.8: a friend far off is losing a fight: their ki tears into wisps and loses its colour, beside a dinosaur with a
+  // torn flame and others who are whole. You stop searching, it goes out, and the world goes dark for a second with a
+  // streak in their colour from their side; you search again, and there is nothing where it was.
   async my => { const w = runner(my);
-    reset({ reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, flame: 1 }); mode("FEELING");
+    reset({ reveal: 1, friends: 1, sora: 1, aura: 1, big: 1, outline: 1, flame: 1, maimed: 0.7 }); mode("FEELING");
     await w(sleep(400));
     mode("SEARCHING"); S.streakT0 = now(); T("grey", 1, 450);
-    await w(sleep(1500));
+    await w(sleep(1300));
+    await w(T("hurt", 0.5, 350)); await w(sleep(900));
+    await w(T("hurt", 1, 350)); await w(sleep(1500));
     mode("FEELING"); await w(T("grey", 0, 500));
     await w(sleep(600));
     S.sora = 0; S.lossT0 = now(); await w(sleep(1900));
@@ -499,8 +502,8 @@ function glowAlpha(gl) {
   else k *= clamp((S.reveal - revealAt(gl)) / 0.05, 0, 1);
   return k;
 }
-function glow(x, y, r, col, a, seed, t, sx = 1, wild = 0) {
-  if (S.aura > 0) burst(x, y, r * 1.7 * (0.75 + 0.25 * sx), col, a * S.aura, t, seed);
+function glow(x, y, r, col, a, seed, t, sx = 1, wild = 0, hurt = 0) {
+  if (S.aura > 0) burst(x, y, r * 1.7 * (0.75 + 0.25 * sx), col, a * S.aura, t, seed, hurt);
   a *= 1 - S.aura; if (a <= 0.002) return;
   const fl = still ? 1 : 1 + (0.07 + wild) * Math.sin(t * 7 + seed * 3.1) + 0.04 * Math.sin(t * 13 + seed);
   r *= fl;
@@ -514,18 +517,21 @@ function glow(x, y, r, col, a, seed, t, sx = 1, wild = 0) {
   f.restore();
 }
 // DragonMine Z's sense aura (3.2.1): a soft haze and three layers of flickering spikes, turning at their own speeds,
-// the outer in the glow's colour and the inner two paler.
-function burst(x, y, r, col, a, t, seed) {
-  const c = Array.isArray(col) ? col : hex(col), inner = c.map(v => Math.round(v + (255 - v) * 0.45));
+// the outer in the glow's colour and the inner two paler. From 4.3.8 someone hurt, 0 whole to 1 nearly dead, has gaps torn
+// in it, less colour, and wisps drifting off.
+function burst(x, y, r, col, a, t, seed, hurt = 0) {
+  const c = drained(Array.isArray(col) ? col : hex(col), hurt), inner = c.map(v => Math.round(v + (255 - v) * 0.45));
   f.save(); f.globalCompositeOperation = "lighter";
   let gr = f.createRadialGradient(x, y, 0, x, y, r * 0.75);
-  gr.addColorStop(0, rgba(c, a * 0.1)); gr.addColorStop(0.75, rgba(c, a * 0.22)); gr.addColorStop(1, rgba(c, 0));
+  const soft = a * (1 - 0.85 * hurt);
+  gr.addColorStop(0, rgba(c, soft * 0.1)); gr.addColorStop(0.75, rgba(c, soft * 0.22)); gr.addColorStop(1, rgba(c, 0));
   f.fillStyle = gr; f.beginPath(); f.arc(x, y, r * 0.75, 0, Math.PI * 2); f.fill();
   for (const [k, al, sp, cc, n, off] of [[1, 0.6, 1, c, 30, 0], [0.8, 0.32, 1.45, inner, 24, 0.4], [0.66, 0.36, 1.2, inner, 20, 1.1]]) {
     const rr = r * k, half = Math.PI / n * 0.9, base = rr * 0.42;
     f.beginPath();
     for (let i = 0; i < n; i++) {
       const ang = i / n * Math.PI * 2 + (still ? 0 : t * 0.12 * sp) + seed + off;
+      if (hurt > 0 && ragged(ang * 2.2 + seed, still ? 0 : t * 0.5) < hurt * 0.75) continue;
       const wv = still ? 0.5 : 0.5 + 0.5 * Math.sin(t * 5 * sp + i * 2.39 + seed * 1.7) * Math.sin(t * 2.1 + i * 1.31 + off);
       const tip = rr * (0.7 + 0.3 * wv);
       f.moveTo(x + Math.cos(ang - half) * base, y + Math.sin(ang - half) * base);
@@ -537,7 +543,28 @@ function burst(x, y, r, col, a, t, seed) {
     gr.addColorStop(0.4, rgba(cc, a * al * 0.3)); gr.addColorStop(0.68, rgba(cc, a * al)); gr.addColorStop(1, rgba(cc, 0));
     f.fillStyle = gr; f.fill();
   }
+  if (hurt > 0) wisps(x, y, r, c, a, t, seed, hurt);
   f.restore();
+}
+// A colour with its life going out of it: toward ash as someone is more hurt.
+function drained(c, hurt) {
+  const ash = 128 + 0.35 * (c[0] + c[1] + c[2]) / 3;
+  return c.map(v => Math.round(v + (ash - v) * 0.75 * hurt));
+}
+// Where a torn aura has its gaps: a slow, smooth unevenness between 0 and 1.
+function ragged(u, v) { return 0.5 + 0.3 * Math.sin(u * 1.7 + v) + 0.2 * Math.sin(u * 3.1 - v * 1.6); }
+// The wisps drifting up off someone hurt, each a lick with a round foot and a thin tip; more of them the more hurt.
+function wisps(x, y, r, c, a, t, seed, hurt) {
+  const n = Math.ceil(9 * hurt), len = Math.max(r * 0.42, 7 * dpr);
+  for (let i = 0; i < n; i++) {
+    const age = still ? (i * 0.37 + 0.3) % 1 : (t * (0.32 + 0.05 * (i % 3)) + i * 0.618 + seed) % 1;
+    const side = Math.sin(i * 2.4 + seed * 3), px = x + side * r * (0.55 + 0.5 * age), py = y + r * 0.5 - r * 1.7 * age;
+    const lean = Math.sin(age * 6 + i) * len * 0.3, wd = len * 0.17, al = Math.sin(Math.PI * age) * Math.min(1, a * 1.3);
+    f.fillStyle = rgba(c, al); f.beginPath(); f.moveTo(px - wd, py);
+    f.quadraticCurveTo(px - wd + lean, py - len * 0.5, px + lean * 0.4, py - len);
+    f.quadraticCurveTo(px + wd + lean, py - len * 0.5, px + wd, py);
+    f.arc(px, py, wd, 0, Math.PI); f.fill();
+  }
 }
 // The ominous haze round a ki at least about as strong as yours (3.2.2): dark smoky streaks in its warning colour pour
 // out and swirl round its aura, in three layers a third of a round apart; it pulses while it is the one that just warned you.
@@ -621,12 +648,14 @@ function drawFlame(t) {
   const gl = GLOWS.find(q => q.id === "dino"); if (!gl) return;
   const a = glowAlpha(gl) * S.flame; if (a <= 0.002) return;
   if (!dinoFlame) { if (!SPR.dino.complete || !SPR.dino.naturalWidth) return; dinoFlame = flameField(SPR.dino); }
-  const F = dinoFlame, [gr, gg, gb] = hex("#5BE36B"), pale = mixRGB("#5BE36B", "#FFFFFF", 0.4), tt = still ? 0 : t;
+  const F = dinoFlame, hurt = S.maimed, [gr, gg, gb] = drained(hex("#5BE36B"), hurt), pale = drained(mixRGB("#5BE36B", "#FFFFFF", 0.4), hurt), tt = still ? 0 : t;
   const im = F.x.createImageData(F.w, F.h);
   for (const [i, j, e, up] of F.cells) {
     const n = 0.5 + 0.25 * Math.sin(i * 1.3 + j * 0.9 + tt * 9) + 0.25 * Math.sin(i * 0.7 + (j + tt * 14) * 1.1);
     const reach = 1.3 + (up ? 4.2 : 1.4) * n;
     if (e > reach) continue;
+    // Hurt, its flame is torn: whole stretches of the border are gone.
+    if (hurt > 0 && ragged(i * 0.35 + j * 0.2, tt * 0.7 + j * 0.3) < hurt * 0.75) continue;
     const k = (j * F.w + i) * 4, [r, g, b] = e <= 1 ? pale : [gr, gg, gb];
     im.data[k] = r; im.data[k + 1] = g; im.data[k + 2] = b;
     im.data[k + 3] = Math.round(255 * clamp(1 - 0.6 * (e - 1) / reach, 0.3, 1));
@@ -685,7 +714,7 @@ function drawGlows(t) {
     // From 3.2.2 an animal has an outline, not an aura, and a strong ki pours smoke in its warning colour.
     const ga = gl.kind === "mob" ? gl.a * a * (1 - S.outline) : gl.a * a;
     if (gl.kind === "danger" && S.haze > 0) haze(x, y, r * 1.7 * 1.6, "#FF3550", ga * S.haze, t, gl.seed, now() - S.warnT0 < 10);
-    glow(x, y, r, col, ga, gl.seed, t, gl.sx || 1, wild);
+    glow(x, y, r, col, ga, gl.seed, t, gl.sx || 1, wild, gl.kind === "far" ? S.hurt : 0);
     if (gl.name) label(x, y - r * 1.55 - 3 * dpr, gl.name, gl.col, a * (gl.kind === "friend" ? S.friends : 1));
   }
 }
