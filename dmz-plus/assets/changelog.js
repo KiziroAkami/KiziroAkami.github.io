@@ -317,6 +317,43 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "4.3.7",
+    "theme": "Big Ships Fix (Patch)",
+    "date": "2026-12-22",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "A big ship no longer holds up the server.",
+            "text": "Flying a built ship over land nobody had been to, or coming down from space onto it, made the whole server wait while that land was made; now only the ship waits a moment, and everyone else plays on."
+          },
+          {
+            "lead": "A landing pad on a ship stays whole.",
+            "text": "A pad laid on a built ship broke when the ship took off, and left two pad items behind; now it flies with the ship, and lies whole where it lands even if the ship turned on the way. It is taken off the pod menu at take-off and can be added again where the ship sets down."
+          },
+          {
+            "lead": "The space compass names a destroyed data pack planet.",
+            "text": "Set to a destroyed planet from a data pack and held in space, it showed a line of code; now it says the planet is destroyed."
+          },
+          {
+            "lead": "Yardrat's Elder no longer sells a level that does nothing.",
+            "text": "On a server with `acrossWorlds` or `transmission` turned off he still took the training points for Instant Transmission's 11th level; now he says he can't teach it there."
+          },
+          {
+            "lead": "A Nimbus called in space comes again.",
+            "text": "Called away from the planets, your Nimbus appeared ahead of you and hung there; now it flies to you as it does on the ground."
+          },
+          {
+            "lead": "Getting out of your pod beside a friend in space.",
+            "text": "Far out, the pod could count as your friend's if they were nearer to it, and at your first move you were thousands of blocks away from it; now it stays beside you."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.3.6",
     "theme": "Big Planets Fix (Patch)",
     "date": "2026-12-21",
