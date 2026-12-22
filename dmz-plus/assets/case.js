@@ -97,6 +97,16 @@
       for (const [x, y] of [[6, 6], [11, 6], [6, 11], [11, 11]]) { P(x, y, "#D7261E"); P(x - 1, y, "#D7261E"); P(x + 1, y, "#D7261E"); P(x, y - 1, "#D7261E"); P(x, y + 1, "#D7261E"); }
       R(4, 4, 2, 1, "#FFFFFF"); P(4, 5, "#FFFFFF");
     }),
+    // Fighting: a fist coming straight at you, four knuckles over a folded thumb, and Goku's blue wristband
+    fighting: pixelSprite(18, 18, ({ R, P }) => {
+      R(2, 2, 14, 10, "#F2C79A");
+      for (const x of [2, 6, 9, 13]) R(x, 2, 3, 1, "#FFE6C8");
+      for (const x of [5, 9, 12]) R(x, 2, 1, 6, "#8A5636");
+      P(2, 2, "#F2C79A"); R(2, 7, 14, 1, "#D9A877"); for (const x of [5, 9, 12]) P(x, 7, "#8A5636");
+      R(2, 8, 10, 1, "#8A5636"); R(2, 9, 9, 2, "#FFDDB8"); R(2, 11, 9, 1, "#D9A877"); R(11, 9, 1, 2, "#8A5636");
+      R(12, 8, 4, 4, "#E3B285"); R(15, 3, 1, 9, "#D9A877");
+      R(4, 12, 10, 4, "#2F5FD0"); R(4, 12, 10, 1, "#5B86E8"); R(4, 15, 10, 1, "#21449C"); R(13, 12, 1, 4, "#21449C");
+    }),
     // Technology: a circuit board, green and specked with parts
     tech: pixelSprite(18, 18, ({ R, P, pick }) => {
       R(2, 2, 14, 14, "#2F7A2F");
