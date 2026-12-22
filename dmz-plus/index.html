@@ -184,13 +184,14 @@ FEATURES.forEach(f => {
   it.innerHTML = '<img alt=""><div><p class="title"></p><p class="status"></p><p class="text"></p><p class="hint"></p></div>';
   it.querySelector("img").src = CASE.ICONS[f.icon];
   it.querySelector(".title").textContent = "CAPSULE NO. " + f.no + " · " + f.name.toUpperCase();
-  it.querySelector(".status").textContent = f.status === "testing" ? "STATUS: IN TESTING" : "STATUS: SEALED UNTIL SPACE IS DONE";
+  it.querySelector(".status").textContent = f.status === "retired" ? "STATUS: RETIRED" : f.status === "testing" ? "STATUS: IN TESTING" : "STATUS: SEALED UNTIL SPACE IS DONE";
   it.querySelector(".text").textContent = f.text;
   it.querySelector(".hint").textContent = f.page ? "CLICK THE CAPSULE TO OPEN IT" : "";
   stack.appendChild(it); screens.set(f, it);
   ["mouseenter", "focus"].forEach(e => b.addEventListener(e, () => show(f)));
 });
-show(FEATURES[0]);
+// the screen starts on the first feature you can open, not on the old mod
+show(FEATURES.find(f => f.page));
 // mark which edges of the list have more capsules past them (the fade in the styles)
 const edges = () => {
   slots.classList.toggle("more-above", slots.scrollTop > 2);

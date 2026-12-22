@@ -9,10 +9,31 @@
   const base = document.body.dataset.base || "";
   const here = Number(document.body.dataset.feature || 0);
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const STATUS = { testing: "In testing", sealed: "Sealed" };
+  const STATUS = { retired: "Retired", testing: "In testing", sealed: "Sealed" };
 
   // ---------- one icon per feature ----------
   const ICONS = {
+    // The first version: the red Z of the old mod's logo, dark red below as there, and a golden plus
+    first: pixelSprite(18, 18, ({ P }) => {
+      const col = { l: "#FF4A38", r: "#E8231B", d: "#C01A16", k: "#6E0E10", y: "#FFE84A", g: "#FFC21A", o: "#E8890F" };
+      [
+        "..................",
+        ".lllllllllll......",
+        ".rrrrrrrrrrr......",
+        ".rrrrrrrrrrr......",
+        ".kkkkkkrrrrr......",
+        "......rrrrrk......",
+        ".....rrrrrk..yy...",
+        "....rrrrrk...gg...",
+        "...ddddrk..yyggyy.",
+        "..ddddkk...gggggg.",
+        ".dddddddddd..gg...",
+        ".dddddddddd..oo...",
+        ".dddddddddd.......",
+        ".kkkkkkkkkk.......",
+        ".kkkkkkkkkk......."
+      ].forEach((row, y) => [...row].forEach((c, x) => { if (col[c]) P(x, y + 1, col[c]); }));
+    }),
     // Space: a square Earth with its little square Moon
     space: pixelSprite(18, 18, ({ R, P, pick }) => {
       for (let y = 4; y < 16; y++) for (let x = 2; x < 14; x++) P(x, y, pick(["#2F6FD0", "#2A64C0", "#3478D8"]));
