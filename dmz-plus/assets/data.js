@@ -195,10 +195,12 @@ const AGE_UPDATE = {
     { v: "5.3.0", name: "Weather", from: 833.2, to: 833.6, long: 1, status: "built", icon: "weather", title: "Weather that moves",
       text: "Clear sky, clouds, rain and storms drift over the world as large areas, so it rains in one place and stays dry in another. Some days the whole sky is clear, and a storm shows on the horizon before it reaches you. With it come morning fog, rainbows after rain and a TV with a weather channel. Data packs can give their planets their own weather, and a server setting brings Minecraft's weather back." },
     { v: "5.4.0", name: "Stages", from: 833.6, to: 834, long: 1, status: "planned", icon: "stages", title: "What each age brings",
-      text: "Start as young as 4, or old. Every age gets its own face, and an old Namekian its wrinkles. Once a character is fully old, each year brings a small chance of dying of old age, which a server can switch off. A Namekian can spend years of its life to lay eggs that hatch into fighters. The wall calendar marks the full moons, and a post, a board or a tree trunk keeps a mark of your height as you grow." },
-    { v: "5.5.0", name: "Wild Weather", from: 834, to: 834.4, long: 1, status: "planned", icon: "tornado", title: "Tornadoes, sandstorms and hail",
+      text: "Start as young as 4, or old. An old Namekian gets its wrinkles. Once a character is fully old, each year brings a small chance of dying of old age, which a server can switch off. A Namekian can spend years of its life to lay eggs that hatch into fighters. The wall calendar marks the full moons, and a post, a board or a tree trunk keeps a mark of your height as you grow." },
+    { v: "5.5.0", name: "Faces", from: 834, to: 834.4, long: 1, status: "planned", icon: "faces", title: "Faces that react",
+      text: "Your face blinks, turns serious in a fight and mad when you release most of your power, and looks hurt while your health is low. You pick it from the characters of the show, Goku first, and each has a face for every age from kid to old. Switched off, you have DragonMine Z's own faces." },
+    { v: "5.6.0", name: "Wild Weather", from: 834.4, to: 834.8, long: 1, status: "planned", icon: "tornado", title: "Tornadoes, sandstorms and hail",
       text: "Tornadoes form under storms: they lift and throw the weak, a strong fighter can stand in one, and a strong ki blast tears it apart. By default they break only fragile blocks such as glass, leaves and plants; a server can set that to all blocks or none. Sandstorms in deserts, blizzards in snowy land, hail, and rare earthquakes." },
-    { v: "5.6.0", name: "Seasons", from: 834.4, to: 835.4, long: 1.4, status: "planned", icon: "seasons", title: "Spring, summer, autumn, winter",
+    { v: "5.7.0", name: "Seasons", from: 834.8, to: 835.8, long: 1.4, status: "planned", icon: "seasons", title: "Spring, summer, autumn, winter",
       text: "Spring, summer, autumn and winter follow the story's calendar. Leaves turn from the mountain tops down, trees stand bare in winter, snow lies deeper and lakes freeze. Summer is the clearest season and has the most storms." }
   ]
 };
