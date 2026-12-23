@@ -203,6 +203,6 @@ const AGE_UPDATE = {
     { v: "5.6.0", name: "Wild Weather", from: 834.4, to: 834.8, long: 1, status: "later", icon: "tornado", title: "Tornadoes, sandstorms and hail",
       text: "Comes after the Training update. Tornadoes form under storms: they lift and throw the weak, a strong fighter can stand in one, and a strong ki blast tears it apart. By default they break only fragile blocks such as glass, leaves and plants; a server can set that to all blocks or none. Sandstorms in deserts, blizzards in snowy land, hail, and rare earthquakes." },
     { v: "5.7.0", name: "Seasons", from: 834.8, to: 835.8, long: 1.4, status: "later", icon: "seasons", title: "Spring, summer, autumn, winter",
-      text: "Comes after the Training update, too. Spring, summer, autumn and winter follow the story's calendar. Leaves turn from the mountain tops down, trees stand bare in winter, snow lies deeper and lakes freeze. Summer is the clearest season and has the most storms." }
+      text: "Comes after the Training update, too. Spring, summer, autumn and winter follow the story's calendar. Leaves turn from the mountain tops down, trees stand bare in winter, snow lies deeper and lakes freeze. Crops stop growing in winter, so you store food in autumn; a server can turn that off. Summer is the clearest season and has the most storms." }
   ]
 };
