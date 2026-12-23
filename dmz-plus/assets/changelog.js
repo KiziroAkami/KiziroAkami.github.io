@@ -317,6 +317,176 @@ const CHANGELOG = [
     "status": "built"
   },
   {
+    "v": "4.3.11",
+    "theme": "Giant Planets Fix (Patch)",
+    "date": "2026-12-23",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Very big planets no longer take hours to land on.",
+            "text": "The height where a data pack's planet begins stops at 6,000 blocks, reached by a planet four times as wide as Earth; the widest ones began at up to 700,000, two and a half hours of falling. The flight down to them is as quick as to a planet that wide, by hand and in a pod."
+          },
+          {
+            "lead": "Very big planets keep their size as you come nearer.",
+            "text": "With the planet shape set to Sphere, one more than about 15 times as wide as Earth was drawn too small on the way in, and the widest shrank to a tiny ball."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.3.10",
+    "theme": "Loose Ends (Patch)",
+    "date": "2026-12-23",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Your Nimbus comes to you only on Earth.",
+            "text": "Called in space or on another planet it stays where it is, and you are told so."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "A launch climbs evenly on a server.",
+            "text": "The server pulled your pod or ship back again and again on the way up, and your pod on its autopilot near a planet and down onto it."
+          },
+          {
+            "lead": "You keep your seat while you are gone.",
+            "text": "If you left a server seated in a ship and it climbed to space without you, you came back in the empty sky and fell; now you are aboard, in your seat."
+          },
+          {
+            "lead": "A refused take-off leaves the doors as they are.",
+            "text": "A ship kept on the ground by an ID block or a protected area shut all its doors first."
+          },
+          {
+            "lead": "No half beds at a ship's edge.",
+            "text": "In a ship in space a bed or a door could be set with one half outside the ship, where nothing can be built; now it is refused."
+          },
+          {
+            "lead": "Less work for big servers.",
+            "text": "A ship's take-off and landing no longer write every map and every other mod's file to disk at once, and each spot's own time of day and ki sense take the server less time."
+          },
+          {
+            "lead": "Baba makes you wait exactly a day.",
+            "text": "It was up to half a day more or less, by where you died."
+          },
+          {
+            "lead": "Landing holds to the ground.",
+            "text": "A dash you had no stamina for ended the landing pose, and leaving the game on the way down hurt you once you were back; now you come down unhurt either way."
+          },
+          {
+            "lead": "No rain above the clouds.",
+            "text": "With `space` turned off it still rained up there."
+          },
+          {
+            "lead": "No second Nimbus.",
+            "text": "A Nimbus broken while `nimbus` was off, or put down from its item then, could be called as a second one once it was on again."
+          },
+          {
+            "lead": "Being thrown by a Yardrat no longer holds up the server.",
+            "text": "It waited for the land you were thrown to; now only you do."
+          },
+          {
+            "lead": "Long wind-ups work.",
+            "text": "On a server that makes Instant Transmission's wind-up longer than 8 seconds, the land you jump to could be gone again before you got there."
+          },
+          {
+            "lead": "Ki sense names creatures and masters in your language.",
+            "text": "On a server they were always in English."
+          },
+          {
+            "lead": "A changed server setting reaches everyone at once.",
+            "text": "The games of players who were online kept the old one until they joined again."
+          },
+          {
+            "lead": "A bed aboard outlasts a crash.",
+            "text": "If the server crashed in the minutes after your ship took off or landed, you came back to life at the world's spawn instead of in your bed aboard."
+          },
+          {
+            "lead": "No dead ships in the compass.",
+            "text": "A server that stopped while a ship was just taking off left a second row for it in the space compass."
+          },
+          {
+            "lead": "Danger warnings keep their minute.",
+            "text": "After a respawn or a change of world the screen could go dark again at once; now the minute between two runs on."
+          },
+          {
+            "lead": "A Nimbus sent away in space is gone.",
+            "text": "It was often left hanging out there instead, one more each time."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.3.9",
+    "theme": "Instant Transmission Fix (Patch)",
+    "date": "2026-12-23",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Instant Transmission no longer pulls you back.",
+            "text": "On a slow connection a jump could throw you back to where you had raised your fingers the moment you arrived, and with the mod Too Fast on the server that froze it for everyone, for minutes after a jump to a ship in space."
+          },
+          {
+            "lead": "Too Fast can no longer freeze the server.",
+            "text": "On a server with that mod, or in your own world, a player or a pod that is all at once more than 256 blocks from where it was is put back, where the server used to load all the land in between and stand still; fast flight stays as it was."
+          },
+          {
+            "lead": "In space your fingers stay up.",
+            "text": "A ship that flew off without you could lower them as if you had walked."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.3.8",
+    "theme": "Ki Sense Update (Patch)",
+    "date": "2026-12-22",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "You feel a friend's death from afar.",
+            "text": "When someone you know dies out of your sight, on another planet too, the world goes dark for a second and a streak in their aura's colour crosses your screen from where they were."
+          },
+          {
+            "lead": "You see how hurt someone is.",
+            "text": "The more hurt anyone you sense is, the more their aura tears into wisps and loses its colour, and so does the flame on monsters and animals; far away, a dying ki is a loose cloud of specks."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Only being hurt makes an aura unsteady.",
+            "text": "Running out of ki no longer makes it flicker, and someone holding back is small but whole."
+          },
+          {
+            "lead": "Danger warnings come less often.",
+            "text": "After one has darkened your screen, other strong ki only glow at its edge for a minute, unless one is far stronger than you and the last was not; Danger warnings in the settings makes it shorter, longer or every time."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "4.3.7",
     "theme": "Big Ships Fix (Patch)",
     "date": "2026-12-22",
