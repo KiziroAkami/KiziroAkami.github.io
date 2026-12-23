@@ -16,7 +16,7 @@ const FEATURES = [
   { no: 4, name: "Instant Transmission", color: "#A88BE6", icon: "teleport", status: "testing",
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
   { no: 5, name: "Age and Seasons", color: "#F0B94A", icon: "age", status: "testing",
-    text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older. Weather drifts over the land; seasons come next.", page: "age/" },
+    text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older. Weather drifts over the land; seasons come later.", page: "age/" },
   { no: 6, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
     text: "Get stronger only by training, as in the story: sweat it out under the gravity machine's weight, run Snake Way to King Kai's tiny planet, or brave the Time Chamber's crushing gravity for its 48 hours." },
   { no: 7, name: "Dragon Balls", color: "#F08A3C", icon: "dragonball", status: "sealed", locked: true,
@@ -200,9 +200,9 @@ const AGE_UPDATE = {
       text: "Start as young as 4, or old. A server can switch on dying of old age: once a character is fully old, each year brings a small chance of it. A Namekian can spend years of its life to lay eggs that hatch into fighters. The wall calendar marks the full moons, and a post, a board or a tree trunk keeps a mark of your height as you grow." },
     { v: "5.5.0", name: "Faces", from: 834, to: 834.4, long: 1, status: "planned", icon: "faces", title: "Faces that react",
       text: "Your face blinks, turns serious in a fight and mad when you release most of your power, and looks hurt while your health is low. You pick it from the characters of the show, Goku first, and each has a face for every age from kid to old. Switched off, you have DragonMine Z's own faces." },
-    { v: "5.6.0", name: "Wild Weather", from: 834.4, to: 834.8, long: 1, status: "planned", icon: "tornado", title: "Tornadoes, sandstorms and hail",
-      text: "Tornadoes form under storms: they lift and throw the weak, a strong fighter can stand in one, and a strong ki blast tears it apart. By default they break only fragile blocks such as glass, leaves and plants; a server can set that to all blocks or none. Sandstorms in deserts, blizzards in snowy land, hail, and rare earthquakes." },
-    { v: "5.7.0", name: "Seasons", from: 834.8, to: 835.8, long: 1.4, status: "planned", icon: "seasons", title: "Spring, summer, autumn, winter",
-      text: "Spring, summer, autumn and winter follow the story's calendar. Leaves turn from the mountain tops down, trees stand bare in winter, snow lies deeper and lakes freeze. Summer is the clearest season and has the most storms." }
+    { v: "5.6.0", name: "Wild Weather", from: 834.4, to: 834.8, long: 1, status: "later", icon: "tornado", title: "Tornadoes, sandstorms and hail",
+      text: "Comes after the Training update. Tornadoes form under storms: they lift and throw the weak, a strong fighter can stand in one, and a strong ki blast tears it apart. By default they break only fragile blocks such as glass, leaves and plants; a server can set that to all blocks or none. Sandstorms in deserts, blizzards in snowy land, hail, and rare earthquakes." },
+    { v: "5.7.0", name: "Seasons", from: 834.8, to: 835.8, long: 1.4, status: "later", icon: "seasons", title: "Spring, summer, autumn, winter",
+      text: "Comes after the Training update, too. Spring, summer, autumn and winter follow the story's calendar. Leaves turn from the mountain tops down, trees stand bare in winter, snow lies deeper and lakes freeze. Summer is the clearest season and has the most storms." }
   ]
 };
