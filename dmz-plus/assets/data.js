@@ -17,7 +17,7 @@ const FEATURES = [
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
   { no: 5, name: "Age and Seasons", color: "#F0B94A", icon: "age", status: "testing",
     text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older. Weather drifts over the land; seasons come later.", page: "age/" },
-  { no: 6, name: "Training", color: "#A7B0C4", icon: "training", status: "sealed", locked: true,
+  { no: 6, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
     text: "Get stronger by what you do, not with training points: push-ups in heavy gravity, fights in your inner world, Korin's Tower, Snake Way, your 48 hours in the Time Chamber. In a fight you take a combat stance." },
   { no: 7, name: "Dragon Balls", color: "#F08A3C", icon: "dragonball", status: "sealed", locked: true,
     text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again." },
