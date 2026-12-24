@@ -72,11 +72,29 @@
       D(9, 9, 5.5, "#FFFFFF", (x, y) => Math.abs(y + 0.5 - 9) < 3.2);
       D(9, 9, 2.6, "#1F9E8F"); R(8, 8, 2, 2, "#0A0F24"); P(10, 7, "#FFFFFF");
     }),
-    // Training: a heavy weight marked G
-    gravity: pixelSprite(18, 18, ({ R, P }) => {
-      R(6, 1, 6, 2, "#8C95A8"); R(5, 3, 2, 3, "#8C95A8"); R(11, 3, 2, 3, "#8C95A8");
-      R(3, 6, 12, 10, "#4A5263"); R(3, 6, 12, 2, "#5E6778"); R(12, 8, 3, 8, "#3A4150");
-      ["###", "#..", "#.#", "#.#", "###"].forEach((row, j) => [...row].forEach((c, i) => { if (c === "#") P(7 + i, 9 + j, "#FFD43A"); }));
+    // Training: a push-up in the turtle shell, the elbow bent, on the gravity room's red floor
+    training: pixelSprite(18, 18, ({ P }) => {
+      const col = { D: "#43246E", p: "#7E49B0", l: "#B98BE4", k: "#2C2C40", h: "#6A6A94", e: "#20202B", s: "#F2C79A", S: "#D9A877",
+        o: "#F07A2A", O: "#FF9A4A", d: "#C85A18", b: "#2F5FD0", R: "#E0392E", r: "#9E1F22" };
+      [
+        ".............h....",
+        "..........h.hk.h..",
+        "....lll...hkhkkh..",
+        "..llppppp..hkkkkh.",
+        ".llpDDDppp.kkhkk..",
+        ".lpDpppDppDkkksss.",
+        ".DDDpppDDDDkksess.",
+        ".pDpDDDppDDssssss.",
+        "..DDDDDDDDD.sssS..",
+        ".OOOOOOOOOOOSs....",
+        ".oooobbooooooss...",
+        "ooood.....SSss....",
+        "boo......Sss......",
+        "bb.......bbb......",
+        "bb........sss.....",
+        "RRRRRRRRRRRRRRRRRR",
+        "rrrRrrrrrRrrrrrRrr"
+      ].forEach((row, y) => [...row].forEach((c, x) => { if (col[c]) P(x, y, col[c]); }));
     }),
     // Forms: Super Saiyan Blue's hair standing up in spikes
     forms: pixelSprite(18, 18, ({ R, P }) => {
