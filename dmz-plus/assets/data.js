@@ -1,6 +1,7 @@
 // The site's data. FEATURES fills the capsule case on the home page; SPACE_UPDATES is the space page's roadmap,
-// KI_UPDATES the ki sense page's, IT_UPDATE the Instant Transmission page's and AGE_UPDATE the Age page's. Keep them
-// in step with the wiki's wiki/state/roadmap.md, and add a feature here when it gets a capsule.
+// KI_UPDATES the ki sense page's, IT_UPDATE the Instant Transmission page's, AGE_UPDATE the Age page's and
+// TRAINING_UPDATE the Training page's. Keep them in step with the wiki's wiki/state/roadmap.md, and add a feature here
+// when it gets a capsule.
 
 // The capsules: number, name, colour of the label, icon (drawn in index.html), status, what the green screen says,
 // and, once it has one, the feature's page (page, from the site's root). locked: true hangs a padlock on a capsule
@@ -17,8 +18,8 @@ const FEATURES = [
     text: "Instant Transmission, reworked.", page: "instant-transmission/" },
   { no: 5, name: "Age and Seasons", color: "#F0B94A", icon: "age", status: "testing",
     text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older. Weather drifts over the land; seasons come later.", page: "age/" },
-  { no: 6, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed", locked: true,
-    text: "Get stronger by what you do, not with training points: push-ups in heavy gravity, fights in your inner world, Korin's Tower, Snake Way, your 48 hours in the Time Chamber. In a fight you take a combat stance." },
+  { no: 6, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed",
+    text: "Get stronger by what you do, not with training points: push-ups in heavy gravity, fights in your inner world, Korin's Tower, Snake Way, your 48 hours in the Time Chamber. In a fight you take a combat stance.", page: "training/" },
   { no: 7, name: "Dragon Balls", color: "#F08A3C", icon: "dragonball", status: "sealed", locked: true,
     text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again." },
   { no: 8, name: "Fighting", color: "#D9507F", icon: "fighting", status: "sealed", locked: true,
@@ -204,5 +205,28 @@ const AGE_UPDATE = {
       text: "Comes after the Training update. Tornadoes form under storms: they lift and throw the weak, a strong fighter can stand in one, and a strong ki blast tears it apart. By default they break only fragile blocks such as glass, leaves and plants; a server can set that to all blocks or none. Sandstorms in deserts, blizzards in snowy land, hail, and rare earthquakes." },
     { v: "5.7.0", name: "Seasons", from: 834.8, to: 835.8, long: 1.4, status: "later", icon: "seasons", title: "Spring, summer, autumn, winter",
       text: "Comes after the Training update, too. Spring, summer, autumn and winter follow the story's calendar. Leaves turn from the mountain tops down, trees stand bare in winter, snow lies deeper and lakes freeze. Crops stop growing in winter, so you store food in autumn; a server can turn that off. Summer is the clearest season and has the most storms." }
+  ]
+};
+
+// The Training page's versions, 6.0 to 6.6, one card each. place names what the scene behind the card shows (two places
+// share 6.3's card), long is how many screens of scrolling the card lasts, icon its picture
+// (drawn in training/index.html), and status is as in SPACE_UPDATES.
+const TRAINING_UPDATE = {
+  v: "6.0 to 6.6", theme: "Training", status: "planned",
+  steps: [
+    { v: "6.0", name: "Bodies", icon: "arm", status: "planned", places: ["meadow"], long: 1.2, title: "Arms and legs that bend",
+      text: "Fighters get elbows, knees and a back that bends, and armor bends with them. Running, climbing, meditating and every ki attack get new poses, and you pick how you stand still and how you fly. Powering up lights the ground around you. Pass out in the air and you fall limp." },
+    { v: "6.1", name: "Stance", icon: "fists", status: "planned", places: ["stage"], long: 1.2, title: "Take your stance",
+      text: "Tap Tab and your fists go up: now you only fight, and your hotbar stays as it is. Stand like Goku, Vegeta, Gohan, Piccolo, Vegetto or Gogeta, or make a stance of your own. Hold Q to weave under hits. At 0 health you are knocked down instead of killed, and a friend can get you up with bandages or their ki." },
+    { v: "6.2", name: "No more points", icon: "points", status: "planned", places: ["inner"], long: 1.6, title: "No more training points",
+      text: "What you do is what grows: hitting raises Strength, taking hits Toughness, running and dodging Agility. There are nine stats, and unless you want numbers you only feel them. Meditate to enter your inner world and fight yourself there. You learn a technique by watching it and trying it, and a Saiyan reaches Super Saiyan through rage. Characters you already have keep their strength." },
+    { v: "6.3", name: "Training grounds", icon: "hourglass", status: "planned", places: ["gravity", "chamber"], long: 2.4, title: "Heavy gravity and the Time Chamber",
+      text: "In a gravity room everything you do counts for more, up to three times as much near your limit, while small robots fire beams at you. Do push-ups, squats and sit-ups, wear weights, or tear a boulder out of the ground and carry it. The Time Chamber gives you 48 hours in your whole life, 40 minutes of play. Stay longer and you are trapped." },
+    { v: "6.4", name: "Korin", icon: "tower", status: "planned", places: ["tower"], long: 1.8, title: "Climb Korin's Tower",
+      text: "The tower is rebuilt, and you climb it by hand, one arm at a time, in time with your breath. The first climb takes about 15 minutes. At the top you chase Korin for the Sacred Water, and he gives two senzu beans each story month. The Flying Nimbus gets no higher than the tower, so the way up to Kami is the Power Pole." },
+    { v: "6.5", name: "Otherworld", icon: "snake", status: "planned", places: ["snake"], long: 1.5, title: "Snake Way, all of it",
+      text: "The dead wake at the end of the line of souls and walk up to King Yemma. From there Snake Way runs 38,000 blocks to King Kai's small planet, about an hour's run for a fighter of Raditz's time. Fall off and you land in Hell, and have to get past an ogre to leave. Planes fly to Heaven and to the Grand Kai's planet." },
+    { v: "6.6", name: "Blood and limbs", icon: "senzu", status: "planned", places: ["waste"], long: 1.3, title: "Fights leave their mark",
+      text: "Low on health, a worn-out arm or leg can be cut off. A senzu bean brings it back within one Minecraft day; after that it takes a wish. Namekians and Majins grow theirs back. A beaten Majin bursts into pieces that crawl together again. You can fire ki without arms and fly without legs. Every player can turn blood off." }
   ]
 };

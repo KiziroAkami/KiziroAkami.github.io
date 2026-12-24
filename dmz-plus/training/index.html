@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Training · DragonMine Z Plus</title>
+<meta name="description" content="DragonMine Z Plus, feature 6: Training. No more training points: you get stronger by what you do, in a gravity room, the Time Chamber, on Korin's Tower and along Snake Way, with a combat stance and bodies that bend.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/case.css">
+<script>try { if (sessionStorage.getItem("dmzplus-arrive")) { document.documentElement.classList.add("arriving"); setTimeout(() => document.documentElement.classList.remove("arriving"), 1500); } } catch (e) {}</script>
+<style>
+/* Layout: the window is a small Minecraft world, and scrolling makes the fighter run: from a meadow over a tournament
+   stage into the inner world, the gravity room and the Time Chamber, up Korin's Tower, along Snake Way and into a
+   wasteland, one place per card. The training points counted at the top fall to pieces on 6.2's card.
+   Look: the Age page's bar, white casings and green screens, over the 3D scene of assets/training-scene.js. */
+:root {
+  color-scheme: dark;
+  /* outlines and shadows, from the logo */
+  --outline: #0A0F24;
+  --shadow: #050A1C;
+  /* Capsule Corp */
+  --casing: #EEF2FA;
+  --casing-2: #D9E1F1;
+  --cc-blue: #2457B8;
+  --ink: #101833;
+  --ink-soft: #3E4A72;
+  /* Dragon Ball, from the logo */
+  --gold: #FFD43A;
+  --orb: #FF9A1F;
+  /* the mod's UI palette: the green screen */
+  --screen: #003100;
+  --phosphor: #8CFF7A;
+  --fg: #F4F7FF;
+  --night: #05070F;
+
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
+  --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-screen: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #7FB0E8; color: var(--fg); font-family: var(--f-body); font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.6; overflow-x: clip; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: 920px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.screen { background-color: var(--screen); border: 2px solid var(--outline); color: var(--phosphor); font-family: var(--f-screen); }
+
+/* ---------- top bar: a floating capsule, as on the space page, over the view ---------- */
+.bar-outer { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); z-index: 9; padding-block: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 30px; box-shadow: 5px 5px 0 var(--shadow); padding: 6px 8px 6px 14px; }
+.bar .home { display: flex; align-items: center; min-height: 40px; }
+.bar .hub { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+.bar .hub:hover { color: var(--cc-blue); }
+.bar .hub-sep { color: var(--ink-soft); margin-left: -6px; }
+.bar .home img { height: 40px; width: auto; }
+.links { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.bar-btn { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 3px 14px; border: 2px solid var(--outline); border-radius: 999px; color: var(--ink); background: var(--orb); box-shadow: 3px 3px 0 var(--shadow); }
+.bar-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+.bar-btn.ghost { background: transparent; box-shadow: none; }
+.bar-btn.ghost:hover { transform: none; background: var(--casing-2); }
+.bar .ychip { border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; min-width: 10.4em; text-align: center; white-space: nowrap; }
+
+/* ---------- the view: fixed, with the page's length behind it ---------- */
+.view { position: fixed; inset: 0; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.track { position: relative; pointer-events: none; }
+.track section { position: relative; }
+/* the counter of training points, in the site's screen lettering; its canvas is taller than the words so they can fall */
+.points { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 14px); width: min(64vw, 520px); aspect-ratio: 520 / 420; transform: translateX(-50%); z-index: 2; pointer-events: none; }
+.plate { position: absolute; left: var(--gutter-l); top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 72px) + 12px); z-index: 3; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; max-width: 290px; }
+.plate .eyebrow { flex: 0 0 100%; font-family: var(--f-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-shadow: 2px 2px 0 var(--shadow), 0 0 6px rgba(5, 10, 28, 0.5); }
+.vtag { display: inline-flex; align-items: stretch; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; font-family: var(--f-display); font-size: 0.8rem; line-height: 1.5; white-space: nowrap; }
+.vtag i { font-style: normal; font-weight: 600; background: var(--cc-blue); color: #FFFFFF; padding: 1px 8px 1px 11px; }
+.vtag b { font-weight: 600; background: #FFFFFF; color: var(--ink); padding: 1px 11px 1px 8px; }
+.chip { font-family: var(--f-display); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--outline); }
+.chip.built { background: var(--phosphor); color: var(--screen); }
+.chip.testing { background: var(--screen); color: var(--phosphor); }
+.chip.next { background: var(--orb); color: var(--ink); }
+.chip.planned { background: #FFFFFF; color: var(--cc-blue); }
+.chip.later { background: var(--casing-2); color: var(--ink-soft); border-color: #8C97B8; }
+
+/* ---------- the cards: all in one place, the one whose place the fighter is in shows ---------- */
+.cards { position: absolute; z-index: 4; right: calc(max(var(--gutter-r), (100vw - 1180px) / 2) + 34px); top: calc(50% + 34px); width: min(25rem, 38vw); height: 0; }
+.card { position: absolute; left: 0; right: 0; top: 0; transform: translateY(calc(-50% + 26px)); opacity: 0; visibility: hidden; transition: opacity 0.28s, transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0s 0.4s;
+  background: var(--casing); color: var(--ink); border: 3px solid var(--outline); border-radius: 22px; box-shadow: 7px 7px 0 var(--shadow); padding: 16px 20px 20px; display: grid; gap: 6px; }
+.card.past { transform: translateY(calc(-50% - 26px)); }
+.card.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity 0.28s 0.08s, transform 0.4s 0.08s cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0s; }
+.card .stag { justify-self: start; font-family: var(--f-screen); font-size: 0.68rem; background: var(--screen); color: var(--phosphor); border: 2px solid var(--outline); border-radius: 999px; padding: 2px 10px; }
+.card .pic { width: 52px; height: 52px; margin: -4px 4px -4px -4px; image-rendering: pixelated; }
+.card .top { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
+.card h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); margin-top: 2px; }
+.card p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; }
+/* ---------- who is training: the read-out and the races ---------- */
+.who { position: absolute; z-index: 4; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 2 * var(--gutter-l)); display: grid; justify-items: center; gap: 8px; }
+.read { font-size: 0.82rem; border-radius: 999px; padding: 5px 16px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.races { display: flex; gap: 6px; max-width: 100%; }
+.races button { cursor: pointer; flex: none; font-family: var(--f-display); font-weight: 600; font-size: 0.9rem; color: var(--ink); background: var(--casing); border: 2px solid var(--outline); border-radius: 999px; padding: 5px 13px; min-height: 36px; box-shadow: 2px 2px 0 var(--shadow); }
+.races button:hover { background: var(--casing-2); }
+.races button[aria-pressed="true"] { background: var(--orb); }
+.dots { position: absolute; right: calc(var(--gutter-r) - 4px); top: 50%; transform: translateY(-50%); z-index: 5; display: grid; gap: 4px; }
+.dots button { cursor: pointer; padding: 5px; background: none; border: 0; }
+.dots button i { display: block; width: 12px; height: 12px; border: 2px solid var(--outline); background: rgba(244, 247, 255, 0.45); transition: transform 0.2s; }
+.dots button[aria-current="step"] i { background: var(--gold); transform: scale(1.35); }
+.hint { font-family: var(--f-display); font-weight: 600; font-size: 0.9rem; color: var(--fg); text-shadow: 2px 2px 0 var(--shadow); white-space: nowrap; transition: opacity 0.3s; }
+
+/* ---------- narrow screens: the fighter above, the card below ---------- */
+@media (max-width: 1080px) { .plate { display: none; } }
+@media (max-width: 760px) {
+  .bar { border-radius: 22px; }
+  .links { margin-left: 0; width: 100%; }
+  .bar .ychip { margin-left: auto; min-width: 0; }
+  .bar-btn .long { display: none; }
+  .cards { left: var(--gutter-l); right: calc(var(--gutter-r) + 22px); width: auto; top: auto; bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
+  .card { top: auto; bottom: 0; transform: translateY(20px); padding: 12px 16px 14px; border-radius: 18px; }
+  .card.past { transform: translateY(-14px); }
+  .card.on { transform: none; }
+  .card p { font-size: 0.875rem; line-height: 1.45; }
+  .card h2 { font-size: 1.25rem; }
+  .card .pic { width: 40px; height: 40px; }
+  .who { left: 0; right: 0; width: auto; max-width: none; transform: none; bottom: calc(34px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
+  .races { overflow-x: auto; width: 100%; padding: 2px var(--gutter-r) 4px var(--gutter-l); scrollbar-width: none; }
+  .races::-webkit-scrollbar { display: none; }
+  .hint { display: none; }
+  .points { width: min(84vw, 340px); }
+  .legal-corner { grid-auto-flow: column; gap: 12px !important; }
+}
+@media (max-height: 620px) and (min-width: 761px) { .points { width: 300px; } .card { padding: 12px 16px 14px; } .card p { font-size: 0.85rem; line-height: 1.4; } .hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body data-base="../" data-feature="6">
+<div class="bar-outer">
+  <nav class="wrap" aria-label="DragonMine Z Plus">
+    <div class="bar" id="bar">
+      <a class="hub" href="/">『Kiziro』</a><span class="hub-sep" aria-hidden="true">/</span><a class="home" href="../" aria-label="DragonMine Z Plus home"><img src="../assets/logo.webp" alt="" width="52" height="40"></a>
+      <div class="links">
+        <button class="case-btn" id="caseBtn" type="button" aria-expanded="false" aria-controls="casePanel"><span class="case-ico" aria-hidden="true"></span>Roadmap capsules</button>
+        <a class="bar-btn ghost" href="https://discord.gg/BArX9Ve83E" target="_blank" rel="noopener">Discord</a>
+        <a class="bar-btn" href="https://www.curseforge.com/minecraft/mc-mods/dragon-mine-z-plus" target="_blank" rel="noopener">Download<span class="long"> on CurseForge</span></a>
+        <span class="screen ychip" id="place" title="Where the fighter trains">MEADOW</span>
+      </div>
+    </div>
+    <div class="case-panel" id="casePanel" hidden></div>
+  </nav>
+</div>
+
+<main>
+  <div class="view" id="view">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="plate"><h1 class="eyebrow" id="plateTitle">Training</h1><span class="vtag"><i>v</i><b id="plateV"></b></span><span class="chip" id="plateS"></span></div>
+    <canvas class="points" id="points" width="520" height="420" aria-hidden="true"></canvas>
+    <div class="cards" id="cards"></div>
+    <div class="who">
+      <p class="screen read" id="read"></p>
+      <div class="races" id="races" role="group" aria-label="Race of the fighter"></div>
+      <p class="hint" id="hint">Scroll to start training ↓</p>
+    </div>
+    <nav class="dots" id="dots" aria-label="The cards"></nav>
+  </div>
+  <div class="track" id="track" aria-hidden="true"></div>
+</main>
+<p class="legal-corner"><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a><a href="../docs/">For modders</a></p>
+
+<script src="../assets/pixel.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/case.js"></script>
+<script src="../assets/age-scene.js"></script>
+<script src="../assets/training-scene.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const { RACES, clamp, lerp, ease } = AgeScene;
+const STEPS = TRAINING_UPDATE.steps, STATUS = { built: "Built", testing: "In testing", next: "Next", planned: "Planned", later: "Later" };
+// The card on which the training points fall to pieces, how many they have become by then, and which part of the card they fall in
+const LAST_POINTS = STEPS.findIndex(s => s.places.includes("inner")), POINTS = 12480, FALL = [0.1, 0.42];
+
+const me = FEATURES.find(f => f.page === "training/");
+$("plateTitle").textContent = "Capsule No. " + me.no + " · " + TRAINING_UPDATE.theme;
+$("plateV").textContent = TRAINING_UPDATE.v;
+$("plateS").textContent = STATUS[TRAINING_UPDATE.status]; $("plateS").classList.add(TRAINING_UPDATE.status);
+
+// The cards' pictures, named by a card's icon in TRAINING_UPDATE and drawn on a 20 x 20 grid
+const CARD_ICONS = {
+  arm: () => pixelSprite(20, 20, ({ P }) => {   // a bent arm, its muscle up and its fist closed
+    const col = { l: "#FFD2AC", s: "#F2B98C", d: "#CF8F63", b: "#3E5FC4", n: "#2C4797", o: "#F08A1E", r: "#B8610C" };
+    ["...........llll", "..........lsssss", "..........sdsdsd", "..........ssssss", "...........dddd.", "...........bbbb.", "...........nnnn.", "....lll....sssd.", "...lssss...sssd.", "oo.lsssss..sssd.", "oollsssssssssssd", "oosssssssssssssd", "oosssssssssssssd", "oosssssssssssdd.", "rr.ddddddddddd.."].forEach((row, y) => [...row].forEach((c, x) => { if (c !== ".") P(x + 2, y + 2, col[c]); }));
+  }),
+  fists: () => pixelSprite(20, 20, ({ R, P }) => {   // two raised fists
+    for (const [x, y] of [[2, 6], [10, 3]]) { R(x, y, 7, 6, "#F2B98C"); R(x, y, 7, 1, "#FFD2AC"); for (let i = 1; i < 7; i += 2) R(x + i, y + 1, 1, 2, "#CF8F63"); R(x, y + 3, 4, 2, "#FFD2AC"); R(x, y + 5, 7, 1, "#CF8F63"); R(x + 1, y + 6, 5, 3, "#3E5FC4"); R(x + 1, y + 8, 5, 1, "#2C4797"); R(x + 1, y + 9, 5, 3, "#F2B98C"); }
+  }),
+  points: () => pixelSprite(20, 20, ({ R, P }) => {   // the letters TP, breaking up
+    R(2, 3, 7, 2, "#FFE680"); R(4, 5, 3, 5, "#FFD43A"); R(4, 10, 3, 2, "#FF9A1F"); R(11, 3, 6, 2, "#FFE680"); R(11, 5, 2, 5, "#FFD43A"); R(15, 5, 2, 3, "#FFD43A"); R(13, 8, 3, 1, "#FFD43A"); P(12, 11, "#FF9A1F");
+    for (const [x, y] of [[3, 14], [6, 13], [8, 16], [11, 14], [14, 11], [15, 15], [12, 17], [5, 17], [17, 13]]) P(x, y, "#FF9A1F");
+  }),
+  hourglass: () => pixelSprite(20, 20, ({ R, P }) => {   // the Time Chamber's hourglass
+    R(4, 1, 12, 2, "#D8B45A"); R(4, 17, 12, 2, "#D8B45A"); R(4, 2, 12, 1, "#A8812F"); R(4, 18, 12, 1, "#A8812F");
+    for (let i = 0; i < 7; i++) { const w = Math.max(1, 5 - i + (i > 4 ? 1 : 0)); R(10 - w, 3 + i, w * 2, 1, i > 2 ? "#4E9C8E" : "#CDE9F7"); R(10 - w, 16 - i, w * 2, 1, i < 4 ? "#4E9C8E" : "#CDE9F7"); }
+    R(9, 9, 2, 3, "#4E9C8E"); P(6, 4, "#FFFFFF"); P(6, 15, "#7CC4B6");
+  }),
+  tower: () => pixelSprite(20, 20, ({ R, P }) => {   // Korin's Tower with the Power Pole on top
+    R(9, 0, 1, 4, "#D83A32"); R(6, 3, 8, 1, "#F4F4F8"); R(4, 4, 12, 2, "#E4E4EC"); R(5, 6, 1, 2, "#B9BCCB"); R(9, 6, 2, 2, "#B9BCCB"); R(14, 6, 1, 2, "#B9BCCB"); R(4, 8, 12, 2, "#F4F4F8"); R(6, 10, 8, 1, "#CDD0DC"); R(8, 11, 4, 8, "#F4F4F8"); R(11, 11, 1, 8, "#B9BCCB"); R(8, 14, 4, 1, "#B9BCCB"); R(2, 18, 16, 1, "#6DB24A");
+  }),
+  snake: () => pixelSprite(20, 20, ({ R, D }) => {   // Snake Way, winding up to King Kai's planet
+    D(14.5, 5, 4, "#8ABF62"); R(12, 3, 3, 1, "#A9D985"); R(13, 0, 3, 2, "#E39A45");
+    for (const [x, y, w] of [[1, 17, 9], [6, 15, 9], [9, 13, 7], [5, 11, 7], [3, 9, 5], [6, 7, 4]]) { R(x, y, w, 1, "#C6D0EA"); R(x, y + 1, w, 1, "#7C8AC0"); }
+  }),
+  senzu: () => pixelSprite(20, 20, ({ R, E, P }) => {   // two senzu beans
+    E(8, 8, 5.5, 4, "#5E9E3A"); E(7.4, 7.3, 4.2, 2.8, "#86C255"); R(5, 6, 2, 1, "#C9EE9E"); E(12.5, 13.5, 5, 3.7, "#5E9E3A"); E(12, 12.9, 3.8, 2.5, "#86C255"); R(10, 12, 2, 1, "#C9EE9E"); P(12, 8, "#3E6E26"); P(16, 14, "#3E6E26");
+  })
+};
+
+// ---------- the cards, their stretch of the page, and the dots ----------
+let top0 = 0;
+// One screen of scrolling, measured on the page itself: a phone's browser bars change the window's height as you scroll
+const screenful = () => $("track").offsetHeight / (top0 + 1);
+STEPS.forEach((s, i) => {
+  s.start = top0; top0 += s.long;
+  const a = document.createElement("article"); a.className = "card"; a.id = "card" + i;
+  a.innerHTML = '<div class="top"><img class="pic" width="52" height="52" alt="" src="' + CARD_ICONS[s.icon]() + '"><span class="stag">' + s.v + ' · ' + s.name.toUpperCase() + '</span><span class="chip ' + s.status + '">' + STATUS[s.status] + '</span></div><h2>' + s.title + '</h2><p>' + s.text + '</p>';
+  $("cards").appendChild(a); s.card = a;
+  const t = document.createElement("section"); t.style.height = s.long * 100 + "vh"; $("track").appendChild(t);
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Card " + (i + 1) + ": " + s.v + ", " + s.name); b.innerHTML = "<i></i>";
+  b.addEventListener("click", () => scrollTo({ top: (s.start + s.long * (i ? 0.5 / s.places.length : 0)) * screenful(), behavior: still ? "auto" : "smooth" }));
+  $("dots").appendChild(b); s.dot = b;
+});
+$("track").insertAdjacentHTML("beforeend", '<section style="height:100vh"></section>');
+
+// ---------- who is training ----------
+let race = "saiyan";
+for (const k in RACES) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = RACES[k].name; b.setAttribute("aria-pressed", String(k === race));
+  b.addEventListener("click", () => {
+    race = k; $("races").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    b.scrollIntoView({ block: "nearest", inline: "center", behavior: still ? "auto" : "smooth" });
+  });
+  $("races").appendChild(b);
+}
+
+// ---------- the training points: counted up as you scroll, then every pixel of them falls ----------
+const pen = $("points").getContext("2d"), stamp = document.createElement("canvas"), ink = stamp.getContext("2d", { willReadFrequently: true });
+stamp.width = 130; stamp.height = 24;
+let words = "", dots = [];
+function write(s) {
+  words = s; dots = []; ink.clearRect(0, 0, 130, 24); ink.textAlign = "center"; ink.fillStyle = "#FFFFFF";
+  ink.font = '8px "Silkscreen", monospace'; ink.fillText("TRAINING POINTS", 65, 8); ink.font = '16px "Silkscreen", monospace'; ink.fillText(s, 65, 22);
+  const d = ink.getImageData(0, 0, 130, 24).data, r = rng(41);
+  for (let y = 0; y < 24; y++) for (let x = 0; x < 130; x++) { const a = r(), b = r(), c = r(); if (d[(y * 130 + x) * 4 + 3] > 110) dots.push([x, y, a, b, c]); }
+}
+let pointsKey = "";
+function points(n, fall) {
+  const s = n.toLocaleString("en-US"), key = s + "," + fall.toFixed(3) + "," + fonts; if (key === pointsKey) return; pointsKey = key;
+  if (s !== words || fall === 0) write(s);
+  pen.clearRect(0, 0, 520, 420); if (fall >= 1) return;
+  const at = dots.map(([x, y, a, b, c]) => { const t = Math.max(0, fall * 1.5 - c * 0.35 - (24 - y) * 0.008); return [x * 4 + (a - 0.5) * 190 * t, y * 4 + 4 + 620 * t * t - b * 90 * t, y]; });
+  pen.globalAlpha = clamp((1 - fall) * 4);
+  pen.fillStyle = "#050A1C"; for (const [x, y] of at) pen.fillRect(Math.round(x) - 2, Math.round(y) - 2, 10, 10);
+  for (const [x, y, row] of at) { pen.fillStyle = row < 10 ? "#F4F7FF" : row < 15 ? "#FFE680" : row < 19 ? "#FFD43A" : "#FF9A1F"; pen.fillRect(Math.round(x), Math.round(y), 4, 4); }
+  pen.globalAlpha = 1;
+}
+
+// ---------- what the bar and the read-out say in each place ----------
+const NAMES = { meadow: "MEADOW", stage: "TOURNAMENT", inner: "INNER WORLD", gravity: "GRAVITY ROOM", chamber: "TIME CHAMBER", tower: "KORIN'S TOWER", snake: "SNAKE WAY", waste: "WASTELAND" };
+const mid = k => clamp((k - 0.2) / 0.6);
+const SAYS = {
+  meadow: () => "NEW KI ATTACK POSES", stage: () => "COMBAT STANCE", inner: k => k < 0.45 ? "MEDITATING" : "FIGHTING YOURSELF",
+  gravity: k => "PUSH-UPS AT " + Math.round(lerp(10, 100, mid(k))) + "× GRAVITY", chamber: k => { const m = Math.round(lerp(48 * 60, 60, mid(k))); return Math.floor(m / 60) + " H " + String(m % 60).padStart(2, "0") + " MIN LEFT"; },
+  tower: (k, s) => s && s.high > 0 ? "CLIMBING, " + Math.round(s.high * 100) + "% UP" : "AT THE FOOT OF THE TOWER", snake: k => Math.round(lerp(0, 380, k)) * 100 >= 38000 ? "38,000 BLOCKS RUN" : (Math.round(lerp(0, 380, k)) * 100).toLocaleString("en-US") + " OF 38,000 BLOCKS",
+  waste: () => race === "namekian" || race === "majin" ? "THE ARM GROWS BACK" : "ONE ARM LEFT"
+};
+
+const scene = TrainScene.start($("scene"));
+let shown = -1, pos = scrollY / screenful(), last = 0, fonts = 0, builds = STEPS.flatMap(s => s.places);
+// Where the bar ends and where the cards start (from the left) and end (from the top); on a phone also the middle and the height of what is free between them, in pixels
+let barEnd = 0, cardsStart = 0, cardsEnd = 0, middle = 0, free = 300, first = true;
+const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+  // the fighter follows the scrolling with a little give, so a mouse wheel's notches run smoothly
+  const goal = clamp(scrollY / screenful(), 0, top0 - 0.001);
+  pos = still ? goal : Math.abs(goal - pos) < 0.0005 ? goal : pos + (goal - pos) * (1 - Math.exp(-dt * 7));
+  let i = STEPS.length - 1; while (i > 0 && pos < STEPS[i].start) i--;
+  const s = STEPS[i], k = clamp((pos - s.start) / s.long, 0, 0.9999), n = Math.floor(k * s.places.length), place = s.places[n], kp = k * s.places.length - n;
+  if (i !== shown) { shown = i; STEPS.forEach((q, j) => { q.card.classList.toggle("on", j === i); q.card.classList.toggle("past", j < i); if (j === i) q.dot.setAttribute("aria-current", "step"); else q.dot.removeAttribute("aria-current"); }); $("hint").style.opacity = i ? 0 : 1; }
+  const end = STEPS[LAST_POINTS], gone = i > LAST_POINTS ? 1 : i < LAST_POINTS ? 0 : clamp((k - FALL[0]) / (FALL[1] - FALL[0]));
+  points(Math.round(POINTS * clamp(pos / (end.start + end.long * FALL[0])) / 10) * 10, still && gone > 0 ? 1 : gone);
+  const wide = innerWidth > 760, asp = innerWidth / innerHeight;
+  // on a phone the fighter has the space between the bar (or the points) and the card, and moves over when a card comes
+  if (!wide) { const top = barEnd + (gone < 1 ? 78 : 8), end = cardsEnd - s.card.offsetHeight - 6, e = first ? 1 : 1 - Math.exp(-dt * 6); middle += ((top + end) / 2 - middle) * e; free += (Math.max(120, end - top) - free) * e; first = false; }
+  const seen = scene && scene.draw({ place, k: kp, first: i === 0, last: i === STEPS.length - 1, race, time: still ? 0.35 : now / 1000, dt, still, wide, room: (wide ? cardsStart : free) / innerHeight, shift: wide ? [lerp(cardsStart / innerWidth - 1, -0.3, clamp((asp - 1) / 0.4)), -0.08] : [0, 1 - 2 * middle / innerHeight] });
+  put($("place"), NAMES[place]); put($("read"), !wide && pos < 0.04 ? "SCROLL TO START TRAINING ↓" : RACES[race].name.toUpperCase() + " · " + SAYS[place](kp, seen));
+  // the other places are built one by one while nothing moves
+  if (scene && builds.length && Math.abs(goal - pos) < 0.001) scene.ready(builds.shift());
+  requestAnimationFrame(frame);
+}
+function fit() { barEnd = Math.round($("bar").getBoundingClientRect().bottom); document.documentElement.style.setProperty("--bar-h", barEnd + "px"); const c = $("cards").getBoundingClientRect(); cardsStart = c.left; cardsEnd = c.bottom; }
+addEventListener("resize", fit); fit();
+// the points are lettered in Silkscreen: they are drawn again once the font is there
+document.fonts.load("16px Silkscreen").then(() => { fonts = 1; }).catch(() => {});
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

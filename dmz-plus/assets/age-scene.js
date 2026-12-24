@@ -812,5 +812,7 @@ function start(canvas) {
   }
   return { draw, lookAt };
 }
-return { start, RACES, PLACES, dateOf, MONTHS, clamp, lerp, ease };
+// kit: the drawing tools, for the Training page's own world (assets/training-scene.js)
+const kit = { ID, T, S, RX, RY, RZ, rot, hex, mixc, toward, tiles, atlas, AT, STRIDE, Mesh, W1, noise, tree, ground, ball, ring, build, VS, FS, SVS, SFS };
+return { start, RACES, PLACES, dateOf, MONTHS, clamp, lerp, ease, kit };
 })();
