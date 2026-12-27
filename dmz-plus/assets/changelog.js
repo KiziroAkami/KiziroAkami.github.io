@@ -2,6 +2,61 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "5.5.5",
+    "theme": "Ten-Day Senzu (Patch)",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Guest beds on Yardrat.",
+            "text": "Four stand on the ground floor of the Elder's building, if nobody has been to the capital in your world yet. As with any bed, you come back to life there once you have slept in it."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "A senzu bean keeps you fed for ten days,",
+            "text": "less when you train hard. `senzuDays` sets how long."
+          },
+          {
+            "lead": "DragonMine Z's raids are off.",
+            "text": "Beating a scout or a Red Ribbon commander brings no waves after you any more. `raids = true` under `[parts]` in `dmzplus-server.toml` brings them back."
+          },
+          {
+            "lead": "The Red Ribbon Army keeps to its own ground.",
+            "text": "Its soldiers come only at its headquarters and its towers, and its robots only in the headquarters, no longer all over the plains and snow. Those already in your world stay. `redRibbonAtItsBases = false` lets them roam."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "A child's body no longer stretches across the screen",
+            "text": "when it is hit while moving, and its shadow keeps its shape with a shader pack."
+          },
+          {
+            "lead": "Instant Transmission finds a master in a crowd.",
+            "text": "With others standing round Pybara you often could not aim at him. If your crosshair is on several ki at once, the screen now says so."
+          },
+          {
+            "lead": "The huge purple walls in the Otherworld's distance go away on servers too.",
+            "text": "Your game clears the ones it had already stored, once, and loads that land anew."
+          },
+          {
+            "lead": "The Otherworld's clouds reach the horizon.",
+            "text": "Past the land your game draws itself there were none, and Hell's coloured blocks stood in the open there."
+          }
+        ]
+      }
+    ],
+    "status": "testing"
+  },
+  {
     "v": "5.5.4",
     "theme": "Your Height (Patch)",
     "date": "2026-12-27",
