@@ -49,7 +49,7 @@ const FEATURES = [
   { no: 19, name: "Time travel", color: "#B5835A", icon: "timetravel", status: "sealed", locked: true,
     text: "Travel back into your server's own past to watch its great fights play out, and step in. A past you change becomes a timeline of its own." },
   { no: 20, name: "Story Beyond", color: "#4E9C9A", icon: "beyond", status: "sealed", locked: true,
-    text: "The story after GT, a new one of our own: join the Time Patrol and keep history as it was." }
+    text: "The story after GT: join the Time Patrol, play the sagas of Heroes, and gather the Dragon Balls to get off the Prison Planet." }
 ];
 
 // The space page's updates, lowest first; zone is where on the climb the card sits (climb, dusk or space), and icon
