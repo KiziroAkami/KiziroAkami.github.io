@@ -292,7 +292,7 @@ function tower() {
   for (let i = 0; i < 26; i++) { const a = r() * PI * 2, d = 17 + r() * 24; puff(M, cx + cos(a) * d, 13 + r() * (H - 2), -abs(sin(a) * d) - 5, 5 + r() * 8, 3 + r() * 4); }
   return M;
 }
-// 6.5: Snake Way over the yellow clouds. The road repeats every LOOP blocks, so it never ends
+// 6.6: Snake Way over the yellow clouds. The road repeats every LOOP blocks, so it never ends
 const LOOP = 96, wayZ = x => 5 * sin(x / LOOP * 2 * PI) + 1.7 * sin(x / LOOP * 6 * PI), wayY = x => 1.6 * sin(x / LOOP * 4 * PI + 1);
 function snake() {
   const M = new Mesh(140000), way = Math.round;
@@ -319,7 +319,7 @@ function kai() {
   M.box(RY(T(ID, 1.6, R - 0.6, 3), 0.3), -0.6, 0, -1, 1.2, 0.7, 2, tiles.white, [0.82, 0.16, 0.16]);
   return M;
 }
-// 6.6: a wasteland after a long fight: mesas, craters and an evening sky
+// 6.5: a wasteland after a long fight: mesas, craters and an evening sky
 function wasteland() {
   const M = new Mesh(90000), r = seeded(15), rock = toward("#9C9894", "#B98560"), dark = toward("#9C9894", "#94623F"), dust = toward("#9C9894", "#CFA072"), pits = [[-9, -9, 4.4], [10, -13, 6], [-20, -17, 6], [24, -9, 4.6], [1, -23, 5]];
   const h = (x, z) => { let y = Math.floor(noise(x / 10 + 70, z / 10 + 20) * 3.4 * clamp((-z - 6) / 14)); for (const [a, b, q] of pits) { const d = Math.hypot(x - a, z - b) / q; if (d < 1) y = -Math.round((1 - d * d) * q * 0.55); else if (d < 1.28) y += 1; } return z > -5 ? 0 : y; };
