@@ -229,6 +229,6 @@ const TRAINING_UPDATE = {
     { v: "6.5", name: "Blood and limbs", icon: "senzu", status: "planned", places: ["waste"], long: 1.3, title: "Fights leave their mark",
       text: "Low on health, a worn-out arm or leg can be cut off. A senzu bean brings it back within one Minecraft day; after that it takes a wish. Namekians and Majins grow theirs back. A beaten Majin bursts into pieces that crawl together again. You can fire ki without arms and fly without legs. Every player can turn blood off." },
     { v: "6.6", name: "Otherworld", icon: "snake", status: "planned", places: ["snake"], long: 1.5, title: "Snake Way, all of it",
-      text: "The dead wake at the end of the line of souls and walk up to King Yemma. From there Snake Way runs 38,000 blocks to King Kai's small planet, about an hour's run for a fighter of Raditz's time. Fall off and you land in Hell, and have to get past an ogre to leave. Planes fly to Heaven and to the Grand Kai's planet." }
+      text: "The dead wake at the end of the line of souls and walk up to King Yemma. From there Snake Way runs 38,000 blocks to King Kai's small planet, about an hour's run for a fighter of Raditz's time. Fall off and you land in Hell, and have to get past an ogre to leave. On King Kai's planet you catch Bubbles the monkey and learn Kaioken." }
   ]
 };
