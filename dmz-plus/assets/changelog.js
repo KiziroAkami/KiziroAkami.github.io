@@ -2,6 +2,495 @@
 // Do not edit by hand: change the mod's changelog and run the tool again.
 const CHANGELOG = [
   {
+    "v": "5.5.4",
+    "theme": "Your Height (Patch)",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Pick how tall you grow.",
+            "text": "A new character has a slider for its height full-grown: 1.40 to 2.30 m for most, up to 2.50 m for a Namekian and 1.20 to 2.00 m for a Frost Demon, where 1.75 m is the size everyone had before. A short fighter is harder to hit but its punches and kicks reach up to a tenth less far, a tall one the other way round, and from about 1.95 m you have to crouch through a door two blocks high, or build a higher one from about 2.35 m; `heightCounts` under `[age]`, on, makes heights only looks when turned off."
+          },
+          {
+            "lead": "No names through walls.",
+            "text": "Another player's name shows only while you can see the player; glass hides nobody. Players' names in the settings brings back Minecraft's names through walls or hides them all, and a server can set the rule for everyone with `playerNames` under `[players]`."
+          },
+          {
+            "lead": "`/dmzplus height`.",
+            "text": "Operators read or set how tall a character grows, their own or another player's with `/dmzplus height <player> <metres>`."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Height marks stack.",
+            "text": "For someone taller than one, put another one on top."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Potion effects and your experience stay on the screen",
+            "text": "on the way into space, in and out of ships and the egg. They were still there, but the screen showed none until they next changed."
+          },
+          {
+            "lead": "Your Power Pole no longer moves with another player's.",
+            "text": "With several players around, the pole, the Brave Sword and Yajirobe's katana in one hand took on how somebody else's body was turned."
+          },
+          {
+            "lead": "On a ladder your body stays at the ladder.",
+            "text": "Look round while you climb a ladder or vines and only your head turns, for everyone who sees you too."
+          },
+          {
+            "lead": "No red walls in the Otherworld's distance.",
+            "text": "Far land nobody had been near was solid stone from Hell up to the upper clouds. Now it has both layers of clouds with Hell below, in your own worlds from before too. On a server, walls your game has already stored stay until you come near them."
+          },
+          {
+            "lead": "No more dark streaks beside Kami's Lookout.",
+            "text": "Distant Horizons drew the Lookout's underside down to the ground, and thin strips between it and Korin's Tower."
+          },
+          {
+            "lead": "Colour codes can be selected, copied and pasted.",
+            "text": "Cmd or Ctrl with A, C, X and V work in the creator's colour picker and in the hair editor's."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "5.5.3",
+    "theme": "Short Arms (Patch)",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Kids have short arms.",
+            "text": "A kid's punches reach about 2 blocks at 12 and 1.5 at 4 where a grown fighter's reach 3, its kicks are shorter by the same share, and both reach farther every year until it is grown; a sword loses a little, the Power Pole nothing. `kidReach` under `[age]`, on, turns it off for a server."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "5.5.2",
+    "theme": "Solar Flare (Patch)",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Everyone sees a Solar Flare.",
+            "text": "A burst of light from the face lights up the ground, throws long shadows and fades, where before only those it blinded saw any light; `solarFlare` under `[techniques]`, on, turns it off for a server."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "5.5.1",
+    "theme": "Younger Days (Patch)",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Masters as old as the story has them.",
+            "text": "Goku, Krillin, Yamcha, Tien, Vegeta and Gohan look, greet you and are called as at the story's date or at the mission you have reached, whichever is later: in 749 Goku is a boy in his blue gi, and from 778 on all are DragonMine Z's masters. Each player sees them by their own missions; `youngerMasters` under `[parts]`, off, gives a server DragonMine Z's own."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "A scouter that bursts leaves an aura whole.",
+            "text": "Its smoke cut pale squares out of an aura or a ki attack behind it."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "5.5.0",
+    "theme": "Faces",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Faces that react.",
+            "text": "Characters wear finer faces of their own in place of DragonMine Z's, in their own skin, hair and eye colours: relaxed, serious while you charge ki, at half Power Release and after a hit, mad after a hard hit or from 80%, in a rage while you transform, and hurt at a quarter of your health. They blink, shut their eyes in sleep, while knocked out and for Instant Transmission, and move from one expression into the next."
+          },
+          {
+            "lead": "28 characters' faces, for every age.",
+            "text": "From Goku, Vegeta, Bulma and Android 18 to Piccolo, Frieza, Cell and the Majin Buus, each as a kid, a teen, a grown-up and old where they have those years, with a face for each Super Saiyan form and for the forms that change Cell, Buu and Janemba."
+          },
+          {
+            "lead": "Finer wounds.",
+            "text": "A hurt fighter has fine grazes, then cuts and running blood, purple on a Namekian; the settings bring back DragonMine Z's or show none."
+          },
+          {
+            "lead": "A new character creator.",
+            "text": "Race, body, hair, face, aura, age and class are pages you can go to in any order, with your fighter turning beside them, an undo, a surprise and a table of every expression in every form. Your face is one character's, or eyes, brows, nose and mouth from different ones, and your eyes begin black. A character from before is asked for a face once."
+          },
+          {
+            "lead": "Six styles for it.",
+            "text": "Blueprint, fighter select, manga page, King Yemma's book, seven Dragon Balls, and DragonMine Z's own screen with the new faces in it; the Style button switches at any time and keeps what you picked."
+          },
+          {
+            "lead": "Settings for faces.",
+            "text": "Faces 32 or 64 pixels across, moving or still, and which wounds you see. For operators, `/dmzplus face` puts on any face or one part of it and holds an expression; for servers, `faces` and `wounds` under `[parts]` bring back DragonMine Z's."
+          },
+          {
+            "lead": "Faces for other mods and resource packs.",
+            "text": "They can add faces of their own characters, and a mod can read the expression on a player's face."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Old age shows on Plus's own faces.",
+            "text": "The wrinkles that were laid over DragonMine Z's faces are gone; an old character has an old face instead."
+          },
+          {
+            "lead": "Kids and teenagers wear a black suit in place of the gi.",
+            "text": "A Human, Saiyan or Glind under 18 with nothing on the chest or the legs is drawn in it there, from the neck to the knees, until they put clothes on; a young Namekian is drawn as DragonMine Z does. In Super Saiyan 4 the fur is seen whole: a boy has nothing but it, and a girl's suit lies under it."
+          },
+          {
+            "lead": "Landings sound like the ground you land on.",
+            "text": "A new, softer thump with sand, grass, snow, wood, metal or whatever block is under you over it, louder and deeper from higher up, and a ring of dust in the colour of its top, with crumbs of it, in place of Minecraft's burst of crumbs, for you and everyone near; a carpet or thin snow on top counts first. Landing in the settings brings back the one thump for every block, with Minecraft's crumbs. Suggested by jakethesnakedel."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "Letting go of flight right before a wall is a landing like any other.",
+            "text": "The pose and the whistle were missing when the place to stop was inside a block."
+          },
+          {
+            "lead": "No thump in water one block deep.",
+            "text": "From some heights your own game played it there; coming down into water is Minecraft's splash alone."
+          },
+          {
+            "lead": "Big planets no longer make every trip longer.",
+            "text": "With a data pack's planet wider than Earth, such as a Jupiter, a space pod or ship took twice as long to Namek or Yardrat, over an hour; now it is about 35 minutes to Namek again."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "5.4.0",
+    "theme": "Stages",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "lead": "Start as a small child, or old.",
+            "text": "A new character can be as young as 4, a Namekian or a Majin even 0, and as old as nine tenths of its race's life: 72 for a human, 90 for a Saiyan, 495 for a Namekian, 67,500 for a Glind. Under 12 the body is smaller still, down to just under a block tall at 4, and a child under about 7 walks upright through a gap one block high. The dragons' age wishes and `/dmzplus age` now know ages up to 99,999."
+          },
+          {
+            "lead": "Servers and other mods can set a race's stages of life.",
+            "text": "For a race another mod adds, or to change DragonMine Z's: the youngest age, when it is a teen, grown and old, and how long it lives, as a line under `races` in the server's settings or a file in a data pack."
+          },
+          {
+            "lead": "Characters can die of old age.",
+            "text": "Off until a server turns on `dieOfOldAge`: from 71 for a human, 91 for a Saiyan and 501 for a Namekian there is a small chance on each birthday, more each year, that your last day begins: about 20 minutes of play in which your heart gives out bit by bit. A wish to be younger saves you in time and is the only way back after; `oldAgeRevive` lets Baba and the dragons' revive do it too, and operators can begin someone's last day with `/dmzplus lastday`."
+          },
+          {
+            "lead": "Full moons on the wall calendars.",
+            "text": "The days with a full moon that night have a dot under their number, and a small moon on the calendar opened large."
+          },
+          {
+            "lead": "Height marks.",
+            "text": "A post, a board for a wall and a tree trunk with its bark peeled off, two blocks tall: right-click one while standing against it and a line is cut at your height with your name and age, and stays. Each is crafted from two of a kind on top of each other: oak fences, oak slabs or oak logs."
+          },
+          {
+            "lead": "Namekians lay eggs.",
+            "text": "Lay an Egg in the Actions menu: you give 25 years of your life for each tenth of your strength, and after a Minecraft day a fighter with that strength hatches, a warrior like Nail for a good or neutral Namekian, one like Tambourine or Drum for an evil one. You can have three at once with three fifths of your strength together; four settings under `[age]` change the years, the share and how many."
+          },
+          {
+            "lead": "`/dmzplus hatch`.",
+            "text": "Operators have all their eggs hatch at once, or another player's with `/dmzplus hatch <player>`."
+          },
+          {
+            "lead": "Orders by mind.",
+            "text": "Hold Y (Z on a German keyboard) and the world goes dim while your fighters stay bright: click on someone to have them attacked or protected, on a pod or the ground to have it guarded, on the sky to call them back, and on a fighter to open its menu. The mouse wheel picks who the order is for, and a tap of the key calls everyone off."
+          },
+          {
+            "lead": "Fighters look after themselves and you.",
+            "text": "They always fight back, step in front of a blow that would kill you, eat a senzu from their bag when badly hurt and bring you one, and warn you of someone far too strong; their menu sets these habits, their name and what they carry. They leave the game with you and never keep land loaded."
+          },
+          {
+            "lead": "Senzu beans have their own eating sound.",
+            "text": "Two crunches, a chew and a gulp in place of Minecraft's munching and burp, for you and everyone near, and when a fighter eats one; `senzuSound` under `[items]`, on, turns it off for a server."
+          },
+          {
+            "lead": "Taking off and landing have their sounds.",
+            "text": "Taking off from the ground with the flight key plays a whoosh, and coming down to the ground still flying plays a thump, for you and everyone near."
+          },
+          {
+            "lead": "The mod's settings are in DragonMine Z's menu too.",
+            "text": "Its Configuration menu has a new section, DragonMine Z Plus, with every setting, and a change there is the same as in the mod's own settings menu."
+          },
+          {
+            "lead": "Servers can keep strangers from jumping to you.",
+            "text": "`strangers` under `[transmission]`, off, lets Instant Transmission within one world reach only players you have spent 15 minutes near or are in a party with."
+          },
+          {
+            "lead": "Your ship gives air where it lands.",
+            "text": "On the Moon and other worlds without air you breathe in every closed room of a ship you built, its doors counting as shut; a hole in a wall lets the air out."
+          },
+          {
+            "lead": "Moon nights are cold.",
+            "text": "On worlds without air you freeze through in 5 minutes once the Sun is down, unless you wear a space suit, are in a closed ship or a space pod, or are of a race that lives in space; `coldNights`, off, turns it off for a server."
+          },
+          {
+            "lead": "Space is silent.",
+            "text": "In space and on the Moon there is no air to carry sound, so you hear nothing but music and menus; in a space pod, aboard a ship or in its closed rooms on the Moon you hear what is in there with you. Sound in space in the settings makes it muffled or full instead."
+          },
+          {
+            "lead": "Moon ice fills your space helmet.",
+            "text": "Hold right-click on Moon ice or frosted dust for two seconds with the helmet on: it gives 5 of the helmet's 15 minutes of air, and the block is plain dust after."
+          },
+          {
+            "lead": "The command table.",
+            "text": "A star map table for a whole crew: three blocks by three, as wide as its map, with a bigger screen between its two dials."
+          },
+          {
+            "lead": "Both star map tables can be crafted.",
+            "text": "The small one from three iron ingots, two glass panes, glowstone dust and redstone; the command table from a small one, four iron ingots, three glass panes and redstone."
+          },
+          {
+            "lead": "The mods list.",
+            "text": "DragonMine Z Plus in Minecraft's Mods screen has a new description of the whole mod and a link to its website."
+          },
+          {
+            "lead": "For other mods and resource packs.",
+            "text": "They can name sounds that are always heard in space, such as their own menu clicks: `{\"sounds\": [\"mymod:menu_click\"]}` in `assets/<namespace>/dmzplus/heard_in_space.json`."
+          }
+        ]
+      },
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "lead": "Someone stronger than the dragon can refuse a wish.",
+            "text": "\"Change someone's age!\" now asks a player whose battle power is above the dragon's, 4,000 for Shenron and 42,000 for both Porungas, and anyone it would make old enough to die of old age; a no costs the one who wishes nothing. `dragonStrength` under `[age]` sets each dragon's strength, and a data pack or another mod can give its own dragon one with `\"strength\"` in the wish."
+          },
+          {
+            "lead": "Dead Yardrats are replaced.",
+            "text": "A new Yardrat comes to a town a Minecraft day after one of its people died, never within 24 blocks of a player; until now a town stayed emptier for good. Those killed before this version stay gone."
+          },
+          {
+            "lead": "Kids see the world from lower down.",
+            "text": "A kid's view and hitbox are now as small as its body unless a server turns `kidHitbox` off; a world that already has its settings keeps what they say."
+          },
+          {
+            "lead": "Saiyans are full-grown at 18,",
+            "text": "a year earlier than before, and a Namekian hatches smaller, passing a 12-year-old's size when it is about 1."
+          },
+          {
+            "lead": "Letting go of flight in the air is a landing.",
+            "text": "You stop and come straight down with your hands up and one leg raised, with a whistle that grows until the ground and a thump on it, and it costs no health and no ki from any height; from lower than 7 blocks there is only the thump. A fall because your ki ran out, or a blow that knocks you out of it, hurts as before. `landing = false` under `[parts]` in a world's `dmzplus-server.toml` gives DragonMine Z's own fall back."
+          },
+          {
+            "lead": "Bio-Android eggs give less strength.",
+            "text": "An egg now gives at most a quarter of the strongest being's strength, a fortieth for each scan of someone as strong; `eggStrength` still sets it, and a world made before keeps its own number."
+          },
+          {
+            "lead": "A gravity room at 1× is no longer red.",
+            "text": "With its Gravity Device set to 1, as you would on the Moon for Earth's gravity, a room keeps its normal colours; from 2 on it turns red as before."
+          },
+          {
+            "lead": "Moon ice looks like the real thing.",
+            "text": "The floors of the craters the Sun never reaches are grey dust with frost in patches, pale blue ice only where there is most, instead of one blue sheet; ground made before stays as it is."
+          },
+          {
+            "lead": "A space pod's menu is a map you fly through.",
+            "text": "The planets stand where they really are, turning, and the wheel takes you from one to its star system, to all galaxies and into whatever the mouse points at. Click a place for its air, gravity, trip time and distance, your landing pads as red pins and what you have not found yet as \"???\"; a ship's helm opens the same map. Pod menu in the settings brings the list back."
+          },
+          {
+            "lead": "The star map table is new.",
+            "text": "A round table with a small screen between two dials, its compass lying in the glass; over it the planets are small turning globes with their real land, and your ships and those of friends in space are yellow dots. Click the left dial for light or real colours and the right one for this star system or all galaxies, for everyone round the table; click the compass with an empty hand to take it out. Star map in the settings brings the plain cubes back."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "A landing stands still behind the pause menu.",
+            "text": "The pose of someone coming down from flight trembled there."
+          },
+          {
+            "lead": "A friend just across the way into space keeps their age.",
+            "text": "Seen from the other side of it, a child or a larva was drawn as a grown one."
+          },
+          {
+            "lead": "Kids and teenagers are always dressed.",
+            "text": "Until their race is grown, at 18 for a human whatever a server sets, a character who wears nothing on the chest or the legs is drawn in the gi or clothes of their race, in the world and on every screen; and a girl has a child's body, where she was drawn with a grown woman's shape at every age."
+          },
+          {
+            "lead": "Killing a Yardrat angers the others.",
+            "text": "Only one that survived your hit set those near it on you; killing one outright, or draining or absorbing it, left them all calm."
+          },
+          {
+            "lead": "Children and larvae have a shadow of their own size.",
+            "text": "Theirs was as wide as a grown player's."
+          },
+          {
+            "lead": "Bio-Androids and Majins leave vehicles alone.",
+            "text": "Vital Drain and Absorption worked on pods, clouds, cars, capsules, ships and armour stands as if they were alive; now both go past them to whoever is behind, and whoever sits in a pod, a Capsule Corp. 576 or a ship flying over a planet is out of their reach, and out of a Namekian's Assimilation. `drainVehicles` under `[races]` brings the old way back."
+          },
+          {
+            "lead": "The first player to join no longer makes a server stand still.",
+            "text": "After every start the place of Dr. Gero's lab was worked out only as the first player joined, and everything waited for it, for seconds on a busy server and for up to half a minute in single player; now that is done in the background, and joining waits for nothing. In a new world the quests now learn where the lab is once it is found; until now they did only after the world was opened again."
+          },
+          {
+            "lead": "A swapped piece goes back in your hand.",
+            "text": "Trading a piece on an armour stand for the one you hold puts the old one in your hand, not in another slot, and in creative the old one is no longer lost."
+          },
+          {
+            "lead": "A shirt that rips off keeps out of a reserved first slot.",
+            "text": "With DragonMine Z's setting that keeps your first hotbar slot free, it could still land there."
+          },
+          {
+            "lead": "The trip display keeps clear of your bars.",
+            "text": "On smaller screens or at a large GUI scale DragonMine Z's health, ki and stamina lay over its left end, and its tracked quest over the time; now the display goes under them, or shows as the plain line where that leaves no room."
+          },
+          {
+            "lead": "The trip display has room for every distance.",
+            "text": "On the way to Yardrat the first digit of the light-years was cut off; from ten million on it now says 13.3M, and on small screens short trips keep the display."
+          },
+          {
+            "lead": "A parked ship stays in sight.",
+            "text": "Away from the planets a ship you stepped out of was gone a few steps from its door, and far between the stars you couldn't fly back to it and a friend's ki aboard jumped all over the sky; now it stays where it is, however far out you fly."
+          },
+          {
+            "lead": "The space compass finds your ship in space.",
+            "text": "Set to a ship while you are in space, its needle pointed the wrong way once you were far enough from Earth; now it always points to the ship."
+          },
+          {
+            "lead": "You come back to space where you left it.",
+            "text": "On a server that ran on while you were gone, leaving the game in space and coming back put you far from where you had been, away from your parked ship or behind the Moon as it went on; now you are where you were, beside the ship or over the same land."
+          },
+          {
+            "lead": "The painted sky has all its stars again.",
+            "text": "With Sky look set to Painted, most of the faint stars were missing since 5.2.0."
+          },
+          {
+            "lead": "Joining a server with planet packs works again.",
+            "text": "Once the server had drawn the map of a data pack's planet, everyone who joined was thrown out with \"IllegalArgumentException: planet 8\" or a similar number."
+          },
+          {
+            "lead": "Your space pod stays beside you in space.",
+            "text": "Away from the planets, a space pod or Nimbus you got off, put down or summoned was gone after a step or two, and an empty one sank out of sight; now it stays where you left it, and you fly slowly near it, as near a ship you built, and faster the farther you are from it."
+          },
+          {
+            "lead": "Big planets are whole from space.",
+            "text": "A data pack's planet more than 100,000 blocks wide, such as a Jupiter or a Saturn, was cut down to a smaller ball with a jagged edge inside its own ring of air when seen from a moon or far out; its land and clouds now reach that ring."
+          },
+          {
+            "lead": "Flying at big planets works as at Earth.",
+            "text": "Over a data pack's planet much wider than Earth you now turn upright on the way down, its pull reaches you in space, the land below is loaded before you arrive, and flying out of one in the middle of its star system no longer slides you over the land or drops you back into its world."
+          },
+          {
+            "lead": "Big planets stay in sight.",
+            "text": "A planet wider than Earth no longer vanishes while it is still large in the sky."
+          },
+          {
+            "lead": "Big planets look the same on both sides of the border to space.",
+            "text": "Their clouds no longer change all at once as you cross it, and with the cube setting their land is no longer white toward its edges."
+          },
+          {
+            "lead": "Ki sense works over big planets.",
+            "text": "Someone in space close over one counts as near it, so their coming and going warns you, and is shown where they are."
+          },
+          {
+            "lead": "A big ship no longer holds up the server.",
+            "text": "Flying a built ship over land nobody had been to, or coming down from space onto it, made the whole server wait while that land was made; now only the ship waits a moment, and everyone else plays on."
+          },
+          {
+            "lead": "A landing pad on a ship stays whole.",
+            "text": "A pad laid on a built ship broke when the ship took off, and left two pad items behind; now it flies with the ship, and lies whole where it lands even if the ship turned on the way. It is taken off the pod menu at take-off and can be added again where the ship sets down."
+          },
+          {
+            "lead": "The space compass names a destroyed data pack planet.",
+            "text": "Set to a destroyed planet from a data pack and held in space, it showed a line of code; now it says the planet is destroyed."
+          },
+          {
+            "lead": "Yardrat's Elder no longer sells a level that does nothing.",
+            "text": "On a server with `acrossWorlds` or `transmission` turned off he still took the training points for Instant Transmission's 11th level; now he says he can't teach it there."
+          },
+          {
+            "lead": "A bare hand and a reserved first slot work together.",
+            "text": "With DragonMine Z's own setting to keep the first hotbar slot free, picked-up items could still land in that slot; now both it and the slot in your hand stay free."
+          },
+          {
+            "lead": "A changed wish setting no longer grants the wrong wish.",
+            "text": "After `youthWish` was changed while players were online, a wish picked from the dragon's list could come out as the one beside it; everyone now gets the new list at once."
+          },
+          {
+            "lead": "Making a Bio-Android no longer holds up the server.",
+            "text": "Starting one at age 0 made the whole server wait while Dr. Gero's lab was loaded, or its land made for the first time; now the newcomer waits a moment and is set in its tank once the lab is there."
+          },
+          {
+            "lead": "Nobody is shut in a tank with ages switched off.",
+            "text": "On a server that turned `age` off, a larva that had left the game in a lab tank came back stuck inside its glass; now it comes back standing in front of the tank."
+          },
+          {
+            "lead": "Getting out of your pod beside a friend in space.",
+            "text": "Far out, the pod could count as your friend's if they were nearer to it, and at your first move you were thousands of blocks away from it; now it stays beside you."
+          },
+          {
+            "lead": "Your TV is yours.",
+            "text": "On a server with a mod that protects bases, a stranger could switch the TV in yours, even through the wall."
+          },
+          {
+            "lead": "A larva stays hidden among the animals.",
+            "text": "With `acrossStrangers` or `strangers` off, Instant Transmission refused to jump to a Bio-Android's larva and so gave away which animal it was."
+          },
+          {
+            "lead": "A new character starts afresh.",
+            "text": "One made while `age` was off had the age, or was the larva, of the one before it once `age` was on again; now you are asked for its age."
+          },
+          {
+            "lead": "Protected places are whole.",
+            "text": "A bed or a door set just outside Dr. Gero's basement, the demon pot or the Glind tree could reach one block into it."
+          },
+          {
+            "lead": "Worlds you have left are let go of.",
+            "text": "The game kept every world you had last seen another player in loaded in memory until you left the server."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
     "v": "5.3.0",
     "theme": "Weather",
     "date": "2026-12-21",
@@ -310,6 +799,39 @@ const CHANGELOG = [
           {
             "lead": "Back from the Other World on the ground.",
             "text": "King Yemma sent a player with no bed or spawn point of their own to the bottom of Earth's world at its spawn, under the bedrock, when nobody had been near the spawn; now you land on its ground. The same goes for coming down with space switched off, a ship's bed that is gone and a destroyed planet."
+          }
+        ]
+      }
+    ],
+    "status": "built"
+  },
+  {
+    "v": "4.3.12",
+    "theme": "Ship Autopilot Fix (Patch)",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "lead": "A ship's skip brings it to its landing spot again.",
+            "text": "Skipping a trip to a data pack's planet or moon far from Earth left the ship circling a long way off, and it never landed."
+          },
+          {
+            "lead": "A ship waits over its landing spot while the land below is made.",
+            "text": "On a world nobody had been to yet it flew on through the planet and all the way round before it could land. A line above the hotbar says so while it waits."
+          },
+          {
+            "lead": "Ships and space pods no longer circle over small planets and moons.",
+            "text": "On autopilot a ship flew past its landing spot again and again over a moon about half as wide as ours, and so did a pod on a slow connection; both now slow down as they come near."
+          },
+          {
+            "lead": "Planets round the Sun no longer slip away from you.",
+            "text": "A data pack's planet could move as fast as you fly near it, so ships and space pods never reached it; it now takes you along from farther out, through a slept night too."
+          },
+          {
+            "lead": "What you leave near a data pack's planet is still there after a restart.",
+            "text": "Starting a world again put ships, pods and players in space about 100,000 blocks away from a planet round the Sun."
           }
         ]
       }

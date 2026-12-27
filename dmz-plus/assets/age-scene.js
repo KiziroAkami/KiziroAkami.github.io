@@ -112,7 +112,7 @@ function unfold(w, h, d, base) {
 // origin: the place in PLACES where the race begins, shown on the Origins card.
 const RACES = {
   human:    { name: "Human", origin: "home", grow: a => (a - 12) / 6 * 0.9 + 0.1, grey: a => (a - 50) / 14, lines: a => a >= 64, oldAt: 70, greyAt: 50, kidTo: 18, hair: "#222629" },
-  saiyan:   { name: "Saiyan", origin: "vegeta", grow: a => a < 16 ? (a - 12) / 4 * 0.12 : 0.12 + (a - 16) / 3 * 0.88, grey: a => (a - 80) / 8, lines: a => a >= 88, oldAt: 90, greyAt: 80, kidTo: 19, hair: "#1B1D22" },
+  saiyan:   { name: "Saiyan", origin: "vegeta", grow: a => a < 16 ? (a - 12) / 4 * 0.12 : 0.12 + (a - 16) / 2 * 0.88, grey: a => (a - 80) / 8, lines: a => a >= 88, oldAt: 90, greyAt: 80, kidTo: 18, hair: "#1B1D22" },
   namekian: { name: "Namekian", origin: "namek", min: 0, grow: a => a / 3, kidTo: 3 },
   frost:    { name: "Frost Demon", origin: "ship", grow: a => (a - 12) / 6 * 0.9 + 0.1, kidTo: 18, armor: a => (a - 13.5) / 4.5 },
   bio:      { name: "Bio-Android", origin: "lab", min: 0, grow: () => 1, kidTo: 0, stages: ["EGG", "LARVA", "FIRST FORM"], sheds: [[-1, 0], [2.4, 3.1]] },

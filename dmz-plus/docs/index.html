@@ -263,6 +263,10 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li><a href="#planet-command">/dmzplus planet</a></li>
               <li><a href="#year-command">/dmzplus year</a></li>
               <li><a href="#age-command">/dmzplus age</a></li>
+              <li><a href="#height-command">/dmzplus height</a></li>
+              <li><a href="#lastday-command">/dmzplus lastday</a></li>
+              <li><a href="#hatch-command">/dmzplus hatch</a></li>
+              <li><a href="#face-command">/dmzplus face</a></li>
               <li><a href="#bond-command">/dmzplus bond</a></li>
               <li><a href="#youth-wish">dmzplus:youth</a></li>
               <li><a href="#other-age-wish">dmzplus:other_age</a></li>
@@ -270,6 +274,8 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li><a href="#character-age">dmzplus:character_age</a></li>
               <li><a href="#birthday">dmzplus:birthday</a></li>
               <li><a href="#bio-android-stage">dmzplus:bio_android_<wbr>stage</a></li>
+              <li><a href="#race-stages">Stages of life</a></li>
+              <li><a href="#heard-in-space">Sounds in space</a></li>
             </ul>
           </li>
           <li data-sheet="custom-planets"><a class="ix-sheet" href="#custom-planets"><span>4</span><span>PLANETS</span><span class="v">2.7.1</span></a>
@@ -308,6 +314,9 @@ footer a[aria-current="page"] { color: #FFFFFF; font-weight: 600; }
               <li class="in"><a href="#age">age()</a></li>
               <li class="in"><a href="#birthday-of">birthday()</a></li>
               <li class="in"><a href="#bio-android-stage-of">bioAndroidStage()</a></li>
+              <li class="sub">PLUSFACES</li>
+              <li class="in"><a href="#expression">expression()</a></li>
+              <li class="in"><a href="#face-of">face()</a></li>
               <li class="sub">PLUSLAB</li>
               <li class="in"><a href="#is-protected">isProtected()</a></li>
               <li class="sub">PLUSSTARTS</li>
@@ -439,7 +448,7 @@ dependencies {
               </svg>
               <div class="intro">
                 <h2 id="packs-title">Data packs</h2>
-                <p>Tags for ships, scouters and ki sense, commands for planets, the story's date, ages and bonds, two wishes for a dragon's list, and conditions for predicates, advancements and loot tables.</p>
+                <p>Tags for ships, scouters and ki sense, commands for planets, the story's date, ages and bonds, two wishes for a dragon's list, conditions for predicates, advancements and loot tables, a race's stages of life, and a resource pack's list of sounds heard in space.</p>
               </div>
               </div>
               <div class="body">
@@ -493,20 +502,25 @@ dependencies {
                     <tr><td><code>/dmzplus planet restore &lt;planet&gt;</code></td><td>Restores a destroyed planet, as <a href="#restore"><code>restore()</code></a> does.</td><td data-h="execute store">1 when done, 0 when refused</td></tr>
                     <tr><td><code>/dmzplus planet list</code></td><td>Names each planet, with whether it is destroyed or protected.</td><td data-h="execute store">The number of planets</td></tr>
                     <tr id="year-command"><td><code>/dmzplus year [&lt;year&gt;] [&lt;month&gt;]</code></td><td>Tells the story calendar's date, or moves it to the same day of another year, or to the first of a month. Everyone's age moves with it, but for the dead and androids.</td><td data-h="execute store">The year, 0 with the <a href="#part"><code>AGE</code></a> part off</td></tr>
-                    <tr id="age-command"><td><code>/dmzplus age [&lt;player&gt;] [&lt;years&gt;]</code></td><td>Tells how old a player's character is, or makes it that old, from 0 to 9,999. Its birthday stays.</td><td data-h="execute store">The age, 0 for a player without one</td></tr>
+                    <tr id="age-command"><td><code>/dmzplus age [&lt;player&gt;] [&lt;years&gt;]</code></td><td>Tells how old a player's character is, or makes it that old, from 0 to 99,999. Its birthday stays.</td><td data-h="execute store">The age, 0 for a player without one</td></tr>
+                    <tr id="height-command"><td><code>/dmzplus height [&lt;player&gt;] [&lt;metres&gt;]</code></td><td>Tells how tall a player's character is full-grown, or sets it, from 1.2 to 2.5 metres.</td><td data-h="execute store">The height in centimetres, 0 for a player without one</td></tr>
+                    <tr id="lastday-command"><td><code>/dmzplus lastday [&lt;player&gt;] [&lt;minute&gt;]</code></td><td>Begins a character's last day, at that minute of it. Only while the server has <code>dieOfOldAge</code> on.</td><td data-h="execute store">1 when it began, else 0</td></tr>
+                    <tr id="hatch-command"><td><code>/dmzplus hatch [&lt;player&gt;]</code></td><td>All eggs a Namekian has laid hatch at once.</td><td data-h="execute store">How many hatched</td></tr>
+                    <tr id="face-command"><td><code>/dmzplus face &lt;character&gt; [&lt;player&gt;]</code></td><td>Puts on a character's face. <code>face default</code> takes it off, and <code>face hold &lt;expression&gt;</code> keeps one expression until <code>face hold auto</code>.</td><td data-h="execute store">1 when done, else 0</td></tr>
                     <tr id="bond-command"><td><code>/dmzplus bond &lt;player&gt; [&lt;player&gt;] [&lt;bond&gt;]</code></td><td>Tells the bond ki sense keeps between two players who are online, or sets it: 0 is none, 0.1 knowing each other, 1 a full bond.</td><td data-h="execute store">1 when done, 0 for a player with themselves</td></tr>
                   </tbody>
                 </table>
-                <p>Permission level 2, so functions and command blocks can run them. <code>planet</code> since 2.7.0, <code>year</code>, <code>age</code> and <code>bond</code> since 5.0.0. Leave a player out and it is whoever runs the command, so a command block has to name every player. A planet is <code>dmzplus:moon</code> or just <code>moon</code>.</p>
+                <p>Permission level 2, so functions and command blocks can run them. <code>planet</code> since 2.7.0, <code>year</code>, <code>age</code> and <code>bond</code> since 5.0.0, <code>lastday</code> and <code>hatch</code> since 5.4.0, <code>face</code> since 5.5.0, <code>height</code> since 5.5.4. Leave a player out and it is whoever runs the command, so a command block has to name every player. A planet is <code>dmzplus:moon</code> or just <code>moon</code>.</p>
                 <h3 id="wishes">WISHES</h3>
                 <table>
                   <thead><tr><th>Wish type</th><th>What it does</th><th>Since</th></tr></thead>
                   <tbody>
                     <tr id="youth-wish"><td><code>dmzplus:youth</code></td><td>The player makes their character younger: any age below its own, down to the youngest its race can begin at.</td><td data-h="Since">5.0.0</td></tr>
-                    <tr id="other-age-wish"><td><code>dmzplus:other_age</code></td><td>The player picks another player within 50 blocks of the dragon and makes them any age their race can be, younger or older. The other player is asked first only if the server sets <code>askOtherAge = true</code>.</td><td data-h="Since">5.1.0</td></tr>
+                    <tr id="other-age-wish"><td><code>dmzplus:other_age</code></td><td>The player picks another player within 50 blocks of the dragon and makes them any age their race can be, younger or older. The other player is asked first if the server sets <code>askOtherAge = true</code>, and since 5.4.0 also if they are stronger than the dragon or it would make them old enough to die of old age.</td><td data-h="Since">5.1.0</td></tr>
                   </tbody>
                 </table>
                 <p>They go in a dragon's list of wishes like DragonMine Z's own types, as <code>{"type": "dmzplus:youth"}</code>, with a <code>name</code> and a <code>description</code> if you want your own. A player can choose each once per summoning. Shenron, Porunga and the Demon Realm's Porunga already have both, unless a server sets <code>youthWish = false</code> or <code>otherAgeWish = false</code>. With the <a href="#part"><code>AGE</code></a> part off they are in no list.</p>
+                <p>Since 5.4.0 <code>dmzplus:other_age</code> can say how strong your dragon is, in battle power: <code>{"type": "dmzplus:other_age", "strength": 9000}</code>. Nobody stronger than that is changed without a yes. Without <code>strength</code> your dragon is stronger than everyone, and a server's own line under <code>dragonStrength</code> goes over it.</p>
                 <h3 id="conditions">CONDITIONS</h3>
                 <table>
                   <thead><tr><th>Condition</th><th>When it is true</th><th>Since</th></tr></thead>
@@ -523,6 +537,24 @@ dependencies {
   { "condition": "dmzplus:story_year", "value": 761 },
   { "condition": "dmzplus:character_age", "value": { "min": 18 } }
 ]</pre>
+                <h3 id="race-stages">STAGES OF LIFE</h3>
+                <table>
+                  <thead><tr><th>Word</th><th>What it sets, in years</th><th>Since</th></tr></thead>
+                  <tbody>
+                    <tr id="race-from"><td><code>from</code></td><td>The youngest age a new character can have. It changes nobody's size.</td><td data-h="Since">5.4.0</td></tr>
+                    <tr id="race-teen"><td><code>teen</code></td><td>Its first year as a teen. 0 for a race with no teens, which grows evenly all the way.</td><td data-h="Since">5.4.0</td></tr>
+                    <tr id="race-grown"><td><code>grown</code></td><td>The age it is full-grown at. 0 for a race that never grows.</td><td data-h="Since">5.4.0</td></tr>
+                    <tr id="race-old"><td><code>old</code></td><td>Its first year of growing old. 0 for a race that never does.</td><td data-h="Since">5.4.0</td></tr>
+                    <tr id="race-life"><td><code>life</code></td><td>Its lifespan. A new character can be up to 90% of it. 0 if it is not known.</td><td data-h="Since">5.4.0</td></tr>
+                  </tbody>
+                </table>
+                <p>One file for each race, named as the race is in <code>config/dragonminez/races</code>. A word left out stays as the race has it: a human's for a race of your own, so without a file your race already ages like a human. A server's own line under <code>races</code> in <code>dmzplus-server.toml</code> goes over the file. A file that can't be true, such as a race grown before its youngest age, is named in the log and skipped.</p>
+<pre>// data/yourpack/dmzplus/races/yourrace.json
+{ "from": 4, "teen": 13, "grown": 18, "old": 60, "life": 80 }</pre>
+                <h3 id="heard-in-space">SOUNDS IN SPACE</h3>
+                <p>Since 5.4.0 space and worlds without air are silent, but for music, menus and what is in the same pod or ship as the player. A mod or resource pack can name sounds that are always heard, such as its own menu clicks. All lists add up.</p>
+<pre>// assets/yourmod/dmzplus/heard_in_space.json
+{ "sounds": ["yourmod:menu_click"] }</pre>
               </div>
               <div class="titleblock"><span>CAPSULE CORP.</span><span>SHEET 3 OF 5</span><span>TITLE: DATA PACKS</span><span>SINCE 2.6.0</span></div>
             </section>
@@ -738,7 +770,7 @@ dependencies {
                 <p>A planet up to Earth's size is drawn when it is within about 8 million blocks of you, a wider one as many times farther off as it is wider than Earth. Earth is 299 million blocks from the Sun, so most planets that go round the Sun can be flown to from Earth but not seen from it. Planets are tested up to 1,004,800 blocks a side.</p>
                 <p>Every planet's day is Minecraft's, 20 minutes. With two or three suns, day and night follow the first, and <code>tilt</code> does not change the light on the ground. Clouds and weather repeat every 25,600 blocks, so a bigger planet shows the same ones more than once.</p>
                 <h3 id="planet-before-4-3-6">BEFORE 4.3.6</h3>
-                <p>Versions up to 4.3.5, and 5.0.0 to 5.3.0, have two faults with planet files. 4.3.6 fixes both, and so will the next 5.x version after 5.3.0.</p>
+                <p>Versions up to 4.3.5, and 5.0.0 to 5.3.0, have two faults with planet files. 4.3.6 and 5.4.0 fix both.</p>
                 <table>
                   <thead><tr><th>Where</th><th>What goes wrong</th></tr></thead>
                   <tbody>
@@ -779,6 +811,7 @@ dependencies {
                     <tr><td><a href="#plus-planets"><code>PlusPlanets</code></a></td><td>The planets: which there are, where one is in the sky, destroying and restoring them. <a href="#events">Two events</a> tell when that happens.</td><td data-h="Since">2.7.0</td></tr>
                     <tr><td><a href="#transmission-event"><code>TransmissionEvent</code></a></td><td>A player's Instant Transmission, to hear about or stop.</td><td data-h="Since">4.0.0</td></tr>
                     <tr><td><a href="#plus-ages"><code>PlusAges</code></a></td><td>The story's date, characters' ages and birthdays.</td><td data-h="Since">5.0.0</td></tr>
+                    <tr><td><a href="#plus-faces"><code>PlusFaces</code></a></td><td>The expression on a player's face, and whose face it is.</td><td data-h="Since">5.5.0</td></tr>
                     <tr><td><a href="#plus-lab"><code>PlusLab</code></a></td><td>The protected part of Dr. Gero's lab.</td><td data-h="Since">5.1.0</td></tr>
                     <tr><td><a href="#plus-starts"><code>PlusStarts</code></a></td><td>Where characters begin, and a start for your own race.</td><td data-h="Since">5.1.0</td></tr>
                     <tr><td><a href="#plus-parts"><code>PlusParts</code></a></td><td>Which parts of Plus this server has on.</td><td data-h="Since">2.8.0</td></tr>
@@ -894,6 +927,15 @@ boolean cake = PlusAges.birthday(player)
         .flatMap(b -&gt; PlusAges.today(server).map(b::isOn)).orElse(false);
 // nobody still in a larva's body
 boolean hatched = PlusAges.bioAndroidStage(player).isEmpty();</pre>
+                <h3 id="plus-faces">PLUSFACES</h3>
+                <p>Players' faces, to read only, since 5.5.0. With the <a href="#part"><code>FACES</code></a> part off both are empty.</p>
+                <table class="calls">
+                  <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+                  <tbody>
+                    <tr id="expression"><td><code class="ret">Optional&lt;Expression&gt;</code><code class="sig">expression(<span>ServerPlayer player)</span></code></td><td>What the player's face shows now, as a <code>PlusFaces.Expression</code>: <code>RELAXED</code>, <code>SERIOUS</code> while they charge ki, at half their Power Release or a little while after a hit, <code>MAD</code> after a hard hit or from 80% Power Release, <code>RAGE</code> while they transform, or <code>HURT</code> at a quarter of their health or less.</td></tr>
+                    <tr id="face-of"><td><code class="ret">Optional&lt;ResourceLocation&gt;</code><code class="sig">face(<span>ServerPlayer player)</span></code></td><td>Whose face the player picked, such as <code>dmzplus:goku</code>. Empty for one who never picked.</td></tr>
+                  </tbody>
+                </table>
                 <h3 id="plus-lab">PLUSLAB</h3>
                 <p>Dr. Gero's basement, since 5.1.0: only a creative player breaks or builds in it, and explosions, mobs, water and lava leave it whole. A claim or building mod can ask here and keep out of it.</p>
                 <table class="calls">
@@ -944,9 +986,12 @@ event.enqueueWork(() -&gt; PlusStarts.addStart("yourrace",
                     <tr><td><code>TRIP_TIMER</code></td><td>The trip's display: on autopilot everyone aboard sees where they are going and the time left. Since 5.0.1.</td><td>Nothing shows it. <code>tripTimer</code></td></tr>
                     <tr><td><code>GERO_LAB</code></td><td>Dr. Gero's lab inside a hill in DragonMine Z's rocky land, with its protected basement. Since 5.1.0.</td><td>DragonMine Z's own lab is made where it puts it, in the parts of the world made from then on. <code>geroLab</code></td></tr>
                     <tr><td><code>RACE_STARTS</code></td><td>The box asking a new Majin or Glind, or a race with a start of its own, where it begins. Since 5.1.0.</td><td>Nobody is asked, and everyone begins where Minecraft puts them. <code>raceStarts</code></td></tr>
-                    <tr><td><code>MONTHLY_MOON</code></td><td>The Moon going round once a month of the story's year, so each of its 8 phases lasts 3 or 4 nights at 365 days a year. It needs <code>AGE</code> on too, which <code>isOn()</code> does not check here. Since 5.1.0.</td><td>The Moon is Minecraft's own, a phase a night. <code>monthlyMoon</code></td></tr>
+                    <tr><td><code>MONTHLY_MOON</code></td><td>The Moon going round once a month of the story's year, so each of its 8 phases lasts 3 or 4 nights at 365 days a year. It needs <code>AGE</code> on and a year of more than 99 days, which <code>isOn()</code> checks too since 5.4.0. Since 5.1.0.</td><td>The Moon is Minecraft's own, a phase a night. <code>monthlyMoon</code></td></tr>
                     <tr><td><code>WEATHER</code></td><td>Weather in areas, over the overworld and pack planets with air. <code>Level.isRainingAt</code> differs from place to place. <code>Level.isRaining</code> goes by the mob, player, chunk or block being ticked; at any other time it is true when it rains on anyone in that world. Since 5.3.0.</td><td>A whole world has Minecraft's one weather, also with <code>SPACE</code> off. <code>weather</code></td></tr>
                     <tr><td><code>LANDING</code></td><td>Taking off and landing: the whoosh of taking off, and letting go of flight in the air as a landing, straight down in a pose and without fall damage. Since 4.3.4, but not in 5.0.0 to 5.3.0.</td><td>Letting go of flight in the air is DragonMine Z's own fall. <code>landing</code></td></tr>
+                    <tr><td><code>FACES</code></td><td>Faces that react: characters wear Plus's own, which blink and change with the fight. Since 5.5.0.</td><td>DragonMine Z draws its own face. <code>faces</code></td></tr>
+                    <tr><td><code>WOUNDS</code></td><td>The finer grazes, cuts and blood on a hurt player. Since 5.5.0.</td><td>The wounds are DragonMine Z's own. <code>wounds</code></td></tr>
+                    <tr><td><code>YOUNGER_MASTERS</code></td><td>Goku, Krillin, Yamcha, Tien, Vegeta and Gohan, as DragonMine Z's masters, looking and greeting as at the story's date or the mission a player has reached, on each player's own game. Since 5.5.1.</td><td>They are DragonMine Z's own, also with <code>AGE</code> off. <code>youngerMasters</code></td></tr>
                   </tbody>
                 </table>
 <pre>// step aside where Plus draws the sky
