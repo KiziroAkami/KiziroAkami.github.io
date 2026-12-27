@@ -50,6 +50,10 @@ const CHANGELOG = [
           {
             "lead": "The Otherworld's clouds reach the horizon.",
             "text": "Past the land your game draws itself there were none, and Hell's coloured blocks stood in the open there."
+          },
+          {
+            "lead": "You no longer fall as you get up from a ship's seat.",
+            "text": "With nothing to stand on in front of it you get up beside or behind it, or onto the seat itself."
           }
         ]
       }
