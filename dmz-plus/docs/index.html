@@ -660,13 +660,23 @@ dependencies {
                 <table>
                   <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
                   <tbody>
-                    <tr><td><code>light_years</code></td><td data-h="What it is">How far the system is from ours.</td><td data-h="Range">Needed. From 1 to 40,000,000, about the width of Universe 7</td></tr>
+                    <tr><td><code>light_years</code></td><td data-h="What it is">How far the system is from ours.</td><td data-h="Range">Needed, unless it has a <code>galaxy</code>. From 1 to 40,000,000, about the width of Universe 7</td></tr>
                     <tr><td><code>direction</code></td><td data-h="What it is">Which way it lies from us on Universe 7's map, in degrees: 0 is east, 90 north, 180 west and -90 south. Namek's is -45.</td><td data-h="Range">0</td></tr>
                     <tr><td><code>above</code></td><td data-h="What it is">How far above the map it lies, in degrees; below 0 it lies under it, and 90 is straight up. Namek's is 8.</td><td data-h="Range">0. From -90 to 90</td></tr>
                     <tr><td><code>suns</code></td><td data-h="What it is">Its suns' colours, as <code>#RRGGBB</code>. Each is our Sun's size; they go round the planet on one ring, evenly spaced, and together light it as the Sun lights Earth.</td><td data-h="Range">One white sun. From 1 to 3</td></tr>
                     <tr><td><code>middle_sun</code></td><td data-h="What it is">Puts the system's one sun in the middle and gives it this id, which other planet files can go round. The planet goes round it as Earth goes round our Sun, with Earth's day, year and light. Since 4.3.1.</td><td data-h="Range">None: the planet is the centre. A new id of your own, such as <code>mypack:far_sun</code>, with only one colour in <code>suns</code></td></tr>
+                    <tr><td><code>galaxy</code></td><td data-h="What it is">Puts the system in this galaxy, by the two fields below in place of <code>light_years</code>, <code>direction</code> and <code>above</code>: <code>dmzplus:namek</code>, <code>dmzplus:yardrat</code> or <a href="#galaxy-files">a galaxy file's</a> id. Since 5.5.6.</td><td data-h="Range">None: its place is counted from our Sun, also in the Milky Way</td></tr>
+                    <tr><td><code>from_middle</code></td><td data-h="What it is">With <code>galaxy</code>: how many light-years it is from the galaxy's middle.</td><td data-h="Range">Needed with <code>galaxy</code>. Up to 45,000 in Namek's and Yardrat's, up to half its <code>size</code> in a file's</td></tr>
+                    <tr><td><code>round</code></td><td data-h="What it is">With <code>galaxy</code>: how far round the middle it is, in degrees. 0 is where Namek or Yardrat is, or a file's galaxy's long axis.</td><td data-h="Range">0</td></tr>
                   </tbody>
                 </table>
+                <p>The space pod's map shows each galaxy with the star systems in it. A system is in the galaxy its place falls in: the Milky Way reaches 80,000 light-years from our Sun. One outside every galaxy gets a galaxy of its own, shared with any other such system within 30,000 light-years. On the map near neighbours are drawn farther apart than they are.</p>
+<pre>"own_system": {
+  "galaxy": "mypack:whirl",
+  "from_middle": 26000,
+  "round": 70,
+  "suns": ["#9FE0FF"]
+}</pre>
                 <p>A block in space is 500 m, so a light-year is about 18.9 trillion blocks. Only a space pod or a built ship gets to another star system. A pod gets faster the farther out it is, so a much longer trip takes only a little longer:</p>
                 <table>
                   <thead><tr><th>Light-years</th><th>A pod held forward</th></tr></thead>
@@ -741,10 +751,11 @@ dependencies {
                   </tbody>
                 </table>
                 <h3 id="galaxy-files">GALAXIES</h3>
-                <p>Since 5.2.0, in <code>data/<wbr>&lt;namespace&gt;/<wbr>dmzplus/<wbr>galaxies/<wbr>&lt;name&gt;.json</code>, at most 16 on a server. A star system of your own can lie inside your galaxy, among its stars. This format is experimental too.</p>
+                <p>Since 5.2.0, in <code>data/<wbr>&lt;namespace&gt;/<wbr>dmzplus/<wbr>galaxies/<wbr>&lt;name&gt;.json</code>, at most 16 on a server. <a href="#planet-own-system">Star systems of your own</a> can lie inside your galaxy, among its stars. This format is experimental too.</p>
 <pre>// data/mypack/dmzplus/galaxies/whirl.json
 {
   "format": 1,
+  "name": "The Whirl",
   "light_years": 2000000,
   "direction": 135,
   "above": -8,
@@ -756,6 +767,7 @@ dependencies {
                   <thead><tr><th>Field</th><th>What it is</th><th>If left out, and range</th></tr></thead>
                   <tbody>
                     <tr><td><code>format</code></td><td data-h="What it is">The file's format. Needed.</td><td data-h="Range"><code>1</code>, the only one read</td></tr>
+                    <tr><td><code>name</code></td><td data-h="What it is">What the pod's map and the star map table call it. Since 5.5.6.</td><td data-h="Range">Named after the planet of a star system in it, as <i>Far's galaxy</i>. Up to 32 letters</td></tr>
                     <tr><td><code>light_years</code></td><td data-h="What it is">How far its middle is from us.</td><td data-h="Range">Needed. From 100,000 plus half its <code>size</code>, clear of the Milky Way, to 40,000,000</td></tr>
                     <tr><td><code>direction</code>, <code>above</code></td><td data-h="What it is">Which way it lies on Universe 7's map, as for <a href="#planet-own-system">a star system</a>.</td><td data-h="Range">0. <code>above</code> from -90 to 90</td></tr>
                     <tr><td><code>kind</code></td><td data-h="What it is"><code>barred</code>, a barred spiral with two arms; <code>open</code>, an open spiral with four; <code>old</code>, an old disc round a big bulge.</td><td data-h="Range">Needed</td></tr>
