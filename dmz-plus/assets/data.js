@@ -20,16 +20,16 @@ const FEATURES = [
     text: "The years count up from Age 749 on the story's own calendar, and your character grows up and grows older. Weather drifts over the land; seasons come later.", page: "age/" },
   { no: 6, name: "Training", color: "#A7B0C4", icon: "gravity", status: "sealed",
     text: "Get stronger by what you do, not with training points: push-ups in heavy gravity, fights in your inner world, Korin's Tower, Snake Way, your 48 hours in the Time Chamber. In a fight you take a combat stance.", page: "training/" },
-  { no: 7, name: "Dragon Balls", color: "#F08A3C", icon: "dragonball", status: "sealed", locked: true,
-    text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again. Planets can be destroyed, and wished back." },
-  { no: 8, name: "Fighting", color: "#D9507F", icon: "fighting", status: "sealed", locked: true,
-    text: "Fight as in the show: strings of punches, a kick that sends them flying, a chase through the air, and vanishing behind each other until one of you is too slow." },
-  { no: 9, name: "Forms", color: "#F2DC4A", icon: "forms", status: "sealed", locked: true,
-    text: "Earn each form the way your race does in the story, not with training points: a Namekian merges with a dying warrior, a Frost Demon breaks into the next form when someone stronger beats them down." },
-  { no: 10, name: "Dragon World", color: "#4FA36B", icon: "dragonworld", status: "sealed", locked: true,
+  { no: 7, name: "Dragon World", color: "#4FA36B", icon: "dragonworld", status: "sealed", locked: true,
     text: "Earth is built from the Dragon Ball world map: its coasts, deserts and mountains, and West City and the other towns where the story put them, joined by roads. Start at Goku's house, West City or the village below Korin Tower." },
-  { no: 11, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
+  { no: 8, name: "Story system", color: "#EE7A6E", icon: "story", status: "sealed", locked: true,
     text: "The story's events come in their own year, ready or not. Miss Namek and Frieza may come for Earth; fail a turning point and your server plays a what-if saga." },
+  { no: 9, name: "Dragon Balls", color: "#F08A3C", icon: "dragonball", status: "sealed", locked: true,
+    text: "Gather all seven on any world and make a wish. Then they turn to stone for a while, and only the radar finds them again. Planets can be destroyed, and wished back." },
+  { no: 10, name: "Fighting", color: "#D9507F", icon: "fighting", status: "sealed", locked: true,
+    text: "Fight as in the show: strings of punches, a kick that sends them flying, a chase through the air, and vanishing behind each other until one of you is too slow." },
+  { no: 11, name: "Forms", color: "#F2DC4A", icon: "forms", status: "sealed", locked: true,
+    text: "Earn each form the way your race does in the story, not with training points: a Namekian merges with a dying warrior, a Frost Demon breaks into the next form when someone stronger beats them down." },
   { no: 12, name: "Technology", color: "#8CCB5E", icon: "tech", status: "sealed", locked: true,
     text: "Build the story's machines at a workbench and upgrade them: Hoi-Poi capsules that hold a whole build, gravity chambers that go higher with each tier, healing tanks, battle armor and scouters." },
   { no: 13, name: "More worlds", color: "#5FB3D9", icon: "worlds", status: "sealed", locked: true,
@@ -210,18 +210,18 @@ const AGE_UPDATE = {
   ]
 };
 
-// The Training page's versions, 6.0 to 6.6, one card each. place names what the scene behind the card shows (two places
+// The Training page's versions, 6.0 to 6.7, one card each. place names what the scene behind the card shows (two places
 // share 6.3's card), long is how many screens of scrolling the card lasts, icon its picture
 // (drawn in training/index.html), and status is as in SPACE_UPDATES.
 const TRAINING_UPDATE = {
-  v: "6.0 to 6.6", theme: "Training", status: "planned",
+  v: "6.0 to 6.7", theme: "Training", status: "planned",
   steps: [
     { v: "6.0", name: "Bodies", icon: "arm", status: "planned", places: ["meadow"], long: 1.2, title: "Arms and legs that bend",
       text: "Fighters get elbows, knees and a back that bends, and armor bends with them. Running, climbing, meditating and every ki attack get new poses, and you pick how you stand still and how you fly. Powering up lights the ground around you. Pass out in the air and you fall limp." },
     { v: "6.1", name: "Stance", icon: "fists", status: "planned", places: ["stage"], long: 1.2, title: "Take your stance",
       text: "Tap Tab and your fists go up: now you only fight, and your hotbar stays as it is. Stand like Goku, Vegeta, Gohan, Piccolo, Vegetto or Gogeta, or make a stance of your own. Hold Q to weave under hits. At 0 health you are knocked down instead of killed, and a friend can get you up with bandages or their ki." },
     { v: "6.2", name: "No more points", icon: "points", status: "planned", places: ["inner"], long: 1.6, title: "No more training points",
-      text: "What you do is what grows: hitting raises Strength, taking hits Toughness, running and dodging Agility. There are nine stats, and unless you want numbers you only feel them. Meditate to enter your inner world and fight yourself there. You learn a technique by watching it and trying it, and a Saiyan reaches Super Saiyan through rage. Master Roshi gives you a Power Pole that shoots out at enemies, and a Flying Nimbus that catches you at the press of a key, even mid-fall. Characters you already have keep their strength." },
+      text: "What you do is what grows: hitting raises Strength, taking hits Toughness, running and dodging Agility. There are nine stats, and unless you want numbers you only feel them. Meditate to enter your inner world and fight yourself there. You learn a technique by watching it and trying it, and a Saiyan reaches Super Saiyan through rage. The opponents in DragonMine Z's missions and tournaments are on the same scale, and the last one of each saga is as strong as you should be by then. Master Roshi gives you a Power Pole that shoots out at enemies, and a Flying Nimbus that catches you at the press of a key, even mid-fall. Characters you already have keep their strength." },
     { v: "6.3", name: "Training grounds", icon: "hourglass", status: "planned", places: ["gravity", "chamber"], long: 2.4, title: "Heavy gravity and the Time Chamber",
       text: "In a gravity room everything you do counts for more, up to three times as much near your limit, while small robots fire beams at you. Do push-ups, squats and sit-ups, wear weights, or tear a boulder out of the ground and carry it. The Time Chamber gives you 48 hours in your whole life, 40 minutes of play. Stay longer and you are trapped." },
     { v: "6.4", name: "Korin", icon: "tower", status: "planned", places: ["tower"], long: 1.8, title: "Climb Korin's Tower",
@@ -229,6 +229,8 @@ const TRAINING_UPDATE = {
     { v: "6.5", name: "Blood and limbs", icon: "senzu", status: "planned", places: ["waste"], long: 1.3, title: "Fights leave their mark",
       text: "Low on health, a worn-out arm or leg can be cut off. A senzu bean brings it back within one Minecraft day; after that it takes a wish. Namekians and Majins grow theirs back. A beaten Majin bursts into pieces that crawl together again. You can fire ki without arms and fly without legs. Every player can turn blood off." },
     { v: "6.6", name: "Otherworld", icon: "snake", status: "planned", places: ["snake"], long: 1.5, title: "Snake Way, all of it",
-      text: "The dead wake at the end of the line of souls and walk up to King Yemma. From there Snake Way runs 38,000 blocks to King Kai's small planet, about an hour's run for a fighter of Raditz's time. Fall off and you land in Hell, and have to get past an ogre to leave. On King Kai's planet you catch Bubbles the monkey and learn Kaioken." }
+      text: "The dead wake at the end of the line of souls and walk up to King Yemma. From there Snake Way runs 38,000 blocks to King Kai's small planet, about an hour's run for a fighter of Raditz's time. Fall off and you land in Hell, and have to get past an ogre to leave. On King Kai's planet you catch Bubbles the monkey and learn Kaioken." },
+    { v: "6.7", name: "Yearly tournament", icon: "cup", status: "planned", places: ["cup"], long: 1.3, title: "A tournament every year",
+      text: "Once every year of the story, by default about 122 hours of play, there is one tournament for the whole world. Whoever enters is different each time: mostly ordinary humans, and now and then someone much stronger. It takes the place of DragonMine Z's own tournaments, all but the one in the Otherworld." }
   ]
 };

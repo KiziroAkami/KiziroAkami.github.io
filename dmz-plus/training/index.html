@@ -213,6 +213,10 @@ const CARD_ICONS = {
     D(14.5, 5, 4, "#8ABF62"); R(12, 3, 3, 1, "#A9D985"); R(13, 0, 3, 2, "#E39A45");
     for (const [x, y, w] of [[1, 17, 9], [6, 15, 9], [9, 13, 7], [5, 11, 7], [3, 9, 5], [6, 7, 4]]) { R(x, y, w, 1, "#C6D0EA"); R(x, y + 1, w, 1, "#7C8AC0"); }
   }),
+  cup: () => pixelSprite(20, 20, ({ R, P }) => {   // a winner's gold cup
+    R(5, 2, 10, 1, "#FFF1A8"); R(5, 3, 10, 4, "#FFD43A"); R(6, 7, 8, 2, "#FFD43A"); R(7, 9, 6, 1, "#E0A21E"); R(9, 10, 2, 4, "#E0A21E"); R(7, 14, 6, 1, "#FFD43A"); R(5, 15, 10, 3, "#7A4B2C"); R(5, 15, 10, 1, "#A06A3E");
+    for (const [x, w] of [[2, 3], [15, 3]]) { R(x, 3, w, 1, "#E0A21E"); R(x, 6, w, 1, "#E0A21E"); } R(2, 4, 1, 2, "#E0A21E"); R(17, 4, 1, 2, "#E0A21E"); R(13, 3, 2, 4, "#E0A21E"); R(6, 3, 1, 3, "#FFF7D0"); P(9, 16, "#FFD43A"); P(10, 16, "#FFD43A");
+  }),
   senzu: () => pixelSprite(20, 20, ({ R, E, P }) => {   // two senzu beans
     E(8, 8, 5.5, 4, "#5E9E3A"); E(7.4, 7.3, 4.2, 2.8, "#86C255"); R(5, 6, 2, 1, "#C9EE9E"); E(12.5, 13.5, 5, 3.7, "#5E9E3A"); E(12, 12.9, 3.8, 2.5, "#86C255"); R(10, 12, 2, 1, "#C9EE9E"); P(12, 8, "#3E6E26"); P(16, 14, "#3E6E26");
   })
@@ -268,10 +272,10 @@ function points(n, fall) {
 }
 
 // ---------- what the bar and the read-out say in each place ----------
-const NAMES = { meadow: "MEADOW", stage: "TOURNAMENT", inner: "INNER WORLD", gravity: "GRAVITY ROOM", chamber: "TIME CHAMBER", tower: "KORIN'S TOWER", snake: "SNAKE WAY", waste: "WASTELAND" };
+const NAMES = { meadow: "MEADOW", stage: "TOURNAMENT", cup: "YEARLY TOURNAMENT", inner: "INNER WORLD", gravity: "GRAVITY ROOM", chamber: "TIME CHAMBER", tower: "KORIN'S TOWER", snake: "SNAKE WAY", waste: "WASTELAND" };
 const mid = k => clamp((k - 0.2) / 0.6);
 const SAYS = {
-  meadow: () => "NEW KI ATTACK POSES", stage: () => "COMBAT STANCE", inner: k => k < 0.45 ? "MEDITATING" : "FIGHTING YOURSELF",
+  meadow: () => "NEW KI ATTACK POSES", stage: () => "COMBAT STANCE", cup: k => ["FIRST ROUND", "SECOND ROUND", "SEMIFINAL", "FINAL"][Math.min(3, Math.floor(k * 4))], inner: k => k < 0.45 ? "MEDITATING" : "FIGHTING YOURSELF",
   gravity: k => "PUSH-UPS AT " + Math.round(lerp(10, 100, mid(k))) + "× GRAVITY", chamber: k => { const m = Math.round(lerp(48 * 60, 60, mid(k))); return Math.floor(m / 60) + " H " + String(m % 60).padStart(2, "0") + " MIN LEFT"; },
   tower: (k, s) => s && s.high > 0 ? "CLIMBING, " + Math.round(s.high * 100) + "% UP" : "AT THE FOOT OF THE TOWER", snake: k => Math.round(lerp(0, 380, k)) * 100 >= 38000 ? "38,000 BLOCKS RUN" : (Math.round(lerp(0, 380, k)) * 100).toLocaleString("en-US") + " OF 38,000 BLOCKS",
   waste: () => race === "namekian" || race === "majin" ? "THE ARM GROWS BACK" : "ONE ARM LEFT"

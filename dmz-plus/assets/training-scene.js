@@ -336,6 +336,8 @@ const DAY = { top: "#4A86DE", hor: "#BFDDF8", amb: [0.62, 0.64, 0.7], sun: [0.5,
 const PLACES = {
   meadow: { ...DAY, build: meadow, cam: { eye: [0.3, 1.75, 6.3], at: [0, 1.15, 0] } },
   stage: { ...DAY, build: stage, cam: { eye: [1.4, 2.1, 7.2], at: [1.25, 1.1, 0] } },
+  // 6.7: the same stage towards evening
+  cup: { build: stage, top: "#5C6FC4", hor: "#FBCF9A", amb: [0.62, 0.58, 0.62], sun: [0.58, 0.45, 0.32], fog: [24, 78], clouds: [1, 0.86, 0.74], cam: { eye: [-0.5, 1.5, 7.4], at: [1, 1.25, 0] } },
   inner: { top: "#0B0A24", hor: "#1B1740", amb: [0.5, 0.5, 0.72], sun: [0.3, 0.28, 0.42], fog: [60, 150], stars: 1, cam: { eye: [1.7, 1.55, 6.9], at: [1.3, 0.95, 0] } },
   gravity: { build: gravity, top: "#2A0709", hor: "#571614", amb: [0.6, 0.42, 0.42], sun: [0.4, 0.25, 0.23], fog: [16, 60], glow: [0.42, 0.1, 0.07], glowAt: [-4, 5, -2], cam: { eye: [0.5, 2.1, 6.2], at: [-0.1, 1.05, 0] } },
   chamber: { build: chamber, top: "#F1F4FA", hor: "#F7F9FC", amb: [0.8, 0.82, 0.88], sun: [0.24, 0.23, 0.2], fog: [22, 62], cam: { eye: [0.3, 1.8, 6.4], at: [0, 1.5, 0] } },
@@ -361,6 +363,11 @@ const ACTS = {
     let foe = stance(t, 2); foe = blend(foe, POSES.cross, hold(f, 0.98, 1.16, 1.26, 1.5)); foe = blend(foe, POSES.jab, hold(f, 1.48, 1.64, 1.74, 2)); foe = blend(foe, POSES.struck, Math.max(hold(f, 2.55, 2.62, 2.7, 2.9), hold(f, 2.97, 3.03, 3.1, 3.4), hold(f, 3.64, 3.7, 4.05, 4.7)));
     const back = 0.12 * ramp(f, 2.55, 2.7) + 0.16 * ramp(f, 2.97, 3.1) + 1.5 * ramp(f, 3.64, 4.1), come = ramp(f, 4.7, 5.8);
     return { pose: me, yaw: PI / 2 - 0.14, side: 0.42 * b - 0.3 * a, x: 0.5 * hold(f, 2.45, 2.6, 4.3, 5.2), foe: { pose: foe, x: 1.85 + back * (1 - come), yaw: -PI / 2 + 0.14 }, hits: [[f - 2.56, 0.92, 1.45], [f - 2.98, 0.98, 1.5], [f - 3.65, 1, 1.25]] };
+  },
+  cup(t) {
+    const f = t % 5, q = f - 0.5, me = q > 0 && q < 1.8 ? combo(q, stance(t)) : stance(t), struck = Math.max(hold(f, 0.6, 0.67, 0.75, 0.95), hold(f, 1.02, 1.08, 1.15, 1.45), hold(f, 1.69, 1.75, 2.2, 3));
+    const back = 0.12 * ramp(f, 0.6, 0.75) + 0.16 * ramp(f, 1.02, 1.15) + 2 * ramp(f, 1.69, 2.2), come = ramp(f, 3.1, 4.6);
+    return { pose: me, yaw: PI / 2 - 0.14, x: 0.5 * hold(f, 0.5, 0.65, 2.5, 3.6), foe: { pose: blend(stance(t, 2), POSES.struck, struck), x: 1.85 + back * (1 - come), yaw: -PI / 2 + 0.14 }, hits: [[f - 0.61, 0.92, 1.45], [f - 1.03, 0.98, 1.5], [f - 1.7, 1, 1.25]] };
   },
   inner(t, k) { const sit = 1 - ramp(k, 0.4, 0.5), f = t % CLASH, m = f - 1.1; let p = m > -0.05 && m < 0.6 ? blend(stance(t), POSES.jab, hold(m, 0, 0.12, 0.26, 0.6)) : m > 0.7 && m < 1.4 ? blend(stance(t), POSES.cross, hold(m, 0.75, 0.88, 1, 1.4)) : stance(t); p = blend(p, POSES.sit, sit); return { pose: p, yaw: lerp(PI / 2 - 0.1, 0.5, sit), y: sit * (0.34 + 0.05 * sin(t * 1.1)), sit, aura: sit * 0.85, foe: { pose: blend(p, m > 0 ? p : stance(t), 1), x: 1.9, yaw: -PI / 2 + 0.1, rise: ramp(k, 0.3, 0.46) }, meet: k > 0.5 ? [m - 0.1, m - 0.86] : [] }; },
   gravity(t) { const f = (t % 2.6) / 2.6; return { pose: pushup(f < 0.45 ? ease(f / 0.45) : 1 - ease((f - 0.5) / 0.46)), yaw: PI / 2 - 0.28, robots: 1, press: 1 }; },
