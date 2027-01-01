@@ -231,6 +231,6 @@ const TRAINING_UPDATE = {
     { v: "6.6", name: "Otherworld", icon: "snake", status: "planned", places: ["snake"], long: 1.5, title: "Snake Way, all of it",
       text: "The dead wake at the end of the line of souls and walk up to King Yemma. From there Snake Way runs 38,000 blocks to King Kai's small planet, about an hour's run for a fighter of Raditz's time. Fall off and you land in Hell, and have to get past an ogre to leave. On King Kai's planet you catch Bubbles the monkey and learn Kaioken." },
     { v: "6.7", name: "Yearly tournament", icon: "cup", status: "planned", places: ["cup"], long: 1.3, title: "A tournament every year",
-      text: "Once every year of the story, by default about 122 hours of play, there is one tournament for the whole world. Whoever enters is different each time: mostly ordinary humans, and now and then someone much stronger. It takes the place of DragonMine Z's own tournaments, all but the one in the Otherworld." }
+      text: "Once every year of the story, by default about 122 hours of play, there is one tournament for the whole world. Whoever enters is different each time: mostly ordinary humans, and now and then someone much stronger. It takes the place of DragonMine Z's own tournaments, all but the one in the Otherworld. In a new world the arena stands on Papaya Island, with a jetty and a street of houses. It has no stands at first; they are built after the story's 23rd tournament." }
   ]
 };
